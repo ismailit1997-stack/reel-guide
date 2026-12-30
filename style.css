@@ -144,6 +144,12 @@ header p { margin-top:10px; color:var(--soft); }
 .ask textarea { display:block; width:100%; margin-top:6px; padding:12px 14px; border:1.5px solid #9fb3cb; border-radius:10px; background:#fff; color:inherit; font:inherit; font-weight:400; resize:vertical; }
 .says { padding:16px 18px; border-radius:14px; background:#fff; font-size:1.08rem; } .contact { overflow-wrap:anywhere; } #link-box input { margin-top:8px; text-overflow:ellipsis; } .ask small { display:block; margin-top:4px; font-weight:400; color:var(--soft); }
 
+/* A guide's own trip */
+.mini { position:relative; z-index:0; overflow:hidden; } .follow .mini { align-self:stretch; min-height:240px; height:100%; aspect-ratio:auto; } .tap-map .mini { max-width:none; height:380px; aspect-ratio:auto; } #tap-route .mini { max-width:none; height:260px; aspect-ratio:auto; }
+.mini-n, .mini-dot { display:grid; place-items:center; border-radius:50%; border:3px solid #fff; background:var(--deep); color:#fff; font:600 12px/1 "Golos Text",sans-serif; } .mini-dot { background:var(--apricot); box-shadow:0 1px 6px #14233a80; z-index:900 !important; }
+.leaflet-control-layers section { margin:0 !important; padding:0; } .leaflet-control-layers label { margin:0 !important; font:500 14px/1.4 "Golos Text",sans-serif; } .leaflet-control-layers label span { display:flex; align-items:center; min-height:32px; } .ask .leaflet-control-layers input { width:18px; height:18px; margin:0 8px 0 0; }
+.up strong { overflow-wrap:anywhere; } #video-probe .film { margin-top:12px; } #video-note:empty, #tap-out:empty { display:none; }
+
 /* Phones: a page of its own, not a squeezed desktop */
 @media (max-width:799px) {
   html { -webkit-text-size-adjust:100%; } body { display:block; overflow-x:clip; height:auto; min-height:100dvh; }

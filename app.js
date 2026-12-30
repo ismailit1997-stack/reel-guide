@@ -25,9 +25,9 @@ function span(ms) {
   if (ms.length === 12) return "All year";
   if (!ms.length) return "Closed";
   const gaps = ms.filter(m => !ms.includes(m % 12 + 1));
-  if (gaps.length > 1) return gaps.map(end => { let a = end; while (ms.includes((a + 10) % 12 + 1)) a = (a + 10) % 12 + 1; return `${MONTHS[a - 1]} to ${MONTHS[end - 1]}`; }).join(", ");
+  if (gaps.length > 1) return gaps.map(end => { let a = end; while (ms.includes((a + 10) % 12 + 1)) a = (a + 10) % 12 + 1; return a === end ? MONTHS[a - 1] : `${MONTHS[a - 1]} to ${MONTHS[end - 1]}`; }).join(", ");
   const first = ms.find(m => !ms.includes((m + 10) % 12 + 1)), last = ms.find(m => !ms.includes(m % 12 + 1));
-  return `${MONTHS[first - 1]} to ${MONTHS[last - 1]}`;
+  return first === last ? MONTHS[first - 1] : `${MONTHS[first - 1]} to ${MONTHS[last - 1]}`;
 }
 // A square cut from the saved satellite picture (map.jpg), centred on the place
 const EDGE = { n: 43.765143, w: 74.19342, s: 40.92389, e: 81.609192 };
@@ -130,6 +130,7 @@ function fit(fly) {
   const most = SHARED ? 10.5 : state.food ? 18 : 13;
   if (map.getZoom() > most) map.setView(map.getCenter(), most, { animate: false });
   map.setMaxZoom(most);
+  if (state.example && !route.points.length) return fitAll();
   if (state.example) return map.fitBounds(route.points.map(p => [p[0], p[1]]), { animate: false, maxZoom: SHARED ? 10 : 13, padding: [30, 30] });
   const all = spots(), list = all.filter(p => "lat" in p), small = phone.matches;
   if (!list.length) return fitAll();
@@ -345,10 +346,10 @@ function paint() {
   document.querySelectorAll("#months button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.m === state.month));
   const x = current(), f = theFood(), panel = $("#panel"), top = panel.scrollTop;
   document.body.classList.toggle("open", !!x || !!state.answer || state.example || !!state.food); showMap(false); stopFilm(); ex.sec = 0;
-  document.title = x ? `${x.title}, ${placeOf(x).name}` : state.answer ? ANSWERS[state.answer].title : state.example ? ex.mode ? `Ride to Kok-Jaiyk${MINE.who ? ` with ${MINE.who}` : ""}` : "Example of a full page" : f ? `${f.name}, ${TOWNS[f.place]}` : "Kyrgyzstan, reel by reel";
-  panel.innerHTML = x ? expView(x) : state.answer ? answerView(state.answer) : state.example ? (ex.tab === "form" ? exampleForm() : ex.mode ? guidePage() : examplePage()) : f ? foodView(f) : homeView();
+  document.title = x ? `${x.title}, ${placeOf(x).name}` : state.answer ? ANSWERS[state.answer].title : state.example ? ex.mode && ex.mode !== "demo" ? `${custom() ? MINE.title || "Your trip" : "Ride to Kok-Jaiyk"}${MINE.who ? ` with ${MINE.who}` : ""}` : "Example of a full page" : f ? `${f.name}, ${TOWNS[f.place]}` : "Kyrgyzstan, reel by reel";
+  panel.innerHTML = x ? expView(x) : state.answer ? answerView(state.answer) : state.example ? (ex.tab === "form" ? exampleForm() : ex.mode && ex.mode !== "demo" ? guidePage() : examplePage()) : f ? foodView(f) : homeView();
   panel.scrollTop = top;
-  paintMap(); loadReel(); if (state.example || f) showSecond();
+  paintMap(); mountMinis(); loadReel(); if (state.example || f) showSecond();
 }
 function setHash(name) { if (location.hash.slice(1) !== name) try { history.pushState(null, "", "#" + name); } catch { /* the page still works without it */ } }
 function openExp(id, reel) {
