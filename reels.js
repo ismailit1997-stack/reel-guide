@@ -42,8 +42,8 @@ const PLACES = [
   { id: "bokonbayevo", name: "Bokonbayevo", lat: 42.1141, lon: 76.9962, label: "bottom" },
   { id: "skazka", name: "Fairytale Canyon", lat: 42.1565, lon: 77.3543, label: "right", phoneLabel: "right" },
   { id: "jeti-oguz", name: "Jeti-Oguz", lat: 42.3368, lon: 78.2387, label: "left" },
-  { id: "ala-kul", name: "Ala-Kul lake", lat: 42.3165, lon: 78.5363, label: "right", phoneLabel: "right" },
-  { id: "karakol-ski", name: "Karakol ski", lat: 42.4084, lon: 78.4662, label: "right", phoneLabel: "top" },
+  { id: "ala-kul", name: "Ala-Kul lake", lat: 42.3165, lon: 78.5363, label: "right", nudge: 9 },
+  { id: "karakol-ski", name: "Karakol ski", lat: 42.4084, lon: 78.4662, label: "right", nudge: -9 },
   { id: "jyrgalan", name: "Jyrgalan", lat: 42.6084, lon: 79.0097, label: "left", phoneLabel: "top" },
   { id: "cholpon-ata", name: "Cholpon-Ata", lat: 42.6607, lon: 77.057, label: "top" }
 ];
@@ -190,3 +190,16 @@ const EXPERIENCES = [
     tip: "Bring water, because there's little shade." }
 ];
 EXPERIENCES.filter(x => x.versions).forEach(x => ["reels", "options"].forEach(k => { x[k] = x.versions.flatMap(v => v[k]); }));
+
+// Answers for reels that don't show one single trip we know. kind:
+//   "list": a list of places. "scenes": scenes from different places that nobody names.
+//   "region": only the area is known. "none": we couldn't find the place.
+// sure: "yes" (can't be anywhere else), "looks" (fits, not confirmed), "no" (nothing to go on)
+const ANSWERS = {
+  DeugwbvRIMO: { kind: "scenes", title: "Skiing and horses in the snow", found: "The company lists the places in the caption.",
+    items: [
+      { at: "0:08", title: "Skiing", sure: "yes", name: "Karakol ski resort", lat: 42.4084, lon: 78.4662, months: [11,12,1,2,3], why: "The Karakol Ski sign is in the picture.", instead: "karakol-skiing", insteadText: "See the ski trip" },
+      { at: "0:09", title: "Horse riding", sure: "looks", name: "Chon-Kemin valley", lat: 42.7213, lon: 76.0856, side: "bottom", months: [12,1,2], why: "The caption says the riding is in Chon-Kemin. The picture only shows snow and spruce trees.", instead: "chon-kemin-ride", insteadText: "See the horse trip" } ] }
+};
+// Reels we know are from somewhere else. The page only covers Kyrgyzstan for now. The full answers are in other-countries/
+const ELSEWHERE = { DeiJjaENcEY: "French Polynesia", DWrO5FhjVer: "Mexico", DcbmD2Iq1HJ: "Northern Ireland", "DUyO--ejYx5": "the USA", Dg8emxiCITw: "Brazil, Yemen and Jordan", DV_WC32DN76: "Sweden, Tanzania and the USA", DV6Vk5ADeR5: "India", DRxsobSEgP9: "the USA", Dhf1ovSvQC_: "the open sea", Dg2wA2DgJ9V: "several other countries" };

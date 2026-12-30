@@ -12,8 +12,9 @@ const STEPS = [
   { sec: 13, go: .3, title: "Through the forest", text: "A wide dirt road between spruce trees." },
   { sec: 20, go: .9, title: "Out on the meadow", text: "This is Kok-Jaiyk, with snow on the peaks." },
   { sec: 45, go: .8, title: "Back down again", text: "The ride is a loop, so you end where you began." } ];
-const PATH = [[0, 0], [12, .04], [13, .3], [19.5, .5], [20, .9], [44.5, 1], [45, .8], [59, .45]]; // second, place on the road
 const LENGTH = 59;
+MINE.parts = STEPS.map(s => ({ ...s })); // what the guide tapped in. go is null when the place isn't set
+MINE.own = false; // true once somebody changed the parts or the route
 const yt = (id, sec = 0) => `https://www.youtube.com/watch?v=${id}${sec ? `&t=${sec}s` : ""}`;
 const wiki = "https://upload.wikimedia.org/wikipedia/commons/", wikiSmall = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 // Real videos and photos. Each month comes from the person who filmed it
@@ -36,33 +37,35 @@ let player = null;
 const EG = `<b class="eg">Example</b>`;
 
 const still = (id, pic) => `<img src="https://i.ytimg.com/vi/${id}/${pic}.jpg" alt="" loading="lazy" onerror="this.remove()">`;
-const clock = s => `0:${String(s).padStart(2, "0")}`;
-const LINE = ROAD.map(onPicture);
-function along(go, line = LINE) { // a point on the road
-  const seg = LINE.slice(1).map((p, i) => Math.hypot(p[0] - LINE[i][0], p[1] - LINE[i][1])); let left = go * seg.reduce((a, b) => a + b);
-  for (let i = 0; i < seg.length; i++) { if (left <= seg[i] || i === seg.length - 1) { const t = Math.min(1, left / seg[i]); return line[i].map((v, k) => v + (line[i + 1][k] - v) * t); } left -= seg[i]; }
+const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+// The video on the open page: the ride, or somebody eating
+const film = () => { const f = theFood(); return f ? { ...f.video, steps: f.ordered.filter(o => "sec" in o) } : { ...VIDEO, sec: 0, end: LENGTH, steps: MINE.parts }; };
+function place() { // how far along the route the video is now, or null when nobody said where it is
+  if (route.start !== null) return goAt(route.start + ex.sec * 1000);
+  const known = MINE.parts.filter(p => p.go !== null); if (!known.length) return null;
+  const i = Math.max(0, known.findLastIndex(p => p.sec <= ex.sec)), a = known[i], b = known[i + 1];
+  return b ? a.go + (b.go - a.go) * Math.max(0, ex.sec - a.sec) / (b.sec - a.sec) : a.go;
 }
-function place() { // how far along the road the video is now
-  const i = PATH.findLastIndex(p => p[0] <= ex.sec), a = PATH[i], b = PATH[i + 1];
-  return b ? a[1] + (b[1] - a[1]) * (ex.sec - a[0]) / (b[0] - a[0]) : a[1];
-}
-const nowStep = () => STEPS.findLastIndex(s => s.sec <= ex.sec + .05);
+const nowStep = () => film().steps.findLastIndex(s => s.sec <= ex.sec + .05);
 
 /* The video says which second it is at, and the parts, the small map and the big map follow */
 let mapDot = null;
 function drawRoute() {
-  L.polyline(ROAD, { color: "#fff", weight: 8, opacity: .9 }).addTo(extra);
-  L.polyline(ROAD, { color: "#b3203a", weight: 4 }).addTo(extra);
-  mapDot = L.marker(along(place(), ROAD), { interactive: false, icon: L.divIcon({ className: "pin spot on route-dot", iconSize: [26, 26], html: "<span></span>" }) }).addTo(extra);
+  const line = route.points.map(p => [p[0], p[1]]), go = place(); mapDot = null;
+  L.polyline(line, { color: "#fff", weight: 8, opacity: .9 }).addTo(extra);
+  L.polyline(line, { color: "#b3203a", weight: 4 }).addTo(extra);
+  if (go === null) return;
+  mapDot = L.marker(along(go, line), { interactive: false, icon: L.divIcon({ className: "pin spot on route-dot", iconSize: [26, 26], html: "<span></span>" }) }).addTo(extra);
   mapDot.bindTooltip("The ride", { permanent: true, direction: "right", className: "pin-label spot", offset: [14, 0] });
 }
 function showSecond() {
   if (!$(".film")) return;
-  const go = place(), now = nowStep();
-  $(".route-dot-small").setAttribute("transform", `translate(${along(go)})`); mapDot?.setLatLng(along(go, ROAD));
+  if ($("#tap-work")) return tapSecond();
+  const { steps, end } = film(), now = nowStep(), go = state.example ? place() : null, dot = $(".route-dot-small");
+  if (dot && go !== null) dot.setAttribute("transform", `translate(${along(go)})`); if (go !== null) mapDot?.setLatLng(along(go, route.points));
   document.querySelectorAll("[data-step]").forEach((b, k) => {
-    const from = STEPS[k].sec, to = STEPS[k + 1]?.sec ?? LENGTH;
-    b.setAttribute("aria-pressed", k === now); b.querySelector("i").style.width = Math.max(0, Math.min(1, (ex.sec - from) / (to - from))) * 100 + "%";
+    const from = steps[k].sec, to = steps[k + 1]?.sec ?? end, bar = b.querySelector("i");
+    b.setAttribute("aria-pressed", k === now && ex.sec < end); if (bar) bar.style.width = Math.max(0, Math.min(1, (ex.sec - from) / (to - from))) * 100 + "%";
   });
 }
 function stopFilm() { clearInterval(ex.timer); ex.timer = null; try { player?.destroy(); } catch {} player = null; }
@@ -71,6 +74,7 @@ const youtube = () => window.YT?.Player ? Promise.resolve() : new Promise((ok, n
 });
 async function playFrom(sec) {
   if (SHARED) return;
+  const v = film();
   if (ex.view !== null) { ex.view = null; $("#views").innerHTML = viewsList(); }
   if (player?.seekTo) { player.seekTo(sec, true); player.playVideo(); return; }
   if (player || ex.loading) return;
@@ -78,15 +82,15 @@ async function playFrom(sec) {
   try { await youtube(); } catch { $(".film-note").textContent = "The video didn't load. Check your connection and try again."; $("[data-film]").textContent = "Play"; return; } finally { ex.loading = false; }
   if (!$(".film")) return;
   $(".film").innerHTML = `<div id="film"></div>`;
-  player = new YT.Player("film", { host: "https://www.youtube-nocookie.com", videoId: VIDEO.id, width: "100%", height: "100%", playerVars: { autoplay: 1, playsinline: 1, rel: 0, start: sec },
+  player = new YT.Player("film", { host: "https://www.youtube-nocookie.com", videoId: v.id, width: "100%", height: "100%", playerVars: { autoplay: 1, playsinline: 1, rel: 0, start: Math.floor(sec) },
     events: { onReady: e => { e.target.playVideo(); ex.timer = setInterval(() => {
       if (!$(".film")) return stopFilm();
-      const s = player?.getCurrentTime?.(); if (typeof s === "number" && s !== ex.sec) { ex.sec = Math.min(LENGTH, s); showSecond(); }
-    }, 100); }, onError: () => { $(".film-note").innerHTML = `The video can't play here. <a href="${yt(VIDEO.id)}" target="_blank" rel="noopener">Watch it on YouTube</a>`; } } });
+      const s = player?.getCurrentTime?.(); if (typeof s === "number" && s !== ex.sec) { ex.sec = $("#tap-work") ? Math.min(LENGTH, s) : s; showSecond(); }
+    }, 100); }, onError: () => { $(".film-note").innerHTML = `The video can't play here. <a href="${yt(v.id, v.sec)}" target="_blank" rel="noopener">Watch it on YouTube</a>`; } } });
 }
-const filmBox = () => `<div class="film">${still(VIDEO.id, "hqdefault")}${SHARED ? `<a class="play" href="${yt(VIDEO.id)}" target="_blank" rel="noopener">Watch on YouTube</a>` : `<button class="play" data-film>Play</button>`}</div>`;
+const filmBox = () => { const v = film(); return `<div class="film${v.tall ? " tall" : ""}">${still(v.id, "hqdefault")}${SHARED ? `<a class="play" href="${yt(v.id, v.sec)}" target="_blank" rel="noopener">Watch on YouTube</a>` : `<button type="button" class="play" data-film>Play</button>`}</div>`; };
 function stepList() {
-  return STEPS.map((s, k) => { const inside = `<small>${clock(s.sec)}</small><strong>${s.title}</strong><span>${s.text}</span><i></i>`;
+  return MINE.parts.map((s, k) => { const inside = `<small>${clock(s.sec)}</small><strong>${esc(s.title)}</strong>${s.text ? `<span>${esc(s.text)}</span>` : ""}<i></i>`;
     return `<li>${SHARED ? `<a data-step="${k}" href="${yt(VIDEO.id, s.sec)}" target="_blank" rel="noopener">${inside}</a>` : `<button data-step="${k}" aria-pressed="${k === nowStep()}">${inside}</button>`}</li>`; }).join("");
 }
 
@@ -114,14 +118,20 @@ function examplePage() {
     <div class="answer ${ok ? "same" : "no"}"><p><strong>${!state.month ? "Yes, you can do this trip" : ok ? `Yes, you can do this in ${month()}` : `Not in ${month()}`}</strong></p><p>${!state.month ? "Choose a month to check your dates." : ok ? `${sure} ${sure > 1 ? "guides offer" : "guide offers"} exactly this ride then.` : "None of these guides do this ride then."}</p></div>
     <section class="watch"><h3>The ride, minute by minute</h3>
       ${filmBox()}
-      <div class="follow"><svg class="route" viewBox="10 4 430 712" preserveAspectRatio="xMidYMid slice" role="img" aria-label="The road up the valley on a satellite picture"><image href="route.jpg" width="460" height="720"/><polyline points="${LINE.join(" ")}" class="under"/><polyline points="${LINE.join(" ")}"/><circle class="route-dot-small" r="20" transform="translate(${along(place())})"/></svg>
-      <ol class="steps">${stepList()}</ol></div>
-      <p class="small-note film-note">${SHARED ? "Here the video opens on YouTube." : "The parts and the map follow the video. Tap a part to jump to it."}</p>
-      <p class="small-note">Filmed by <a href="${VIDEO.link}" target="_blank" rel="noopener">${VIDEO.by}</a>, a traveler who paid about 35 US dollars for half a day. The road is the real one, from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>. Where on it each part was filmed is our guess.</p></section>
+      ${MINE.parts.length || route !== BASE ? `<div class="follow">${routePic(place() === null ? "" : `<circle class="route-dot-small" r="20" transform="translate(${along(place())})"/>`)}<ol class="steps">${stepList()}</ol></div>` : ""}
+      <p class="small-note film-note">${SHARED ? "Here the video opens on YouTube." : place() === null ? "The parts follow the video. Nobody has said where they were filmed yet." : "The parts and the map follow the video. Tap a part to jump to it."}</p>
+      <p class="small-note">Filmed by <a href="${VIDEO.link}" target="_blank" rel="noopener">${VIDEO.by}</a>, a traveler who paid about 35 US dollars for half a day. ${routeNote()}</p></section>
     <section id="views">${viewsList()}</section>
     <section id="guides"><h3>Who can take you</h3><p>The closest match comes first.</p><div class="tags">${Object.entries(FILTERS).map(([k, f]) => `<button data-filter="${k}" aria-pressed="${ex.filters.includes(k)}">${f[0]}</button>`).join("")}</div><ul class="options">${guideList()}</ul></section>
     <section><h3>Was it like the video?</h3><div class="option"><p class="name">9 of 11 travelers said yes ${EG}</p><ul class="know"><li>The meadow was greener than in the video when we went in June.</li><li>The horses walk. Ask before if you want to go faster.</li><li>Bring a jacket. It gets cold when the sun goes behind the peaks.</li></ul></div></section>
     <section><h3>Other rides in this valley</h3><ul>${row(EXPERIENCES.find(x => x.id === "jeti-oguz-ride"))}</ul></section>`;
+}
+function routeNote() {
+  const osm = `The road is the real one, from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>.`;
+  if (route.start !== null) return `${route.sample ? osm : ""} The dot follows the times in ${route.sample ? "a made-up recording" : "the guide's recording"}.`;
+  const line = route === BASE || route.sample ? osm : "The route is from the guide's own recording.";
+  if (place() === null) return line;
+  return MINE.own ? `${line} You added the parts in “What guides add”. Between two parts, the dot's place is a guess.` : `${line} Where on it each part was filmed is our guess.`;
 }
 function exampleForm() {
   const field = (k, label, hint = "") => `<label>${label}<input data-mine="${k}" value="${esc(MINE[k])}" autocomplete="off">${hint ? `<small>${hint}</small>` : ""}</label>`;
@@ -129,27 +139,28 @@ function exampleForm() {
     <form class="ask guide-form" id="guide-form">
       <h3>1. Your video</h3><div class="up"><div class="shot">${still(VIDEO.id, "hqdefault")}</div><p><strong>Horseback riding in the Kyrgysz Mountains</strong><br>59 seconds. A traveler's video, used here to show how it works.</p></div>
       <h3>2. Which ride is it?</h3><p>We already know four rides in this valley.</p><div class="pick">${["Up to the Kok-Jaiyk valley", "Along the river", "Below the snowy peaks", "Up to the waterfall", "Something else"].map((t, i) => `<label><input type="radio" name="ride"${i ? "" : " checked"}>${t}</label>`).join("")}</div>
-      <h3>3. The parts of your video</h3><p>You watch your video once. When a new part starts, you name it and tap where it is on the map.</p><ol class="know">${STEPS.map(s => `<li>${clock(s.sec)} ${s.title}</li>`).join("")}</ol>
-      <h3>4. The facts</h3>${field("price", "Price for one person")}${field("hours", "How long it takes")}${field("group", "Most people in a group")}${field("langs", "Languages you speak")}
+      ${tapSection()}
+      <h3>5. The facts</h3>${field("price", "Price for one person")}${field("hours", "How long it takes")}${field("group", "Most people in a group")}${field("langs", "Languages you speak")}
       <label class="check"><input type="checkbox" data-mine="kids"${MINE.kids ? " checked" : ""}>Children can come</label>
-      <h3>5. Months you do this ride</h3><div class="month-pick" role="group" aria-label="Months">${MONTHS.map((n, i) => `<button type="button" data-mymonth="${i + 1}" aria-pressed="${MINE.months.includes(i + 1)}">${n}</button>`).join("")}</div>
-      <h3>6. How travelers reach you</h3><p>WhatsApp, phone or Instagram. They write to you directly.</p>
-      <button type="button" class="go" data-seepage>See it on the page</button></form>`;
+      <h3>6. Months you do this ride</h3><div class="month-pick" role="group" aria-label="Months">${MONTHS.map((n, i) => `<button type="button" data-mymonth="${i + 1}" aria-pressed="${MINE.months.includes(i + 1)}">${n}</button>`).join("")}</div>
+      <h3>7. How travelers reach you</h3><p>WhatsApp, phone or Instagram. They write to you directly.</p>
+      <button type="button" class="go" data-seepage="guides">See it on the page</button></form>`;
 }
 function openExample(tab = "page") {
-  stopFilm(); ex.tab = tab; ex.sec = 0; ex.view = null;
-  Object.assign(state, { exp: null, answer: null, pick: null, moment: null, reel: null, pasted: null, unknown: null, error: "", link: "", example: true });
+  stopFilm(); ex.tab = tab; ex.sec = 0; ex.view = null; Object.assign(tap, { draft: null, sec: 0, wrong: "" });
+  Object.assign(state, { exp: null, answer: null, pick: null, moment: null, reel: null, pasted: null, unknown: null, error: "", link: "", food: null, example: true });
   setHash("example-ride"); paint(); $("#panel").scrollTop = 0; if (map) fit(); if (phone.matches) scrollTo(0, 0);
 }
 // Returns true when the click belonged to the example
 function exampleClick(d) {
+  if (guideClick(d)) return true;
   if ("example" in d) return openExample(), true;
   if (d.extab) return openExample(d.extab), true;
-  if ("film" in d) return playFrom(0), true;
-  if (d.step) return ex.sec = STEPS[d.step].sec, showSecond(), playFrom(ex.sec), true;
+  if ("film" in d) return playFrom($("#tap-work") ? tap.draft?.sec ?? tap.sec : film().sec), true;
+  if (d.step) return ex.sec = film().steps[d.step].sec, showSecond(), playFrom(ex.sec), $(".film").scrollIntoView({ block: "nearest" }), true;
   if (d.view) { const left = $(".views").scrollLeft; ex.view = ex.view === +d.view ? null : +d.view; try { player?.pauseVideo(); } catch {} $("#views").innerHTML = viewsList(); $(".views").scrollLeft = left; $(".stage")?.scrollIntoView({ block: "nearest" }); return true; }
   if (d.filter) { ex.filters = ex.filters.includes(d.filter) ? ex.filters.filter(f => f !== d.filter) : [...ex.filters, d.filter]; $(`[data-filter="${d.filter}"]`).setAttribute("aria-pressed", ex.filters.includes(d.filter)); $("#guides .options").innerHTML = guideList(); return true; }
   if (d.mymonth) { const m = +d.mymonth, on = MINE.months.includes(m); if (on && MINE.months.length === 1) return true; MINE.months = on ? MINE.months.filter(n => n !== m) : [...MINE.months, m].sort((a, b) => a - b); $(`[data-mymonth="${m}"]`).setAttribute("aria-pressed", !on); return true; }
-  if ("seepage" in d) { openExample(); $("#guides").scrollIntoView(); return true; }
+  if ("seepage" in d) { openExample(); (d.seepage === "watch" ? $(".watch") : $("#guides")).scrollIntoView(); return true; }
 }
 document.addEventListener("input", e => { const k = e.target.dataset.mine; if (k) MINE[k] = e.target.type === "checkbox" ? e.target.checked : e.target.value.trim(); });
