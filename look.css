@@ -1,0 +1,35 @@
+/* The three directions. Everything here only works with ?look=1, 2 or 3 */
+.look-bar { flex:none; display:flex; align-items:center; gap:4px; padding:4px 20px; background:#fff; color:#222; font-size:.9rem; border-bottom:1px solid #ddd; overflow-x:auto; scrollbar-width:none; } .look-bar span { margin-right:6px; } .look-bar a { min-height:44px; display:flex; align-items:center; padding:0 11px; border-radius:8px; color:#222; white-space:nowrap; text-decoration:none; } .look-bar a:hover { background:#eee; } .look-bar a[aria-current] { font-weight:600; background:#222; color:#fff; }
+[data-look] :is(.pin, .pin-label) { font-family:inherit; } .brand { white-space:nowrap; line-height:1; } .hero .brand { display:none; }
+
+/* 1. Kayda: road signs. The name asks "where?", a sign answers it */
+[data-look=kayda] { --ink:#10231a; --soft:#4d6156; --lake:#0a6b45; --deep:#0a5c3b; --snow:#f4f7f3; --ice:#dcebe1; --apricot:#ffd02e; --felt:#c92a1c; --spruce:#0a6b45; }
+[data-look=kayda] body { font-family:"Overpass",system-ui,sans-serif; } [data-look=kayda] h1 { font-family:"Overpass",sans-serif; font-weight:900; letter-spacing:-.025em; line-height:1; font-size:2.6rem; }
+[data-look=kayda] .place h1 { font-size:2.1rem; }
+[data-look=kayda] .brand { font-weight:900; font-size:1.5rem; letter-spacing:-.03em; background:var(--apricot); color:var(--ink); padding:9px 12px 5px; border-radius:7px; box-shadow:inset 0 0 0 2px var(--apricot), inset 0 0 0 4px var(--ink); }
+[data-look=kayda] .hero { background:var(--deep); color:#fff; border-radius:14px; padding:26px 22px 22px; box-shadow:inset 0 0 0 5px var(--deep), inset 0 0 0 8px #fff; } [data-look=kayda] .hero header p:not(.brand) { color:#fff; } [data-look=kayda] .hero .try { color:#d8eadf; } [data-look=kayda] .hero .link { color:#fff; } [data-look=kayda] .hero .paste input { border-color:#fff; color:var(--ink); } [data-look=kayda] .hero .paste button { color:var(--ink); } [data-look=kayda] .paste-error { color:#fff; }
+[data-look=kayda] .pin-label { background:var(--deep); color:#fff; border-radius:5px; box-shadow:inset 0 0 0 1.5px var(--deep), inset 0 0 0 3px #fff; font-weight:700; padding:6px 10px 4px; } [data-look=kayda] .pin { background:var(--apricot); color:var(--ink); border-color:var(--ink); } [data-look=kayda] .thumb::after { background:var(--apricot); border-color:var(--ink); }
+[data-look=kayda] .tags button { border-radius:7px; font-weight:600; }
+
+/* 2. That Valley: Ala-Kul's turquoise water, grey rock and a wild poppy. The land itself fills the top */
+[data-look=valley] { --ink:#0f2529; --soft:#4c6266; --lake:#0a6c77; --deep:#0e3b43; --snow:#f6fafa; --ice:#d3ecec; --apricot:#ff7a4d; --felt:#c23a1b; --spruce:#23684f; }
+[data-look=valley] body { font-family:"Figtree",system-ui,sans-serif; } [data-look=valley] h1 { font-family:"Young Serif",serif; font-weight:400; letter-spacing:-.015em; line-height:1.05; font-size:2.6rem; } [data-look=valley] .place h1 { font-size:2.05rem; }
+[data-look=valley] #list h2 { font-family:"Young Serif",serif; font-weight:400; font-size:1.35rem; }
+[data-look=valley] .brand { font:400 1.45rem/1 "Young Serif",serif; letter-spacing:-.01em; }
+[data-look=valley] .hero { margin:-28px -24px 0; padding:150px 24px 26px; color:#fff; background:linear-gradient(#0e3b4300 12%, #0e3b43d9 52%, var(--deep)), url(map.jpg) 62% 58% / 1900px auto var(--deep); } [data-look=valley] .hero header p:not(.brand) { color:#fff; } [data-look=valley] .hero .try { color:#cfe6e6; } [data-look=valley] .hero .link { color:#fff; } [data-look=valley] .hero .paste input { border-color:#fff; color:var(--ink); } [data-look=valley] .hero .paste button { color:var(--ink); } [data-look=valley] .paste-error { color:#fff; }
+[data-look=valley] :is(.paste input, .paste button, .search input, .when select) { border-radius:99px; } [data-look=valley] .paste input { padding-left:20px; } [data-look=valley] .thumb { border-radius:50%; } [data-look=valley] .more-list { border-radius:99px; } [data-look=valley] .pin { background:var(--apricot); color:var(--ink); }
+
+/* 3. Shyrdak: two colors of felt cut into each other, with the ram's horn from the carpets */
+[data-look=shyrdak] { --ink:#201314; --soft:#6a5355; --lake:#a8122a; --deep:#a8122a; --snow:#fcf8f8; --ice:#f7dfe0; --apricot:#f6b92b; --felt:#a8122a; --spruce:#1d6650;
+  --horn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Cg fill='none' stroke='%23fff' stroke-width='6.5'%3E%3Cpath d='M30 40V24C30 8 9 5 9 18c0 9 12 9 12 1'/%3E%3Cpath d='M30 24C30 8 51 5 51 18c0 9-12 9-12 1'/%3E%3C/g%3E%3Cpath d='M0 40V31l9 9zM60 40V31l-9 9zM30 0l5 6h-10z' fill='%23fff'/%3E%3C/svg%3E"); }
+[data-look=shyrdak] body { font-family:"Rubik",system-ui,sans-serif; } [data-look=shyrdak] h1 { font-family:"Dela Gothic One",sans-serif; font-weight:400; letter-spacing:-.02em; line-height:1.08; font-size:2.15rem; } [data-look=shyrdak] .place h1 { font-size:1.75rem; }
+[data-look=shyrdak] .brand { font:400 1.45rem/1 "Dela Gothic One",sans-serif; letter-spacing:-.02em; } [data-look=shyrdak] .season { background:var(--ink); }
+[data-look=shyrdak] .hero { margin:-28px -24px 0; padding:74px 24px 24px; color:#fff; background:var(--horn) 0 0 / 66px 44px repeat-x var(--deep); border-bottom:6px solid var(--ink); position:relative; } [data-look=shyrdak] .hero::before { content:""; position:absolute; inset:44px 0 auto; height:6px; background:#fff; } [data-look=shyrdak] .hero header p:not(.brand) { color:#fff; } [data-look=shyrdak] .hero .try { color:#fbdfe1; } [data-look=shyrdak] .hero .link { color:#fff; } [data-look=shyrdak] .hero .paste input { border-color:#fff; color:var(--ink); } [data-look=shyrdak] .hero .paste button { color:var(--ink); } [data-look=shyrdak] .paste-error { color:#fff; }
+[data-look=shyrdak] .tags button { background:var(--ink); color:#fff; } [data-look=shyrdak] .tags button:hover { background:#4a3335; } [data-look=shyrdak] .tags button[aria-pressed=true] { background:var(--deep); } [data-look=shyrdak] .pin-label { background:var(--ink); color:#fff; } [data-look=shyrdak] .bar-top { background:var(--ink); }
+
+@media (max-width:799px) {
+  .hero .brand { display:inline-block; margin:0 0 20px !important; } .look-bar { padding:4px 12px; } .look-bar a { padding:0 9px; } .look-bar span { display:none; }
+  [data-look=kayda] h1 { font-size:clamp(2.5rem,12vw,3.1rem) !important; } [data-look=kayda] .place h1 { font-size:2.2rem !important; } [data-look=kayda] .hero { margin:12px -10px 0; padding:26px 22px 22px; }
+  [data-look=valley] .hero { margin:0 -20px; padding:84px 20px 26px; background-size:auto, 1500px auto; } [data-look=valley] h1 { font-size:clamp(2.4rem,11.5vw,3rem) !important; } [data-look=valley] .place h1 { font-size:2.1rem !important; }
+  [data-look=shyrdak] .hero { margin:0 -20px; padding:72px 20px 24px; } [data-look=shyrdak] h1 { font-size:clamp(2rem,10vw,2.5rem) !important; } [data-look=shyrdak] .place h1 { font-size:1.75rem !important; }
+}

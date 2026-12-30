@@ -219,7 +219,7 @@ function requests() {
   return `<section class="requests"><h2>Reels you asked about</h2><ul>${list.map((r, i) => `<li><button class="link" data-ask="${esc(r.url)}">${esc([...(r.seen || []), r.note].filter(Boolean).join(", ") || r.from + (r.from === "Instagram" ? " reel" : " video"))}</button><button class="link" data-remove="${i}" aria-label="Remove ${esc(r.note || "reel " + (i + 1))}">Remove</button></li>`).join("")}</ul></section>`;
 }
 function homeView() {
-  return `<div class="hero"><header><h1>Paste the reel you saw</h1><p>See where in Kyrgyzstan it is, when to go and who can take you.</p></header>
+  return `<div class="hero"><header>${brandMark()}<h1>${heroTitle}</h1><p>${heroText}</p></header>
     <form class="paste" id="paste"><input id="link" aria-label="Link to the reel" inputmode="url" autocomplete="off" placeholder="Instagram or YouTube link" value="${esc(state.link)}"><button>Find it</button></form>
     <p class="try">No link ready? Try <button class="link" data-try="DdWEtTnDlYy">a horse ride</button> or <button class="link" data-try="DeugwbvRIMO">a whole trip</button>.</p></div>
     ${pasteResult()}${tripLink()}
