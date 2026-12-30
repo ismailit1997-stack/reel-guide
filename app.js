@@ -256,7 +256,7 @@ function optionCard(x, o) {
     ${o.price ? `<p class="price">${esc(o.price)}</p>` : ""}<p>${esc(o.text)}</p>
     <a class="go" href="${esc(o.link)}" ${o.link.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>${esc(o.linkText)}</a></li>`;
 }
-const eatNear = x => { const town = Object.keys(TOWNS).find(t => near(t)(x)), list = town ? eatAt(town) : []; return list.length ? `<section><h3>Where to eat in ${TOWNS[town]}</h3><ul>${list.map(foodRow).join("")}</ul></section>` : ""; };
+const eatNear = x => { const trip = EXPERIENCES.find(y => y.id === x.id), town = Object.keys(TOWNS).find(t => near(t)(trip)), list = town ? eatAt(town) : []; return list.length ? `<section><h3>Where to eat in ${TOWNS[town]}</h3><ul>${list.map(foodRow).join("")}</ul></section>` : ""; };
 function expView(x) {
   const p = placeOf(x), r = REELS[state.reel], [kind, big, small] = verdict(x), others = at(x.place).filter(y => y.id !== x.id);
   const options = [...x.options].sort((a, b) => optionOpen(x, b) - optionOpen(x, a));
