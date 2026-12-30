@@ -196,10 +196,7 @@ EXPERIENCES.filter(x => x.versions).forEach(x => ["reels", "options"].forEach(k 
 //   "region": only the area is known. "none": we couldn't find the place.
 // sure: "yes" (can't be anywhere else), "looks" (fits, not confirmed), "no" (nothing to go on)
 const ANSWERS = {
-  DeugwbvRIMO: { kind: "scenes", title: "Skiing and horses in the snow", found: "The company lists the places in the caption.",
-    items: [
-      { at: "0:08", title: "Skiing", sure: "yes", name: "Karakol ski resort", lat: 42.4084, lon: 78.4662, months: [11,12,1,2,3], why: "The Karakol Ski sign is in the picture.", instead: "karakol-skiing", insteadText: "See the ski trip" },
-      { at: "0:09", title: "Horse riding", sure: "looks", name: "Chon-Kemin valley", lat: 42.7213, lon: 76.0856, side: "bottom", months: [12,1,2], why: "The caption says the riding is in Chon-Kemin. The picture only shows snow and spruce trees.", instead: "chon-kemin-ride", insteadText: "See the horse trip" } ] }
+  // DeugwbvRIMO is in pieces.js: a whole trip, taken apart
 };
 // Reels we know are from somewhere else. The page only covers Kyrgyzstan for now. The full answers are in other-countries/
 const ELSEWHERE = { DeiJjaENcEY: "French Polynesia", DWrO5FhjVer: "Mexico", DcbmD2Iq1HJ: "Northern Ireland", "DUyO--ejYx5": "the USA", Dg8emxiCITw: "Brazil, Yemen and Jordan", DV_WC32DN76: "Sweden, Tanzania and the USA", DV6Vk5ADeR5: "India", DRxsobSEgP9: "the USA", Dhf1ovSvQC_: "the open sea", Dg2wA2DgJ9V: "several other countries" };

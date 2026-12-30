@@ -151,6 +151,13 @@ header p { margin-top:10px; color:var(--soft); }
 .leaflet-control-layers section { margin:0 !important; padding:0; } .leaflet-control-layers label { margin:0 !important; font:500 14px/1.4 "Golos Text",sans-serif; } .leaflet-control-layers label span { display:flex; align-items:center; min-height:32px; } .ask .leaflet-control-layers input { width:18px; height:18px; margin:0 8px 0 0; }
 .up strong { overflow-wrap:anywhere; } #video-probe .film { margin-top:12px; } #video-note:empty, #tap-out:empty { display:none; }
 
+/* A trip taken apart */
+.piece { display:grid; grid-template-columns:1fr auto; align-items:center; } .piece .item-more { grid-column:1/-1; } .piece .item-more h3:first-child { margin-top:4px; }
+.want { display:grid; place-items:center; width:60px; align-self:stretch; cursor:pointer; } .want input { width:26px; height:26px; margin:0; accent-color:var(--spruce); cursor:pointer; }
+.piece.out .thumb { filter:grayscale(1) opacity(.5); } .piece.out strong { font-weight:400; color:var(--soft); text-decoration:line-through; }
+.offers { display:grid; gap:8px; margin:8px 0 12px; } .offers li { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 14px; border-radius:12px; background:var(--snow); } .offers strong, .offers small { display:block; } .offers small { font-size:.92rem; color:var(--soft); } .offers a { flex:none; padding:10px 0; font-weight:600; }
+.swap { margin-top:4px; } .see-map.all-map { margin-left:6px; } #mix-text { margin-top:12px; font-size:1rem; line-height:1.5; }
+
 /* Phones: a page of its own, not a squeezed desktop */
 @media (max-width:799px) {
   html { -webkit-text-size-adjust:100%; } body { display:block; overflow-x:clip; height:auto; min-height:100dvh; }
@@ -172,7 +179,7 @@ header p { margin-top:10px; color:var(--soft); }
   .later .thumb { filter:grayscale(.8); } .result .row { background:var(--snow); }
 
   .bar-top { position:sticky; top:0; z-index:5; margin:0 -20px 18px; padding:8px 20px; background:var(--deep); color:#fff; }
-  .bar-top .back { margin:0; min-height:44px; color:#fff; font-size:0; } .bar-top .back::before { content:"← All trips"; font-size:1rem; }
+  .bar-top .back { margin:0; min-height:44px; color:#fff; font-size:0; } .bar-top .back::before { content:"← All trips"; font-size:1rem; } .bar-top .to-trip::before { content:"← The whole trip"; }
   .bar-top .when span { position:absolute; clip-path:inset(50%); } .bar-top .when select { min-height:44px; margin:0; border:0; background:var(--apricot); font-weight:600; }
   .place h1 { font-size:clamp(1.7rem, 8vw, 2.1rem); }
   .watch h3 { margin-bottom:10px; } .switch { display:flex; overflow-x:auto; margin:0 -20px 16px; padding:3px 20px; scrollbar-width:none; } .switch::-webkit-scrollbar { display:none; } .switch button { flex:none; display:grid; max-width:300px; } .switch span { white-space:nowrap; }
