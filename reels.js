@@ -9,7 +9,8 @@
 //     match: "named" = the reel names them, "self" = they posted it, "found" = found separately, "none" = no guide needed
 //     months: only if this option has a different season
 const REELS = {
-  Dbe7V0go4JV: { by: "ourtravels_withkids", kind: "Traveler" },
+  DVyu5O6iFa2: { by: "tynchtykmr", kind: "Sells tours", sells: true, note: "Shows the canyon, not the horse ride. The ride is in the other reel." },
+  Dbe7V0go4JV: { by: "ourtravels_withkids", kind: "Traveler", note: "Shows the horse ride. This one opens on Instagram." },
   DexapP9zT59: { by: "totraveltoo", kind: "Traveler" },
   DXy9CmxJZT0: { by: "thewaytowherever", kind: "Traveler", note: "Shows the canyon next to the camp, and recommends the same camp." },
   DLSOzPRo2rC: { by: "cbt_bokonbaevo", kind: "Local tourism office", sells: true },
@@ -61,11 +62,11 @@ const EXPERIENCES = [
   { id: "ak-say-horse", place: "ak-say", title: "Ride a horse through the canyon", about: "Pale clay canyons that run down to the south shore of the lake.",
     tags: ["Horse riding", "Canyons"], months: [4,5,6,7,8,9,10], best: [], when: "April to October, while the yurt camp that offers rides is open (25 March to 30 October).",
     days: "A few hours", level: "Easy", price: "Ask the camp", start: "Ak-Say village",
-    reels: ["Dbe7V0go4JV"],
+    reels: ["DVyu5O6iFa2", "Dbe7V0go4JV"],
     options: [
-      { who: "Feel Nomad Yurt Camp", close: "similar", match: "found", text: "The reel doesn't name a guide. This camp sits by the canyon and lists horse riding. Ask if the ride goes through the canyon.", link: "https://feelnomad.com/yurt-camp", linkText: "Feel Nomad website" },
-      { who: "Nuraiym, on Indy Guide", close: "similar", match: "found", months: [5,6,7,8,9,10], price: "€430 to €800", text: "Three days of riding along the south shore that ends in these canyons. Longer and harder than the reel.", link: "https://indyguide.com/tours/3-day-horse-riding-from-the-upper-valley-to-ak-say-canyons", linkText: "See the 3-day ride" } ],
-    tip: "The family in the reel says entry to the canyon is free. You can also drive in." },
+      { who: "Feel Nomad Yurt Camp", close: "similar", match: "found", text: "The horse reel doesn't name a guide. This camp sits by the canyon and lists horse riding. Ask if the ride goes through the canyon.", link: "https://feelnomad.com/yurt-camp", linkText: "Feel Nomad website" },
+      { who: "Nuraiym, on Indy Guide", close: "similar", match: "found", months: [5,6,7,8,9,10], price: "€430 to €800", text: "Three days of riding along the south shore that ends in these canyons. Longer and harder than the ride in the reel.", link: "https://indyguide.com/tours/3-day-horse-riding-from-the-upper-valley-to-ak-say-canyons", linkText: "See the 3-day ride" } ],
+    tip: "The family in the horse reel says entry to the canyon is free. You can also drive in." },
 
   { id: "yurt-stay", place: "ak-say", title: "Sleep in a yurt by the lake", about: "A yurt camp on the shore, next to the Ak-Say canyons.",
     tags: ["Yurt stays"], months: [4,5,6,7,8,9,10], best: [], when: "25 March to 30 October. Prices are highest in July and August.",
