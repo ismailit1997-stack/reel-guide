@@ -89,6 +89,7 @@ function tapDo(what) {
       MINE.parts.sort((a, b) => a.sec - b.sec); MINE.own = true; tap.draft = null;
     }
   }
+  if (["remove", "empty", "example", "save"].includes(what)) savePage();
   drawTap(); if (tap.draft && what === "new") $("#tap-work").scrollIntoView({ block: "nearest" });
 }
 
@@ -115,13 +116,16 @@ function useRoute(next) {
   });
   tap.draft = null; tap.wrong = ""; if (map) fit();
 }
-function readGpx(text, more) {
+function gpxPoints(text) {
   const doc = new DOMParser().parseFromString(text, "text/xml"), all = ["trkpt", "rtept"].map(t => [...doc.getElementsByTagNameNS("*", t)]).find(l => l.length) || [];
-  let points = all.map(p => [+p.getAttribute("lat"), +p.getAttribute("lon"), Date.parse(p.getElementsByTagNameNS("*", "time")[0]?.textContent) || 0]).filter(p => p[0] && p[1] && Math.abs(p[0]) <= 90 && Math.abs(p[1]) <= 180);
-  const step = Math.ceil(points.length / 800); points = points.filter((_, i) => i % step === 0 || i === points.length - 1);
+  const points = all.map(p => [+p.getAttribute("lat"), +p.getAttribute("lon"), Date.parse(p.getElementsByTagNameNS("*", "time")[0]?.textContent) || 0]).filter(p => p[0] && p[1] && Math.abs(p[0]) <= 90 && Math.abs(p[1]) <= 180);
+  const step = Math.ceil(points.length / 800); return points.filter((_, i) => i % step === 0 || i === points.length - 1);
+}
+function readGpx(text, more) {
+  const points = gpxPoints(text);
   if (points.length < 2) return "We couldn't find a route in this file. Export it as GPX and try again.";
   const made = makeRoute(points, more); if (made.long < 50) return "This recording doesn't move. Try another one.";
-  if (!points.some(([la, lo]) => la > 39.1 && la < 43.4 && lo > 69.2 && lo < 80.4)) return "This route isn't in Kyrgyzstan. The page only covers Kyrgyzstan for now.";
+  if (!points.some(inKyrgyzstan)) return "This route isn't in Kyrgyzstan. The page only covers Kyrgyzstan for now.";
   useRoute(made); MINE.own = true; return "";
 }
 // The real road there and back at walking pace, with a break at the top, written as a GPX file
@@ -134,8 +138,8 @@ function sampleGpx() {
 function guideClick(d) {
   if (d.tap) return tapDo(d.tap), true;
   if (d.tapedit) { const p = MINE.parts[d.tapedit]; tap.draft = { i: +d.tapedit, sec: p.sec, title: p.title, go: p.go }; tap.wrong = ""; drawTap("work"); $("#tap-work .tap-buttons").insertAdjacentHTML("beforeend", `<button type="button" class="link" data-tap="remove">Remove</button>`); $("#tap-work").scrollIntoView({ block: "start" }); return true; }
-  if (d.taproute === "sample") { tap.routeNote = readGpx(sampleGpx(), { name: "Sample recording", sample: true }); drawTap(); return true; }
-  if (d.taproute === "remove") { useRoute(BASE); tap.routeNote = ""; drawTap(); return true; }
+  if (d.taproute === "sample") { tap.routeNote = readGpx(sampleGpx(), { name: "Sample recording", sample: true }); savePage(); drawTap(); return true; }
+  if (d.taproute === "remove") { useRoute(BASE); tap.routeNote = ""; savePage(); drawTap(); return true; }
 }
 document.querySelector("#panel").addEventListener("click", e => {
   const svg = e.target.closest("#tap-map svg"); if (!svg) return;
@@ -146,13 +150,13 @@ document.querySelector("#panel").addEventListener("input", e => {
   const id = e.target.id, v = +e.target.value;
   if (id === "tap-sec") { if (tap.draft) tap.draft.sec = v; else tap.sec = v; ex.sec = v; $("#tap-clock").textContent = clock(v); try { player?.seekTo(v, true); } catch {} }
   if (id === "tap-go") placeDraft(v / 1000);
-  if (id === "tap-start") { route.start = route.points[0][2] + v * 1000; $("#tap-when").textContent = hour(route.start); $(".when-dot").setAttribute("transform", `translate(${along(goAt(route.start))})`); }
+  if (id === "tap-start") { route.start = route.points[0][2] + v * 1000; $("#tap-when").textContent = hour(route.start); $(".when-dot").setAttribute("transform", `translate(${along(goAt(route.start))})`); savePage(); }
 });
 document.querySelector("#panel").addEventListener("change", async e => {
-  if (e.target.dataset.cut) { keepName(); route.start = e.target.dataset.cut === "no" ? route.points[0][2] : null; MINE.own = true; tap.wrong = ""; drawTap(); $(`[data-cut="${e.target.dataset.cut}"]`).focus({ preventScroll: true }); }
+  if (e.target.dataset.cut) { keepName(); route.start = e.target.dataset.cut === "no" ? route.points[0][2] : null; MINE.own = true; tap.wrong = ""; savePage(); drawTap(); $(`[data-cut="${e.target.dataset.cut}"]`).focus({ preventScroll: true }); }
   if (e.target.id === "tap-file" && e.target.files[0]) {
     const file = e.target.files[0];
     try { tap.routeNote = file.size > 30e6 ? "This file is too big. Try a shorter recording." : readGpx(await file.text(), { name: file.name }); } catch { tap.routeNote = "We couldn't read this file. Export it as GPX and try again."; }
-    drawTap();
+    if (!tap.routeNote) savePage(); drawTap();
   }
 });

@@ -218,7 +218,7 @@ function homeView() {
     ${pasteResult()}
     <div class="browse"><label class="search"><span>Or search for what you want to do</span><input id="q" type="search" placeholder="Horse riding, snow, noodles" value="${esc(state.text)}"></label>${whenBox()}</div>
     <div class="tags">${tags.map(t => `<button data-tag="${t}" aria-pressed="${state.tag === t}">${t}</button>`).join("")}</div>
-    <button class="row full-link" data-example><span class="row-text"><strong>See an example of a full page</strong><span>How a ride could look once guides and travelers have added to it</span></span></button><div id="list">${listItems()}</div>${requests()}
+    <button class="row full-link" data-example><span class="row-text"><strong>See an example of a full page</strong><span>How a ride could look once guides and travelers have added to it</span></span></button><button class="row full-link" data-guidepage="sample"><span class="row-text"><strong>See a page made by a guide</strong><span>What a guide can fill in and send to travelers</span></span></button><div id="list">${listItems()}</div>${requests()}
     <p class="foot">Early demo. Details checked 30 December 2026. The companies and creators shown haven't been contacted. Satellite pictures: ${CREDIT}.</p>`;
 }
 const ICONS = { river: "M2 8c3-3 5-3 8 0s5 3 8 0 3-2 4-2M2 16c3-3 5-3 8 0s5 3 8 0 3-2 4-2", peak: "M2 20 9 6l4 7 3-4 6 11zM7 10l2 2 2-2", falls: "M3 5h18M8 5v11M12 5v13M16 5v11M4 20c3-2 5 2 8 0s5-2 8 0" };
@@ -345,8 +345,8 @@ function paint() {
   document.querySelectorAll("#months button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.m === state.month));
   const x = current(), f = theFood(), panel = $("#panel"), top = panel.scrollTop;
   document.body.classList.toggle("open", !!x || !!state.answer || state.example || !!state.food); showMap(false); stopFilm(); ex.sec = 0;
-  document.title = x ? `${x.title}, ${placeOf(x).name}` : state.answer ? ANSWERS[state.answer].title : state.example ? "Example of a full page" : f ? `${f.name}, ${TOWNS[f.place]}` : "Kyrgyzstan, reel by reel";
-  panel.innerHTML = x ? expView(x) : state.answer ? answerView(state.answer) : state.example ? (ex.tab === "form" ? exampleForm() : examplePage()) : f ? foodView(f) : homeView();
+  document.title = x ? `${x.title}, ${placeOf(x).name}` : state.answer ? ANSWERS[state.answer].title : state.example ? ex.mode ? `Ride to Kok-Jaiyk${MINE.who ? ` with ${MINE.who}` : ""}` : "Example of a full page" : f ? `${f.name}, ${TOWNS[f.place]}` : "Kyrgyzstan, reel by reel";
+  panel.innerHTML = x ? expView(x) : state.answer ? answerView(state.answer) : state.example ? (ex.tab === "form" ? exampleForm() : ex.mode ? guidePage() : examplePage()) : f ? foodView(f) : homeView();
   panel.scrollTop = top;
   paintMap(); loadReel(); if (state.example || f) showSecond();
 }
@@ -385,7 +385,7 @@ function goHome() {
 }
 function openHash() {
   const h = location.hash.slice(1), a = h.replace(/^reel-/, "");
-  if (h === "example-ride") openExample(); else if (FOOD.some(f => f.id === h)) openFood(h); else if (h !== a && ANSWERS[a]) openAnswer(a); else if (EXPERIENCES.some(x => x.id === h)) openExp(h); else return false;
+  if (h === "example-ride") openExample(); else if (h === "my-page") openGuide("own"); else if (h === "example-guide") openGuide("sample", SAMPLE_PAGE); else if (h.startsWith("guide-")) openGuide("link", fromLink(h.slice(6)), h); else if (FOOD.some(f => f.id === h)) openFood(h); else if (h !== a && ANSWERS[a]) openAnswer(a); else if (EXPERIENCES.some(x => x.id === h)) openExp(h); else return false;
   return true;
 }
 addEventListener("popstate", () => openHash() || goHome());
