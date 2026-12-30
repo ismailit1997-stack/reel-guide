@@ -28,6 +28,7 @@ function span(ms) {
 const EDGE = { n: 43.765143, w: 74.19342, s: 40.92389, e: 81.609192 };
 const merc = lat => Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360));
 function thumb(p, size = 76, wide = 1500) {
+  if (p.sure === "no") return `<i class="thumb unknown" aria-hidden="true">?</i>`;
   if ("pic" in p) return `<i class="thumb world" aria-hidden="true" style="background-position:${-p.pic * size}px 0"></i>`;
   const x = (p.lon - EDGE.w) / (EDGE.e - EDGE.w) * wide, y = (merc(EDGE.n) - merc(p.lat)) / (merc(EDGE.n) - merc(EDGE.s)) * wide * 1610 / 3105;
   return `<i class="thumb" aria-hidden="true" style="background-size:${wide}px auto;background-position:${Math.round(size / 2 - x)}px ${Math.round(size / 2 - y)}px"></i>`;
@@ -105,18 +106,19 @@ if (map) {
   fitAll();
   map.on("resize", () => { if (!state.exp || spots().length) fit(); });
 }
+const many = a => a?.kind === "list" || a?.kind === "scenes"; // answers with several places to pick from
 /* Reels from the rest of the world: their own pins, only while the result is open */
 const extra = map && L.layerGroup().addTo(map);
 const spots = () => {
   const x = current(), a = ANSWERS[state.answer];
   if (x) { const p = placeOf(x); return "pic" in p ? [p] : []; }
-  return !a ? [] : a.kind === "list" ? a.items : a.kind === "region" ? [{ ...a, name: a.place }] : [a.guess];
+  return !a ? [] : many(a) ? a.items : a.kind === "region" ? [{ ...a, name: a.place }] : [a.guess];
 };
 function fit() {
-  const list = spots(), small = phone.matches;
+  const all = spots(), list = all.filter(p => "lat" in p), small = phone.matches;
   if (!list.length) { if (SHARED) map.setMaxBounds([[43.765143, 74.19342], [40.92389, 81.609192]]); return fitAll(); }
   if (SHARED) map.setMaxBounds([[-85, -180], [85, 180]]);
-  const top = SHARED ? 5 : 8, one = state.pick !== null ? list[state.pick] : list.length === 1 && list[0];
+  const top = SHARED ? 5 : 8, one = all[state.pick]?.lat ? all[state.pick] : list.length === 1 && list[0];
   if (one?.wide) return map.fitBounds(L.latLng(one.lat, one.lon).toBounds(one.wide * 4000), { animate: false, maxZoom: top });
   if (one) return map.setView([one.lat, one.lon], state.answer && ANSWERS[state.answer].kind === "none" ? 4 : top, { animate: false });
   map.fitBounds(list.map(p => [p.lat, p.lon]), { animate: false, maxZoom: top, paddingTopLeft: small ? [50, 110] : [110, 70], paddingBottomRight: small ? [50, 60] : [110, 70] });
@@ -125,9 +127,10 @@ function paintSpots() {
   extra.clearLayers();
   const a = ANSWERS[state.answer];
   spots().forEach((p, i) => {
+    if (!("lat" in p)) return;
     if (p.wide) L.circle([p.lat, p.lon], { radius: p.wide * 1000, color: "#fff", weight: 3, dashArray: "8 8", fillColor: "#f5a83c", fillOpacity: .3 }).addTo(extra);
     const off = state.month && p.months && !p.months.includes(state.month) || p.months && !p.months.length;
-    const m = L.marker([p.lat, p.lon], { alt: p.name, interactive: !!a && a.kind === "list", icon: L.divIcon({ className: `pin spot${p.wide ? " hidden" : ""}${off ? " off" : ""}${a?.kind === "list" && state.pick === i ? " on" : ""}`, iconSize: [30, 30], html: `<span>${a?.kind === "list" ? i + 1 : a ? "?" : ""}</span>` }) }).addTo(extra);
+    const m = L.marker([p.lat, p.lon], { alt: p.name, interactive: many(a), icon: L.divIcon({ className: `pin spot${p.wide ? " hidden" : ""}${off ? " off" : ""}${many(a) && state.pick === i ? " on" : ""}`, iconSize: [30, 30], html: `<span>${many(a) ? i + 1 : a ? "?" : ""}</span>` }) }).addTo(extra);
     m.bindTooltip(p.name.split(",")[0], { permanent: true, direction: p.wide ? "center" : p.side || "top", className: "pin-label spot", offset: p.wide ? [0, 0] : [0, p.side ? 14 : -14] });
     m.on("click", () => { state.pick = i; paint(); showPick(); });
   });
@@ -190,7 +193,7 @@ function requests() {
 function homeView() {
   return `<div class="hero"><header><h1>Paste the reel you saw</h1><p>See where it is, when to go and who can take you.</p></header>
     <form class="paste" id="paste"><input id="link" aria-label="Link to the reel" inputmode="url" autocomplete="off" placeholder="instagram.com/reel/…" value="${esc(state.link)}"><button>Find it</button></form>
-    <p class="try">No link ready? Try a reel that shows <span class="whole"><button class="link" data-try="DeiJjaENcEY">one place</button>,</span> <button class="link" data-try="Dg8emxiCITw">a list of places</button> or <button class="link" data-try="DV6Vk5ADeR5">no clear place</button></p></div>
+    <p class="try">No link ready? Try a reel that shows <span class="whole"><button class="link" data-try="DeiJjaENcEY">one place</button>,</span> <button class="link" data-try="Dg8emxiCITw">a list of places</button>, <button class="link" data-try="Dg2wA2DgJ9V">a mix of scenes</button> or <button class="link" data-try="DV6Vk5ADeR5">no clear place</button></p></div>
     ${pasteResult()}
     <div class="browse"><label class="search"><span>Or search for what you want to do</span><input id="q" type="search" placeholder="Horse riding, snow, yurt" value="${esc(state.text)}"></label>${whenBox()}</div>
     <div class="tags">${tags.map(t => `<button data-tag="${t}" aria-pressed="${state.tag === t}">${t}</button>`).join("")}</div>
@@ -243,19 +246,29 @@ function expView(x) {
 }
 
 /* What we could tell from a pasted reel */
-const FOUND = { exact: "We found the exact place", list: "This reel shows several places", region: "We only know the area", none: "We couldn't find the place" };
+const FOUND = { exact: "We found the exact place", list: "This reel shows several places", scenes: "This reel mixes several places", region: "We only know the area", none: "We couldn't find the place" };
 const badge = (kind, how) => `<p class="badge ${kind}"><strong>${FOUND[kind]}</strong>${how ? `<span>${esc(how)}</span>` : ""}</p>`;
 function tryMore(id) {
   const all = [...WORLD_TRIPS.map(x => ({ id: x.reels[0], title: x.title, pic: placeOf(x).pic, kind: "exact" })), ...Object.entries(ANSWERS).map(([k, a]) => ({ id: k, title: a.title, pic: a.pic, kind: a.kind }))];
-  const label = { exact: "One place", list: "A list of places", region: "Only the area", none: "Place not found" };
-  const mix = ["DeiJjaENcEY", "DV_WC32DN76", "DV6Vk5ADeR5", "DcbmD2Iq1HJ", "Dhf1ovSvQC_", "DWrO5FhjVer", "Dg8emxiCITw", "DUyO--ejYx5", "DRxsobSEgP9"], n = mix.indexOf(id);
+  const label = { exact: "One place", list: "A list of places", scenes: "A mix of places", region: "Only the area", none: "Place not found" };
+  const mix = ["DeiJjaENcEY", "Dg2wA2DgJ9V", "DV_WC32DN76", "DV6Vk5ADeR5", "DcbmD2Iq1HJ", "Dhf1ovSvQC_", "DWrO5FhjVer", "Dg8emxiCITw", "DUyO--ejYx5", "DRxsobSEgP9"], n = mix.indexOf(id);
   const next = [1, 2, 3, 4].map(i => all.find(r => r.id === mix[(n + i) % mix.length]));
   return `<section class="more"><h3>Try another reel</h3><ul>${next.map(r => `<li><button class="row" data-try="${r.id}">${thumb(r)}<span class="row-text"><strong>${esc(r.title)}</strong><span>${label[r.kind]}</span></span></button></li>`).join("")}</ul></section>
     <p class="foot">Found with web searches on 30 December 2026. We haven't confirmed it with the companies or creators.</p>`;
 }
+const itemStatus = p => {
+  const good = p.months.includes(state.month);
+  return !p.months.length ? ["shut", "Closed"] : !state.month ? ["", p.months.length === 12 ? "All year" : "Best " + span(p.months)] : good ? ["now", "Good in " + month()] : ["shut", `${p.off || "Not the best in"} ${month()}`];
+};
+const SURE = { yes: "We're sure", looks: "Looks like", no: "We don't know" };
+function sceneCard(p, i) {
+  const on = state.pick === i, trip = p.instead && ALL.find(x => x.id === p.instead), status = p.months && itemStatus(p);
+  return `<li class="item${on ? " on" : ""}"><button data-pick="${i}" aria-expanded="${on}">${thumb(p)}<span class="row-text"><strong>${i + 1}. ${esc(p.title)}</strong><span class="guess"><b class="sure ${p.sure}">${SURE[p.sure]}</b>${p.name ? ` ${esc(p.name)}` : ""}</span><em>${p.at} in the reel</em></span></button>
+    ${on ? `<div class="item-more"><h3>${p.sure === "no" ? "Why we can't tell" : "Why we think so"}</h3><p>${esc(p.why)}</p>${p.months ? `<h3>When to go</h3>${bars(p.months)}${state.month ? `<p class="status ${status[0]}">${status[1]}</p>` : ""}` : p.when ? `<h3>Somewhere you can do this</h3>` : ""}${p.when ? `<p>${esc(p.when)}</p>` : ""}
+      ${p.link ? `<div class="item-links"><a class="go" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.linkText)}</a><button class="link see-map" data-map>See on the map</button></div>` : ""}${trip ? `<button class="go" data-exp="${trip.id}">See the whale trip</button>` : ""}</div>` : ""}</li>`;
+}
 function itemCard(p, i) {
-  const on = state.pick === i, good = p.months.includes(state.month);
-  const status = !p.months.length ? ["shut", "Closed"] : !state.month ? ["", p.months.length === 12 ? "All year" : "Best " + span(p.months)] : good ? ["now", "Good in " + month()] : ["shut", `${p.off || "Not the best in"} ${month()}`];
+  const on = state.pick === i, status = itemStatus(p);
   return `<li class="item${on ? " on" : ""}"><button data-pick="${i}" aria-expanded="${on}">${thumb(p)}<span class="row-text"><strong>${i + 1}. ${esc(p.name)}</strong><span>${esc(p.land)}</span><em class="${status[0]}">${status[1]}</em></span></button>
     ${on ? `<div class="item-more"><p>${esc(p.says)}</p>${p.months.length ? bars(p.months) : ""}<p>${esc(p.when)}</p><div class="item-links"><a class="go" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.linkText)}</a><button class="link see-map" data-map>See on the map</button></div></div>` : ""}</li>`;
 }
@@ -267,12 +280,15 @@ function answerView(id) {
     <header class="place">${a.place ? `<p class="where">${esc(a.place)}<button class="link see-map" data-map>See on the map</button></p>` : ""}<h1>${esc(a.title)}</h1>`;
   if (a.kind === "list") return `${head}<p>Which one did you like? Tap it to see when to go.</p></header>
     <ol class="items">${a.items.map(itemCard).join("")}</ol>${reel}${tryMore(id)}`;
+  const ask = `<section class="ask"><h3>${a.kind === "scenes" ? "Help us with the rest" : "Two ways to find out"}</h3>
+      <p>Ask @${esc(r.by)} under the reel where it was filmed.</p><a class="go" href="https://www.instagram.com/reel/${id}/" target="_blank" rel="noopener">Open the reel</a>
+      <label>Or tell us, if you know the place<input id="tip" data-id="${id}" value="${esc(note)}" placeholder="Name of the place"></label><p class="small" id="tip-saved" role="status">${note ? "Saved in this browser." : ""}</p></section>`;
+  if (a.kind === "scenes") return `${head}<p>Which part did you like? Tap it to see where it could be.</p></header>
+    <ol class="items">${a.items.map(sceneCard).join("")}</ol>${reel}${ask}${tryMore(id)}`;
   return `${head}</header>
     <section><h3>What we know</h3><ul class="know">${a.know.map(k => `<li>${esc(k)}</li>`).join("")}</ul></section>
     <section><h3>What's missing</h3><p>${esc(a.missing)}</p></section>
-    <section class="ask"><h3>Two ways to find out</h3>
-      <p>Ask @${esc(r.by)} under the reel where it was filmed.</p><a class="go" href="https://www.instagram.com/reel/${id}/" target="_blank" rel="noopener">Open the reel</a>
-      <label>Or tell us, if you know the place<input id="tip" data-id="${id}" value="${esc(note)}" placeholder="Name of the place"></label><p class="small" id="tip-saved" role="status">${note ? "Saved in this browser." : ""}</p></section>
+    ${ask}
     ${g ? `<section><h3>Somewhere you can do this</h3><div class="option"><p class="name">${esc(g.name)}</p><p class="match found">Our suggestion, not from the reel</p><p>${esc(g.text)}</p><a class="go" href="${esc(g.link)}" target="_blank" rel="noopener">${esc(g.linkText)}</a></div></section>` : ""}
     ${reel}${tryMore(id)}`;
 }

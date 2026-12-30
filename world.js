@@ -3,7 +3,7 @@
 //
 // WORLD_TRIPS: reels that show one exact place. Same fields as EXPERIENCES in reels.js, plus
 //   found: how we know the place. expect: where the reel and the real trip differ.
-// ANSWERS: reels that show a list ("list"), only a region ("region"), or a place we couldn't find ("none").
+// ANSWERS: reels that show a list ("list"), scenes from different places that nobody names ("scenes"), only a region ("region"), or a place we couldn't find ("none").
 // WORLD_PLACES: pic is the picture's position in places.jpg.
 Object.assign(REELS, {
   DeiJjaENcEY: { by: "travelwith.dna", kind: "Creator", note: "This one opens on Instagram." },
@@ -14,7 +14,8 @@ Object.assign(REELS, {
   DV_WC32DN76: { by: "enjoythewood_", kind: "Business account", sells: true },
   DV6Vk5ADeR5: { by: "maryammontague", kind: "Creator" },
   DRxsobSEgP9: { by: "ryanresatka", kind: "Creator" },
-  Dhf1ovSvQC_: { by: "travelandleisure", kind: "Travel magazine" }
+  Dhf1ovSvQC_: { by: "travelandleisure", kind: "Travel magazine" },
+  Dg2wA2DgJ9V: { by: "juliakursten", kind: "Creator" }
 });
 
 const WORLD_PLACES = [
@@ -73,6 +74,16 @@ const ANSWERS = {
       { name: "Manta Resort", land: "Pemba, Tanzania", lat: -4.9, lon: 39.68, pic: 8, off: "Closed in", months: [6,7,8,9,10,11,12,1,2,3], says: "A room with its bedroom under the sea.", when: "Closed in April and May. There's only one underwater room, at about $1,160 to $1,450 each a night.", link: "https://themantaresort.com/", linkText: "Manta Resort website" },
       { name: "Treehotel", land: "Harads, Sweden", lat: 66.07, lon: 20.97, pic: 9, side: "bottom", months: YEAR, says: "Treehouses shaped like a UFO, a mirror cube and a bird's nest.", when: "All year. Snow in winter and very long days in summer. About 5,900 to 11,500 kronor a night.", link: "https://treehotel.se/", linkText: "Treehotel website" },
       { name: "Dog Bark Park Inn", land: "Idaho, USA", lat: 46.04, lon: -116.35, pic: 10, months: [], says: "A hotel shaped like a giant beagle.", when: "You can't sleep here any more. It closed as a hotel in 2024, but the reel from March 2026 still recommends it. The big dog is still there, with a small free museum.", link: "https://www.dogbarkpark.com/", linkText: "Dog Bark Park website" } ] },
+
+  // sure: "yes" (can't be anywhere else), "looks" (fits, not confirmed), "no" (nothing to go on)
+  Dg2wA2DgJ9V: { kind: "scenes", title: "Horses, a pyramid and a whale", found: "The caption names no place. We went by the pictures.", pic: 17,
+    items: [
+      { at: "0:00", title: "Riding horses", sure: "looks", name: "Argentina", lat: -40.2, lon: -71.2, pic: 14, months: [9,10,11,12,1,2,3,4,5], why: "Spotted horses, a man in a beret with a guitar, and snowy mountains. It could also be Chile or Uruguay.", when: "September to May in most of the country. You can stay on a ranch, called an estancia, and ride with the gauchos.", link: "https://gauchogetaways.com/best-time-to-visit-an-estancia-in-argentina", linkText: "Ranch stays by region" },
+      { at: "0:05", title: "Standing on a rock by the sea", sure: "looks", name: "Kogel Bay, South Africa", lat: -34.235, lon: 18.85, pic: 15, months: [12,1,2,3], why: "The mountain ridge behind the beach looks like the one in photos of Kogel Bay, near Cape Town.", when: "December to March. Stay out of the water, because the currents are dangerous.", link: "https://strandgreengables.co.za/guide/kogel-bay", linkText: "Kogel Bay guide" },
+      { at: "0:06", title: "Spinning in the sun", sure: "no", why: "There's only sky behind her, so nothing shows where it is." },
+      { at: "0:07", title: "Walking on a mountain edge", sure: "looks", name: "Lofoten, Norway", lat: 67.93, lon: 13.07, pic: 16, off: "Don't hike it in", months: [5,6,7,8,9], why: "Steep peaks rising straight from the sea, like in Lofoten. The view looks like the one from Reinebringen, above the village of Reine.", when: "May to September. The way up is nearly 2,000 stone steps. They're closed in winter because of ice and avalanches.", link: "https://lofotenhandbook.com/things-to-do/reinebringen", linkText: "Reinebringen hike guide" },
+      { at: "0:08", title: "Running to a pyramid", sure: "yes", name: "Bent Pyramid, Egypt", lat: 29.7903, lon: 31.2093, pic: 17, months: [10,11,12,1,2,3,4], why: "Its sides change angle halfway up. No other big pyramid looks like this.", when: "Open every day, and cooler from October to April. It's in Dahshur, about 40 km south of Cairo, and has far fewer visitors than Giza.", link: "https://dahshur.com/dahshur-travel-guide", linkText: "How to visit Dahshur" },
+      { at: "0:10", title: "Swimming with a whale", sure: "no", why: "It's a humpback whale, but open water looks the same everywhere.", instead: "moorea-whales", when: "In Moorea, French Polynesia, boats take people out to swim near them. You have to keep your distance there, so it won't be as close as in the reel." } ] },
 
   DV6Vk5ADeR5: { kind: "region", title: "A starry night in the Thar desert", place: "Thar desert, India", lat: 26.9, lon: 70.9, wide: 190, pic: 12,
     know: ["It was filmed in the Thar desert, in north-west India.", "It shows a night under the stars."],
