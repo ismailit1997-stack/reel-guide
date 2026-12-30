@@ -38,6 +38,7 @@ async function sendTrip() {
 /* The traveler's side */
 const goodCard = t => t && /^\w{8,40}$/.test(t.id) && Array.isArray(t.months) && typeof t.lat === "number" && typeof t.lon === "number" && inKyrgyzstan([t.lat, t.lon]);
 const wantedTrip = t => !state.tag && state.text.toLowerCase().split(/\s+/).every(w => [t.title, t.place, t.who].join(" ").toLowerCase().includes(w));
+const nearPlace = (p, t) => metres([p.lat, p.lon], [t.lat, t.lon]) < 25000;
 const tripOpen = t => !state.month || t.months.includes(state.month);
 const tripRow = t => `<li><button class="row" data-trip="${t.id}">${thumb(t)}<span class="row-text"><strong>${esc(t.title)}</strong><span>${esc(t.place)}, with ${esc(t.who)}</span><em class="${state.month && tripOpen(t) ? "now" : ""}">${span(t.months)}</em></span></button></li>`;
 function tripList() {
@@ -51,7 +52,7 @@ async function loadTrips() {
   let list; try { list = (await (await fetch(SEND_TO + "?trips=1")).json()).trips; } catch { return; } // the rest of the page works without them
   guideTrips.push(...(Array.isArray(list) ? list : []).filter(goodCard).map(t => ({ ...t, months: YEAR.filter(m => t.months.includes(m)), title: String(t.title), place: String(t.place), who: String(t.who) })));
   if (map) tripPins = guideTrips.map(t => {
-    const m = L.marker([t.lat, t.lon], { alt: t.title, icon: L.divIcon({ className: `pin trip${PLACES.some(p => metres([p.lat, p.lon], [t.lat, t.lon]) < 25000) ? " near" : ""}`, iconSize: [24, 24], html: "<span></span>" }), zIndexOffset: -200 }).addTo(map);
+    const m = L.marker([t.lat, t.lon], { alt: t.title, icon: L.divIcon({ className: `pin trip${PLACES.some(p => nearPlace(p, t)) ? " near" : ""}`, iconSize: [24, 24], html: "<span></span>" }), zIndexOffset: -200 }).addTo(map);
     m.bindTooltip(esc(t.title), { direction: "top", className: "pin-label", offset: [0, -12] });
     m.on("click", () => { if (!phone.matches) return openTrip(t.id); $("#sheet").innerHTML = `<h2>From a guide</h2><ul>${tripRow(t)}</ul><button class="link close-sheet" data-close>Close</button>`; });
     return { t, m };

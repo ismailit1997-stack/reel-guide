@@ -377,7 +377,7 @@ function showMap(on) {
   const x = current(); if (x && !spots().length) showSheet(placeOf(x));
 }
 function showSheet(p) {
-  $("#sheet").innerHTML = `<h2>${esc(p.name)}</h2><ul>${at(p.id).map(row).join("")}${eatAt(p.id).map(foodRow).join("")}</ul><button class="link close-sheet" data-close>Close</button>`;
+  $("#sheet").innerHTML = `<h2>${esc(p.name)}</h2><ul>${at(p.id).map(row).join("")}${eatAt(p.id).map(foodRow).join("")}${guideTrips.filter(t => nearPlace(p, t)).map(tripRow).join("")}</ul><button class="link close-sheet" data-close>Close</button>`;
   PLACES.forEach(q => [pins[q.id].getElement(), pins[q.id].getTooltip().getElement()].forEach(e => e.classList.toggle("on", q === p)));
 }
 $("#map-toggle").onclick = () => showMap(!document.body.classList.contains("map-open"));
