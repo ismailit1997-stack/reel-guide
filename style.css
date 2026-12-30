@@ -156,7 +156,7 @@ header p { margin-top:10px; color:var(--soft); }
 .want { display:grid; place-items:center; width:60px; align-self:stretch; cursor:pointer; } .want input { width:26px; height:26px; margin:0; accent-color:var(--spruce); cursor:pointer; }
 .piece.out .thumb { filter:grayscale(1) opacity(.5); } .piece.out strong { font-weight:400; color:var(--soft); text-decoration:line-through; }
 .offers { display:grid; gap:8px; margin:8px 0 12px; } .offers li { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 14px; border-radius:12px; background:var(--snow); } .offers strong, .offers small { display:block; } .offers small { font-size:.92rem; color:var(--soft); } .offers a { flex:none; padding:10px 0; font-weight:600; }
-.swap { margin-top:4px; } .see-map.all-map { margin-left:6px; } #mix-text { margin-top:12px; font-size:1rem; line-height:1.5; }
+.whole-facts { margin:12px 0 14px; } .incl { margin-top:8px; } .swap { margin-top:4px; } .see-map.all-map { margin-left:6px; } #mix-text { margin-top:12px; font-size:1rem; line-height:1.5; }
 
 /* Phones: a page of its own, not a squeezed desktop */
 @media (max-width:799px) {

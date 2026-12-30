@@ -279,7 +279,7 @@ function expView(x) {
 }
 
 /* What we could tell from a pasted reel */
-const FOUND = { mix: "We know what's in this trip", list: "This reel shows several places", scenes: "This reel mixes several places", region: "We only know the area", none: "We couldn't find the place" };
+const FOUND = { mix: "We know this trip", list: "This reel shows several places", scenes: "This reel mixes several places", region: "We only know the area", none: "We couldn't find the place" };
 const badge = (kind, how) => `<p class="badge ${kind}"><strong>${FOUND[kind]}</strong>${how ? `<span>${esc(how)}</span>` : ""}</p>`;
 const tryMore = () => `<section class="more"><h3>More things to do</h3><ul>${EXPERIENCES.filter(inSeason).slice(0, 3).map(row).join("")}</ul></section><p class="foot">Checked on 30 December 2026. We haven't confirmed it with the companies or creators.</p>`;
 const itemStatus = p => {
