@@ -68,12 +68,12 @@ function wholeTrip(a) {
   const [kind, big, small] = open ? ["same", `Yes, you can do this trip${state.month ? " in " + month() : ""}`, state.month ? "" : `It runs in ${andList(t.months.map(m => LONG[m - 1]))}.`]
     : others.length ? ["similar", `Not this exact trip in ${month()}`, `But ${andList(others)} ${others.length > 1 ? "do" : "does"} something similar. The next month for this one is ${next}.`]
     : ["no", `Not in ${month()}`, `The next month it runs is ${next}. Some parts of it work in ${month()}, see below.`];
-  return `<div class="answer ${kind}"><p><strong>${esc(big)}</strong></p>${small ? `<p>${esc(small)}</p>` : ""}</div>
+  return `<div class="answer ${kind}"><p><strong>${esc(big)}</strong></p>${small ? `<p>${esc(small)}</p>` : ""}</div>${saveBox()}
     <section><h3>The whole trip</h3><div class="option"><p class="name">${esc(t.who)}</p><p class="match">${MATCH.self}</p>
       <dl class="mini whole-facts"><div><dt>Price</dt><dd>${esc(t.price)}</dd></div><div><dt>Time</dt><dd>${esc(a.whole.days)}</dd></div><div><dt>Starts in</dt><dd>${esc(a.whole.start)}</dd></div><div><dt>Group</dt><dd>${esc(a.whole.group)}</dd></div></dl>
       <p>${esc(t.text)}</p><p class="incl">You'll ${esc(andList(a.items.map(p => lower(p.title))))}.</p><a class="go" href="${esc(t.link)}" target="_blank" rel="noopener">${esc(t.linkText)}</a></div></section>`;
 }
-const mixView = (a, id, head, reel) => `${head}<p>${esc(a.about)}</p></header>${a.whole ? wholeTrip(a) : ""}${reel}
+const mixView = (a, id, head, reel) => `${head}<p>${esc(a.about)}</p></header>${a.whole ? wholeTrip(a) : saveBox()}${reel}
     <section><h3>${a.whole ? "Only want part of it?" : "What's in it"}</h3><p>Untick what you don't want. Tap one to see who offers it.<button class="link see-map all-map" data-map="all">See them on the map</button></p><ol class="items">${items(a)}</ol></section>
     <div id="mix-rest">${mixRest(a, id)}</div>
     <section><h3>Missing from this page</h3><p>${esc(a.rest)}</p></section>
@@ -82,7 +82,7 @@ const refreshMix = () => { const el = $("#mix-rest"); if (el) el.innerHTML = mix
 function growMix() { const t = $("#mix-text") || $("#ask-text"); if (t) t.style.height = t.scrollHeight + 4 + "px"; }
 function wantPiece(box) {
   const i = +box.dataset.want; box.checked ? leftOut.delete(i) : leftOut.add(i);
-  box.closest(".piece").classList.toggle("out", !box.checked); refreshMix(); paintMap();
+  box.closest(".piece").classList.toggle("out", !box.checked); keepParts(); refreshMix(); paintMap();
 }
 async function copyMix() {
   const t = $("#mix-text"); let ok = true;

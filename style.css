@@ -104,6 +104,10 @@ header p { margin-top:10px; color:var(--soft); }
 .versions svg { flex:none; width:44px; height:44px; padding:9px; border-radius:10px; background:var(--ice); fill:none; stroke:var(--lake); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
 .versions strong { display:block; font-weight:600; line-height:1.3; } .versions small { font-size:.92rem; color:var(--soft); } .versions button[aria-pressed=true] { border-color:var(--lake); } .versions [aria-pressed=true] svg { background:var(--lake); stroke:#fff; }
 .items { margin-top:12px; } .sheet h2 { font-size:1.2rem; font-weight:600; margin-bottom:6px; } .sheet p + p { margin-top:8px; } .sheet .close-sheet { margin:14px 0 0 16px; }
+/* Saving, and the page with everything saved */
+.save-box { display:flex; flex-wrap:wrap; align-items:center; gap:8px 18px; margin-top:12px; } .save { min-height:48px; padding:10px 18px; border-radius:10px; background:#fff; border:2px solid var(--lake); color:var(--lake); font-weight:600; } .save:hover { background:var(--ice); } .save[aria-pressed=true] { background:var(--lake); color:#fff; } .save[aria-pressed=true]::before { content:"✓ "; } .save-box .link { min-height:44px; } .save-box .small:empty { display:none; }
+.plan { display:grid; gap:10px; } .plan li { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; border-radius:16px; background:#fff; } .plan .row { margin:0; padding:10px; } .plan .drop { min-height:44px; padding:0 16px 0 8px; font-size:.92rem; } .row em.shut { color:var(--felt); font-weight:600; } .full-link.to-plan { margin-top:16px; border-style:solid; }
+
 /* The activity page */
 #guides .facts { margin:12px 0 16px; } .rest { margin-top:12px; } .rest summary { min-height:48px; padding:12px 16px; border-radius:12px; background:var(--ice); font-weight:600; cursor:pointer; } .rest[open] summary { margin-bottom:12px; } .also { margin:18px 0 6px; font-weight:600; }
 .facts .wide { grid-column:1/-1; } #guides .street + .small-note { margin-top:6px; } .saw .tags { flex-wrap:wrap; overflow:visible; margin:12px 0 0; padding:0; } .saw .tags button { min-height:44px; } .panel #close { margin-top:26px; } .close-note { margin-bottom:10px; } .requests .link { text-align:left; }
@@ -183,7 +187,7 @@ header p { margin-top:10px; color:var(--soft); }
   .later .thumb { filter:grayscale(.8); } .result .row { background:var(--snow); }
 
   .bar-top { position:sticky; top:0; z-index:5; margin:0 -20px 18px; padding:8px 20px; background:var(--deep); color:#fff; }
-  .bar-top .back { margin:0; min-height:44px; color:#fff; font-size:0; } .bar-top .back::before { content:"← All trips"; font-size:1rem; } .bar-top .to-trip::before { content:"← The whole trip"; } .bar-top .to-reel::before { content:"← Your reel"; }
+  .bar-top .back { margin:0; min-height:44px; color:#fff; font-size:0; } .bar-top .back::before { content:"← All trips"; font-size:1rem; } .bar-top .to-trip::before { content:"← The whole trip"; } .bar-top .to-reel::before { content:"← Your reel"; } .bar-top .to-plan::before { content:"← My trip"; } .bar-top .to-plan:not([data-plan=my-trip])::before { content:"← The trip"; }
   .bar-top .when span { position:absolute; clip-path:inset(50%); } .bar-top .when select { min-height:44px; margin:0; border:0; background:var(--apricot); font-weight:600; }
   .place h1 { font-size:clamp(1.7rem, 8vw, 2.1rem); }
   .watch h3 { margin-bottom:10px; } .switch { display:flex; overflow-x:auto; margin:0 -20px 16px; padding:3px 20px; scrollbar-width:none; } .switch::-webkit-scrollbar { display:none; } .switch button { flex:none; display:grid; max-width:300px; } .switch span { white-space:nowrap; }

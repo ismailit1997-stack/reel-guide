@@ -93,7 +93,7 @@ function findReel(text) {
 }
 
 function openUnknown(k) {
-  Object.assign(state, { exp: null, answer: null, pick: null, reel: null, moment: null, example: false, food: null, from: null, asked: null, link: "", unknown: k });
+  Object.assign(state, { exp: null, answer: null, pick: null, reel: null, moment: null, example: false, food: null, mine: null, back: null, from: null, asked: null, link: "", unknown: k });
   setHash(newHash(k)); paint(); $("#panel").scrollTop = 0; $("#panel").focus({ preventScroll: true }); if (map) fit(); if (phone.matches) scrollTo(0, 0);
 }
 
@@ -129,6 +129,7 @@ const spots = () => {
   const f = theFood(); if (f) return [{ ...f, eat: true }];
   const x = current(), a = ANSWERS[state.answer];
   if (x) { const p = theMoment() || x.spot || placeOf(x); return p !== placeOf(x) ? [p] : []; }
+  if (state.mine && !a) return planItems().map(p => ({ ...p, name: p.pin || p.title }));
   return !a ? [] : many(a) ? a.items : a.kind === "region" ? [{ ...a, name: a.place }] : [a.guess];
 };
 const inside = p => p.lat < EDGE.n && p.lat > EDGE.s && p.lon > EDGE.w && p.lon < EDGE.e; // on the detailed map
@@ -148,15 +149,15 @@ function fit(fly) {
 }
 function paintSpots() {
   extra.clearLayers();
-  const a = ANSWERS[state.answer];
+  const a = ANSWERS[state.answer], numbers = many(a) || !!state.mine && !onRoad() && !state.exp && !state.food;
   spots().forEach((p, i) => {
     if (p.route) return drawRoute();
     if (!("lat" in p)) return;
     if (p.wide) L.circle([p.lat, p.lon], { radius: p.wide * 1000, color: "#fff", weight: 3, dashArray: "8 8", fillColor: "#f5a83c", fillOpacity: .3 }).addTo(extra);
     const off = state.month && p.months && !p.months.includes(state.month) || p.months && !p.months.length || a?.kind === "mix" && leftOut.has(i);
-    const m = L.marker([p.lat, p.lon], { alt: p.name, interactive: many(a), icon: L.divIcon({ className: `pin spot${p.wide ? " hidden" : ""}${off ? " off" : ""}${many(a) && state.pick === i ? " on" : ""}`, iconSize: [30, 30], html: `<span>${many(a) ? i + 1 : a ? "?" : ""}</span>` }) }).addTo(extra);
-    m.bindTooltip(p.name.split(",")[0], { permanent: true, direction: p.wide ? "center" : p.side || "top", className: "pin-label spot", offset: p.wide ? [0, 0] : p.side === "left" ? [-14, 0] : [0, p.side ? 14 : -14] });
-    m.on("click", () => { state.pick = i; state.moment = null; refreshItems(); showMap(false); showPick(); });
+    const m = L.marker([p.lat, p.lon], { alt: p.name, interactive: numbers, icon: L.divIcon({ className: `pin spot${p.wide ? " hidden" : ""}${off ? " off" : ""}${many(a) && state.pick === i ? " on" : ""}`, iconSize: [30, 30], html: `<span>${numbers ? i + 1 : a ? "?" : ""}</span>` }) }).addTo(extra);
+    if (!p.k || !phone.matches) m.bindTooltip(p.name.split(",")[0], { permanent: !p.k, direction: p.wide ? "center" : p.side || "top", className: "pin-label spot", offset: p.wide ? [0, 0] : p.side === "left" ? [-14, 0] : [0, p.side ? 14 : -14] });
+    m.on("click", () => { if (p.k) { if (!phone.matches) return goSaved(p.k); $("#sheet").innerHTML = `<ul>${planRow({ ...p, name: planItems()[i].name }, i, true)}</ul><button class="link close-sheet" data-close>Close</button>`; return; } state.pick = i; state.moment = null; refreshItems(); showMap(false); showPick(); });
   });
 }
 function fitAll() {
@@ -217,7 +218,7 @@ function homeView() {
   return `<div class="hero"><header><h1>Paste the reel you saw</h1><p>See where in Kyrgyzstan it is, when to go and who can take you.</p></header>
     <form class="paste" id="paste"><input id="link" aria-label="Link to the reel" inputmode="url" autocomplete="off" placeholder="Instagram or YouTube link" value="${esc(state.link)}"><button>Find it</button></form>
     <p class="try">No link ready? Try a reel that shows <button class="link" data-try="DdWEtTnDlYy">a ride by a river</button>, <button class="link" data-try="DXUHn2RiEAl">several places</button> or <button class="link" data-try="DeugwbvRIMO">a whole winter trip</button>, or a video of <span class="whole"><button class="link" data-tryfood="ashlan-fu">a noodle stall</button>.</span></p></div>
-    ${pasteResult()}
+    ${pasteResult()}${tripLink()}
     <div class="browse"><label class="search"><span>Or search for what you want to do</span><input id="q" type="search" placeholder="Horse riding, snow, noodles" value="${esc(state.text)}"></label>${whenBox()}</div>
     <div class="tags">${tags.map(t => `<button data-tag="${t}" aria-pressed="${state.tag === t}">${t}</button>`).join("")}</div>
     <button class="row full-link" data-guidepage="sample"><span class="row-text"><strong>See a page made by a guide</strong><span>What a guide can fill in and send to travelers</span></span></button><div id="list">${listItems()}</div>${requests()}
@@ -265,7 +266,7 @@ function expView(x) {
   return `<div class="bar-top">${backButton()}${whenBox()}</div>
     ${state.pasted === state.reel ? `<p class="hit">We know this reel. ${x.mine ? `It shows ${x.mine}.` : "Here's how to do it."}</p>` : ""}
     <header class="place"><p class="where">${esc(p.name)}<button class="link see-map" data-map>See on the map</button></p><h1>${whole(x.title)}</h1><p>${esc(x.about)}</p></header>${x.versions ? versionPicker(x) : ""}
-    <div class="answer ${kind}"><p><strong>${esc(big)}</strong></p>${small ? `<p>${esc(small)}</p>` : ""}</div>
+    <div class="answer ${kind}"><p><strong>${esc(big)}</strong></p>${small ? `<p>${esc(small)}</p>` : ""}</div>${saveBox()}
     ${instead.length ? `<section><h3>Good in ${month()} instead</h3><ul>${instead.map(row).join("")}</ul></section>` : ""}
     <section id="guides"><h3>Who can take you</h3><dl class="facts"><div><dt>Rough price</dt><dd>${esc(x.price)}</dd></div><div><dt>Time</dt><dd>${esc(x.days)}</dd></div><div><dt>Difficulty</dt><dd>${esc(x.level)}</dd></div><div><dt>Starts in</dt><dd>${esc(x.start)}</dd></div></dl>
       <ul class="options">${(top.length ? top : rest).map(o => optionCard(x, o)).join("")}</ul>
@@ -286,7 +287,7 @@ const expHash = x => x.id + (x.versions ? "." + x.versions[state.version].icon :
 const askText = x => `Hi, I saw this video:\n${REELS[state.reel].youtube ? yt(state.reel) : `https://www.instagram.com/reel/${state.reel}/`}\n\nI'd like to do ${x.mine || "this trip"}${state.month ? " in " + month() : ""}. Can you take me? What does it cost, and which dates work?`;
 const nextStep = x => { const ask = x.options.some(o => o.match !== "none"); return `<section class="next"><h3>${ask ? "Ask about it, or send it to a friend" : "Send it to a friend"}</h3>${ask ? `<textarea id="ask-text" rows="7" aria-label="Your message">${esc(askText(x))}</textarea><button class="go" data-copy="ask">Copy the message</button>` : ""}<button class="go second" data-copy="page">Copy the link to this page</button><p class="small" id="copy-said" role="status"></p></section>`; };
 async function copyThis(what) {
-  const text = what === "ask" ? $("#ask-text").value : `${LIVE}#${state.food || expHash(current())}`, said = $("#copy-said");
+  const text = what === "ask" ? $("#ask-text").value : what === "plan" ? planLink() : `${LIVE}#${state.food || expHash(current())}`, said = $("#copy-said");
   try { await navigator.clipboard.writeText(text); said.textContent = what === "ask" ? state.unknown ? "Copied. Paste it as a comment." : "Copied. Paste it in a message to the guide." : "Link copied."; }
   catch { if (what === "ask") $("#ask-text").select(); said.textContent = what === "ask" ? "Your browser didn't let us copy. The text is selected, so you can copy it yourself." : text; }
 }
@@ -318,18 +319,18 @@ function refreshItems() { const ol = $(".items"); if (ol) ol.innerHTML = items(A
 function answerView(id) {
   const a = ANSWERS[id], r = REELS[id], g = a.guess, note = saved.all().find(q => q.url === `https://www.instagram.com/reel/${id}/`)?.note || "";
   const reel = `<section class="watch"><h3>The reel</h3><p class="by"><a href="https://www.instagram.com/${r.by}/" target="_blank" rel="noopener">@${esc(r.by)}</a><span class="kind ${r.sells ? "sells" : ""}">${esc(r.kind)}</span></p>${momentBar(id)}${reelBox(id)}</section>`;
-  const head = `<div class="bar-top"><button class="back" data-back>← All experiences</button>${whenBox()}</div>${badge(a.kind, a.found)}
+  const head = `<div class="bar-top">${backButton()}${whenBox()}</div>${badge(a.kind, a.found)}
     <header class="place">${a.place ? `<p class="where">${esc(a.place)}<button class="link see-map" data-map>See on the map</button></p>` : ""}<h1>${whole(a.title)}</h1>`;
   if (a.kind === "mix") return mixView(a, id, head, reel);
-  if (a.kind === "list") return `${head}</header>${reel}
+  if (a.kind === "list") return `${head}</header>${saveBox()}${reel}
     <section><h3>Which one did you like?</h3><ol class="items">${items(a)}</ol></section>${tryMore()}`;
   const ask = `<section class="ask"><h3>${a.kind === "scenes" ? "Help us with the rest" : "Two ways to find out"}</h3>
       <p>Ask @${esc(r.by)} under the reel where it was filmed.</p><a class="go" href="https://www.instagram.com/reel/${id}/" target="_blank" rel="noopener">Open the reel</a>
       <label>Or tell us, if you know the place<input id="tip" data-id="${id}" value="${esc(note)}" placeholder="Name of the place"></label><p class="small" id="tip-saved" role="status">${note ? "Saved in this browser." : ""}</p></section>`;
-  if (a.kind === "scenes") return `${head}</header>${reel}
+  if (a.kind === "scenes") return `${head}</header>${saveBox()}${reel}
     <section><h3>Which part did you like?</h3><ol class="items">${items(a)}</ol></section>${a.items.some(p => p.sure === "no") ? ask : ""}${tryMore()}`;
   return `${head}</header>
-    <div class="answer similar"><p><strong>We can't say if you can do exactly this</strong></p><p>${g ? "But we know somewhere you can do the same thing." : "We only know part of it so far."}</p></div>
+    <div class="answer similar"><p><strong>We can't say if you can do exactly this</strong></p><p>${g ? "But we know somewhere you can do the same thing." : "We only know part of it so far."}</p></div>${saveBox()}
     ${g ? `<section><h3>Somewhere you can do this</h3><div class="option"><p class="name">${esc(g.name)}</p><p class="match found">Our suggestion, not from the reel</p><p>${esc(g.text)}</p><a class="go" href="${esc(g.link)}" target="_blank" rel="noopener">${esc(g.linkText)}</a></div></section>` : ""}
     ${reel}
     <section><h3>What we know</h3><ul class="know">${a.know.map(k => `<li>${esc(k)}</li>`).join("")}</ul></section>
@@ -337,7 +338,7 @@ function answerView(id) {
     ${tryMore()}${ask}`;
 }
 function openAnswer(id) {
-  Object.assign(state, { exp: null, reel: null, pasted: null, unknown: null, error: "", link: "", answer: id, pick: null, moment: null, example: false, food: null });
+  Object.assign(state, { mine: null, from: null, asked: null, exp: null, reel: null, pasted: null, unknown: null, error: "", link: "", answer: id, pick: null, moment: null, example: false, food: null });
   setHash("reel-" + id); paint(); $("#panel").scrollTop = 0; $("#panel").focus({ preventScroll: true });
   if (map) fit(); if (phone.matches) scrollTo(0, 0);
 }
@@ -364,9 +365,9 @@ function paint() {
   if (state.opening && location.hash !== "#trip-" + state.opening) state.opening = null;
   readyRide();
   const x = current(), f = theFood(), panel = $("#panel"), top = panel.scrollTop;
-  document.body.classList.toggle("open", !!x || !!state.answer || state.example || !!state.food || !!state.unknown); showMap(false); stopFilm(); ex.sec = 0;
-  document.title = x ? `${x.title}, ${placeOf(x).name}` : state.answer ? ANSWERS[state.answer].title : state.example ? ex.tab === "form" ? "Add your trip" : `${custom() ? MINE.title || "Your trip" : "Ride to Kok-Jaiyk"}${MINE.who ? ` with ${MINE.who}` : ""}` : f ? `${f.name}, ${TOWNS[f.place]}` : state.unknown ? "A reel we don't know yet" : "Kyrgyzstan, reel by reel";
-  panel.innerHTML = x ? expView(x) : state.answer ? answerView(state.answer) : state.example ? (ex.tab === "form" ? exampleForm() : guidePage()) : f ? foodView(f) : state.opening ? `<div class="bar-top"><button class="back" data-back>← All experiences</button></div><p class="empty">Opening the trip.</p>` : state.unknown ? newView(state.unknown) : homeView();
+  document.body.classList.toggle("open", !!x || !!state.answer || state.example || !!state.food || !!state.unknown || !!state.mine); showMap(false); stopFilm(); ex.sec = 0;
+  document.title = x ? `${x.title}, ${placeOf(x).name}` : state.answer ? ANSWERS[state.answer].title : state.example ? ex.tab === "form" ? "Add your trip" : `${custom() ? MINE.title || "Your trip" : "Ride to Kok-Jaiyk"}${MINE.who ? ` with ${MINE.who}` : ""}` : f ? `${f.name}, ${TOWNS[f.place]}` : state.unknown ? "A reel we don't know yet" : state.mine ? "My trip" : "Kyrgyzstan, reel by reel";
+  panel.innerHTML = x ? expView(x) : state.answer ? answerView(state.answer) : state.example ? (ex.tab === "form" ? exampleForm() : guidePage()) : f ? foodView(f) : state.opening ? `<div class="bar-top"><button class="back" data-back>← All experiences</button></div><p class="empty">Opening the trip.</p>` : state.unknown ? newView(state.unknown) : state.mine ? planView() : homeView();
   panel.scrollTop = top;
   paintMap(); mountMinis(); loadReel(); if (onRoad() || f) showSecond(); growMix();
 }
@@ -374,7 +375,7 @@ function setHash(name) { if (location.hash.slice(1) !== name) try { history.push
 function openExp(id, reel) {
   const x = EXPERIENCES.find(y => y.id === id); if (!x) return;
   state.from = ANSWERS[state.answer]?.kind === "mix" ? state.answer : null; // so the visitor can go back to the whole trip
-  state.asked = state.unknown?.url || null; state.unknown = null;
+  state.asked = state.unknown?.url || null; state.unknown = state.mine = null;
   state.exp = id; state.example = false; state.food = null; state.answer = state.pick = state.moment = null; state.reel = x.reels.includes(reel) ? reel : x.reels[0];
   state.version = Math.max(0, x.versions?.findIndex(v => v.reels.includes(state.reel)) ?? 0);
   ex.view = null; setHash(expHash(x));
@@ -399,14 +400,15 @@ function showSheet(p) {
   PLACES.forEach(q => [pins[q.id].getElement(), pins[q.id].getTooltip().getElement()].forEach(e => e.classList.toggle("on", q === p)));
 }
 $("#map-toggle").onclick = () => showMap(!document.body.classList.contains("map-open"));
-$("#sheet").onclick = e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.trip) return openTrip(b.dataset.trip); if (b.dataset.food) return openFood(b.dataset.food); if (b.dataset.exp) return openExp(b.dataset.exp, state.pasted || reelShown()); showMap(false); paintMap(); if (map) fit(); };
+$("#sheet").onclick = e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.trip) return openTrip(b.dataset.trip); if (b.dataset.go) return goSaved(b.dataset.go); if (b.dataset.food) return openFood(b.dataset.food); if (b.dataset.exp) return openExp(b.dataset.exp, state.pasted || reelShown()); showMap(false); paintMap(); if (map) fit(); };
 const openPlace = id => openExp((at(id).find(fits) || at(id)[0]).id);
 function goHome() {
-  Object.assign(state, { example: false, food: null, exp: null, answer: null, pick: null, reel: null, pasted: null, unknown: null, error: "", link: "" });
+  Object.assign(state, { mine: null, back: null, from: null, asked: null, example: false, food: null, exp: null, answer: null, pick: null, reel: null, pasted: null, unknown: null, error: "", link: "" });
   paint(); $("#panel").scrollTop = 0; if (map) fit(); if (phone.matches) scrollTo(0, 0);
 }
 function openHash() {
   const h = location.hash.slice(1), a = h.replace(/^reel-/, "");
+  if (h === "my-trip" || h.startsWith("plan-")) return openPlan(h), true;
   if (h.startsWith("new-")) return openNew(h);
   if (h === "example-ride") openExp("jeti-oguz-ride", VIDEO.id); else if (h === "add-trip") openExample(); else if (h === "my-page") openGuide("own"); else if (h === "example-guide") openGuide("sample", SAMPLE_PAGE); else if (h.startsWith("trip-")) openTrip(h.slice(5)); else if (h.startsWith("guide-")) openGuide("link", fromLink(h.slice(6)), h); else if (FOOD.some(f => f.id === h)) openFood(h); else if (h !== a && ANSWERS[a]) openAnswer(a); else if (EXPERIENCES.some(x => x.id === h.split(".")[0])) { const [id, v] = h.split("."); openExp(id, EXPERIENCES.find(x => x.id === id).versions?.find(o => o.icon === v)?.reels[0]); } else return false;
   return true;
@@ -415,7 +417,7 @@ addEventListener("popstate", () => openHash() || goHome());
 
 $("#panel").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
-  if (exampleClick(d)) return;
+  if (saveClick(d) || exampleClick(d)) return;
   if (d.trip) return openTrip(d.trip);
   if (d.food) return openFood(d.food);
   if (d.tryfood) return openFood(d.tryfood, FOOD.find(f => f.id === d.tryfood).video.id);

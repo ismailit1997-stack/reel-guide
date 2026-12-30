@@ -132,7 +132,7 @@ function openExample(tab = "form", mode = null, hash = "") {
   if (tab === "page") Object.assign(videoNote, { text: "", bad: false });
   stopProbe(); ex.mode = mode;
   stopFilm(); ex.tab = tab; ex.sec = 0; ex.view = null; Object.assign(tap, { draft: null, sec: 0, wrong: "" });
-  Object.assign(state, { exp: null, answer: null, pick: null, moment: null, reel: null, pasted: null, unknown: null, error: "", link: "", food: null, example: true });
+  Object.assign(state, { mine: null, from: null, asked: null, exp: null, answer: null, pick: null, moment: null, reel: null, pasted: null, unknown: null, error: "", link: "", food: null, example: true });
   setHash(mode === "own" ? "my-page" : mode === "sample" ? "example-guide" : mode === "link" ? hash : "add-trip"); paint(); $("#panel").scrollTop = 0; if (map) fit(); if (phone.matches) scrollTo(0, 0);
 }
 // Returns true when the click belonged to the example

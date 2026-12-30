@@ -48,4 +48,4 @@ function sawThis(tag) {
 }
 function playNew() { $("#new-film").innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${state.unknown.id}?autoplay=1&playsinline=1&rel=0" title="The video you pasted" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`; }
 // The way back from a page they opened here
-const backButton = () => state.from ? `<button class="back to-trip" data-whole="${state.from}">← The whole trip</button>` : state.asked ? `<button class="back to-reel" data-ask="${esc(state.asked)}">← Your reel</button>` : `<button class="back" data-back>← All experiences</button>`;
+const backButton = () => state.from ? `<button class="back to-trip" data-whole="${state.from}">← The whole trip</button>` : state.asked ? `<button class="back to-reel" data-ask="${esc(state.asked)}">← Your reel</button>` : state.back ? `<button class="back to-plan" data-plan="${esc(state.back)}">← ${state.back === "my-trip" ? "My trip" : "The trip"}</button>` : `<button class="back" data-back>← All experiences</button>`;

@@ -70,7 +70,7 @@ function foodView(f) {
   return `<div class="bar-top">${backButton()}</div>
     ${state.pasted === v.id ? `<p class="hit">We know this video. Here's where they ate.</p>` : ""}
     <header class="place"><p class="where">${esc(f.name)}, ${TOWNS[f.place]}<button class="link see-map" data-map>See on the map</button></p><h1>${whole(f.title)}</h1><p>${esc(f.about)}</p></header>
-    <div class="answer ${kind}"><p><strong>Open every day, ${f.hours}</strong></p><p>${now}</p></div>
+    <div class="answer ${kind}"><p><strong>Open every day, ${f.hours}</strong></p><p>${now}</p></div>${saveBox()}
     <section id="guides"><h3>How to get there</h3><dl class="facts"><div class="wide"><dt>Address</dt><dd>${esc(f.where)}, ${TOWNS[f.place]}</dd></div>${f.paid ? `<div class="wide"><dt>What they paid</dt><dd>${esc(f.paid)}</dd></div>` : ""}<div class="wide"><dt>Google rating</dt><dd>${f.rating}</dd></div></dl>
       <a class="street" href="${map}" target="_blank" rel="noopener" aria-label="Open directions to ${esc(f.name)}"><img src="streets-${f.id}.jpg" alt="Street map around ${esc(f.name)}" width="860" height="480"><span class="pin"></span></a>
       <p class="small-note">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></p>
@@ -92,7 +92,7 @@ function clockAt(f, date = new Date()) {
   return ["same", `It's ${time} in ${TOWNS[f.place]} now, so it's ${open ? "open" : "closed"}.${open && to - now <= 60 ? " It closes soon." : ""}`];
 }
 function openFood(id, pasted = null) {
-  state.asked = state.unknown?.url || null; state.from = null;
+  state.asked = state.unknown?.url || null; state.from = state.mine = null;
   Object.assign(state, { exp: null, answer: null, pick: null, moment: null, reel: null, pasted, unknown: null, error: "", link: "", example: false, food: id });
   setHash(id); paint(); $("#panel").scrollTop = 0; $("#panel").focus({ preventScroll: true }); if (map) fit(); if (phone.matches) scrollTo(0, 0);
 }

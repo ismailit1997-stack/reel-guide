@@ -66,7 +66,7 @@ async function openTrip(id) {
   const hash = "trip-" + id; setHash(hash);
   const stop = text => { state.opening = null; setHash("all"); goHome(); state.error = text; paint(); };
   if (!online()) return stop("Trips from guides can't be opened here yet.");
-  Object.assign(state, { example: false, food: null, exp: null, answer: null, opening: id }); paint();
+  Object.assign(state, { example: false, food: null, exp: null, answer: null, mine: null, opening: id }); paint();
   let r; try { r = await (await fetch(SEND_TO + "?trip=" + encodeURIComponent(id))).json(); } catch {}
   if (location.hash.slice(1) !== hash) return; // they went somewhere else while it loaded
   if (!r) return stop("The trip didn't load. Check your connection and try again.");
