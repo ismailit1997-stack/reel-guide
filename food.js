@@ -66,24 +66,33 @@ function dishes(f) {
 }
 function foodView(f) {
   const v = f.video, others = FOOD.filter(o => o !== f).sort((a, b) => (b.place === f.place) - (a.place === f.place)), trips = EXPERIENCES.filter(near(f.place)).sort((a, b) => inSeason(b) - inSeason(a)).slice(0, 3);
-  return `<div class="bar-top"><button class="back" data-back>← All experiences</button></div>
+  const map = directions(f.lat, f.lon), [kind, now] = clockAt(f);
+  return `<div class="bar-top">${backButton()}</div>
     ${state.pasted === v.id ? `<p class="hit">We know this video. Here's where they ate.</p>` : ""}
     <header class="place"><p class="where">${esc(f.name)}, ${TOWNS[f.place]}<button class="link see-map" data-map>See on the map</button></p><h1>${whole(f.title)}</h1><p>${esc(f.about)}</p></header>
+    <div class="answer ${kind}"><p><strong>Open every day, ${f.hours}</strong></p><p>${now}</p></div>
+    <section id="guides"><h3>How to get there</h3><dl class="facts"><div class="wide"><dt>Address</dt><dd>${esc(f.where)}, ${TOWNS[f.place]}</dd></div>${f.paid ? `<div class="wide"><dt>What they paid</dt><dd>${esc(f.paid)}</dd></div>` : ""}<div class="wide"><dt>Google rating</dt><dd>${f.rating}</dd></div></dl>
+      <a class="street" href="${map}" target="_blank" rel="noopener" aria-label="Open directions to ${esc(f.name)}"><img src="streets-${f.id}.jpg" alt="Street map around ${esc(f.name)}" width="860" height="480"><span class="pin"></span></a>
+      <p class="small-note">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></p>
+      <a class="go" href="${map}" target="_blank" rel="noopener">Open directions</a>${f.phone ? `<a class="go second" href="tel:${f.phone}">Call ${f.phone}</a>` : f.web ? `<a class="go second" href="${f.web}" target="_blank" rel="noopener">${esc(f.webText)}</a>` : ""}</section>
     <section class="watch"><h3>The video</h3>${filmBox()}
       <p class="small-note film-note">${SHARED ? "Here the video opens on YouTube." : "It starts at the food. Tap a dish to see it in the video."}</p>
       <p class="small-note">Filmed by <a href="${v.link}" target="_blank" rel="noopener">${esc(v.by)}</a>, a traveler, ${v.when}. ${v.note || ""}</p></section>
-    <section><h3>What they ordered</h3><ul class="dishes">${dishes(f)}</ul>${f.paid ? `<p class="paid">They paid ${esc(f.paid.replace(/^A/, "a"))}.</p>` : ""}</section>
-    <section><h3>Where it is</h3><a class="street" href="${directions(f.lat, f.lon)}" target="_blank" rel="noopener" aria-label="Open directions to ${esc(f.name)}"><img src="streets-${f.id}.jpg" alt="Street map around ${esc(f.name)}" width="860" height="480"><span class="pin"></span></a>
-      <p class="small-note">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></p>
-      <dl class="mini place-facts"><div class="wide"><dt>Address</dt><dd>${esc(f.where)}, ${TOWNS[f.place]}</dd></div><div><dt>Open every day</dt><dd>${f.hours}</dd></div><div><dt>Google rating</dt><dd>${f.rating}</dd></div></dl>
-      <a class="go" href="${directions(f.lat, f.lon)}" target="_blank" rel="noopener">Open directions</a>${f.phone ? `<a class="go second" href="tel:${f.phone}">Call ${f.phone}</a>` : f.web ? `<a class="go second" href="${f.web}" target="_blank" rel="noopener">${esc(f.webText)}</a>` : ""}</section>
-    <section><h3>How we know the place</h3><p>${esc(f.sure)}</p></section>
-    <section><h3>Good to know</h3><p>${esc(f.tip)}</p></section>
+    <section><h3>What they ordered</h3><ul class="dishes">${dishes(f)}</ul></section>
+    <section><h3>Good to know</h3><ul class="know"><li>${esc(f.tip)}</li><li>${esc(f.sure)}</li></ul></section>
     <section><h3>More places to eat</h3><ul>${others.map(foodRow).join("")}</ul></section>
     <section><h3>Trips that start in ${TOWNS[f.place]}</h3><ul>${trips.map(row).join("")}</ul></section>
+    <section class="next"><h3>Send it to a friend</h3><button class="go" data-copy="page">Copy the link to this page</button><p class="small" id="copy-said" role="status"></p></section>
     <p class="foot">Opening hours, phone numbers and ratings are from Google, checked 30 December 2026. We haven't contacted the places or the people who filmed.</p>`;
 }
+// Is it open right now? Kyrgyzstan is always 6 hours ahead of UTC
+function clockAt(f, date = new Date()) {
+  const [from, to] = f.hours.replace("midnight", "24:00").split(" to ").map(t => { const [h, m] = t.split(":"); return h * 60 + +m; }), now = (date.getUTCHours() * 60 + date.getUTCMinutes() + 360) % 1440;
+  const time = `${Math.floor(now / 60)}:${String(now % 60).padStart(2, "0")}`, open = now >= from && now < to;
+  return ["same", `It's ${time} in ${TOWNS[f.place]} now, so it's ${open ? "open" : "closed"}.${open && to - now <= 60 ? " It closes soon." : ""}`];
+}
 function openFood(id, pasted = null) {
+  state.asked = state.unknown?.url || null; state.from = null;
   Object.assign(state, { exp: null, answer: null, pick: null, moment: null, reel: null, pasted, unknown: null, error: "", link: "", example: false, food: id });
   setHash(id); paint(); $("#panel").scrollTop = 0; $("#panel").focus({ preventScroll: true }); if (map) fit(); if (phone.matches) scrollTo(0, 0);
 }
