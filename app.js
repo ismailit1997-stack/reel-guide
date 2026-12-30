@@ -3,7 +3,7 @@ const LONG = ["January","February","March","April","May","June","July","August",
 const MATCH = { named: "Named in the reel", self: "Posted the reel", found: "Not from the reel, found separately", none: "No guide needed" };
 const CLOSE = { same: "The same trip", similar: "A similar trip" };
 const CREDIT = '<a href="https://s2maps.eu" target="_blank" rel="noopener">Sentinel-2 cloudless by EOX</a>, Copernicus data 2016 & 2017';
-const state = { month: 0, tag: "", text: "", exp: null, answer: null, pick: null, reel: null, pasted: null, unknown: null, error: "", link: "", reelsOn: false, version: 0, moment: null };
+const state = { month: 0, tag: "", text: "", exp: null, answer: null, pick: null, reel: null, pasted: null, unknown: null, error: "", link: "", reelsOn: false, version: 0, moment: null, example: false };
 // The shared page (see index.html there) uses a saved map picture and links to Instagram, because its host blocks both.
 const SHARED = "shared" in document.documentElement.dataset;
 const $ = s => document.querySelector(s);
@@ -116,6 +116,7 @@ const many = a => a?.kind === "list" || a?.kind === "scenes"; // answers with se
 /* Reels from the rest of the world: their own pins, only while the result is open */
 const extra = map && L.layerGroup().addTo(map);
 const spots = () => {
+  if (state.example) return [{ name: "Example route", lat: 42.2872, lon: 78.2917, route: true }];
   const x = current(), a = ANSWERS[state.answer];
   if (x) { const p = theMoment() || x.spot || placeOf(x); return "pic" in p || p !== placeOf(x) ? [p] : []; }
   return !a ? [] : many(a) ? a.items : a.kind === "region" ? [{ ...a, name: a.place }] : [a.guess];
@@ -125,7 +126,7 @@ function fit(fly) {
   const all = spots(), list = all.filter(p => "lat" in p), small = phone.matches;
   if (!list.length) { if (SHARED) map.setMaxBounds([[43.765143, 74.19342], [40.92389, 81.609192]]); return fitAll(); }
   if (SHARED) map.setMaxBounds([[-85, -180], [85, 180]]);
-  const one = all[state.pick]?.lat ? all[state.pick] : list.length === 1 && list[0], near = one ? inside(one) : list.every(inside), top = near ? (SHARED ? 10 : 11) : SHARED ? 5 : 8;
+  const one = all[state.pick]?.lat ? all[state.pick] : list.length === 1 && list[0], near = one ? inside(one) : list.every(inside), top = near ? (SHARED ? 10 : one.route ? 13 : 11) : SHARED ? 5 : 8;
   if (one?.wide) return map.fitBounds(L.latLng(one.lat, one.lon).toBounds(one.wide * 4000), { animate: false, maxZoom: top });
   if (one && fly) return map.flyTo([one.lat, one.lon], top, { duration: 1.6 });
   if (one) return map.setView([one.lat, one.lon], state.answer && ANSWERS[state.answer].kind === "none" ? 4 : top, { animate: false });
@@ -136,6 +137,7 @@ function paintSpots() {
   const a = ANSWERS[state.answer];
   spots().forEach((p, i) => {
     if (!("lat" in p)) return;
+    if (p.route) return drawRoute();
     if (p.wide) L.circle([p.lat, p.lon], { radius: p.wide * 1000, color: "#fff", weight: 3, dashArray: "8 8", fillColor: "#f5a83c", fillOpacity: .3 }).addTo(extra);
     const off = state.month && p.months && !p.months.includes(state.month) || p.months && !p.months.length;
     const m = L.marker([p.lat, p.lon], { alt: p.name, interactive: many(a), icon: L.divIcon({ className: `pin spot${p.wide ? " hidden" : ""}${off ? " off" : ""}${many(a) && state.pick === i ? " on" : ""}`, iconSize: [30, 30], html: `<span>${many(a) ? i + 1 : a ? "?" : ""}</span>` }) }).addTo(extra);
@@ -205,7 +207,7 @@ function homeView() {
     ${pasteResult()}
     <div class="browse"><label class="search"><span>Or search for what you want to do</span><input id="q" type="search" placeholder="Horse riding, snow, yurt" value="${esc(state.text)}"></label>${whenBox()}</div>
     <div class="tags">${tags.map(t => `<button data-tag="${t}" aria-pressed="${state.tag === t}">${t}</button>`).join("")}</div>
-    <div id="list">${listItems()}</div>${requests()}
+    <button class="row full-link" data-example><span class="row-text"><strong>See an example of a full page</strong><span>How a ride could look once guides and travelers have added to it</span></span></button><div id="list">${listItems()}</div>${requests()}
     <p class="foot">Early demo. Details checked 30 December 2026. The companies and creators shown haven't been contacted. Satellite pictures: ${CREDIT}.</p>`;
 }
 const ICONS = { river: "M2 8c3-3 5-3 8 0s5 3 8 0 3-2 4-2M2 16c3-3 5-3 8 0s5 3 8 0 3-2 4-2", peak: "M2 20 9 6l4 7 3-4 6 11zM7 10l2 2 2-2", falls: "M3 5h18M8 5v11M12 5v13M16 5v11M4 20c3-2 5 2 8 0s5-2 8 0" };
@@ -255,7 +257,7 @@ function expView(x) {
       ${x.reels.length > 1 ? "" : `<p class="by"><a href="https://www.instagram.com/${r.by}/" target="_blank" rel="noopener">@${esc(r.by)}</a><span class="kind ${r.sells ? "sells" : ""}">${esc(r.kind)}</span></p>`}
       ${r.note ? `<p class="note">${esc(r.note)}</p>` : ""}${momentBar(state.reel)}${reelBox(state.reel)}</section>
     <dl class="facts"><div><dt>Time</dt><dd>${esc(x.days)}</dd></div><div><dt>Difficulty</dt><dd>${esc(x.level)}</dd></div><div><dt>Rough price</dt><dd>${esc(x.price)}</dd></div><div><dt>Starts in</dt><dd>${esc(x.start)}</dd></div></dl>
-    <section><h3>Who can take you</h3><ul class="options">${options.map(o => optionCard(x, o)).join("")}</ul></section>
+    <section><h3>Who can take you</h3><ul class="options">${options.map(o => optionCard(x, o)).join("")}</ul>${x.icon === "river" ? `<button class="row full-link in-trip" data-example><span class="row-text"><strong>See an example of a full page</strong><span>How a ride could look once guides and travelers have added to it</span></span></button>` : ""}</section>
     <section><h3>When to go</h3>${bars(x.months, x.best)}<p>${esc(x.when)}</p></section>
     <section><h3>Good to know</h3><p>${esc(x.tip)}</p></section>
     ${others.length ? `<section><h3>Also in ${esc(p.name)}</h3><ul>${others.map(row).join("")}</ul></section>` : ""}${x.found ? tryMore(x.reels[0]) : ""}`;
@@ -312,7 +314,7 @@ function answerView(id) {
     ${reel}${tryMore(id)}`;
 }
 function openAnswer(id) {
-  Object.assign(state, { exp: null, reel: null, pasted: null, unknown: null, error: "", link: "", answer: id, pick: null, moment: null });
+  Object.assign(state, { exp: null, reel: null, pasted: null, unknown: null, error: "", link: "", answer: id, pick: null, moment: null, example: false });
   setHash("reel-" + id); paint(); $("#panel").scrollTop = 0; $("#panel").focus({ preventScroll: true });
   if (map) fit(); if (phone.matches) scrollTo(0, 0);
 }
@@ -329,7 +331,7 @@ function goMoment(i) {
 const markMoment = () => document.querySelectorAll("[data-moment]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.moment === state.moment));
 function showPick() { if (map) fit(); document.querySelector(".item.on")?.scrollIntoView({ block: "nearest" }); }
 function loadReel() {
-  if (!state.reelsOn || !state.exp && !state.answer) return;
+  if (!state.reelsOn || !state.exp && !state.answer && !state.example) return;
   if (window.instgrm) return instgrm.Embeds.process();
   if ($("#ig")) return;
   document.body.append(Object.assign(document.createElement("script"), { id: "ig", src: "https://www.instagram.com/embed.js", async: true }));
@@ -337,16 +339,16 @@ function loadReel() {
 function paint() {
   document.querySelectorAll("#months button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.m === state.month));
   const x = current(), panel = $("#panel"), top = panel.scrollTop;
-  document.body.classList.toggle("open", !!x || !!state.answer); showMap(false);
-  document.title = x ? `${x.title}, ${placeOf(x).name}` : state.answer ? ANSWERS[state.answer].title : "Issyk-Kul, reel by reel";
-  panel.innerHTML = x ? expView(x) : state.answer ? answerView(state.answer) : homeView();
+  document.body.classList.toggle("open", !!x || !!state.answer || state.example); showMap(false); stopFilm();
+  document.title = x ? `${x.title}, ${placeOf(x).name}` : state.answer ? ANSWERS[state.answer].title : state.example ? "Example of a full page" : "Issyk-Kul, reel by reel";
+  panel.innerHTML = x ? expView(x) : state.answer ? answerView(state.answer) : state.example ? (ex.tab === "form" ? exampleForm() : examplePage()) : homeView();
   panel.scrollTop = top;
-  paintMap(); loadReel();
+  paintMap(); loadReel(); if (state.example) showSecond();
 }
 function setHash(name) { if (location.hash.slice(1) !== name) try { history.pushState(null, "", "#" + name); } catch { /* the page still works without it */ } }
 function openExp(id, reel) {
   const x = ALL.find(y => y.id === id); if (!x) return;
-  state.exp = id; state.answer = state.pick = state.moment = null; state.reel = x.reels.includes(reel) ? reel : x.reels[0];
+  state.exp = id; state.example = false; state.answer = state.pick = state.moment = null; state.reel = x.reels.includes(reel) ? reel : x.reels[0];
   state.version = Math.max(0, x.versions?.findIndex(v => v.reels.includes(state.reel)) ?? 0);
   setHash(id);
   paint(); $("#panel").scrollTop = 0; $("#panel").focus({ preventScroll: true });
@@ -373,18 +375,19 @@ $("#map-toggle").onclick = () => showMap(!document.body.classList.contains("map-
 $("#sheet").onclick = e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.exp) return openExp(b.dataset.exp, state.pasted || reelShown()); showMap(false); paintMap(); if (map) fit(); };
 const openPlace = id => openExp((at(id).find(fits) || at(id)[0]).id);
 function goHome() {
-  Object.assign(state, { exp: null, answer: null, pick: null, reel: null, pasted: null, unknown: null, error: "", link: "" });
+  Object.assign(state, { example: false, exp: null, answer: null, pick: null, reel: null, pasted: null, unknown: null, error: "", link: "" });
   paint(); $("#panel").scrollTop = 0; if (map) fit(); if (phone.matches) scrollTo(0, 0);
 }
 function openHash() {
   const h = location.hash.slice(1), a = h.replace(/^reel-/, "");
-  if (h !== a && ANSWERS[a]) openAnswer(a); else if (ALL.some(x => x.id === h)) openExp(h); else return false;
+  if (h === "example-ride") openExample(); else if (h !== a && ANSWERS[a]) openAnswer(a); else if (ALL.some(x => x.id === h)) openExp(h); else return false;
   return true;
 }
 addEventListener("popstate", () => openHash() || goHome());
 
 $("#panel").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
+  if (exampleClick(d)) return;
   if (d.exp) return openExp(d.exp, state.pasted || state.answer);
   if (d.moment) return goMoment(+d.moment);
   if (d.version) { state.version = +d.version; state.reel = current().reels[0]; paint(); if (map) fit(); return; }
@@ -400,7 +403,7 @@ $("#panel").addEventListener("click", e => {
   else return;
   paint();
 });
-$("#panel").addEventListener("submit", e => { e.preventDefault(); findReel($("#link").value); });
+$("#panel").addEventListener("submit", e => { e.preventDefault(); if (e.target.id === "paste") findReel($("#link").value); });
 $("#panel").addEventListener("input", e => {
   if (e.target.id === "q") { state.text = e.target.value.trim(); $("#list").innerHTML = listItems(); paintMap(); }
   if (e.target.id === "link") state.link = e.target.value;

@@ -114,14 +114,14 @@ const EXPERIENCES = [
     when: "May to September. The flowers are best from about 20 June to 20 July. The yurt camps are open from June to mid-September.",
     versions: [
       { icon: "river", label: "Along the river", see: "Flat meadows next to the water", mine: "the ride along the river",
-        reels: ["DdWEtTnDlYy"], spot: { name: "Jeti-Oguz gorge", lat: 42.285, lon: 78.262, wide: 4 },
+        reels: ["DdWEtTnDlYy"], spot: { name: "Jeti-Oguz gorge", lat: 42.288, lon: 78.29, wide: 3 },
         days: "Ask the guide", level: "Easy", price: "About 500 to 700 som an hour",
         options: [
           { who: "@_alikov", close: "same", match: "self", text: "Posted the reel and takes people on this ride. Ask for the price.", link: "https://www.instagram.com/_alikov/", linkText: "@_alikov on Instagram" },
           { who: "Yurt camp Talant", close: "similar", match: "found", months: [6,7,8,9], text: "A small camp in the same valley with its own horses. Ask if they ride along the river.", link: "https://jetioguz.travel/before-you-go/kyrgyzstan/places-to-stay/yurt/yurt-camp-talant", linkText: "See the camp" },
           { who: "Chabandes", close: "similar", match: "found", text: "A one-day ride along the Karakol river, in the next valley.", link: "https://horseridingtourchabandes.com", linkText: "Chabandes website" } ] },
       { icon: "peak", label: "Below the snowy peaks", see: "Open valley facing a high peak", mine: "the ride below the snowy peaks",
-        reels: ["DgsRlRgo2zg"], spot: { name: "Jeti-Oguz valley", lat: 42.268, lon: 78.27, wide: 4 },
+        reels: ["DgsRlRgo2zg"], spot: { name: "Jeti-Oguz valley", lat: 42.279, lon: 78.315, wide: 4 },
         days: "Ask the guide", level: "Easy", price: "About 2,000 to 2,500 som a day",
         options: [
           { who: "@_alikov", close: "same", match: "self", text: "Posted the reel and takes people on this ride. Ask for the price.", link: "https://www.instagram.com/_alikov/", linkText: "@_alikov on Instagram" },
