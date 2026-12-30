@@ -8,6 +8,8 @@
 //     close: "same" = the same trip, "similar" = close but different
 //     match: "named" = the reel names them, "self" = they posted it, "found" = found separately, "none" = no guide needed
 //     months: only if this option has a different season
+//   versions: the same activity in the same area, but a different trip. Told apart by what you see on the way.
+//     Each has its own reels, times, prices and options. spot: where it is (wide = only roughly, in km).
 const REELS = {
   DVyu5O6iFa2: { by: "tynchtykmr", kind: "Sells tours", sells: true, note: "Shows the canyon, not the horse ride. The ride is in the other reel." },
   Dbe7V0go4JV: { by: "ourtravels_withkids", kind: "Traveler", note: "Shows the horse ride. This one opens on Instagram." },
@@ -15,12 +17,14 @@ const REELS = {
   DXy9CmxJZT0: { by: "thewaytowherever", kind: "Traveler", note: "Shows the canyon next to the camp, and recommends the same camp." },
   DLSOzPRo2rC: { by: "cbt_bokonbaevo", kind: "Local tourism office", sells: true },
   "Db-0rNqCZxh": { by: "kirpitkaurarora", kind: "Traveler", note: "The caption doesn't say where in Kyrgyzstan it was filmed." },
-  DeugwbvRIMO: { by: "thenomads.travel", kind: "Tour company", sells: true, note: "An advert for a 6-day winter tour that stops at several places." },
+  DeugwbvRIMO: { by: "thenomads.travel", kind: "Tour company", sells: true, note: "Shows a 6-day winter tour in 10 seconds." },
   DYr1UNVTbT0: { by: "nikhleshtyagii", kind: "Traveler" },
   DXUHn2RiEAl: { by: "catchagypsea", kind: "Creator", note: "A list of places to see in Kyrgyzstan." },
   DdOdIV8l86X: { by: "yoloafricans_", kind: "Tour company", sells: true },
   DhGQXjEOE3_: { by: "kyrgyzstan_akil", kind: "Creator", note: "Tagged as Jeti-Oguz in winter." },
-  DgsRlRgo2zg: { by: "_alikov", kind: "Sells horse rides", sells: true, note: "Shows the valley on horseback." },
+  DgsRlRgo2zg: { by: "_alikov", kind: "Sells horse rides", sells: true },
+  DdWEtTnDlYy: { by: "_alikov", kind: "Sells horse rides", sells: true },
+  "DJ5-0GptoL8": { by: "sonalee18588", kind: "Joint post with the guide", sells: true, note: "This one opens on Instagram." },
   DYHUchPtQUf: { by: "spendless_travelmore", kind: "Joint post with the tour company", sells: true, note: "Compares this ride with one to Song-Kul, a different lake." },
   DaRrErmzDty: { by: "maddieandluke_travels", kind: "Traveler" },
   "C-7buHzsDvu": { by: "tynchtykmr", kind: "Sells this trek", sells: true },
@@ -33,6 +37,7 @@ const REELS = {
 };
 
 const PLACES = [
+  { id: "chon-kemin", name: "Chon-Kemin", lat: 42.7213, lon: 76.0856, label: "right", phoneLabel: "top", far: true },
   { id: "ak-say", name: "Ak-Say canyons", lat: 42.1994, lon: 76.873, label: "top" },
   { id: "bokonbayevo", name: "Bokonbayevo", lat: 42.1141, lon: 76.9962, label: "bottom" },
   { id: "skazka", name: "Fairytale Canyon", lat: 42.1565, lon: 77.3543, label: "right", phoneLabel: "right" },
@@ -45,7 +50,7 @@ const PLACES = [
 
 const YEAR = [1,2,3,4,5,6,7,8,9,10,11,12];
 const directions = (lat, lon) => `https://www.google.com/maps/search/?api=1&query=${lat},${lon}`;
-const NOMADS = { who: "The Nomads Travel", close: "similar", match: "self", months: [12,1,2], text: "A 6-day winter tour with a stop here, not a trip to this place alone. Ask for dates and price.", link: "https://www.instagram.com/thenomads.travel/", linkText: "The Nomads on Instagram" };
+const NOMADS = { who: "The Nomads Travel", close: "similar", match: "found", months: [1,2], price: "$900 each, 6 days", text: "A 6-day winter tour with a stop here, not a trip to this place alone. Next dates: 23 to 28 January and 20 to 25 February 2027.", link: "https://www.instagram.com/thenomads.travel/", linkText: "The Nomads on Instagram" };
 const WINTER_RIDE = { who: "Kyrgyzstan Adventure Tours", close: "similar", match: "found", months: [11,12,1,2,3], price: "21,000 som each for two people", link: "https://kyrgyzstanadventuretours.com/tours/2-day-winter-altyn-arashan-hot-springs", linkText: "See the winter ride" };
 
 const EXPERIENCES = [
@@ -80,16 +85,16 @@ const EXPERIENCES = [
   { id: "eagle-hunt", place: "bokonbayevo", title: "See a golden eagle hunt", about: "Several eagle-hunting families live around this small town.",
     tags: ["Nomad culture"], months: YEAR, best: [8], when: "Demonstrations run all year. The Birds of Prey festival in the first reel is held around August. Real hunting is in winter, roughly November to February.",
     days: "About an hour", level: "Easy", price: "$20 to $40 each", start: "Bokonbayevo",
-    reels: ["DLSOzPRo2rC", "Db-0rNqCZxh", "DeugwbvRIMO"],
+    reels: ["DLSOzPRo2rC", "Db-0rNqCZxh"],
     options: [
       { who: "CBT Bokonbaevo", close: "same", match: "self", price: "About $20 to $40 each", text: "The local tourism office. It arranges demonstrations with local hunters.", link: "tel:+996705001723", linkText: "Call +996 705 001 723" },
-      { ...NOMADS, text: "A 6-day winter tour that includes an eagle demonstration here. Ask for dates and price." } ],
+      { ...NOMADS, text: "A 6-day winter tour that includes an eagle demonstration here. Next dates: 23 to 28 January and 20 to 25 February 2027." } ],
     tip: "Book one or two days ahead. Festival dates change each year, so ask before you plan around it." },
 
   { id: "fairytale-canyon", place: "skazka", title: "Walk the red canyon at sunset", about: "Red sandstone shaped by wind and rain, also called Skazka.",
     tags: ["Canyons", "Hiking"], months: YEAR, best: [], when: "All year. Late afternoon has the best colour.",
     days: "1 to 2 hours", level: "Easy", price: "About 50 som", start: "Karakol",
-    reels: ["DYr1UNVTbT0", "DXUHn2RiEAl", "DeugwbvRIMO"],
+    reels: ["DYr1UNVTbT0", "DXUHn2RiEAl"],
     options: [
       { who: "Go on your own", close: "same", match: "none", price: "About 50 som entry", text: "You pay at the canyon.", link: directions(42.1565, 77.3543), linkText: "Open directions" }, NOMADS ],
     tip: "The first creator took minibus 310 or 315 from Karakol, got off at the canyon sign and walked about 2 km." },
@@ -97,12 +102,46 @@ const EXPERIENCES = [
   { id: "seven-bulls", place: "jeti-oguz", title: "Stand under the Seven Bulls", about: "A row of red cliffs above a green valley.",
     tags: ["Canyons", "Hiking"], months: YEAR, best: [6,7,8,9], when: "The rocks look good all year. The meadows above them are best from June to September.",
     days: "Half a day", level: "Easy", price: "Taxi from 700 som", start: "Karakol, 30 km",
-    reels: ["DhGQXjEOE3_", "DgsRlRgo2zg", "DeugwbvRIMO", "DdOdIV8l86X"],
+    reels: ["DhGQXjEOE3_", "DdOdIV8l86X"],
     options: [
       { who: "Go on your own", close: "same", match: "none", price: "Taxi about 700 som", text: "The cliffs are next to the road. Agree on waiting time before you leave.", link: directions(42.3368, 78.2387), linkText: "Open directions" },
       { who: "Arashan Transfer", close: "same", match: "found", price: "3,000 som a seat", text: "A shared day tour from Karakol, daily from 09:00 to 15:00. It runs with at least three seats booked.", link: "https://arashantransfer.com/jeti-oguz-tour/", linkText: "See the day tour" },
-      { who: "@_alikov", close: "similar", match: "self", text: "Horse rides through the same valley. Ask for dates and price.", link: "https://www.instagram.com/_alikov/", linkText: "@_alikov on Instagram" } ],
+      { who: "@_alikov", close: "similar", match: "found", text: "Horse rides through the same valley. Ask for dates and price.", link: "https://www.instagram.com/_alikov/", linkText: "@_alikov on Instagram" } ],
     tip: "A short, steep path near the shops leads up to the full view. Wear proper shoes." },
+
+  { id: "jeti-oguz-ride", place: "jeti-oguz", title: "Ride a horse in the Jeti-Oguz valley", about: "Green meadows, a river and high peaks, above the red cliffs.",
+    tags: ["Horse riding"], months: [5,6,7,8,9], best: [6,7], start: "Karakol",
+    when: "May to September. The flowers are best from about 20 June to 20 July. The yurt camps are open from June to mid-September.",
+    versions: [
+      { icon: "river", label: "Along the river", see: "Flat meadows next to the water", mine: "the ride along the river",
+        reels: ["DdWEtTnDlYy"], spot: { name: "Jeti-Oguz gorge", lat: 42.285, lon: 78.262, wide: 4 },
+        days: "Ask the guide", level: "Easy", price: "About 500 to 700 som an hour",
+        options: [
+          { who: "@_alikov", close: "same", match: "self", text: "Posted the reel and takes people on this ride. Ask for the price.", link: "https://www.instagram.com/_alikov/", linkText: "@_alikov on Instagram" },
+          { who: "Yurt camp Talant", close: "similar", match: "found", months: [6,7,8,9], text: "A small camp in the same valley with its own horses. Ask if they ride along the river.", link: "https://jetioguz.travel/before-you-go/kyrgyzstan/places-to-stay/yurt/yurt-camp-talant", linkText: "See the camp" },
+          { who: "Chabandes", close: "similar", match: "found", text: "A one-day ride along the Karakol river, in the next valley.", link: "https://horseridingtourchabandes.com", linkText: "Chabandes website" } ] },
+      { icon: "peak", label: "Below the snowy peaks", see: "Open valley facing a high peak", mine: "the ride below the snowy peaks",
+        reels: ["DgsRlRgo2zg"], spot: { name: "Jeti-Oguz valley", lat: 42.268, lon: 78.27, wide: 4 },
+        days: "Ask the guide", level: "Easy", price: "About 2,000 to 2,500 som a day",
+        options: [
+          { who: "@_alikov", close: "same", match: "self", text: "Posted the reel and takes people on this ride. Ask for the price.", link: "https://www.instagram.com/_alikov/", linkText: "@_alikov on Instagram" },
+          { who: "Kyrgyzstan Tourism", close: "similar", match: "found", months: [7,8,9], price: "$690 to $1,040 each", text: "Four days to the foot of the same mountain and over a 3,900 m pass. You need some riding experience.", link: "https://kyrgyzstan-tourism.com/tours/jeti-oguz-oguz-bashy-horseback-tour", linkText: "See the 4-day ride" } ] },
+      { icon: "falls", label: "Up to the waterfall", see: "Forest path to a waterfall", mine: "the ride up to the waterfall",
+        reels: ["DJ5-0GptoL8"], spot: { name: "Maiden's Braids waterfall", lat: 42.2997, lon: 78.2523 },
+        days: "About 1.5 hours", level: "Easy", price: "About 800 som",
+        options: [
+          { who: "Munir Travel", close: "same", match: "named", text: "The guides in the reel. They booked the horses at the Sunny Yurts camp.", link: "https://www.instagram.com/munirtravel.kg/", linkText: "Munir Travel on Instagram" },
+          { who: "Horsemen in the valley", close: "same", match: "found", price: "About 800 som", text: "Local men with horses wait where the path starts. You don't have to book.", link: directions(42.2958, 78.2704), linkText: "Open directions" } ] } ],
+    tip: "You don't need riding experience. Agree on the price and the time before you get on the horse." },
+
+  { id: "chon-kemin-ride", place: "chon-kemin", title: "Ride through the snow in Chon-Kemin", about: "A long mountain valley with villages and spruce forest, between Bishkek and the lake.",
+    tags: ["Horse riding", "Snow"], months: [12,1,2], best: [], when: "December to February for riding in snow.",
+    days: "Part of a 6-day tour", level: "Easy to hard", price: "$900 for the whole tour", start: "Bishkek",
+    reels: ["DeugwbvRIMO"],
+    options: [
+      { ...NOMADS, close: "same", match: "self", text: "They posted the reel. The ride is one stop on a 6-day winter tour. Next dates: 23 to 28 January and 20 to 25 February 2027." },
+      { who: "Ashu Travel", close: "similar", match: "found", price: "$1,400 to $2,000 each, 4 days", text: "Rides from a guesthouse in the valley every day. You need to be able to canter.", link: "https://ashu-travel.com/en/tour/chong-kemin-winter", linkText: "See the winter ride" } ],
+    tip: "The route can change with the snow and the roads, so ask before you book flights." },
 
   { id: "ala-kul-hike", place: "ala-kul", title: "Hike over the Ala-Kul pass in 3 days", about: "A turquoise lake at about 3,500 m, then down to hot springs.",
     tags: ["Hiking", "Hot springs", "Yurt stays"], months: [7,8,9], best: [], when: "End of June to end of September, when the pass is usually clear of snow.",
@@ -120,7 +159,8 @@ const EXPERIENCES = [
     reels: ["DSo4TfACN20", "DRZ6xasCEOX", "DeugwbvRIMO"],
     options: [
       { who: "Karakol Ski Resort", close: "same", match: "named", price: "Day pass about 1,500 to 2,000 som", text: "The resort in the reel, and part of the post.", link: "tel:+996772534081", linkText: "Call +996 772 53 40 81" },
-      { who: "Ala-Too Resort", close: "similar", match: "found", months: [12,1,2,3], price: "Day pass 2,500 som in December", text: "A new resort in Jyrgalan, opened on 1 December 2026. More runs, but no lake view.", link: "https://alatooresort.kg/en/", linkText: "Ala-Too website" } ],
+      { who: "Ala-Too Resort", close: "similar", match: "found", months: [12,1,2,3], price: "Day pass 2,500 som in December", text: "A new resort in Jyrgalan, opened on 1 December 2026. More runs, but no lake view.", link: "https://alatooresort.kg/en/", linkText: "Ala-Too website" },
+      { ...NOMADS, match: "self", text: "The company behind the winter tour reel. Six days, with a full day at this resort. Next dates: 23 to 28 January and 20 to 25 February 2027." } ],
     tip: "There's no regular ski bus, so take a taxi from Karakol." },
 
   { id: "jyrgalan-snowcat", place: "jyrgalan", title: "Snowboard fresh powder by snowcat", about: "An old mining village with some of the deepest snow in the region.",
@@ -149,3 +189,4 @@ const EXPERIENCES = [
     options: [ { who: "Go on your own", close: "same", match: "none", text: "You pay at the gate. Opening hours vary, so check before you go.", link: directions(42.6607, 77.057), linkText: "Open directions" } ],
     tip: "Bring water, because there's little shade." }
 ];
+EXPERIENCES.filter(x => x.versions).forEach(x => ["reels", "options"].forEach(k => { x[k] = x.versions.flatMap(v => v[k]); }));

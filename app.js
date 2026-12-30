@@ -3,7 +3,7 @@ const LONG = ["January","February","March","April","May","June","July","August",
 const MATCH = { named: "Named in the reel", self: "Posted the reel", found: "Not from the reel, found separately", none: "No guide needed" };
 const CLOSE = { same: "The same trip", similar: "A similar trip" };
 const CREDIT = '<a href="https://s2maps.eu" target="_blank" rel="noopener">Sentinel-2 cloudless by EOX</a>, Copernicus data 2016 & 2017';
-const state = { month: 0, tag: "", text: "", exp: null, answer: null, pick: null, reel: null, pasted: null, unknown: null, error: "", link: "", reelsOn: false };
+const state = { month: 0, tag: "", text: "", exp: null, answer: null, pick: null, reel: null, pasted: null, unknown: null, error: "", link: "", reelsOn: false, version: 0, moment: null };
 // The shared page (see index.html there) uses a saved map picture and links to Instagram, because its host blocks both.
 const SHARED = "shared" in document.documentElement.dataset;
 const $ = s => document.querySelector(s);
@@ -12,7 +12,13 @@ const whole = s => esc(s).replace(/[^\s]+-[^\s]+/g, "<span class=\"whole\">$&</s
 const at = place => EXPERIENCES.filter(x => x.place === place);
 const ALL = [...EXPERIENCES, ...WORLD_TRIPS];
 const placeOf = x => [...PLACES, ...WORLD_PLACES].find(p => p.id === x.place);
-const current = () => ALL.find(x => x.id === state.exp);
+// A trip with versions is shown as the version that was picked
+const pickVersion = x => x?.versions ? { ...x, ...x.versions[state.version] } : x;
+const current = () => pickVersion(ALL.find(x => x.id === state.exp));
+// The parts of a reel we can put on the map: [{ at: "0:08", title, lat, lon, ... }]
+const reelShown = () => state.answer || state.reel;
+const momentsOf = id => (ANSWERS[id]?.items || []).map((p, i) => ({ ...p, i, title: p.title || p.name })).filter(p => p.at && "lat" in p);
+const theMoment = () => state.moment === null ? null : momentsOf(reelShown()).find(p => p.i === state.moment);
 const tags = [...new Set(EXPERIENCES.flatMap(x => x.tags))];
 const phone = matchMedia("(max-width:799px)");
 // "Jun to Oct", from a list of months
@@ -111,15 +117,17 @@ const many = a => a?.kind === "list" || a?.kind === "scenes"; // answers with se
 const extra = map && L.layerGroup().addTo(map);
 const spots = () => {
   const x = current(), a = ANSWERS[state.answer];
-  if (x) { const p = placeOf(x); return "pic" in p ? [p] : []; }
+  if (x) { const p = theMoment() || x.spot || placeOf(x); return "pic" in p || p !== placeOf(x) ? [p] : []; }
   return !a ? [] : many(a) ? a.items : a.kind === "region" ? [{ ...a, name: a.place }] : [a.guess];
 };
-function fit() {
+const inside = p => p.lat < EDGE.n && p.lat > EDGE.s && p.lon > EDGE.w && p.lon < EDGE.e; // on the detailed map
+function fit(fly) {
   const all = spots(), list = all.filter(p => "lat" in p), small = phone.matches;
   if (!list.length) { if (SHARED) map.setMaxBounds([[43.765143, 74.19342], [40.92389, 81.609192]]); return fitAll(); }
   if (SHARED) map.setMaxBounds([[-85, -180], [85, 180]]);
-  const top = SHARED ? 5 : 8, one = all[state.pick]?.lat ? all[state.pick] : list.length === 1 && list[0];
+  const one = all[state.pick]?.lat ? all[state.pick] : list.length === 1 && list[0], near = one ? inside(one) : list.every(inside), top = near ? (SHARED ? 10 : 11) : SHARED ? 5 : 8;
   if (one?.wide) return map.fitBounds(L.latLng(one.lat, one.lon).toBounds(one.wide * 4000), { animate: false, maxZoom: top });
+  if (one && fly) return map.flyTo([one.lat, one.lon], top, { duration: 1.6 });
   if (one) return map.setView([one.lat, one.lon], state.answer && ANSWERS[state.answer].kind === "none" ? 4 : top, { animate: false });
   map.fitBounds(list.map(p => [p.lat, p.lon]), { animate: false, maxZoom: top, paddingTopLeft: small ? [50, 110] : [110, 70], paddingBottomRight: small ? [50, 60] : [110, 70] });
 }
@@ -132,12 +140,12 @@ function paintSpots() {
     const off = state.month && p.months && !p.months.includes(state.month) || p.months && !p.months.length;
     const m = L.marker([p.lat, p.lon], { alt: p.name, interactive: many(a), icon: L.divIcon({ className: `pin spot${p.wide ? " hidden" : ""}${off ? " off" : ""}${many(a) && state.pick === i ? " on" : ""}`, iconSize: [30, 30], html: `<span>${many(a) ? i + 1 : a ? "?" : ""}</span>` }) }).addTo(extra);
     m.bindTooltip(p.name.split(",")[0], { permanent: true, direction: p.wide ? "center" : p.side || "top", className: "pin-label spot", offset: p.wide ? [0, 0] : [0, p.side ? 14 : -14] });
-    m.on("click", () => { state.pick = i; paint(); showPick(); });
+    m.on("click", () => { state.pick = i; state.moment = null; refreshItems(); showMap(false); showPick(); });
   });
 }
 function fitAll() {
   const small = phone.matches;
-  map.fitBounds(PLACES.map(p => [p.lat, p.lon]), { animate: false, paddingTopLeft: small ? [48, 110] : [90, 50], paddingBottomRight: small ? [52, 190] : [150, 50] });
+  map.fitBounds(PLACES.filter(p => !small || !p.far).map(p => [p.lat, p.lon]), { animate: false, paddingTopLeft: small ? [48, 110] : [90, 50], paddingBottomRight: small ? [52, 190] : [150, 50] });
   if (SHARED) { // zoom in a little when the saved picture wouldn't fill a tall window
     const cover = map.getBoundsZoom(map.options.maxBounds, true);
     if (!small && cover > map.getZoom() && cover - map.getZoom() <= 0.5) map.setZoom(cover, { animate: false });
@@ -193,13 +201,16 @@ function requests() {
 function homeView() {
   return `<div class="hero"><header><h1>Paste the reel you saw</h1><p>See where it is, when to go and who can take you.</p></header>
     <form class="paste" id="paste"><input id="link" aria-label="Link to the reel" inputmode="url" autocomplete="off" placeholder="instagram.com/reel/…" value="${esc(state.link)}"><button>Find it</button></form>
-    <p class="try">No link ready? Try a reel that shows <span class="whole"><button class="link" data-try="DeiJjaENcEY">one place</button>,</span> <button class="link" data-try="Dg8emxiCITw">a list of places</button>, <button class="link" data-try="Dg2wA2DgJ9V">a mix of scenes</button> or <button class="link" data-try="DV6Vk5ADeR5">no clear place</button></p></div>
+    <p class="try">No link ready? Try a reel that shows <span class="whole"><button class="link" data-try="DeiJjaENcEY">one place</button>,</span> <button class="link" data-try="Dg8emxiCITw">a list of places</button>, <button class="link" data-try="Dg2wA2DgJ9V">a mix of scenes</button>, <button class="link" data-try="DeugwbvRIMO">skiing and horses</button>, <button class="link" data-try="DdWEtTnDlYy">a ride by a river</button> or <button class="link" data-try="DV6Vk5ADeR5">no clear place</button></p></div>
     ${pasteResult()}
     <div class="browse"><label class="search"><span>Or search for what you want to do</span><input id="q" type="search" placeholder="Horse riding, snow, yurt" value="${esc(state.text)}"></label>${whenBox()}</div>
     <div class="tags">${tags.map(t => `<button data-tag="${t}" aria-pressed="${state.tag === t}">${t}</button>`).join("")}</div>
     <div id="list">${listItems()}</div>${requests()}
     <p class="foot">Early demo. Details checked 30 December 2026. The companies and creators shown haven't been contacted. Satellite pictures: ${CREDIT}.</p>`;
 }
+const ICONS = { river: "M2 8c3-3 5-3 8 0s5 3 8 0 3-2 4-2M2 16c3-3 5-3 8 0s5 3 8 0 3-2 4-2", peak: "M2 20 9 6l4 7 3-4 6 11zM7 10l2 2 2-2", falls: "M3 5h18M8 5v11M12 5v13M16 5v11M4 20c3-2 5 2 8 0s5-2 8 0" };
+const versionPicker = x => `<section class="versions"><h3>${x.versions.length} different rides here</h3><p>Same valley, different ride. Pick the one you want.</p>
+    <div role="group" aria-label="Choose a ride">${x.versions.map((v, i) => `<button data-version="${i}" aria-pressed="${i === state.version}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[v.icon]}"/></svg><span><strong>${esc(v.label)}</strong><small>${esc(v.see)}</small></span></button>`).join("")}</div></section>`;
 function verdict(x) {
   const a = answer(x), near = x.options.filter(o => optionOpen(x, o)).map(o => o.who);
   if (!state.month) return x.options.some(o => o.close === "same")
@@ -210,6 +221,11 @@ function verdict(x) {
   if (a === "similar") return ["similar", `Not this exact trip in ${month()}`, `But ${near.join(" and ")} ${near.length > 1 ? "offer" : "offers"} something similar.`];
   const next = [...YEAR.keys()].map(i => (state.month + i) % 12 + 1).find(m => x.months.includes(m));
   return ["no", `Not in ${month()}`, `The next month it works is ${LONG[next - 1]}.`];
+}
+// Buttons next to the reel. Instagram doesn't tell the page which second is playing, so the visitor taps.
+function momentBar(id) {
+  const all = momentsOf(id); if (all.length < 2) return "";
+  return `<div class="moments"><p>Tap what you see to find it on the map</p><div role="group" aria-label="Parts of the reel">${all.map(p => `<button data-moment="${p.i}" aria-pressed="${state.moment === p.i}"><small>${p.at}</small> ${esc(p.title)}</button>`).join("")}</div></div>`;
 }
 function reelBox(id) {
   const url = `https://www.instagram.com/reel/${id}/`;
@@ -225,19 +241,19 @@ function optionCard(x, o) {
     <a class="go" href="${esc(o.link)}" ${o.link.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>${esc(o.linkText)}</a></li>`;
 }
 function expView(x) {
-  const p = placeOf(x), r = REELS[state.reel], [kind, big, small] = verdict(x), others = at(x.place).filter(y => y !== x);
+  const p = placeOf(x), r = REELS[state.reel], [kind, big, small] = verdict(x), others = at(x.place).filter(y => y.id !== x.id);
   const options = [...x.options].sort((a, b) => optionOpen(x, b) - optionOpen(x, a));
-  const instead = kind === "no" ? EXPERIENCES.filter(y => y !== x && inSeason(y) && y.tags.some(t => x.tags.includes(t))).slice(0, 3) : [];
+  const instead = kind === "no" ? EXPERIENCES.filter(y => y.id !== x.id && inSeason(y) && y.tags.some(t => x.tags.includes(t))).slice(0, 3) : [];
   return `<div class="bar-top"><button class="back" data-back>← All experiences</button>${whenBox()}</div>
-    ${x.found ? badge("exact", x.found) : state.pasted === state.reel ? `<p class="hit">We know this reel. Here's how to do it.</p>` : ""}
-    <header class="place"><p class="where">${esc(p.name)}<button class="link see-map" data-map>See on the map</button></p><h1>${whole(x.title)}</h1><p>${esc(x.about)}</p></header>
+    ${x.found ? badge("exact", x.found) : state.pasted === state.reel ? `<p class="hit">We know this reel. ${x.mine ? `It shows ${x.mine}.` : "Here's how to do it."}</p>` : ""}
+    <header class="place"><p class="where">${esc(p.name)}<button class="link see-map" data-map>See on the map</button></p><h1>${whole(x.title)}</h1><p>${esc(x.about)}</p></header>${x.versions ? versionPicker(x) : ""}
     <div class="answer ${kind}"><p><strong>${esc(big)}</strong></p>${small ? `<p>${esc(small)}</p>` : ""}</div>
     ${x.expect ? `<section class="expect"><h3>The reel and the real trip</h3><p>${esc(x.expect)}</p></section>` : ""}
     ${instead.length ? `<section><h3>Good in ${month()} instead</h3><ul>${instead.map(row).join("")}</ul></section>` : ""}
     <section class="watch"><h3>${x.reels.length > 1 ? `${x.reels.length} reels of this` : "The reel"}</h3>
       ${x.reels.length > 1 ? `<div class="switch" role="group" aria-label="Choose a reel">${x.reels.map(id => `<button data-switch="${id}" aria-pressed="${id === state.reel}"><span>@${esc(REELS[id].by)}</span><small>${esc(REELS[id].kind)}</small></button>`).join("")}</div>` : ""}
       ${x.reels.length > 1 ? "" : `<p class="by"><a href="https://www.instagram.com/${r.by}/" target="_blank" rel="noopener">@${esc(r.by)}</a><span class="kind ${r.sells ? "sells" : ""}">${esc(r.kind)}</span></p>`}
-      ${r.note ? `<p class="note">${esc(r.note)}</p>` : ""}${reelBox(state.reel)}</section>
+      ${r.note ? `<p class="note">${esc(r.note)}</p>` : ""}${momentBar(state.reel)}${reelBox(state.reel)}</section>
     <dl class="facts"><div><dt>Time</dt><dd>${esc(x.days)}</dd></div><div><dt>Difficulty</dt><dd>${esc(x.level)}</dd></div><div><dt>Rough price</dt><dd>${esc(x.price)}</dd></div><div><dt>Starts in</dt><dd>${esc(x.start)}</dd></div></dl>
     <section><h3>Who can take you</h3><ul class="options">${options.map(o => optionCard(x, o)).join("")}</ul></section>
     <section><h3>When to go</h3>${bars(x.months, x.best)}<p>${esc(x.when)}</p></section>
@@ -249,9 +265,9 @@ function expView(x) {
 const FOUND = { exact: "We found the exact place", list: "This reel shows several places", scenes: "This reel mixes several places", region: "We only know the area", none: "We couldn't find the place" };
 const badge = (kind, how) => `<p class="badge ${kind}"><strong>${FOUND[kind]}</strong>${how ? `<span>${esc(how)}</span>` : ""}</p>`;
 function tryMore(id) {
-  const all = [...WORLD_TRIPS.map(x => ({ id: x.reels[0], title: x.title, pic: placeOf(x).pic, kind: "exact" })), ...Object.entries(ANSWERS).map(([k, a]) => ({ id: k, title: a.title, pic: a.pic, kind: a.kind }))];
+  const all = [...WORLD_TRIPS.map(x => ({ id: x.reels[0], title: x.title, pic: placeOf(x).pic, kind: "exact" })), ...Object.entries(ANSWERS).map(([k, a]) => ({ id: k, title: a.title, ...("pic" in a ? { pic: a.pic } : { lat: a.lat, lon: a.lon }), kind: a.kind }))];
   const label = { exact: "One place", list: "A list of places", scenes: "A mix of places", region: "Only the area", none: "Place not found" };
-  const mix = ["DeiJjaENcEY", "Dg2wA2DgJ9V", "DV_WC32DN76", "DV6Vk5ADeR5", "DcbmD2Iq1HJ", "Dhf1ovSvQC_", "DWrO5FhjVer", "Dg8emxiCITw", "DUyO--ejYx5", "DRxsobSEgP9"], n = mix.indexOf(id);
+  const mix = ["DeiJjaENcEY", "DeugwbvRIMO", "Dg2wA2DgJ9V", "DV_WC32DN76", "DV6Vk5ADeR5", "DcbmD2Iq1HJ", "Dhf1ovSvQC_", "DWrO5FhjVer", "Dg8emxiCITw", "DUyO--ejYx5", "DRxsobSEgP9"], n = mix.indexOf(id);
   const next = [1, 2, 3, 4].map(i => all.find(r => r.id === mix[(n + i) % mix.length]));
   return `<section class="more"><h3>Try another reel</h3><ul>${next.map(r => `<li><button class="row" data-try="${r.id}">${thumb(r)}<span class="row-text"><strong>${esc(r.title)}</strong><span>${label[r.kind]}</span></span></button></li>`).join("")}</ul></section>
     <p class="foot">Found with web searches on 30 December 2026. We haven't confirmed it with the companies or creators.</p>`;
@@ -265,7 +281,7 @@ function sceneCard(p, i) {
   const on = state.pick === i, trip = p.instead && ALL.find(x => x.id === p.instead), status = p.months && itemStatus(p);
   return `<li class="item${on ? " on" : ""}"><button data-pick="${i}" aria-expanded="${on}">${thumb(p)}<span class="row-text"><strong>${i + 1}. ${esc(p.title)}</strong><span class="guess"><b class="sure ${p.sure}">${SURE[p.sure]}</b>${p.name ? ` ${esc(p.name)}` : ""}</span><em>${p.at} in the reel</em></span></button>
     ${on ? `<div class="item-more"><h3>${p.sure === "no" ? "Why we can't tell" : "Why we think so"}</h3><p>${esc(p.why)}</p>${p.months ? `<h3>When to go</h3>${bars(p.months)}${state.month ? `<p class="status ${status[0]}">${status[1]}</p>` : ""}` : p.when ? `<h3>Somewhere you can do this</h3>` : ""}${p.when ? `<p>${esc(p.when)}</p>` : ""}
-      ${p.link ? `<div class="item-links"><a class="go" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.linkText)}</a><button class="link see-map" data-map>See on the map</button></div>` : ""}${trip ? `<button class="go" data-exp="${trip.id}">See the whale trip</button>` : ""}</div>` : ""}</li>`;
+      ${p.link ? `<div class="item-links"><a class="go" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.linkText)}</a><button class="link see-map" data-map>See on the map</button></div>` : ""}${trip ? `<button class="go" data-exp="${trip.id}">${esc(p.insteadText)}</button>` : ""}</div>` : ""}</li>`;
 }
 function itemCard(p, i) {
   const on = state.pick === i, status = itemStatus(p);
@@ -273,18 +289,21 @@ function itemCard(p, i) {
     ${on ? `<div class="item-more"><p>${esc(p.says)}</p>${p.months.length ? bars(p.months) : ""}<p>${esc(p.when)}</p><div class="item-links"><a class="go" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.linkText)}</a><button class="link see-map" data-map>See on the map</button></div></div>` : ""}</li>`;
 }
 const bars = (ok, best = []) => `<ol class="bar" aria-hidden="true">${MONTHS.map((n, i) => { const m = i + 1; return `<li class="${best.includes(m) ? "best" : ok.includes(m) ? "ok" : ""}${state.month === m ? " mine" : ""}"><span>${n[0]}</span></li>`; }).join("")}</ol>`;
+const items = a => a.items.map(a.kind === "list" ? itemCard : sceneCard).join("");
+// Update the list and the map only, so a reel that is playing keeps playing
+function refreshItems() { const ol = $(".items"); if (ol) ol.innerHTML = items(ANSWERS[state.answer]); paintMap(); }
 function answerView(id) {
   const a = ANSWERS[id], r = REELS[id], g = a.guess, note = saved.all().find(q => q.url === `https://www.instagram.com/reel/${id}/`)?.note || "";
-  const reel = `<section class="watch"><h3>The reel</h3><p class="by"><a href="https://www.instagram.com/${r.by}/" target="_blank" rel="noopener">@${esc(r.by)}</a><span class="kind ${r.sells ? "sells" : ""}">${esc(r.kind)}</span></p>${reelBox(id)}</section>`;
+  const reel = `<section class="watch"><h3>The reel</h3><p class="by"><a href="https://www.instagram.com/${r.by}/" target="_blank" rel="noopener">@${esc(r.by)}</a><span class="kind ${r.sells ? "sells" : ""}">${esc(r.kind)}</span></p>${momentBar(id)}${reelBox(id)}</section>`;
   const head = `<div class="bar-top"><button class="back" data-back>← All experiences</button>${whenBox()}</div>${badge(a.kind, a.found)}
     <header class="place">${a.place ? `<p class="where">${esc(a.place)}<button class="link see-map" data-map>See on the map</button></p>` : ""}<h1>${esc(a.title)}</h1>`;
-  if (a.kind === "list") return `${head}<p>Which one did you like? Tap it to see when to go.</p></header>
-    <ol class="items">${a.items.map(itemCard).join("")}</ol>${reel}${tryMore(id)}`;
+  if (a.kind === "list") return `${head}</header>${reel}
+    <section><h3>Which one did you like?</h3><ol class="items">${items(a)}</ol></section>${tryMore(id)}`;
   const ask = `<section class="ask"><h3>${a.kind === "scenes" ? "Help us with the rest" : "Two ways to find out"}</h3>
       <p>Ask @${esc(r.by)} under the reel where it was filmed.</p><a class="go" href="https://www.instagram.com/reel/${id}/" target="_blank" rel="noopener">Open the reel</a>
       <label>Or tell us, if you know the place<input id="tip" data-id="${id}" value="${esc(note)}" placeholder="Name of the place"></label><p class="small" id="tip-saved" role="status">${note ? "Saved in this browser." : ""}</p></section>`;
-  if (a.kind === "scenes") return `${head}<p>Which part did you like? Tap it to see where it could be.</p></header>
-    <ol class="items">${a.items.map(sceneCard).join("")}</ol>${reel}${ask}${tryMore(id)}`;
+  if (a.kind === "scenes") return `${head}</header>${reel}
+    <section><h3>Which part did you like?</h3><ol class="items">${items(a)}</ol></section>${a.items.some(p => p.sure === "no") ? ask : ""}${tryMore(id)}`;
   return `${head}</header>
     <section><h3>What we know</h3><ul class="know">${a.know.map(k => `<li>${esc(k)}</li>`).join("")}</ul></section>
     <section><h3>What's missing</h3><p>${esc(a.missing)}</p></section>
@@ -293,10 +312,21 @@ function answerView(id) {
     ${reel}${tryMore(id)}`;
 }
 function openAnswer(id) {
-  Object.assign(state, { exp: null, reel: null, pasted: null, unknown: null, error: "", link: "", answer: id, pick: null });
+  Object.assign(state, { exp: null, reel: null, pasted: null, unknown: null, error: "", link: "", answer: id, pick: null, moment: null });
   setHash("reel-" + id); paint(); $("#panel").scrollTop = 0; $("#panel").focus({ preventScroll: true });
   if (map) fit(); if (phone.matches) scrollTo(0, 0);
 }
+function goMoment(i) {
+  state.moment = i; if (state.answer) state.pick = i;
+  if (phone.matches) showMap(true); else if (map) fit(!matchMedia("(prefers-reduced-motion: reduce)").matches);
+  if (state.answer) refreshItems(); else paintMap();
+  markMoment();
+  const p = theMoment(), trip = p.instead && ALL.find(x => x.id === p.instead && x.id !== state.exp);
+  $("#sheet").innerHTML = `<h2>${esc(p.title)}</h2><p>${p.sure ? `<b class="sure ${p.sure}">${SURE[p.sure]}</b> ` : ""}${esc(p.name === p.title ? p.land : p.name)}</p><p>${esc(p.why || p.says)}</p>
+    ${trip ? `<button class="go" data-exp="${trip.id}">${esc(p.insteadText)}</button>` : p.link ? `<a class="go" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.linkText)}</a>` : ""}<button class="link close-sheet" data-close>Close</button>`;
+  if (phone.matches) $("#map-toggle").textContent = "Back to the reel";
+}
+const markMoment = () => document.querySelectorAll("[data-moment]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.moment === state.moment));
 function showPick() { if (map) fit(); document.querySelector(".item.on")?.scrollIntoView({ block: "nearest" }); }
 function loadReel() {
   if (!state.reelsOn || !state.exp && !state.answer) return;
@@ -316,12 +346,13 @@ function paint() {
 function setHash(name) { if (location.hash.slice(1) !== name) try { history.pushState(null, "", "#" + name); } catch { /* the page still works without it */ } }
 function openExp(id, reel) {
   const x = ALL.find(y => y.id === id); if (!x) return;
-  state.exp = id; state.answer = state.pick = null; state.reel = x.reels.includes(reel) ? reel : x.reels[0];
+  state.exp = id; state.answer = state.pick = state.moment = null; state.reel = x.reels.includes(reel) ? reel : x.reels[0];
+  state.version = Math.max(0, x.versions?.findIndex(v => v.reels.includes(state.reel)) ?? 0);
   setHash(id);
   paint(); $("#panel").scrollTop = 0; $("#panel").focus({ preventScroll: true });
   const p = placeOf(x);
-  if (map && x.found) fit();
-  else if (map) { if (SHARED || map.getZoom() < 7) fit(); map.panTo([p.lat, p.lon], { animate: !matchMedia("(prefers-reduced-motion: reduce)").matches }); }
+  if (map && spots().length) fit();
+  else if (map) { if (SHARED || map.getZoom() < 7 || map.getZoom() > 10) fit(); map.panTo([p.lat, p.lon], { animate: !matchMedia("(prefers-reduced-motion: reduce)").matches }); }
   if (phone.matches) scrollTo(0, 0);
 }
 /* Phones: the map opens over the page, and a pin shows its trips at the bottom */
@@ -329,16 +360,17 @@ function showMap(on) {
   document.body.classList.toggle("map-open", on);
   $("#map-toggle").textContent = on ? "Close map" : "Map";
   $("#sheet").innerHTML = "";
+  if (!on) { state.moment = null; markMoment(); }
   if (!on || !map) return;
   map.invalidateSize({ pan: false }); fit();
-  const x = current(); if (x && !x.found) showSheet(placeOf(x));
+  const x = current(); if (x && !x.found && !spots().length) showSheet(placeOf(x));
 }
 function showSheet(p) {
   $("#sheet").innerHTML = `<h2>${esc(p.name)}</h2><ul>${at(p.id).map(row).join("")}</ul>`;
   PLACES.forEach(q => [pins[q.id].getElement(), pins[q.id].getTooltip().getElement()].forEach(e => e.classList.toggle("on", q === p)));
 }
 $("#map-toggle").onclick = () => showMap(!document.body.classList.contains("map-open"));
-$("#sheet").onclick = e => { const b = e.target.closest("[data-exp]"); if (b) openExp(b.dataset.exp, state.pasted); };
+$("#sheet").onclick = e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.exp) return openExp(b.dataset.exp, state.pasted || reelShown()); showMap(false); paintMap(); if (map) fit(); };
 const openPlace = id => openExp((at(id).find(fits) || at(id)[0]).id);
 function goHome() {
   Object.assign(state, { exp: null, answer: null, pick: null, reel: null, pasted: null, unknown: null, error: "", link: "" });
@@ -353,11 +385,13 @@ addEventListener("popstate", () => openHash() || goHome());
 
 $("#panel").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
-  if (d.exp) return openExp(d.exp, state.pasted);
+  if (d.exp) return openExp(d.exp, state.pasted || state.answer);
+  if (d.moment) return goMoment(+d.moment);
+  if (d.version) { state.version = +d.version; state.reel = current().reels[0]; paint(); if (map) fit(); return; }
   if (d.try) return findReel(`https://www.instagram.com/reel/${d.try}/`);
   if ("back" in d) { setHash("all"); return goHome(); }
   if ("map" in d) return showMap(true);
-  if (d.pick) { state.pick = state.pick === +d.pick ? null : +d.pick; paint(); return showPick(); }
+  if (d.pick) { state.pick = state.pick === +d.pick ? null : +d.pick; state.moment = null; $("#sheet").innerHTML = ""; markMoment(); refreshItems(); return showPick(); }
   if (d.switch) state.reel = d.switch;
   else if ("play" in d) state.reelsOn = true;
   else if (d.tag) state.tag = state.tag === d.tag ? "" : d.tag;
@@ -379,7 +413,7 @@ $("#panel").addEventListener("change", e => {
     $("#tip-saved").textContent = !note ? "" : ok ? "Saved in this browser." : "Your browser didn't let us save it."; return;
   }
   if ("when" in e.target.dataset) { state.month = +e.target.value; return paint(); } if (e.target.id === "note") { const s = $(".requests"); if (s) s.outerHTML = requests(); } });
-const KEEP = ["month", "tag", "text", "exp", "answer", "pick", "reel", "pasted", "link"];
+const KEEP = ["version", "month", "tag", "text", "exp", "answer", "pick", "reel", "pasted", "link"];
 window.claude?.hot?.snapshot(() => Object.fromEntries(KEEP.map(k => [k, state[k]])));
 function start(before) { if (location.hash) openHash(); Object.assign(state, before); paint(); }
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start();
