@@ -45,6 +45,7 @@ function useVideo(video) {
   if (!custom()) Object.assign(MINE, { price: "", hours: "", group: "", langs: "", months: [], kids: false }); // the example's answers
   Object.assign(MINE, { video, parts: [], own: true }); if (route === BASE || route.sample || route.loose) route = EMPTY; route.start = null;
   Object.assign(videoNote, { text: "Your video is in. Now tell us about the trip.", bad: false });
+  sent.set(null); // another video is another trip
   savePage(); openExample("form"); $("#video-note").scrollIntoView({ block: "center" });
 }
 

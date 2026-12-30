@@ -3,7 +3,7 @@ const LONG = ["January","February","March","April","May","June","July","August",
 const MATCH = { named: "Named in the reel", self: "Posted the reel", found: "Not from the reel, found separately", none: "No guide needed" };
 const CLOSE = { same: "The same trip", similar: "A similar trip" };
 const CREDIT = '<a href="https://s2maps.eu" target="_blank" rel="noopener">Sentinel-2 cloudless by EOX</a>, Copernicus data 2016 & 2017';
-const state = { month: 0, tag: "", text: "", exp: null, answer: null, pick: null, reel: null, pasted: null, unknown: null, error: "", link: "", reelsOn: false, version: 0, moment: null, example: false, food: null };
+const state = { month: 0, tag: "", text: "", exp: null, answer: null, pick: null, reel: null, pasted: null, unknown: null, error: "", link: "", reelsOn: false, version: 0, moment: null, example: false, food: null, opening: null };
 // The shared page (see index.html there) uses a saved map picture and links to Instagram, because its host blocks both.
 const SHARED = "shared" in document.documentElement.dataset;
 const $ = s => document.querySelector(s);
@@ -83,7 +83,7 @@ function findReel(text) {
       state.pasted = link.id; state.link = "";
       if (hits.length === 1) return openExp(hits[0].id, link.id);
     } else {
-      state.unknown = link; state.link = "";
+      state.unknown = link; state.link = ""; sendReel(link.url);
       if (!saved.all().some(r => r.url === link.url)) state.unknown.kept = saved.write([{ ...link, note: "" }, ...saved.all()]);
       else state.unknown.kept = true;
     }
@@ -175,6 +175,7 @@ function paintMap() {
     [el, tip].forEach(e => { e.classList.toggle("off", !n); e.classList.toggle("on", here === p.id); });
     pins[p.id].setZIndexOffset(here === p.id ? 1000 : n ? 100 : 0);
   });
+  paintTrips();
 }
 
 /* Months */
@@ -187,9 +188,10 @@ const row = x => `<li><button class="row" data-exp="${x.id}">${thumb(placeOf(x))
 function listItems() {
   const rows = EXPERIENCES.filter(wanted), now = rows.filter(inSeason), later = rows.filter(x => !inSeason(x));
   const eat = FOOD.filter(wantedFood), places = eat.length ? `<h2>${EAT} <span>${eat.length} of ${FOOD.length}</span></h2><ul>${eat.map(foodRow).join("")}</ul>` : "";
-  if (state.tag === EAT && eat.length || !rows.length && eat.length) return places;
+  const guided = tripList();
+  if (state.tag === EAT && eat.length || !rows.length && (eat.length || guided)) return guided + places;
   if (!rows.length) return `<p class="empty">Nothing matches that yet. Try “horse” or “noodles”, or <button class="link" data-clear>show everything</button>.</p>`;
-  return `<h2>${state.month ? "Good in " + month() : "Things to do"} <span>${now.length} of ${EXPERIENCES.length}</span></h2>
+  return `${guided}<h2>${state.month ? "Good in " + month() : "Things to do"} <span>${now.length} of ${EXPERIENCES.length}</span></h2>
     ${now.length ? `<ul>${now.map(row).join("")}</ul>` : `<p class="empty">None of these work in ${month()}. Pick another month.</p>`}${state.month ? "" : places}
     ${later.length ? `<h2>Not in ${month()}</h2><ul class="later">${later.map(row).join("")}</ul>` : ""}${state.month ? places : ""}`;
 }
@@ -202,7 +204,7 @@ function pasteResult() {
   if (state.unknown) {
     if (state.unknown.away) return `<div class="result"><h2>This reel isn't from Kyrgyzstan</h2><p>It shows ${esc(state.unknown.away)}. This page only covers Kyrgyzstan for now. Search below for something like it.</p></div>`;
     const k = state.unknown, mine = saved.all().find(r => r.url === k.url);
-    return `<div class="result"><h2>We don't know this one yet</h2><p>This demo only knows reels we've already looked at. The finished site would look for the place now, if it's in Kyrgyzstan. ${k.kept ? "It's saved as a request, in this browser only." : "Your browser didn't let us save it."} If you know what it shows, add a note.</p>
+    return `<div class="result"><h2>We don't know this one yet</h2><p>This demo only knows reels we've already looked at. The finished site would look for the place now, if it's in Kyrgyzstan. ${online() ? "We've added the link to our list, without your name." : k.kept ? "It's saved as a request, in this browser only." : "Your browser didn't let us save it."} If you know what it shows, add a note.</p>
       ${k.kept ? `<label>What did you see?<input id="note" data-url="${esc(k.url)}" value="${esc(mine?.note || "")}" placeholder="Horses in the snow, near Naryn"></label>` : ""}
       <p>Meanwhile, search below for something like it.</p></div>`;
   }
@@ -344,10 +346,11 @@ function loadReel() {
 }
 function paint() {
   document.querySelectorAll("#months button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.m === state.month));
+  if (state.opening && location.hash !== "#trip-" + state.opening) state.opening = null;
   const x = current(), f = theFood(), panel = $("#panel"), top = panel.scrollTop;
   document.body.classList.toggle("open", !!x || !!state.answer || state.example || !!state.food); showMap(false); stopFilm(); ex.sec = 0;
   document.title = x ? `${x.title}, ${placeOf(x).name}` : state.answer ? ANSWERS[state.answer].title : state.example ? ex.mode && ex.mode !== "demo" ? `${custom() ? MINE.title || "Your trip" : "Ride to Kok-Jaiyk"}${MINE.who ? ` with ${MINE.who}` : ""}` : "Example of a full page" : f ? `${f.name}, ${TOWNS[f.place]}` : "Kyrgyzstan, reel by reel";
-  panel.innerHTML = x ? expView(x) : state.answer ? answerView(state.answer) : state.example ? (ex.tab === "form" ? exampleForm() : ex.mode && ex.mode !== "demo" ? guidePage() : examplePage()) : f ? foodView(f) : homeView();
+  panel.innerHTML = x ? expView(x) : state.answer ? answerView(state.answer) : state.example ? (ex.tab === "form" ? exampleForm() : ex.mode && ex.mode !== "demo" ? guidePage() : examplePage()) : f ? foodView(f) : state.opening ? `<div class="bar-top"><button class="back" data-back>← All experiences</button></div><p class="empty">Opening the trip.</p>` : homeView();
   panel.scrollTop = top;
   paintMap(); mountMinis(); loadReel(); if (state.example || f) showSecond();
 }
@@ -378,7 +381,7 @@ function showSheet(p) {
   PLACES.forEach(q => [pins[q.id].getElement(), pins[q.id].getTooltip().getElement()].forEach(e => e.classList.toggle("on", q === p)));
 }
 $("#map-toggle").onclick = () => showMap(!document.body.classList.contains("map-open"));
-$("#sheet").onclick = e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.food) return openFood(b.dataset.food); if (b.dataset.exp) return openExp(b.dataset.exp, state.pasted || reelShown()); showMap(false); paintMap(); if (map) fit(); };
+$("#sheet").onclick = e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.trip) return openTrip(b.dataset.trip); if (b.dataset.food) return openFood(b.dataset.food); if (b.dataset.exp) return openExp(b.dataset.exp, state.pasted || reelShown()); showMap(false); paintMap(); if (map) fit(); };
 const openPlace = id => openExp((at(id).find(fits) || at(id)[0]).id);
 function goHome() {
   Object.assign(state, { example: false, food: null, exp: null, answer: null, pick: null, reel: null, pasted: null, unknown: null, error: "", link: "" });
@@ -386,7 +389,7 @@ function goHome() {
 }
 function openHash() {
   const h = location.hash.slice(1), a = h.replace(/^reel-/, "");
-  if (h === "example-ride") openExample(); else if (h === "my-page") openGuide("own"); else if (h === "example-guide") openGuide("sample", SAMPLE_PAGE); else if (h.startsWith("guide-")) openGuide("link", fromLink(h.slice(6)), h); else if (FOOD.some(f => f.id === h)) openFood(h); else if (h !== a && ANSWERS[a]) openAnswer(a); else if (EXPERIENCES.some(x => x.id === h)) openExp(h); else return false;
+  if (h === "example-ride") openExample(); else if (h === "my-page") openGuide("own"); else if (h === "example-guide") openGuide("sample", SAMPLE_PAGE); else if (h.startsWith("trip-")) openTrip(h.slice(5)); else if (h.startsWith("guide-")) openGuide("link", fromLink(h.slice(6)), h); else if (FOOD.some(f => f.id === h)) openFood(h); else if (h !== a && ANSWERS[a]) openAnswer(a); else if (EXPERIENCES.some(x => x.id === h)) openExp(h); else return false;
   return true;
 }
 addEventListener("popstate", () => openHash() || goHome());
@@ -394,6 +397,7 @@ addEventListener("popstate", () => openHash() || goHome());
 $("#panel").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
   if (exampleClick(d)) return;
+  if (d.trip) return openTrip(d.trip);
   if (d.food) return openFood(d.food);
   if (d.tryfood) return openFood(d.tryfood, FOOD.find(f => f.id === d.tryfood).video.id);
   if (d.exp) return openExp(d.exp, state.pasted || state.answer);
@@ -423,8 +427,8 @@ $("#panel").addEventListener("change", e => {
     const ok = saved.write(note ? [{ id: e.target.dataset.id, url, from: "Instagram", note }, ...rest] : rest);
     $("#tip-saved").textContent = !note ? "" : ok ? "Saved in this browser." : "Your browser didn't let us save it."; return;
   }
-  if ("when" in e.target.dataset) { state.month = +e.target.value; return paint(); } if (e.target.id === "note") { const s = $(".requests"); if (s) s.outerHTML = requests(); } });
+  if ("when" in e.target.dataset) { state.month = +e.target.value; return paint(); } if (e.target.id === "note") { if (e.target.value.trim()) sendReel(e.target.dataset.url, e.target.value.trim()); const s = $(".requests"); if (s) s.outerHTML = requests(); } });
 const KEEP = ["version", "month", "tag", "text", "exp", "answer", "pick", "reel", "pasted", "link", "food"];
 window.claude?.hot?.snapshot(() => Object.fromEntries(KEEP.map(k => [k, state[k]])));
-function start(before) { if (location.hash) openHash(); Object.assign(state, before); paint(); }
+function start(before) { if (location.hash) openHash(); Object.assign(state, before); paint(); loadTrips(); }
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start();

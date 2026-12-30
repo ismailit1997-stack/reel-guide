@@ -66,14 +66,15 @@ const SAMPLE_PAGE = { who: "Example guide", about: "I grew up in this valley and
     { sec: 13, go: .15, title: "Into the forest", text: "The road is wide, so we can ride side by side." },
     { sec: 20, go: .45, title: "The meadow at the top", text: "We stop here for tea. It's the best place for photos." },
     { sec: 45, go: .6, title: "Slowly home", text: "Same road, but now you see the valley below." } ] };
-function openGuide(mode, data, hash) {
+function openGuide(mode, data, hash, status = null) {
+  ex.status = status; // a trip on the site: "yes" when it was approved, "new" when it wasn't yet
   if (mode === "own") { if (ex.mode) { ex.mode = null; loadOwn(); } }
   else if (!data || !usePage(data)) { loadOwn(); goHome(); state.error = "This guide's link is broken. Ask them to send it again."; return paint(); }
   openExample("page", mode, hash);
 }
 function guidePage() {
   const m = ex.mode, open = !state.month || MINE.months.includes(state.month), name = MINE.who || (m === "own" ? "Your name" : "the guide"), none = !MINE.months.length;
-  const badge = { own: ["This is your page", "Only you see it, until you send the link to somebody."], link: ["A guide made this page", "They filled in everything about the trip. We haven't checked it."], sample: ["This is an example", "It shows what a guide's page can look like. The guide is made up. The video and the road are real."] }[m];
+  const badge = { own: ["This is your page", "Only you see it, until you send the link to somebody."], link: ["A guide made this page", "They filled in everything about the trip. We haven't checked it."], yes: ["A guide made this page", "We looked at it before it went on the map, but we haven't been on the trip."], new: ["This trip isn't on the map yet", "Only people with this link can see it."], sample: ["This is an example", "It shows what a guide's page can look like. The guide is made up. The video and the road are real."] }[ex.status || m];
   return `<div class="bar-top"><button class="back" data-back>← All experiences</button>${whenBox()}</div><p class="badge region"><strong>${badge[0]}</strong><span>${badge[1]}</span></p>
     <header class="place"><p class="where">${custom() ? esc(MINE.place ? MINE.place + ", Kyrgyzstan" : "Kyrgyzstan") : "Jeti-Oguz, Kyrgyzstan"}<button class="link see-map" data-map>See on the map</button></p><h1>${custom() ? whole(MINE.title || "Your trip") : "Ride up to the Kok-Jaiyk valley"}</h1><p>With ${esc(name)}</p></header>
     ${none ? `<div class="answer similar"><p><strong>Ask when it runs</strong></p><p>No months added yet.</p></div>` : `<div class="answer ${open ? "same" : "no"}"><p><strong>${state.month ? open ? `Yes, you can do this in ${month()}` : `Not in ${month()}` : span(MINE.months)}</strong></p><p>${state.month ? open ? "The guide does this trip then." : `The guide does this trip ${span(MINE.months)}.` : "Choose a month to check your dates."}</p></div>`}
@@ -88,11 +89,13 @@ function guidePage() {
 const saveSection = () => `<h3>8. Your page</h3><p>Everything you enter is saved in this browser. To show it to somebody else, send them the link.</p>
   <p class="small" id="save-note" role="status">${esc(keep.note)}</p>
   <button type="button" class="go" data-guidepage="own">See your page</button><button type="button" class="go second" data-keep="link">Get the link</button><div id="link-box" role="status"></div>
-  <div class="tap-foot"><button type="button" class="link" data-guidepage="sample">See a filled-in example</button><button type="button" class="link" data-keep="clear">Clear everything</button></div>`;
+  <div class="tap-foot"><button type="button" class="link" data-guidepage="sample">See a filled-in example</button><button type="button" class="link" data-keep="clear">Clear everything</button></div>
+  ${sendSection()}`;
 async function keepDo(what) {
+  if (what === "send") return sendTrip();
   if (what === "clear") {
     if (!keep.clear) { keep.clear = true; $("[data-keep=clear]").textContent = "Tap again to clear everything"; return; }
-    try { localStorage.removeItem("guide-page"); } catch {}
+    try { localStorage.removeItem("guide-page"); } catch {} sent.set(null);
     usePage(JSON.parse(FRESH)); keep.clear = false; keep.note = "Cleared. The example is back."; openExample("form"); return;
   }
   const url = (SHARED ? LIVE : location.href.split("#")[0].split("?")[0]) + "#guide-" + toLink(packPage(true)); let copied = false;

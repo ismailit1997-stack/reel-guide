@@ -138,7 +138,7 @@ function routeNote() {
 }
 const field = (k, label, hint = "") => `<label>${label}<input data-mine="${k}" maxlength="${FIELDS[k]}" value="${esc(MINE[k])}" autocomplete="off">${hint ? `<small>${hint}</small>` : ""}</label>`;
 function exampleForm() {
-  return `${exTop()}<header class="place"><h1>Add your trip</h1><p>The guide's side of the page. Everything you enter is saved in this browser. Nothing is sent to anyone.</p></header>
+  return `${exTop()}<header class="place"><h1>Add your trip</h1><p>The guide's side of the page. Everything you enter is saved in this browser. Nothing is sent until you press “Send to the site”.</p></header>
     <form class="ask guide-form" id="guide-form">
       ${videoSection()}
       ${tripSection()}
