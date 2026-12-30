@@ -48,6 +48,16 @@ const NOMADS = { who: "The Nomads Travel", close: "similar", match: "self", mont
 const WINTER_RIDE = { who: "Kyrgyzstan Adventure Tours", close: "similar", match: "found", months: [11,12,1,2,3], price: "21,000 som each for two people", link: "https://kyrgyzstanadventuretours.com/tours/2-day-winter-altyn-arashan-hot-springs", linkText: "See the winter ride" };
 
 const EXPERIENCES = [
+  { id: "ala-kul-horse", place: "ala-kul", title: "Ride to Ala-Kul lake in 3 days", about: "A turquoise lake at about 3,500 m, above Karakol.",
+    tags: ["Horse riding", "Hot springs"], months: [6,7,8,9,10], best: [7,8], when: "June to mid-October. July and August are the most reliable.",
+    days: "3 days", level: "Moderate", price: "€190 to $400 each", start: "Karakol",
+    reels: ["DYHUchPtQUf"],
+    options: [
+      { who: "Kyrgyz Wow Travel", close: "same", match: "named", price: "From $400 each, group of four", text: "The guides in the reel, and part of the post.", link: "https://kyrgyzwowtravel.kg/ala-kul-horseback-riding-tour", linkText: "See this exact ride" },
+      { who: "Arista Travel", close: "same", match: "found", months: [6,7,8,9], price: "€190 without food and beds, €350 with", text: "Also three days, with the same lake and hot springs.", link: "https://arista.travel/horseback-kok-jaik-ala-kul-lake", linkText: "See Arista's ride" },
+      { ...WINTER_RIDE, text: "A 2-day winter ride to the same hot springs. It doesn't reach the lake." } ],
+    tip: "You leave the horses and walk the last part, about 2 hours there and back. No riding experience needed." },
+
   { id: "ak-say-horse", place: "ak-say", title: "Ride a horse through the canyon", about: "Pale clay canyons that run down to the south shore of the lake.",
     tags: ["Horse riding", "Canyons"], months: [4,5,6,7,8,9,10], best: [], when: "April to October, while the yurt camp that offers rides is open (25 March to 30 October).",
     days: "A few hours", level: "Easy", price: "Ask the camp", start: "Ak-Say village",
@@ -86,22 +96,12 @@ const EXPERIENCES = [
   { id: "seven-bulls", place: "jeti-oguz", title: "Stand under the Seven Bulls", about: "A row of red cliffs above a green valley.",
     tags: ["Canyons", "Hiking"], months: YEAR, best: [6,7,8,9], when: "The rocks look good all year. The meadows above them are best from June to September.",
     days: "Half a day", level: "Easy", price: "Taxi from 700 som", start: "Karakol, 30 km",
-    reels: ["DdOdIV8l86X", "DhGQXjEOE3_", "DgsRlRgo2zg", "DeugwbvRIMO"],
+    reels: ["DhGQXjEOE3_", "DgsRlRgo2zg", "DeugwbvRIMO", "DdOdIV8l86X"],
     options: [
       { who: "Go on your own", close: "same", match: "none", price: "Taxi about 700 som", text: "The cliffs are next to the road. Agree on waiting time before you leave.", link: directions(42.3368, 78.2387), linkText: "Open directions" },
       { who: "Arashan Transfer", close: "same", match: "found", price: "3,000 som a seat", text: "A shared day tour from Karakol, daily from 09:00 to 15:00. It runs with at least three seats booked.", link: "https://arashantransfer.com/jeti-oguz-tour/", linkText: "See the day tour" },
       { who: "@_alikov", close: "similar", match: "self", text: "Horse rides through the same valley. Ask for dates and price.", link: "https://www.instagram.com/_alikov/", linkText: "@_alikov on Instagram" } ],
     tip: "A short, steep path near the shops leads up to the full view. Wear proper shoes." },
-
-  { id: "ala-kul-horse", place: "ala-kul", title: "Ride to Ala-Kul lake in 3 days", about: "A turquoise lake at about 3,500 m, above Karakol.",
-    tags: ["Horse riding", "Hot springs"], months: [6,7,8,9,10], best: [7,8], when: "June to mid-October. July and August are the most reliable.",
-    days: "3 days", level: "Moderate", price: "€190 to $400 each", start: "Karakol",
-    reels: ["DYHUchPtQUf"],
-    options: [
-      { who: "Kyrgyz Wow Travel", close: "same", match: "named", price: "From $400 each, group of four", text: "The guides in the reel, and part of the post.", link: "https://kyrgyzwowtravel.kg/ala-kul-horseback-riding-tour", linkText: "See this exact ride" },
-      { who: "Arista Travel", close: "same", match: "found", months: [6,7,8,9], price: "€190 without food and beds, €350 with", text: "Also three days, with the same lake and hot springs.", link: "https://arista.travel/horseback-kok-jaik-ala-kul-lake", linkText: "See Arista's ride" },
-      { ...WINTER_RIDE, text: "A 2-day winter ride to the same hot springs. It doesn't reach the lake." } ],
-    tip: "You leave the horses and walk the last part, about 2 hours there and back. No riding experience needed." },
 
   { id: "ala-kul-hike", place: "ala-kul", title: "Hike over the Ala-Kul pass in 3 days", about: "A turquoise lake at about 3,500 m, then down to hot springs.",
     tags: ["Hiking", "Hot springs", "Yurt stays"], months: [7,8,9], best: [], when: "End of June to end of September, when the pass is usually clear of snow.",
