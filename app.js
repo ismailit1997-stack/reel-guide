@@ -116,7 +116,7 @@ const many = a => a?.kind === "list" || a?.kind === "scenes"; // answers with se
 /* Reels from the rest of the world: their own pins, only while the result is open */
 const extra = map && L.layerGroup().addTo(map);
 const spots = () => {
-  if (state.example) return [{ name: "Example route", lat: 42.2872, lon: 78.2917, route: true }];
+  if (state.example) return [{ name: "The ride", lat: 42.3165, lon: 78.2548, route: true }];
   const x = current(), a = ANSWERS[state.answer];
   if (x) { const p = theMoment() || x.spot || placeOf(x); return "pic" in p || p !== placeOf(x) ? [p] : []; }
   return !a ? [] : many(a) ? a.items : a.kind === "region" ? [{ ...a, name: a.place }] : [a.guess];
@@ -339,7 +339,7 @@ function loadReel() {
 function paint() {
   document.querySelectorAll("#months button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.m === state.month));
   const x = current(), panel = $("#panel"), top = panel.scrollTop;
-  document.body.classList.toggle("open", !!x || !!state.answer || state.example); showMap(false); stopFilm();
+  document.body.classList.toggle("open", !!x || !!state.answer || state.example); showMap(false); stopFilm(); ex.sec = 0;
   document.title = x ? `${x.title}, ${placeOf(x).name}` : state.answer ? ANSWERS[state.answer].title : state.example ? "Example of a full page" : "Issyk-Kul, reel by reel";
   panel.innerHTML = x ? expView(x) : state.answer ? answerView(state.answer) : state.example ? (ex.tab === "form" ? exampleForm() : examplePage()) : homeView();
   panel.scrollTop = top;

@@ -1,75 +1,98 @@
-// The example of a full page, at #example-ride. Everything here is made up, except the one real reel.
+// The example of a full page, at #example-ride. The videos, photos, road and the 35 dollars are real.
+// The guides and what travelers say are made up and marked Example.
 // MINE is what "Example guide 1" filled in. The questions tab changes it, and the page shows the change.
-const MINE = { price: "1,500 som", hours: "2 hours", group: "6", langs: "Kyrgyz, Russian, English", months: [5,6,7,8,9], kids: true };
-const ROUTE = [[120,158],[170,194],[260,240],[370,270],[468,318],[545,376],[636,398]]; // on route.jpg, 840 x 560
-const routeLatLng = ([x, y]) => [42.2887 - (y - 280) / 11650 * .74, 78.2949 + (x - 420) / 11650];
-// go: how far along the route, from 0 to 1. x: which part of the drawing the video shows
+const MINE = { price: "3,000 som", hours: "Half a day", group: "6", langs: "Kyrgyz, Russian, English", months: [5,6,7,8,9], kids: true };
+// The real road from Jeti-Oguz up to the Kok-Jaiyk valley, from OpenStreetMap. route.jpg is 460 x 720 around the same road
+const ROAD = [[42.33619,78.23876],[42.33196,78.24004],[42.33171,78.23989],[42.32929,78.2422],[42.32767,78.24328],[42.32515,78.24603],[42.32406,78.24684],[42.32337,78.24696],[42.32266,78.2482],[42.32164,78.24826],[42.32124,78.24889],[42.32112,78.2497],[42.31955,78.25123],[42.31937,78.25194],[42.3177,78.25308],[42.31724,78.25467],[42.316,78.25653],[42.31565,78.25651],[42.31477,78.25727],[42.31437,78.2587],[42.31363,78.25967],[42.31302,78.26013],[42.31183,78.26033],[42.31133,78.26067],[42.31056,78.26195],[42.3098,78.2621],[42.30928,78.26338],[42.30846,78.26409],[42.30707,78.26464],[42.30442,78.2642],[42.30335,78.26467],[42.30208,78.26473],[42.29938,78.26678],[42.29847,78.26845],[42.29775,78.26919],[42.29725,78.27047],[42.29671,78.27091]];
+const onPicture = ([lat, lon]) => [(lon - 78.2548) * 11651 + 230, (42.3163 - lat) * 15755 + 360].map(n => Math.round(n * 10) / 10);
+const VIDEO = { id: "nOzl6JzOUbM", by: "Through my eyes", link: "https://www.youtube.com/@trough-my-eyes" };
+// sec: when this part starts in the video. go: how far along the road it is, from 0 to 1. pic: a frame from the video
 const STEPS = [
-  { sec: 0, go: 0, x: 0, title: "Meet at the yurt camps", text: "You get a calm horse and a short lesson." },
-  { sec: 5, go: .3, x: 400, title: "Ride across the meadow", text: "Flat and easy. Full of flowers around the start of July." },
-  { sec: 10, go: .65, x: 800, title: "Follow the river", text: "The part you see in the reel. The horses walk right beside the water." },
-  { sec: 15, go: 1, x: 1200, title: "Stop below the peaks", text: "A break with tea, then the same way back." } ];
-const LENGTH = 20;
+  { sec: 0, go: 0, title: "Walk to the horses", text: "The guide meets you near Jeti-Oguz." },
+  { sec: 13, go: .3, title: "Through the forest", text: "A wide dirt road between spruce trees." },
+  { sec: 20, go: .9, title: "Out on the meadow", text: "This is Kok-Jaiyk, with snow on the peaks." },
+  { sec: 45, go: .8, title: "Back down again", text: "The ride is a loop, so you end where you began." } ];
+const PATH = [[0, 0], [12, .04], [13, .3], [19.5, .5], [20, .9], [44.5, 1], [45, .8], [59, .45]]; // second, place on the road
+const LENGTH = 59;
+const yt = (id, sec = 0) => `https://www.youtube.com/watch?v=${id}${sec ? `&t=${sec}s` : ""}`;
+const wiki = "https://upload.wikimedia.org/wikipedia/commons/", wikiSmall = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
+// Real videos and photos. Each month comes from the person who filmed it
 const VIEWS = [
-  { m: 5, x: 400, text: "Green, but few flowers yet", sells: true }, { m: 6, x: 400, text: "The first flowers" }, { m: 6, x: 0, text: "The yurt camps have just opened" },
-  { m: 7, x: 400, text: "The meadow in full flower" }, { m: 7, x: 800, text: "Lots of water in the river" }, { m: 8, x: 1200, text: "Clear days and long views", sells: true },
-  { m: 8, x: 800, text: "Riding next to the river" }, { m: 9, x: 800, text: "Low water and yellow grass" }, { m: 9, x: 1200, text: "The first new snow on the peaks" } ];
+  { m: 5, img: wiki + "8/8f/Kok_-Jaiyk_Jeti_-Ogyz_Kyrgyzstan.jpg", page: "https://commons.wikimedia.org/wiki/File:Kok_-Jaiyk_Jeti_-Ogyz_Kyrgyzstan.jpg", when: "May 2024", text: "Rain clouds over the valley", by: "Almazova Nadira" },
+  { m: 6, id: "FE087GBZ2vM", pic: "hq1", when: "June 2019", text: "The waterfall in the valley", by: "Gland" },
+  { m: 8, id: "tcDmD5nxmVU", pic: "hq3", when: "August 2023", text: "The road up, beside the river", by: "just-car-driving" },
+  { m: 9, id: "qBOGLs1rL8E", pic: "hq2", sec: 95, when: "Early September 2026", text: "Riding in the valley", by: "Abd Al Rahman Gharaibeh" },
+  { m: 9, id: "tHzlDfq03zY", pic: "hqdefault", when: "September 2022", text: "The meadow is still green", by: "112 миллионов" },
+  { m: 9, img: wikiSmall + "d/da/Horses_in_Jeti-%C3%96g%C3%BCz_Rocks.jpg/960px-Horses_in_Jeti-%C3%96g%C3%BCz_Rocks.jpg", page: "https://commons.wikimedia.org/wiki/File:Horses_in_Jeti-%C3%96g%C3%BCz_Rocks.jpg", when: "September 2023", text: "Horses by the red rocks", by: "Bgag" },
+  { m: 12, id: "4D2Glbkci48", pic: "hq2", when: "December", text: "Snow on the road to the start", by: "Candid Authentic Routes" } ];
 const guides = () => [
-  { who: "Example guide 1", same: true, what: "The ride in the reel, on their own horses.", ...MINE },
-  { who: "Example guide 2", same: true, what: "The same ride, starting from a family yurt camp.", price: "1,200 som", hours: "2 hours", group: "4", langs: "Kyrgyz, Russian", months: [6,7,8,9], kids: true },
-  { who: "Example guide 3", what: "Along the river, then up to the waterfall.", price: "2,500 som", hours: "Half a day", group: "8", langs: "Russian, English", months: [5,6,7,8,9,10], kids: false },
+  { who: "Example guide 1", same: true, what: "The ride in the video, on their own horses.", ...MINE },
+  { who: "Example guide 2", same: true, what: "The same ride, with lunch at a family yurt camp.", price: "3,500 som", hours: "5 hours", group: "4", langs: "Kyrgyz, Russian", months: [6,7,8,9], kids: true },
+  { who: "Example guide 3", what: "Starts up in the valley and goes to the waterfall.", price: "1,500 som", hours: "2 hours", group: "8", langs: "Russian, English", months: [5,6,7,8,9,10], kids: false },
   { who: "Example guide 4", what: "Further up the valley, with a night in a yurt.", price: "9,000 som", hours: "2 days", group: "6", langs: "Russian, English, German", months: [7,8], kids: false } ];
 const FILTERS = { same: ["Exactly this ride", g => g.same], kids: ["Good for children", g => g.kids], english: ["Speaks English", g => /english/i.test(g.langs)] };
-const ex = { tab: "page", filters: [], sec: 0, timer: null };
+const ex = { tab: "page", filters: [], sec: 0, timer: null, view: null };
+let player = null;
 const EG = `<b class="eg">Example</b>`;
 
-// One wide drawing. The video slides along it, and the small pictures each show a part of it.
-function drawing(x, m = 7) {
-  const grass = m === 9 ? "#b9a24c" : m === 5 ? "#7fae5a" : "#5f9e56", snow = m >= 9 ? 150 : 110, flowers = m === 7 ? 46 : m === 6 ? 18 : m === 8 ? 8 : 0;
-  const dots = [...Array(flowers).keys()].map(i => `<circle cx="${380 + i * 97 % 470}" cy="${218 + i * 53 % 74}" r="${3 + i % 3}" fill="${["#fff", "#f5a83c", "#e2566d"][i % 3]}"/>`).join("");
-  const peak = (cx, top, w) => `<path d="M${cx - w} 210 L${cx} ${top} L${cx + w} 210Z" fill="#6f86a3"/><path d="M${cx} ${top} l${w * snow / 300} ${(210 - top) * snow / 300} l${-w * .18} -8 l${-w * .16} 14 l${-w * .2} -14 l${-w * .16} 10Z" fill="#fff"/>`;
-  const trees = (from, n) => [...Array(n).keys()].map(i => { const a = from + i * 24, h = 34 + i * 7 % 18; return `<path d="M${a - 10} 212 L${a} ${212 - h} L${a + 10} 212Z" fill="#1f4f3c"/>`; }).join("");
-  const yurt = (a, b, s) => `<g transform="translate(${a} ${b}) scale(${s})"><path d="M-42 0V-26Q0-62 42-26V0Z" fill="#f7f2e6"/><path d="M-42-26Q0-62 42-26Z" fill="#dccfae"/><path d="M-42-20H42" stroke="#b3203a" stroke-width="5"/><path d="M-10 0V-18H10V0Z" fill="#b3203a"/></g>`;
-  return `<svg class="drawing" viewBox="${x} 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-200 0H1900V300H-200Z" fill="#a9cdec"/>${peak(60, 90, 170)}${peak(330, 70, 190)}${peak(620, 100, 180)}${peak(900, 60, 200)}${peak(1180, 80, 180)}${peak(1400, 18, 260)}${peak(1640, 80, 190)}
-    <path d="M-200 205Q300 175 800 208T1900 200V300H-200Z" fill="${grass}"/>${trees(230, 9)}${trees(760, 6)}${trees(1010, 9)}${trees(1560, 6)}
-    <path d="M760 300Q860 262 960 250T1140 214L1160 214Q1110 250 1080 268T1010 300Z" fill="#5fb0cf"/><path d="M860 284q30-12 60-12M960 270q30-10 60-14" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/>${dots}${yurt(130, 250, 1)}${yurt(270, 236, .7)}${yurt(40, 232, .6)}</svg>`;
+const still = (id, pic) => `<img src="https://i.ytimg.com/vi/${id}/${pic}.jpg" alt="" loading="lazy" onerror="this.remove()">`;
+const clock = s => `0:${String(s).padStart(2, "0")}`;
+const LINE = ROAD.map(onPicture);
+function along(go, line = LINE) { // a point on the road
+  const seg = LINE.slice(1).map((p, i) => Math.hypot(p[0] - LINE[i][0], p[1] - LINE[i][1])); let left = go * seg.reduce((a, b) => a + b);
+  for (let i = 0; i < seg.length; i++) { if (left <= seg[i] || i === seg.length - 1) { const t = Math.min(1, left / seg[i]); return line[i].map((v, k) => v + (line[i + 1][k] - v) * t); } left -= seg[i]; }
 }
-function along(go) { // a point on the route
-  const seg = ROUTE.slice(1).map((p, i) => Math.hypot(p[0] - ROUTE[i][0], p[1] - ROUTE[i][1])); let left = go * seg.reduce((a, b) => a + b);
-  for (let i = 0; i < seg.length; i++) { if (left <= seg[i] || i === seg.length - 1) { const t = Math.min(1, left / seg[i]); return ROUTE[i].map((v, k) => v + (ROUTE[i + 1][k] - v) * t); } left -= seg[i]; }
+function place() { // how far along the road the video is now
+  const i = PATH.findLastIndex(p => p[0] <= ex.sec), a = PATH[i], b = PATH[i + 1];
+  return b ? a[1] + (b[1] - a[1]) * (ex.sec - a[0]) / (b[0] - a[0]) : a[1];
 }
-const between = key => { const i = STEPS.findLastIndex(s => s.sec <= ex.sec), a = STEPS[i], b = STEPS[i + 1]; return b ? a[key] + (b[key] - a[key]) * (ex.sec - a.sec) / (b.sec - a.sec) : a[key]; };
-const nowStep = () => STEPS.findLastIndex(s => s.sec <= ex.sec);
+const nowStep = () => STEPS.findLastIndex(s => s.sec <= ex.sec + .05);
 
-/* The video and the dot on the map move together */
+/* The video says which second it is at, and the parts, the small map and the big map follow */
 let mapDot = null;
 function drawRoute() {
-  L.polyline(ROUTE.map(routeLatLng), { color: "#fff", weight: 8, opacity: .9 }).addTo(extra);
-  L.polyline(ROUTE.map(routeLatLng), { color: "#b3203a", weight: 4 }).addTo(extra);
-  mapDot = L.marker(routeLatLng(along(between("go"))), { interactive: false, icon: L.divIcon({ className: "pin spot on route-dot", iconSize: [26, 26], html: "<span></span>" }) }).addTo(extra);
-  mapDot.bindTooltip("Example route", { permanent: true, direction: "top", className: "pin-label spot", offset: [0, -12] });
+  L.polyline(ROAD, { color: "#fff", weight: 8, opacity: .9 }).addTo(extra);
+  L.polyline(ROAD, { color: "#b3203a", weight: 4 }).addTo(extra);
+  mapDot = L.marker(along(place(), ROAD), { interactive: false, icon: L.divIcon({ className: "pin spot on route-dot", iconSize: [26, 26], html: "<span></span>" }) }).addTo(extra);
+  mapDot.bindTooltip("The ride", { permanent: true, direction: "right", className: "pin-label spot", offset: [14, 0] });
 }
 function showSecond() {
-  const box = $(".film"); if (!box) return;
-  const p = along(between("go")), i = nowStep();
-  $(".film .drawing").setAttribute("viewBox", `${between("x")} 0 400 300`);
-  $(".film-now").textContent = STEPS[i].title; $(".film-line i").style.width = ex.sec / LENGTH * 100 + "%";
-  $(".route-dot-small").setAttribute("transform", `translate(${p})`); mapDot?.setLatLng(routeLatLng(p));
-  document.querySelectorAll("[data-step]").forEach((b, k) => b.setAttribute("aria-pressed", k === i));
-  $("[data-film]").textContent = ex.timer ? "Pause" : ex.sec >= LENGTH ? "Play again" : "Play";
+  if (!$(".film")) return;
+  const go = place(), now = nowStep();
+  $(".route-dot-small").setAttribute("transform", `translate(${along(go)})`); mapDot?.setLatLng(along(go, ROAD));
+  document.querySelectorAll("[data-step]").forEach((b, k) => {
+    const from = STEPS[k].sec, to = STEPS[k + 1]?.sec ?? LENGTH;
+    b.setAttribute("aria-pressed", k === now); b.querySelector("i").style.width = Math.max(0, Math.min(1, (ex.sec - from) / (to - from))) * 100 + "%";
+  });
 }
-function stopFilm() { clearInterval(ex.timer); ex.timer = null; }
-function playFilm() {
-  if (ex.timer) { stopFilm(); return showSecond(); }
-  if (ex.sec >= LENGTH) ex.sec = 0;
-  let last = performance.now();
-  ex.timer = setInterval(() => { const t = performance.now(); ex.sec = Math.min(LENGTH, ex.sec + (t - last) / 1000); last = t; if (ex.sec >= LENGTH || !$(".film")) stopFilm(); showSecond(); }, 50);
-  showSecond();
+function stopFilm() { clearInterval(ex.timer); ex.timer = null; try { player?.destroy(); } catch {} player = null; }
+const youtube = () => window.YT?.Player ? Promise.resolve() : new Promise((ok, no) => {
+  window.onYouTubeIframeAPIReady = ok; const s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; s.onerror = () => { s.remove(); no(); }; document.head.append(s);
+});
+async function playFrom(sec) {
+  if (SHARED) return;
+  if (ex.view !== null) { ex.view = null; $("#views").innerHTML = viewsList(); }
+  if (player?.seekTo) { player.seekTo(sec, true); player.playVideo(); return; }
+  if (player || ex.loading) return;
+  ex.loading = true; $("[data-film]").textContent = "Loading";
+  try { await youtube(); } catch { $(".film-note").textContent = "The video didn't load. Check your connection and try again."; $("[data-film]").textContent = "Play"; return; } finally { ex.loading = false; }
+  if (!$(".film")) return;
+  $(".film").innerHTML = `<div id="film"></div>`;
+  player = new YT.Player("film", { host: "https://www.youtube-nocookie.com", videoId: VIDEO.id, width: "100%", height: "100%", playerVars: { autoplay: 1, playsinline: 1, rel: 0, start: sec },
+    events: { onReady: e => { e.target.playVideo(); ex.timer = setInterval(() => {
+      if (!$(".film")) return stopFilm();
+      const s = player?.getCurrentTime?.(); if (typeof s === "number" && s !== ex.sec) { ex.sec = Math.min(LENGTH, s); showSecond(); }
+    }, 100); }, onError: () => { $(".film-note").innerHTML = `The video can't play here. <a href="${yt(VIDEO.id)}" target="_blank" rel="noopener">Watch it on YouTube</a>`; } } });
+}
+const filmBox = () => `<div class="film">${still(VIDEO.id, "hqdefault")}${SHARED ? `<a class="play" href="${yt(VIDEO.id)}" target="_blank" rel="noopener">Watch on YouTube</a>` : `<button class="play" data-film>Play</button>`}</div>`;
+function stepList() {
+  return STEPS.map((s, k) => { const inside = `<small>${clock(s.sec)}</small><strong>${s.title}</strong><span>${s.text}</span><i></i>`;
+    return `<li>${SHARED ? `<a data-step="${k}" href="${yt(VIDEO.id, s.sec)}" target="_blank" rel="noopener">${inside}</a>` : `<button data-step="${k}" aria-pressed="${k === nowStep()}">${inside}</button>`}</li>`; }).join("");
 }
 
 const tabs = () => `<div class="ex-tabs" role="group" aria-label="Choose a side"><button data-extab="page" aria-pressed="${ex.tab === "page"}">What travelers see</button><button data-extab="form" aria-pressed="${ex.tab === "form"}">What guides add</button></div>`;
 const exTop = () => `<div class="bar-top"><button class="back" data-back>← All experiences</button>${ex.tab === "page" ? whenBox() : ""}</div>
-  <p class="badge region"><strong>This is an example</strong><span>It shows how a page could look once guides and travelers have added to it. Everything marked Example is made up, and nobody can be booked here.</span></p>${tabs()}`;
+  <p class="badge region"><strong>This is an example</strong><span>The videos, photos and road are real. The guides and traveler comments marked Example are made up, and nobody can be booked here.</span></p>${tabs()}`;
 function guideList() {
   const open = g => !state.month || g.months.includes(state.month);
   const list = guides().filter(g => ex.filters.every(f => FILTERS[f][1](g))).sort((a, b) => open(b) - open(a) || !!b.same - !!a.same);
@@ -77,34 +100,36 @@ function guideList() {
     <dl class="mini"><div><dt>Price each</dt><dd>${esc(g.price || "Ask")}</dd></div><div><dt>Time</dt><dd>${esc(g.hours || "Ask")}</dd></div><div><dt>Group</dt><dd>Up to ${esc(g.group || "?")}</dd></div><div><dt>Months</dt><dd>${span(g.months)}</dd></div><div class="wide"><dt>Speaks</dt><dd>${esc(g.langs || "Ask")}</dd></div></dl></li>`).join("") : `<li class="empty">None of the guides match all of these. Turn one off.</li>`;
 }
 function viewsList() {
-  const m = state.month, list = m ? VIEWS.filter(v => v.m === m) : VIEWS;
-  return `<h3>${m ? `What it looks like in ${month()}` : "What it looks like through the season"}</h3>${list.length
-    ? `<ul class="views">${list.map(v => `<li>${drawing(v.x, v.m)}<strong>${LONG[v.m - 1]}</strong><span>${esc(v.text)}</span><small>${v.sells ? "From a guide" : "From a traveler"}</small></li>`).join("")}</ul><p class="small-note">${EG} Drawings stand in for real reels.</p>`
-    : `<p>Nobody has posted from here in ${month()} yet.</p>`}`;
+  const m = state.month, away = v => Math.min(Math.abs(v.m - m), 12 - Math.abs(v.m - m)), near = Math.min(...VIEWS.map(away));
+  const list = m ? VIEWS.filter(v => away(v) === near) : VIEWS, v = VIEWS[ex.view];
+  return `<h3>${m ? `What it looks like in ${month()}` : "What it looks like through the year"}</h3>${m && near ? `<p>We don't have a video from ${month()} yet. This is the closest.</p>` : ""}
+    <ul class="views">${list.map(v => { const n = VIEWS.indexOf(v), inside = `<div class="shot">${v.id ? still(v.id, v.pic) : `<img src="${v.img}" alt="" loading="lazy" onerror="this.remove()">`}${v.id ? `<b>Video</b>` : `<b>Photo</b>`}</div><strong>${v.when}</strong><span>${v.text}</span><small>By ${esc(v.by)}</small>`;
+      return `<li>${SHARED ? `<a href="${v.id ? yt(v.id, v.sec) : v.page}" target="_blank" rel="noopener">${inside}</a>` : `<button data-view="${n}" aria-pressed="${ex.view === n}">${inside}</button>`}</li>`; }).join("")}</ul>
+    ${v && list.includes(v) ? `<div class="stage">${v.id ? `<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&playsinline=1&rel=0&start=${v.sec || 0}" title="${esc(v.text)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>` : `<img src="${v.img}" alt="${esc(v.text)}">`}</div><p class="small-note">${esc(v.text)}, ${v.when}. <a href="${v.id ? yt(v.id, v.sec) : v.page}" target="_blank" rel="noopener">By ${esc(v.by)}</a></p>` : ""}`;
 }
 function examplePage() {
-  const sure = guides().filter(g => g.same && g.months.includes(state.month)).length, ok = !state.month || sure > 0, p = along(between("go")), i = nowStep();
+  const sure = guides().filter(g => g.same && g.months.includes(state.month)).length, ok = !state.month || sure > 0;
   return `${exTop()}
-    <header class="place"><p class="where">Jeti-Oguz, Kyrgyzstan<button class="link see-map" data-map>See on the map</button></p><h1>Ride along the river</h1><p>An easy ride through a green valley, beside the water, with snowy peaks ahead.</p></header>
-    <div class="answer ${ok ? "same" : "no"}"><p><strong>${!state.month ? "Yes, you can do this trip" : ok ? `Yes, you can do this in ${month()}` : `Not in ${month()}`}</strong></p><p>${!state.month ? "Choose a month to check your dates." : ok ? `${sure} ${sure > 1 ? "guides offer" : "guide offers"} exactly this ride then.` : "The horses are in the valley from May to September."}</p></div>
+    <header class="place"><p class="where">Jeti-Oguz, Kyrgyzstan<button class="link see-map" data-map>See on the map</button></p><h1>Ride up to the Kok-Jaiyk valley</h1><p>Half a day on horseback, through spruce forest to a wide meadow below snowy peaks.</p></header>
+    <div class="answer ${ok ? "same" : "no"}"><p><strong>${!state.month ? "Yes, you can do this trip" : ok ? `Yes, you can do this in ${month()}` : `Not in ${month()}`}</strong></p><p>${!state.month ? "Choose a month to check your dates." : ok ? `${sure} ${sure > 1 ? "guides offer" : "guide offers"} exactly this ride then.` : "None of these guides do this ride then."}</p></div>
     <section class="watch"><h3>The ride, minute by minute</h3>
-      <div class="film">${drawing(between("x"))}<p class="film-now">${STEPS[i].title}</p>${EG}<button class="play" data-film>Play</button><div class="film-line"><i></i></div></div>
-      <svg class="route" viewBox="0 0 840 560" role="img" aria-label="The route on a satellite picture"><image href="route.jpg" width="840" height="560"/><polyline points="${ROUTE.join(" ")}" class="under"/><polyline points="${ROUTE.join(" ")}"/><circle class="route-dot-small" r="17" transform="translate(${p})"/></svg>
-      <p class="small-note">When a guide gives us the video, the dot follows it. Tap a part to jump there.</p>
-      <ol class="steps">${STEPS.map((s, k) => `<li><button data-step="${k}" aria-pressed="${k === i}"><small>0:${String(s.sec).padStart(2, "0")}</small><span><strong>${s.title}</strong>${s.text}</span></button></li>`).join("")}</ol></section>
-    <section>${viewsList()}</section>
-    <section class="watch"><h3>The reel that started this page</h3><p class="by"><a href="https://www.instagram.com/_alikov/" target="_blank" rel="noopener">@_alikov</a><span class="kind sells">Sells horse rides</span></p><p class="note">This one is real.</p>${reelBox("DdWEtTnDlYy")}</section>
+      ${filmBox()}
+      <div class="follow"><svg class="route" viewBox="10 4 430 712" preserveAspectRatio="xMidYMid slice" role="img" aria-label="The road up the valley on a satellite picture"><image href="route.jpg" width="460" height="720"/><polyline points="${LINE.join(" ")}" class="under"/><polyline points="${LINE.join(" ")}"/><circle class="route-dot-small" r="20" transform="translate(${along(place())})"/></svg>
+      <ol class="steps">${stepList()}</ol></div>
+      <p class="small-note film-note">${SHARED ? "Here the video opens on YouTube." : "The parts and the map follow the video. Tap a part to jump to it."}</p>
+      <p class="small-note">Filmed by <a href="${VIDEO.link}" target="_blank" rel="noopener">${VIDEO.by}</a>, a traveler who paid about 35 US dollars for half a day. The road is the real one, from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>. Where on it each part was filmed is our guess.</p></section>
+    <section id="views">${viewsList()}</section>
     <section id="guides"><h3>Who can take you</h3><p>The closest match comes first.</p><div class="tags">${Object.entries(FILTERS).map(([k, f]) => `<button data-filter="${k}" aria-pressed="${ex.filters.includes(k)}">${f[0]}</button>`).join("")}</div><ul class="options">${guideList()}</ul></section>
-    <section><h3>Was it like the reel?</h3><div class="option"><p class="name">9 of 11 travelers said yes ${EG}</p><ul class="know"><li>In August the river is lower than in the video.</li><li>The horses walk. Ask before if you want to go faster.</li><li>Bring a jacket. It gets cold when the sun goes behind the peaks.</li></ul></div></section>
+    <section><h3>Was it like the video?</h3><div class="option"><p class="name">9 of 11 travelers said yes ${EG}</p><ul class="know"><li>The meadow was greener than in the video when we went in June.</li><li>The horses walk. Ask before if you want to go faster.</li><li>Bring a jacket. It gets cold when the sun goes behind the peaks.</li></ul></div></section>
     <section><h3>Other rides in this valley</h3><ul>${row(EXPERIENCES.find(x => x.id === "jeti-oguz-ride"))}</ul></section>`;
 }
 function exampleForm() {
   const field = (k, label, hint = "") => `<label>${label}<input data-mine="${k}" value="${esc(MINE[k])}" autocomplete="off">${hint ? `<small>${hint}</small>` : ""}</label>`;
   return `${exTop()}<header class="place"><h1>Add your ride</h1><p>The guide's side of the page. Change an answer and it changes on the page too. Nothing is saved or sent.</p></header>
     <form class="ask guide-form" id="guide-form">
-      <h3>1. Your video</h3><div class="up">${drawing(800)}<p><strong>river-ride.mp4</strong> ${EG}<br>20 seconds, filmed by you</p></div>
-      <h3>2. Which ride is it?</h3><p>We already know three rides in this valley.</p><div class="pick">${["Along the river", "Below the snowy peaks", "Up to the waterfall", "Something else"].map((t, i) => `<label><input type="radio" name="ride"${i ? "" : " checked"}>${t}</label>`).join("")}</div>
-      <h3>3. The route</h3><p>You tap the parts on a map while you watch your own video. That's how the dot knows where to go.</p><ol class="know">${STEPS.map(s => `<li>0:${String(s.sec).padStart(2, "0")} ${s.title}</li>`).join("")}</ol>
+      <h3>1. Your video</h3><div class="up"><div class="shot">${still(VIDEO.id, "hqdefault")}</div><p><strong>Horseback riding in the Kyrgysz Mountains</strong><br>59 seconds. A traveler's video, used here to show how it works.</p></div>
+      <h3>2. Which ride is it?</h3><p>We already know four rides in this valley.</p><div class="pick">${["Up to the Kok-Jaiyk valley", "Along the river", "Below the snowy peaks", "Up to the waterfall", "Something else"].map((t, i) => `<label><input type="radio" name="ride"${i ? "" : " checked"}>${t}</label>`).join("")}</div>
+      <h3>3. The parts of your video</h3><p>You watch your video once. When a new part starts, you name it and tap where it is on the map.</p><ol class="know">${STEPS.map(s => `<li>${clock(s.sec)} ${s.title}</li>`).join("")}</ol>
       <h3>4. The facts</h3>${field("price", "Price for one person")}${field("hours", "How long it takes")}${field("group", "Most people in a group")}${field("langs", "Languages you speak")}
       <label class="check"><input type="checkbox" data-mine="kids"${MINE.kids ? " checked" : ""}>Children can come</label>
       <h3>5. Months you do this ride</h3><div class="month-pick" role="group" aria-label="Months">${MONTHS.map((n, i) => `<button type="button" data-mymonth="${i + 1}" aria-pressed="${MINE.months.includes(i + 1)}">${n}</button>`).join("")}</div>
@@ -112,7 +137,7 @@ function exampleForm() {
       <button type="button" class="go" data-seepage>See it on the page</button></form>`;
 }
 function openExample(tab = "page") {
-  stopFilm(); ex.tab = tab; ex.sec = 0;
+  stopFilm(); ex.tab = tab; ex.sec = 0; ex.view = null;
   Object.assign(state, { exp: null, answer: null, pick: null, moment: null, reel: null, pasted: null, unknown: null, error: "", link: "", example: true });
   setHash("example-ride"); paint(); $("#panel").scrollTop = 0; if (map) fit(); if (phone.matches) scrollTo(0, 0);
 }
@@ -120,8 +145,9 @@ function openExample(tab = "page") {
 function exampleClick(d) {
   if ("example" in d) return openExample(), true;
   if (d.extab) return openExample(d.extab), true;
-  if ("film" in d) return playFilm(), true;
-  if (d.step) return ex.sec = STEPS[d.step].sec, showSecond(), true;
+  if ("film" in d) return playFrom(0), true;
+  if (d.step) return ex.sec = STEPS[d.step].sec, showSecond(), playFrom(ex.sec), true;
+  if (d.view) { const left = $(".views").scrollLeft; ex.view = ex.view === +d.view ? null : +d.view; try { player?.pauseVideo(); } catch {} $("#views").innerHTML = viewsList(); $(".views").scrollLeft = left; $(".stage")?.scrollIntoView({ block: "nearest" }); return true; }
   if (d.filter) { ex.filters = ex.filters.includes(d.filter) ? ex.filters.filter(f => f !== d.filter) : [...ex.filters, d.filter]; $(`[data-filter="${d.filter}"]`).setAttribute("aria-pressed", ex.filters.includes(d.filter)); $("#guides .options").innerHTML = guideList(); return true; }
   if (d.mymonth) { const m = +d.mymonth, on = MINE.months.includes(m); if (on && MINE.months.length === 1) return true; MINE.months = on ? MINE.months.filter(n => n !== m) : [...MINE.months, m].sort((a, b) => a - b); $(`[data-mymonth="${m}"]`).setAttribute("aria-pressed", !on); return true; }
   if ("seepage" in d) { openExample(); $("#guides").scrollIntoView(); return true; }
