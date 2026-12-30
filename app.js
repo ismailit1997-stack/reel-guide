@@ -3,7 +3,7 @@ const LONG = ["January","February","March","April","May","June","July","August",
 const MATCH = { named: "Named in the reel", self: "Posted the reel", found: "Not from the reel, found separately", none: "No guide needed" };
 const CLOSE = { same: "The same trip", similar: "A similar trip" };
 const CREDIT = '<a href="https://s2maps.eu" target="_blank" rel="noopener">Sentinel-2 cloudless by EOX</a>, Copernicus data 2016 & 2017';
-const state = { month: 0, tag: "", text: "", exp: null, answer: null, pick: null, reel: null, pasted: null, unknown: null, error: "", link: "", reelsOn: false, version: 0, moment: null, example: false, food: null, opening: null, from: null };
+const state = { month: 0, tag: "", text: "", exp: null, answer: null, pick: null, reel: null, pasted: null, unknown: null, error: "", link: "", reelsOn: false, version: 0, moment: null, example: false, food: null, opening: null, from: null, more: [] };
 // The shared page (see index.html there) uses a saved map picture and links to Instagram, because its host blocks both.
 const SHARED = "shared" in document.documentElement.dataset;
 const $ = s => document.querySelector(s);
@@ -161,7 +161,7 @@ function paintSpots() {
   });
 }
 function fitAll() {
-  const small = phone.matches;
+  const small = phone.matches || map.getSize().x < 700; // a narrow map has no room for the places far away
   map.fitBounds(PLACES.filter(p => !small || !p.far).map(p => [p.lat, p.lon]), { animate: false, paddingTopLeft: small ? [62, 110] : [90, 50], paddingBottomRight: small ? [52, 190] : [150, 50] });
   if (SHARED) { // zoom in a little when the saved picture wouldn't fill a tall window
     const cover = map.getBoundsZoom(map.options.maxBounds, true);
@@ -192,15 +192,19 @@ $("#months").onclick = e => { const b = e.target.closest("button"); if (!b) retu
 
 /* Panel */
 const row = x => `<li><button class="row" data-exp="${x.id}">${thumb(placeOf(x))}<span class="row-text"><strong>${esc(x.title)}</strong><span>${esc(placeOf(x).name)}</span><em class="${state.month && inSeason(x) ? "now" : ""}">${span(x.months)}</em></span></button></li>`;
+// Different kinds of things first, so the short list shows what there is. In a chosen month, its best things come first
+function varied(rows) {
+  const seen = new Set(), first = rows.filter(x => !seen.has(x.tags[0]) && seen.add(x.tags[0]));
+  const best = x => state.month && x.best.includes(state.month) ? 0 : 1;
+  return [...first, ...rows.filter(x => !first.includes(x))].sort((a, b) => best(a) - best(b));
+}
 function listItems() {
-  const rows = EXPERIENCES.filter(wanted), now = rows.filter(inSeason), later = rows.filter(x => !inSeason(x));
-  const eat = FOOD.filter(wantedFood), places = eat.length ? `<h2>${EAT} <span>${eat.length} of ${FOOD.length}</span></h2><ul>${eat.map(foodRow).join("")}</ul>` : "";
-  const guided = tripList();
-  if (state.tag === EAT && eat.length || !rows.length && (eat.length || guided)) return guided + places;
-  if (!rows.length) return `<p class="empty">Nothing matches that yet. Try “horse” or “noodles”, or <button class="link" data-clear>show everything</button>.</p>`;
-  return `${guided}<h2>${state.month ? "Good in " + month() : "Things to do"} <span>${now.length} of ${EXPERIENCES.length}</span></h2>
-    ${now.length ? `<ul>${now.map(row).join("")}</ul>` : `<p class="empty">None of these work in ${month()}. Pick another month.</p>`}${state.month ? "" : places}
-    ${later.length ? `<h2>Not in ${month()}</h2><ul class="later">${later.map(row).join("")}</ul>` : ""}${state.month ? places : ""}`;
+  const looking = !!state.tag || !!state.text, short = (key, list, n, draw, what) => { const all = looking || state.more.includes(key) || list.length <= n + 1; return `<ul>${(all ? list : list.slice(0, n)).map(draw).join("")}</ul>${all ? "" : `<button class="more-list" data-more="${key}">Show all ${list.length} ${what}</button>`}`; };
+  const rows = EXPERIENCES.filter(wanted), now = varied(rows.filter(inSeason)), later = rows.filter(x => !inSeason(x)), eat = FOOD.filter(wantedFood), guided = tripList();
+  if (!rows.length && !eat.length && !guided) return `<p class="empty">Nothing matches that yet. Try “horse” or “noodles”, or <button class="link" data-clear>show everything</button>.</p>`;
+  return `${guided}${now.length ? `<h2>${state.month ? "Good in " + month() : "Things to do"}</h2>${short("do", now, 4, row, "things to do")}` : rows.length ? `<p class="empty">None of these work in ${month()}. Pick another month.</p>` : ""}
+    ${eat.length ? `<h2>${EAT}</h2>${short("eat", eat, 2, foodRow, "places to eat")}` : ""}
+    ${later.length ? `<details class="rest later"${looking || !now.length ? " open" : ""}><summary>Not in ${month()} (${later.length})</summary><ul>${later.map(row).join("")}</ul></details>` : ""}`;
 }
 function pasteResult() {
   if (state.error) return `<p class="paste-error" role="alert">${state.error}</p>`;
@@ -217,11 +221,12 @@ function requests() {
 function homeView() {
   return `<div class="hero"><header><h1>Paste the reel you saw</h1><p>See where in Kyrgyzstan it is, when to go and who can take you.</p></header>
     <form class="paste" id="paste"><input id="link" aria-label="Link to the reel" inputmode="url" autocomplete="off" placeholder="Instagram or YouTube link" value="${esc(state.link)}"><button>Find it</button></form>
-    <p class="try">No link ready? Try a reel that shows <button class="link" data-try="DdWEtTnDlYy">a ride by a river</button>, <button class="link" data-try="DXUHn2RiEAl">several places</button> or <button class="link" data-try="DeugwbvRIMO">a whole winter trip</button>, or a video of <span class="whole"><button class="link" data-tryfood="ashlan-fu">a noodle stall</button>.</span></p></div>
+    <p class="try">No link ready? Try <button class="link" data-try="DdWEtTnDlYy">a horse ride</button> or <button class="link" data-try="DeugwbvRIMO">a whole trip</button>.</p></div>
     ${pasteResult()}${tripLink()}
-    <div class="browse"><label class="search"><span>Or search for what you want to do</span><input id="q" type="search" placeholder="Horse riding, snow, noodles" value="${esc(state.text)}"></label>${whenBox()}</div>
+    <div class="browse"><label class="search"><span>Or search</span><input id="q" type="search" placeholder="Horse, noodles" value="${esc(state.text)}"></label>${whenBox()}</div>
     <div class="tags">${tags.map(t => `<button data-tag="${t}" aria-pressed="${state.tag === t}">${t}</button>`).join("")}</div>
-    <button class="row full-link" data-guidepage="sample"><span class="row-text"><strong>See a page made by a guide</strong><span>What a guide can fill in and send to travelers</span></span></button><div id="list">${listItems()}</div>${requests()}
+    <div id="list">${listItems()}</div>${requests()}
+    <p class="foot">Do you take people on trips? <button class="link" data-extab="form">Add your own trip</button></p>
     <p class="foot">Early demo. Details checked 30 December 2026. The companies and creators shown haven't been contacted. Satellite pictures: ${CREDIT}.</p>`;
 }
 const ICONS = { meadow: "M2 19c5-5 15-5 20 0M6 14V9M6 9l-2 3h4zM12 13V6M12 5l-3 5h6zM18 14v-4M18 9l-2 3h4z", river: "M2 8c3-3 5-3 8 0s5 3 8 0 3-2 4-2M2 16c3-3 5-3 8 0s5 3 8 0 3-2 4-2", peak: "M2 20 9 6l4 7 3-4 6 11zM7 10l2 2 2-2", falls: "M3 5h18M8 5v11M12 5v13M16 5v11M4 20c3-2 5 2 8 0s5-2 8 0" };
@@ -427,6 +432,7 @@ $("#panel").addEventListener("click", e => {
   if (d.try) return findReel(`https://www.instagram.com/reel/${d.try}/`);
   if (d.whole) return openAnswer(d.whole);
   if ("copymix" in d) return copyMix();
+  if (d.more) { state.more.push(d.more); $("#list").innerHTML = listItems(); return; }
   if (d.copy) return copyThis(d.copy);
   if (d.seen) return sawThis(d.seen);
   if ("newplay" in d) return playNew();
