@@ -9,8 +9,10 @@
 //     match: "named" = the reel names them, "self" = they posted it, "found" = found separately, "none" = no guide needed
 //     months: only if this option has a different season
 //   versions: the same activity in the same area, but a different trip. Told apart by what you see on the way.
+//     ride: true = shows the video part by part, with the road next to it (see example.js). views: true = videos from other months.
 //     Each has its own reels, times, prices and options. spot: where it is (wide = only roughly, in km).
 const REELS = {
+  nOzl6JzOUbM: { by: "Through my eyes", kind: "Traveler", youtube: true },
   DVyu5O6iFa2: { by: "tynchtykmr", kind: "Sells tours", sells: true, note: "Shows the canyon, not the horse ride. The ride is in the other reel." },
   Dbe7V0go4JV: { by: "ourtravels_withkids", kind: "Traveler", note: "Shows the horse ride. This one opens on Instagram." },
   DexapP9zT59: { by: "totraveltoo", kind: "Traveler" },
@@ -110,9 +112,16 @@ const EXPERIENCES = [
     tip: "A short, steep path near the shops leads up to the full view. Wear proper shoes." },
 
   { id: "jeti-oguz-ride", place: "jeti-oguz", title: "Ride a horse in the Jeti-Oguz valley", about: "Green meadows, a river and high peaks, above the red cliffs.",
-    tags: ["Horse riding"], months: [5,6,7,8,9], best: [6,7], start: "Karakol",
+    tags: ["Horse riding"], months: [5,6,7,8,9], best: [6,7], start: "Karakol", views: true,
     when: "May to September. The flowers are best from about 20 June to 20 July. The yurt camps are open from June to mid-September.",
     versions: [
+      { icon: "meadow", label: "Up to the Kok-Jaiyk meadow", see: "Spruce forest, then a wide meadow", mine: "the ride up to the Kok-Jaiyk meadow",
+        reels: ["nOzl6JzOUbM"], ride: true,
+        days: "About half a day", level: "Easy", price: "About $35", start: "Jeti-Oguz",
+        options: [
+          { who: "Families in the valley", close: "same", match: "found", text: "Local families rent out horses and ride up to the meadow with you. Ask for half a day, and agree on the price first.", link: directions(42.33619, 78.23876), linkText: "Open directions" },
+          { who: "Zoomy Travel", close: "similar", match: "found", price: "$100 to $132 each", text: "A day trip from Karakol with the red rocks, a waterfall and a guided ride in the same valley. Ask if they ride up to Kok-Jaiyk.", link: "https://zoomy.travel/tours/jeti-oguz-horseback-riding-tour.html", linkText: "See the day trip" },
+          { who: "Yurt camp Talant", close: "similar", match: "found", months: [6,7,8,9], text: "A small camp in the same valley with its own horses. Ask if they ride up to the meadow.", link: "https://jetioguz.travel/before-you-go/kyrgyzstan/places-to-stay/yurt/yurt-camp-talant", linkText: "See the camp" } ] },
       { icon: "river", label: "Along the river", see: "Flat meadows next to the water", mine: "the ride along the river",
         reels: ["DdWEtTnDlYy"], spot: { name: "Jeti-Oguz gorge", lat: 42.288, lon: 78.29, wide: 3 },
         days: "Ask the guide", level: "Easy", price: "About 500 to 700 som an hour",

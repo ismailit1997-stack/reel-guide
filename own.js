@@ -27,7 +27,7 @@ async function addVideo() {
   const text = $("#video-link").value.trim(), link = readLink(text); stopProbe();
   if (link?.from === "Instagram" || link?.share || link?.from === "TikTok") return sayVideo("Videos on Instagram and TikTok can't tell the page which second is playing, so the map can't follow them. Put the same video on YouTube and add that link.");
   if (!link?.id) return sayVideo("That isn't a link to a YouTube video. In YouTube, tap Share, then Copy link, and paste it here.");
-  if (SHARED) return sayVideo(`Videos can't play on this copy of the page. <a href="${LIVE}#example-ride" target="_blank" rel="noopener">Open the full page</a> to add your own.`);
+  if (SHARED) return sayVideo(`Videos can't play on this copy of the page. <a href="${LIVE}#add-trip" target="_blank" rel="noopener">Open the full page</a> to add your own.`);
   const mine = probe = { player: null, timer: null }; stopFilm(); sayVideo("Looking for the video.", false);
   try { await youtube(); } catch { probe = null; return sayVideo("We couldn't reach YouTube. Check your connection and try again."); }
   if (probe !== mine || !$("#video-probe")) return;

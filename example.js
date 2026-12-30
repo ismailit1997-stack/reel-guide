@@ -1,6 +1,5 @@
-// The example of a full page, at #example-ride. The videos, photos, road and the 35 dollars are real.
-// The guides and what travelers say are made up and marked Example.
-// MINE is what "Example guide 1" filled in. The questions tab changes it, and the page shows the change.
+// The video with its parts and the road next to it, on the ride up to Kok-Jaiyk and on guides' own pages.
+// Also the form where a guide adds a trip, at #add-trip. MINE is the trip that is open or being filled in.
 const MINE = { who: "", about: "", contact: "", title: "", place: "", video: null, price: "3,000 som", hours: "Half a day", group: "6", langs: "Kyrgyz, Russian, English", months: [5,6,7,8,9], kids: true };
 // The real road from Jeti-Oguz up to the Kok-Jaiyk valley, from OpenStreetMap. route.jpg is 460 x 720 around the same road
 const ROAD = [[42.33619,78.23876],[42.33196,78.24004],[42.33171,78.23989],[42.32929,78.2422],[42.32767,78.24328],[42.32515,78.24603],[42.32406,78.24684],[42.32337,78.24696],[42.32266,78.2482],[42.32164,78.24826],[42.32124,78.24889],[42.32112,78.2497],[42.31955,78.25123],[42.31937,78.25194],[42.3177,78.25308],[42.31724,78.25467],[42.316,78.25653],[42.31565,78.25651],[42.31477,78.25727],[42.31437,78.2587],[42.31363,78.25967],[42.31302,78.26013],[42.31183,78.26033],[42.31133,78.26067],[42.31056,78.26195],[42.3098,78.2621],[42.30928,78.26338],[42.30846,78.26409],[42.30707,78.26464],[42.30442,78.2642],[42.30335,78.26467],[42.30208,78.26473],[42.29938,78.26678],[42.29847,78.26845],[42.29775,78.26919],[42.29725,78.27047],[42.29671,78.27091]];
@@ -26,13 +25,7 @@ const VIEWS = [
   { m: 9, id: "tHzlDfq03zY", pic: "hqdefault", when: "September 2022", text: "The meadow is still green", by: "112 миллионов" },
   { m: 9, img: wikiSmall + "d/da/Horses_in_Jeti-%C3%96g%C3%BCz_Rocks.jpg/960px-Horses_in_Jeti-%C3%96g%C3%BCz_Rocks.jpg", page: "https://commons.wikimedia.org/wiki/File:Horses_in_Jeti-%C3%96g%C3%BCz_Rocks.jpg", when: "September 2023", text: "Horses by the red rocks", by: "Bgag" },
   { m: 12, id: "4D2Glbkci48", pic: "hq2", when: "December", text: "Snow on the road to the start", by: "Candid Authentic Routes" } ];
-const guides = () => [
-  { ...MINE, who: MINE.who || "Example guide 1", mine: MINE.who, same: true, what: MINE.about || "The ride in the video, on their own horses." },
-  { who: "Example guide 2", same: true, what: "The same ride, with lunch at a family yurt camp.", price: "3,500 som", hours: "5 hours", group: "4", langs: "Kyrgyz, Russian", months: [6,7,8,9], kids: true },
-  { who: "Example guide 3", what: "Starts up in the valley and goes to the waterfall.", price: "1,500 som", hours: "2 hours", group: "8", langs: "Russian, English", months: [5,6,7,8,9,10], kids: false },
-  { who: "Example guide 4", what: "Further up the valley, with a night in a yurt.", price: "9,000 som", hours: "2 days", group: "6", langs: "Russian, English, German", months: [7,8], kids: false } ];
-const FILTERS = { same: ["Exactly this ride", g => g.same], kids: ["Good for children", g => g.kids], english: ["Speaks English", g => /english/i.test(g.langs)] };
-const ex = { tab: "page", filters: [], sec: 0, timer: null, view: null, mode: null };
+const ex = { tab: "page", sec: 0, timer: null, view: null, mode: null };
 let player = null;
 const EG = `<b class="eg">Example</b>`;
 
@@ -61,7 +54,7 @@ function drawRoute() {
 function showSecond() {
   if (!$(".film")) return;
   if ($("#tap-work")) return tapSecond();
-  const { steps, end } = film(), now = nowStep(), go = state.example ? place() : null, dot = $(".route-dot-small");
+  const { steps, end } = film(), now = nowStep(), go = onRoad() ? place() : null, dot = $(".route-dot-small");
   if (dot && go !== null) dot.setAttribute("transform", `translate(${along(go)})`); if (go !== null) { mapDot?.setLatLng(along(go, route.points)); miniDots.view?.setLatLng(along(go, route.points)); }
   document.querySelectorAll("[data-step]").forEach((b, k) => {
     const from = steps[k].sec, to = steps[k + 1]?.sec ?? end, bar = b.querySelector("i");
@@ -94,15 +87,7 @@ function stepList() {
     return `<li>${SHARED ? `<a data-step="${k}" href="${yt(film().id, s.sec)}" target="_blank" rel="noopener">${inside}</a>` : `<button data-step="${k}" aria-pressed="${k === nowStep()}">${inside}</button>`}</li>`; }).join("");
 }
 
-const tabs = () => `<div class="ex-tabs" role="group" aria-label="Choose a side"><button data-extab="page" aria-pressed="${ex.tab === "page"}">What travelers see</button><button data-extab="form" aria-pressed="${ex.tab === "form"}">What guides add</button></div>`;
-const exTop = () => `<div class="bar-top"><button class="back" data-back>← All experiences</button>${ex.tab === "page" ? whenBox() : ""}</div>
-  ${ex.tab === "form" && custom() ? `<p class="badge region"><strong>This is your trip</strong><span>Only you see it, until you send the link to somebody.</span></p>` : `<p class="badge region"><strong>This is an example</strong><span>The videos, photos and road are real. The guides and traveler comments marked Example are made up, and nobody can be booked here.</span></p>`}${tabs()}`;
-function guideList() {
-  const open = g => !state.month || g.months.includes(state.month);
-  const list = guides().filter(g => ex.filters.every(f => FILTERS[f][1](g))).sort((a, b) => open(b) - open(a) || !!b.same - !!a.same);
-  return list.length ? list.map(g => `<li class="option${open(g) ? "" : " shut"}"><p class="close ${g.same ? "same" : "similar"}">${g.same ? CLOSE.same : CLOSE.similar}${open(g) ? "" : `, not in ${month()}`}</p>${g.mine ? `<b class="eg">You</b>` : EG}<p class="name">${esc(g.who)}</p><p>${esc(g.what)}</p>
-    <dl class="mini"><div><dt>Price each</dt><dd>${esc(g.price || "Ask")}</dd></div><div><dt>Time</dt><dd>${esc(g.hours || "Ask")}</dd></div><div><dt>Group</dt><dd>Up to ${esc(g.group || "?")}</dd></div><div><dt>Months</dt><dd>${span(g.months)}</dd></div><div class="wide"><dt>Speaks</dt><dd>${esc(g.langs || "Ask")}</dd></div></dl></li>`).join("") : `<li class="empty">None of the guides match all of these. Turn one off.</li>`;
-}
+const exTop = () => `<div class="bar-top"><button class="back" data-back>← All experiences</button></div><p class="badge region"><strong>${custom() ? "This is your trip" : "This form starts with an example"}</strong><span>${custom() ? "Only you see it, until you send the link to somebody." : "Change anything you like, then look at your page."}</span></p>`;
 function viewsList() {
   const m = state.month, away = v => Math.min(Math.abs(v.m - m), 12 - Math.abs(v.m - m)), near = Math.min(...VIEWS.map(away));
   const list = m ? VIEWS.filter(v => away(v) === near) : VIEWS, v = VIEWS[ex.view];
@@ -116,17 +101,6 @@ const rideSection = () => `<section class="watch"><h3>${custom() ? "The video, p
       ${MINE.parts.length || route !== BASE && route !== EMPTY ? `<div class="follow">${routePic(place() === null ? "" : `<circle class="route-dot-small" r="20" transform="translate(${along(place())})"/>`)}<ol class="steps">${stepList()}</ol></div>` : ""}
       <p class="small-note film-note">${SHARED ? "Here the video opens on YouTube." : place() === null ? "The parts follow the video. Nobody has said where they were filmed yet." : "The parts and the map follow the video. Tap a part to jump to it."}</p>
       <p class="small-note">${custom() ? `Video: <a href="${yt(MINE.video.id)}" target="_blank" rel="noopener">${esc(MINE.video.by || "on YouTube")}</a>.` : `Filmed by <a href="${VIDEO.link}" target="_blank" rel="noopener">${VIDEO.by}</a>, a traveler who paid about 35 US dollars for half a day.`} ${routeNote()}</p></section>`;
-function examplePage() {
-  const sure = guides().filter(g => g.same && g.months.includes(state.month)).length, ok = !state.month || sure > 0;
-  return `${exTop()}
-    <header class="place"><p class="where">Jeti-Oguz, Kyrgyzstan<button class="link see-map" data-map>See on the map</button></p><h1>Ride up to the Kok-Jaiyk valley</h1><p>Half a day on horseback, through spruce forest to a wide meadow below snowy peaks.</p></header>
-    <div class="answer ${ok ? "same" : "no"}"><p><strong>${!state.month ? "Yes, you can do this trip" : ok ? `Yes, you can do this in ${month()}` : `Not in ${month()}`}</strong></p><p>${!state.month ? "Choose a month to check your dates." : ok ? `${sure} ${sure > 1 ? "guides offer" : "guide offers"} exactly this ride then.` : "None of these guides do this ride then."}</p></div>
-    ${rideSection()}
-    <section id="views">${viewsList()}</section>
-    <section id="guides"><h3>Who can take you</h3><p>The closest match comes first.</p><div class="tags">${Object.entries(FILTERS).map(([k, f]) => `<button data-filter="${k}" aria-pressed="${ex.filters.includes(k)}">${f[0]}</button>`).join("")}</div><ul class="options">${guideList()}</ul></section>
-    <section><h3>Was it like the video?</h3><div class="option"><p class="name">9 of 11 travelers said yes ${EG}</p><ul class="know"><li>The meadow was greener than in the video when we went in June.</li><li>The horses walk. Ask before if you want to go faster.</li><li>Bring a jacket. It gets cold when the sun goes behind the peaks.</li></ul></div></section>
-    <section><h3>Other rides in this valley</h3><ul>${row(EXPERIENCES.find(x => x.id === "jeti-oguz-ride"))}</ul></section>`;
-}
 function routeNote() {
   const sat = route.pictured || !route.points.length ? "" : ` Satellite picture: ${CREDIT}.`;
   if (route.loose) return route.points.length ? `The guide tapped in the places.${route.long ? " The dashed lines only join them, they aren't the real path." : ""}${sat}` : "";
@@ -150,14 +124,16 @@ function exampleForm() {
       <label>Say something about the trip<textarea data-mine="about" rows="4" maxlength="300">${esc(MINE.about)}</textarea></label>
       ${saveSection()}</form>`;
 }
-function openExample(tab = "page", mode = null, hash = "") {
+// The ride in the video is shown on its own page, with the road. A guide's saved trip is put back when they open the form
+const onRoad = () => state.example || !!current()?.ride;
+function readyRide() { if (current()?.ride && ex.mode !== "demo") { usePage(JSON.parse(FRESH)); ex.mode = "demo"; } }
+function openExample(tab = "form", mode = null, hash = "") {
   if (ex.mode && !mode) loadOwn();
-  if (tab === "page" && !mode && custom()) { usePage(JSON.parse(FRESH)); mode = "demo"; } // the example stays the example
   if (tab === "page") Object.assign(videoNote, { text: "", bad: false });
   stopProbe(); ex.mode = mode;
   stopFilm(); ex.tab = tab; ex.sec = 0; ex.view = null; Object.assign(tap, { draft: null, sec: 0, wrong: "" });
   Object.assign(state, { exp: null, answer: null, pick: null, moment: null, reel: null, pasted: null, unknown: null, error: "", link: "", food: null, example: true });
-  setHash(mode === "own" ? "my-page" : mode === "sample" ? "example-guide" : mode === "link" ? hash : "example-ride"); paint(); $("#panel").scrollTop = 0; if (map) fit(); if (phone.matches) scrollTo(0, 0);
+  setHash(mode === "own" ? "my-page" : mode === "sample" ? "example-guide" : mode === "link" ? hash : "add-trip"); paint(); $("#panel").scrollTop = 0; if (map) fit(); if (phone.matches) scrollTo(0, 0);
 }
 // Returns true when the click belonged to the example
 function exampleClick(d) {
@@ -165,14 +141,11 @@ function exampleClick(d) {
   if (d.guidepage) return openGuide(d.guidepage, SAMPLE_PAGE), true;
   if ("addvideo" in d) return addVideo(), true;
   if (d.keep) return keepDo(d.keep), true;
-  if ("example" in d) return openExample(), true;
-  if (d.extab === "page" && custom()) return openGuide("own"), true;
   if (d.extab) return openExample(d.extab), true;
   if ("film" in d) return playFrom($("#tap-work") ? tap.draft?.sec ?? tap.sec : film().sec), true;
   if (d.step) return ex.sec = film().steps[d.step].sec, showSecond(), playFrom(ex.sec), $(".film").scrollIntoView({ block: "nearest" }), true;
   if (d.view) { const left = $(".views").scrollLeft; ex.view = ex.view === +d.view ? null : +d.view; try { player?.pauseVideo(); } catch {} $("#views").innerHTML = viewsList(); $(".views").scrollLeft = left; $(".stage")?.scrollIntoView({ block: "nearest" }); return true; }
-  if (d.filter) { ex.filters = ex.filters.includes(d.filter) ? ex.filters.filter(f => f !== d.filter) : [...ex.filters, d.filter]; $(`[data-filter="${d.filter}"]`).setAttribute("aria-pressed", ex.filters.includes(d.filter)); $("#guides .options").innerHTML = guideList(); return true; }
   if (d.mymonth) { const m = +d.mymonth, on = MINE.months.includes(m); if (on && MINE.months.length === 1 && !custom()) return true; MINE.months = on ? MINE.months.filter(n => n !== m) : [...MINE.months, m].sort((a, b) => a - b); $(`[data-mymonth="${m}"]`).setAttribute("aria-pressed", !on); savePage(); return true; }
-  if ("seepage" in d) { if (custom()) openGuide("own"); else openExample(); (d.seepage === "watch" ? $(".watch") : $("#guides")).scrollIntoView(); return true; }
+  if ("seepage" in d) { openGuide("own"); (d.seepage === "watch" ? $(".watch") : $("#guides")).scrollIntoView(); return true; }
 }
 document.addEventListener("input", e => { const k = e.target.dataset.mine; if (k) MINE[k] = e.target.type === "checkbox" ? e.target.checked : e.target.value.trim(), savePage(); });

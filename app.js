@@ -119,7 +119,7 @@ const many = a => ["list", "scenes", "mix"].includes(a?.kind); // answers with s
 /* A single place gets its own pin, only while its page is open */
 const extra = map && L.layerGroup().addTo(map);
 const spots = () => {
-  if (state.example) return [{ name: "The ride", route: true }];
+  if (onRoad()) return [{ name: "The ride", route: true }];
   const f = theFood(); if (f) return [{ ...f, eat: true }];
   const x = current(), a = ANSWERS[state.answer];
   if (x) { const p = theMoment() || x.spot || placeOf(x); return p !== placeOf(x) ? [p] : []; }
@@ -130,8 +130,8 @@ function fit(fly) {
   const most = SHARED ? 10.5 : state.food ? 18 : 13;
   if (map.getZoom() > most) map.setView(map.getCenter(), most, { animate: false });
   map.setMaxZoom(most);
-  if (state.example && !route.points.length) return fitAll();
-  if (state.example) return map.fitBounds(route.points.map(p => [p[0], p[1]]), { animate: false, maxZoom: SHARED ? 10 : 13, padding: [30, 30] });
+  if (onRoad() && !route.points.length) return fitAll();
+  if (onRoad()) return map.fitBounds(route.points.map(p => [p[0], p[1]]), { animate: false, maxZoom: SHARED ? 10 : 13, padding: [30, 30] });
   const all = spots(), list = all.filter(p => "lat" in p), small = phone.matches;
   if (!list.length) return fitAll();
   const one = all[state.pick]?.lat ? all[state.pick] : list.length === 1 && list[0], near = one ? inside(one) : list.every(inside), top = near ? (SHARED ? 10 : one.eat ? 17 : 11) : SHARED ? 5 : 8;
@@ -221,10 +221,10 @@ function homeView() {
     ${pasteResult()}
     <div class="browse"><label class="search"><span>Or search for what you want to do</span><input id="q" type="search" placeholder="Horse riding, snow, noodles" value="${esc(state.text)}"></label>${whenBox()}</div>
     <div class="tags">${tags.map(t => `<button data-tag="${t}" aria-pressed="${state.tag === t}">${t}</button>`).join("")}</div>
-    <button class="row full-link" data-example><span class="row-text"><strong>See an example of a full page</strong><span>How a ride could look once guides and travelers have added to it</span></span></button><button class="row full-link" data-guidepage="sample"><span class="row-text"><strong>See a page made by a guide</strong><span>What a guide can fill in and send to travelers</span></span></button><div id="list">${listItems()}</div>${requests()}
+    <button class="row full-link" data-guidepage="sample"><span class="row-text"><strong>See a page made by a guide</strong><span>What a guide can fill in and send to travelers</span></span></button><div id="list">${listItems()}</div>${requests()}
     <p class="foot">Early demo. Details checked 30 December 2026. The companies and creators shown haven't been contacted. Satellite pictures: ${CREDIT}.</p>`;
 }
-const ICONS = { river: "M2 8c3-3 5-3 8 0s5 3 8 0 3-2 4-2M2 16c3-3 5-3 8 0s5 3 8 0 3-2 4-2", peak: "M2 20 9 6l4 7 3-4 6 11zM7 10l2 2 2-2", falls: "M3 5h18M8 5v11M12 5v13M16 5v11M4 20c3-2 5 2 8 0s5-2 8 0" };
+const ICONS = { meadow: "M2 19c5-5 15-5 20 0M6 14V9M6 9l-2 3h4zM12 13V6M12 5l-3 5h6zM18 14v-4M18 9l-2 3h4z", river: "M2 8c3-3 5-3 8 0s5 3 8 0 3-2 4-2M2 16c3-3 5-3 8 0s5 3 8 0 3-2 4-2", peak: "M2 20 9 6l4 7 3-4 6 11zM7 10l2 2 2-2", falls: "M3 5h18M8 5v11M12 5v13M16 5v11M4 20c3-2 5 2 8 0s5-2 8 0" };
 const versionPicker = x => `<section class="versions"><h3>${x.versions.length} different rides here</h3><p>Same valley, different ride. Pick the one you want.</p>
     <div role="group" aria-label="Choose a ride">${x.versions.map((v, i) => `<button data-version="${i}" aria-pressed="${i === state.version}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[v.icon]}"/></svg><span><strong>${esc(v.label)}</strong><small>${esc(v.see)}</small></span></button>`).join("")}</div></section>`;
 function verdict(x) {
@@ -261,21 +261,35 @@ function expView(x) {
   const p = placeOf(x), r = REELS[state.reel], [kind, big, small] = verdict(x), others = at(x.place).filter(y => y.id !== x.id);
   const options = [...x.options].sort((a, b) => optionOpen(x, b) - optionOpen(x, a));
   const instead = kind === "no" ? EXPERIENCES.filter(y => y.id !== x.id && inSeason(y) && y.tags.some(t => x.tags.includes(t))).slice(0, 3) : [];
+  const top = options.filter(o => o.close === "same" && optionOpen(x, o)), rest = options.filter(o => !top.includes(o));
+  // Every page answers the same questions in the same order: what, can I, who, the video, what to know, what now
   return `<div class="bar-top">${state.from ? `<button class="back to-trip" data-whole="${state.from}">← The whole trip</button>` : `<button class="back" data-back>← All experiences</button>`}${whenBox()}</div>
     ${state.pasted === state.reel ? `<p class="hit">We know this reel. ${x.mine ? `It shows ${x.mine}.` : "Here's how to do it."}</p>` : ""}
     <header class="place"><p class="where">${esc(p.name)}<button class="link see-map" data-map>See on the map</button></p><h1>${whole(x.title)}</h1><p>${esc(x.about)}</p></header>${x.versions ? versionPicker(x) : ""}
     <div class="answer ${kind}"><p><strong>${esc(big)}</strong></p>${small ? `<p>${esc(small)}</p>` : ""}</div>
-    ${x.expect ? `<section class="expect"><h3>The reel and the real trip</h3><p>${esc(x.expect)}</p></section>` : ""}
     ${instead.length ? `<section><h3>Good in ${month()} instead</h3><ul>${instead.map(row).join("")}</ul></section>` : ""}
-    <section class="watch"><h3>${x.reels.length > 1 ? `${x.reels.length} reels of this` : "The reel"}</h3>
+    <section id="guides"><h3>Who can take you</h3><dl class="facts"><div><dt>Rough price</dt><dd>${esc(x.price)}</dd></div><div><dt>Time</dt><dd>${esc(x.days)}</dd></div><div><dt>Difficulty</dt><dd>${esc(x.level)}</dd></div><div><dt>Starts in</dt><dd>${esc(x.start)}</dd></div></dl>
+      <ul class="options">${(top.length ? top : rest).map(o => optionCard(x, o)).join("")}</ul>
+      ${top.length && rest.length ? `<details class="rest"><summary>${rest.length === 1 ? "One more option" : `${rest.length} more options`}</summary><ul class="options">${rest.map(o => optionCard(x, o)).join("")}</ul></details>` : ""}<div id="near-guides">${nearGuides(p)}</div></section>
+    ${x.ride ? rideSection() : `<section class="watch"><h3>${x.reels.length > 1 ? `${x.reels.length} reels of this` : "The reel"}</h3>
       ${x.reels.length > 1 ? `<div class="switch" role="group" aria-label="Choose a reel">${x.reels.map(id => `<button data-switch="${id}" aria-pressed="${id === state.reel}"><span>@${esc(REELS[id].by)}</span><small>${esc(REELS[id].kind)}</small></button>`).join("")}</div>` : ""}
       ${x.reels.length > 1 ? "" : `<p class="by"><a href="https://www.instagram.com/${r.by}/" target="_blank" rel="noopener">@${esc(r.by)}</a><span class="kind ${r.sells ? "sells" : ""}">${esc(r.kind)}</span></p>`}
-      ${r.note ? `<p class="note">${esc(r.note)}</p>` : ""}${momentBar(state.reel)}${reelBox(state.reel)}</section>
-    <dl class="facts"><div><dt>Time</dt><dd>${esc(x.days)}</dd></div><div><dt>Difficulty</dt><dd>${esc(x.level)}</dd></div><div><dt>Rough price</dt><dd>${esc(x.price)}</dd></div><div><dt>Starts in</dt><dd>${esc(x.start)}</dd></div></dl>
-    <section><h3>Who can take you</h3><ul class="options">${options.map(o => optionCard(x, o)).join("")}</ul>${x.icon === "river" ? `<button class="row full-link in-trip" data-example><span class="row-text"><strong>See an example of a full page</strong><span>How a ride could look once guides and travelers have added to it</span></span></button>` : ""}</section>
+      ${r.note ? `<p class="note">${esc(r.note)}</p>` : ""}${momentBar(state.reel)}${reelBox(state.reel)}</section>`}
+    ${x.expect ? `<section class="expect"><h3>The reel and the real trip</h3><p>${esc(x.expect)}</p></section>` : ""}
+    ${x.views ? `<section id="views">${viewsList()}</section>` : ""}
     <section><h3>When to go</h3>${bars(x.months, x.best)}<p>${esc(x.when)}</p></section>
     <section><h3>Good to know</h3><p>${esc(x.tip)}</p></section>
-    ${others.length ? `<section><h3>Also in ${esc(p.name)}</h3><ul>${others.map(row).join("")}</ul></section>` : ""}${eatNear(x)}`;
+    ${others.length ? `<section><h3>Also in ${esc(p.name)}</h3><ul>${others.map(row).join("")}</ul></section>` : ""}${eatNear(x)}
+    ${nextStep(x)}<p class="foot">Do you take people on trips here? <button class="link" data-extab="form">Add your own trip</button></p>`;
+}
+/* The last thing on the page: ask somebody, or send it to a friend */
+const expHash = x => x.id + (x.versions ? "." + x.versions[state.version].icon : "");
+const askText = x => `Hi, I saw this video:\n${REELS[state.reel].youtube ? yt(state.reel) : `https://www.instagram.com/reel/${state.reel}/`}\n\nI'd like to do ${x.mine || "this trip"}${state.month ? " in " + month() : ""}. Can you take me? What does it cost, and which dates work?`;
+const nextStep = x => { const ask = x.options.some(o => o.match !== "none"); return `<section class="next"><h3>${ask ? "Ask about it, or send it to a friend" : "Send it to a friend"}</h3>${ask ? `<textarea id="ask-text" rows="7" aria-label="Your message">${esc(askText(x))}</textarea><button class="go" data-copy="ask">Copy the message</button>` : ""}<button class="go second" data-copy="page">Copy the link to this page</button><p class="small" id="copy-said" role="status"></p></section>`; };
+async function copyThis(what) {
+  const text = what === "ask" ? $("#ask-text").value : `${LIVE}#${expHash(current())}`, said = $("#copy-said");
+  try { await navigator.clipboard.writeText(text); said.textContent = what === "ask" ? "Copied. Paste it in a message to the guide." : "Link copied."; }
+  catch { if (what === "ask") $("#ask-text").select(); said.textContent = what === "ask" ? "Your browser didn't let us copy. The text is selected, so you can copy it yourself." : text; }
 }
 
 /* What we could tell from a pasted reel */
@@ -348,12 +362,13 @@ function loadReel() {
 function paint() {
   document.querySelectorAll("#months button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.m === state.month));
   if (state.opening && location.hash !== "#trip-" + state.opening) state.opening = null;
+  readyRide();
   const x = current(), f = theFood(), panel = $("#panel"), top = panel.scrollTop;
   document.body.classList.toggle("open", !!x || !!state.answer || state.example || !!state.food); showMap(false); stopFilm(); ex.sec = 0;
-  document.title = x ? `${x.title}, ${placeOf(x).name}` : state.answer ? ANSWERS[state.answer].title : state.example ? ex.mode && ex.mode !== "demo" ? `${custom() ? MINE.title || "Your trip" : "Ride to Kok-Jaiyk"}${MINE.who ? ` with ${MINE.who}` : ""}` : "Example of a full page" : f ? `${f.name}, ${TOWNS[f.place]}` : "Kyrgyzstan, reel by reel";
-  panel.innerHTML = x ? expView(x) : state.answer ? answerView(state.answer) : state.example ? (ex.tab === "form" ? exampleForm() : ex.mode && ex.mode !== "demo" ? guidePage() : examplePage()) : f ? foodView(f) : state.opening ? `<div class="bar-top"><button class="back" data-back>← All experiences</button></div><p class="empty">Opening the trip.</p>` : homeView();
+  document.title = x ? `${x.title}, ${placeOf(x).name}` : state.answer ? ANSWERS[state.answer].title : state.example ? ex.tab === "form" ? "Add your trip" : `${custom() ? MINE.title || "Your trip" : "Ride to Kok-Jaiyk"}${MINE.who ? ` with ${MINE.who}` : ""}` : f ? `${f.name}, ${TOWNS[f.place]}` : "Kyrgyzstan, reel by reel";
+  panel.innerHTML = x ? expView(x) : state.answer ? answerView(state.answer) : state.example ? (ex.tab === "form" ? exampleForm() : guidePage()) : f ? foodView(f) : state.opening ? `<div class="bar-top"><button class="back" data-back>← All experiences</button></div><p class="empty">Opening the trip.</p>` : homeView();
   panel.scrollTop = top;
-  paintMap(); mountMinis(); loadReel(); if (state.example || f) showSecond(); growMix();
+  paintMap(); mountMinis(); loadReel(); if (onRoad() || f) showSecond(); growMix();
 }
 function setHash(name) { if (location.hash.slice(1) !== name) try { history.pushState(null, "", "#" + name); } catch { /* the page still works without it */ } }
 function openExp(id, reel) {
@@ -361,7 +376,7 @@ function openExp(id, reel) {
   state.from = ANSWERS[state.answer]?.kind === "mix" ? state.answer : null; // so the visitor can go back to the whole trip
   state.exp = id; state.example = false; state.food = null; state.answer = state.pick = state.moment = null; state.reel = x.reels.includes(reel) ? reel : x.reels[0];
   state.version = Math.max(0, x.versions?.findIndex(v => v.reels.includes(state.reel)) ?? 0);
-  setHash(id);
+  ex.view = null; setHash(expHash(x));
   paint(); $("#panel").scrollTop = 0; $("#panel").focus({ preventScroll: true });
   const p = placeOf(x);
   if (map && spots().length) fit();
@@ -391,7 +406,7 @@ function goHome() {
 }
 function openHash() {
   const h = location.hash.slice(1), a = h.replace(/^reel-/, "");
-  if (h === "example-ride") openExample(); else if (h === "my-page") openGuide("own"); else if (h === "example-guide") openGuide("sample", SAMPLE_PAGE); else if (h.startsWith("trip-")) openTrip(h.slice(5)); else if (h.startsWith("guide-")) openGuide("link", fromLink(h.slice(6)), h); else if (FOOD.some(f => f.id === h)) openFood(h); else if (h !== a && ANSWERS[a]) openAnswer(a); else if (EXPERIENCES.some(x => x.id === h)) openExp(h); else return false;
+  if (h === "example-ride") openExp("jeti-oguz-ride", VIDEO.id); else if (h === "add-trip") openExample(); else if (h === "my-page") openGuide("own"); else if (h === "example-guide") openGuide("sample", SAMPLE_PAGE); else if (h.startsWith("trip-")) openTrip(h.slice(5)); else if (h.startsWith("guide-")) openGuide("link", fromLink(h.slice(6)), h); else if (FOOD.some(f => f.id === h)) openFood(h); else if (h !== a && ANSWERS[a]) openAnswer(a); else if (EXPERIENCES.some(x => x.id === h.split(".")[0])) { const [id, v] = h.split("."); openExp(id, EXPERIENCES.find(x => x.id === id).versions?.find(o => o.icon === v)?.reels[0]); } else return false;
   return true;
 }
 addEventListener("popstate", () => openHash() || goHome());
@@ -404,10 +419,11 @@ $("#panel").addEventListener("click", e => {
   if (d.tryfood) return openFood(d.tryfood, FOOD.find(f => f.id === d.tryfood).video.id);
   if (d.exp) return openExp(d.exp, state.pasted || state.answer);
   if (d.moment) return goMoment(+d.moment);
-  if (d.version) { state.version = +d.version; state.reel = current().reels[0]; paint(); if (map) fit(); return; }
+  if (d.version) { state.version = +d.version; state.reel = current().reels[0]; ex.view = null; try { history.replaceState(null, "", "#" + expHash(current())); } catch {} paint(); if (map) fit(); return; }
   if (d.try) return findReel(`https://www.instagram.com/reel/${d.try}/`);
   if (d.whole) return openAnswer(d.whole);
   if ("copymix" in d) return copyMix();
+  if (d.copy) return copyThis(d.copy);
   if ("back" in d) { setHash("all"); return goHome(); }
   if ("map" in d) { if (d.map === "all") { state.pick = null; refreshItems(); } return showMap(true); }
   if (d.pick) { state.pick = state.pick === +d.pick ? null : +d.pick; state.moment = null; $("#sheet").innerHTML = ""; markMoment(); refreshItems(); return showPick(); }

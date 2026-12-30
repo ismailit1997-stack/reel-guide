@@ -21,7 +21,7 @@ function missing() {
   return m.length > 1 ? m.slice(0, -1).join(", ") + " and " + m.at(-1) : m[0];
 }
 async function sendTrip() {
-  if (SHARED) return saySend(`You can't send from this copy of the page. <a href="${LIVE}#example-ride" target="_blank" rel="noopener">Open the full page</a> and send it there.`, true);
+  if (SHARED) return saySend(`You can't send from this copy of the page. <a href="${LIVE}#add-trip" target="_blank" rel="noopener">Open the full page</a> and send it there.`, true);
   const gaps = missing(); if (gaps) return saySend(`Still missing: ${gaps}.`, true);
   if (!$("#send-ok").checked) return saySend("Tick the box first, so we know we can show it.", true);
   if (!SEND_TO) return saySend("Sending isn't turned on yet. Use “Get the link” for now.", true);
@@ -45,6 +45,8 @@ function tripList() {
   const list = guideTrips.filter(wantedTrip).sort((a, b) => tripOpen(b) - tripOpen(a)); if (!list.length) return "";
   return `<h2>Trips from guides <span>${list.length}</span></h2><ul>${list.map(tripRow).join("")}</ul>`;
 }
+// On the page of an activity: trips that guides added close to it
+const nearGuides = p => { const list = guideTrips.filter(t => nearPlace(p, t)).sort((a, b) => tripOpen(b) - tripOpen(a)); return list.length ? `<p class="also">Guides close by, with their own videos</p><ul>${list.map(tripRow).join("")}</ul>` : ""; };
 let tripPins = [];
 function paintTrips() { tripPins.forEach(({ t, m }) => m.getElement()?.classList.toggle("off", !(wantedTrip(t) && tripOpen(t)))); }
 async function loadTrips() {
@@ -57,6 +59,7 @@ async function loadTrips() {
     m.on("click", () => { if (!phone.matches) return openTrip(t.id); $("#sheet").innerHTML = `<h2>From a guide</h2><ul>${tripRow(t)}</ul><button class="link close-sheet" data-close>Close</button>`; });
     return { t, m };
   });
+  const by = $("#near-guides"); if (by) by.innerHTML = nearGuides(placeOf(current()));
   if ($("#list")) $("#list").innerHTML = listItems(); if (map) paintTrips();
 }
 async function openTrip(id) {

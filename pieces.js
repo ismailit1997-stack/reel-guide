@@ -79,7 +79,7 @@ const mixView = (a, id, head, reel) => `${head}<p>${esc(a.about)}</p></header>${
     <section><h3>Missing from this page</h3><p>${esc(a.rest)}</p></section>
     <p class="foot">Checked on 31 December 2026. We haven't contacted the companies. Prices and dates can change, so ask before you book flights.</p>`;
 const refreshMix = () => { const el = $("#mix-rest"); if (el) el.innerHTML = mixRest(ANSWERS[state.answer], state.answer); growMix(); };
-function growMix() { const t = $("#mix-text"); if (t) t.style.height = t.scrollHeight + 4 + "px"; }
+function growMix() { const t = $("#mix-text") || $("#ask-text"); if (t) t.style.height = t.scrollHeight + 4 + "px"; }
 function wantPiece(box) {
   const i = +box.dataset.want; box.checked ? leftOut.delete(i) : leftOut.add(i);
   box.closest(".piece").classList.toggle("out", !box.checked); refreshMix(); paintMap();
