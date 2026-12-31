@@ -54,7 +54,7 @@ const HOLIDAYS_FROM = { by: "Vecherniy Bishkek, from the labour ministry", link:
 const TEN_MUSEUMS = { by: "24.kg, September 2025", link: "https://24.kg/obschestvo/323944_prikosnutsya_kistorii10muzeev_bishkeka_iokrestnostey_stolitsyi/" };
 const HOURS = [
   { name: "National History Museum", place: "bishkek", off: [1], lastFriday: true, hours: "9:00 to 18:00, tickets until 17:30", rule: "Closed on Mondays and on the last Friday of the month", phone: "+996 312 62-61-05", sources: [{ by: "The museum's own site", link: "https://historymuseum.kg/ru/%D1%80%D0%B5%D0%B6%D0%B8%D0%BC-%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%8B/" }] },
-  { name: "Aitiev Museum of Fine Arts", place: "bishkek", off: [], unsure: [1], hours: "mostly 11:00 to 19:00, on Sundays until 17:00", rule: "24.kg says it's open every day, a ticket site says it's closed on Mondays", sources: [TEN_MUSEUMS, { by: "Kupibilet", link: "https://www.kupibilet.ru/gid/kirgiziia/bishkek/natsionalnyi-muzei-izobrazitelnykh-iskusstv-imeni-gapara-aitieva" }] },
+  { name: "Aitiev Museum of Fine Arts", place: "bishkek", off: [1], hours: "11:00 to 17:00", rule: "Closed on Mondays", sources: [{ by: "24.kg, December 2026", link: "https://24.kg/article/afisha-bishkeka-na-vyhodnye-1036248" }] },
   { name: "Frunze House Museum", place: "bishkek", off: [1], hours: "9:30 to 17:30", rule: "Closed on Mondays", sources: [TEN_MUSEUMS] },
   { name: "Chingiz Aitmatov's house", place: "bishkek", off: [0], hours: "10:00 to 17:00", rule: "Closed on Sundays", sources: [TEN_MUSEUMS] },
   { name: "Animal museum in Ala-Archa", place: "ala-archa", off: [2, 3], hours: "9:00 to 17:00", rule: "Closed on Tuesdays and Wednesdays", sources: [TEN_MUSEUMS] },

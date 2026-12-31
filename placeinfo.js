@@ -939,7 +939,7 @@ const INFO = {
       { m: [9,10,11], text: "Still about 23°C by day in September, and 17°C in October. Snow can already lie in the mountains in November." } ],
     permit: { need: "", text: "We found nothing that says you need a permit for the town, Manas Ordo, Besh-Tash or the dam. You need a passport on the GoBus coach, because it drives through Kazakhstan. If you want to go on over the Kara-Buura pass to Chatkal, ask about a border permit first." },
     ways: [
-      { how: "Shared taxi from Bishkek", text: "From the Western bus station, over the Too-Ashuu and Otmok passes. It leaves when it's full.", time: "5 to 6 hours", cost: "1,000 to 1,500 som", on: "a seat, no date on the page" },
+      { how: "Shared taxi from Bishkek", text: "Over the Too-Ashuu and Otmok passes. It leaves when it's full. The Western bus station closed in 2024, and the cars and buses to Talas moved to a temporary place by the Ak-Kula racecourse. Check where yours leaves.", time: "5 to 6 hours", cost: "1,000 to 1,500 som", on: "a seat, no date on the page" },
       { how: "Fly from Bishkek", text: "Asman Airlines, up to twice a week. The days change, so check first.", time: "About 40 minutes", cost: "From 2,100 som", on: "one way, December 2026" },
       { how: "GoBus coach from Bishkek", text: "It left Bishkek at 8:00 and Talas at 22:30 when it started. It goes through Kazakhstan, so check if you may enter. We don't know if it still runs.", time: "About 8 hours", cost: "500 som", on: "a seat, June 2025" },
       { how: "To Manas Ordo", text: "It's 10 to 15 km east of the town. Minibuses and taxis go often, most of all in summer. Talas also got 30 electric buses in September 2026, but we don't know their routes.", cost: "We don't know" },
@@ -977,3 +977,171 @@ const INFO = {
       { by: "Climates to Travel", link: "https://climatestotravel.com/climate/kyrgyzstan/talas", for: "Temperatures and rain, 1991 to 2020" },
       { by: "Take Your Backpack", link: "https://www.takeyourbackpack.com/backpacking-in-kyrgyzstan/visit-talas/", for: "Cars and the bazaar, December 2026" } ] }
 };
+
+// The finished places: what a beginner should know, what to see, what it all costs, where to sleep and where to eat
+const RATE = "We count 87 som for a dollar, the rate a guide gave for 2026.";
+Object.assign(INFO.bishkek, {
+  first: [
+    "Yes. The centre is flat, and most sights are a walk from Ala-Too Square.",
+    "With small children, look at the smog before you go in winter. Masks aren't made for them, so on bad days they should stay inside.",
+    "Alone as a woman: one traveler writes that she felt safe walking at night. Guides still say to take a Yandex Go after dark, even for a few blocks, because most trouble happens near bars and parks." ],
+  see: [
+    { name: "National History Museum", cost: "200 som", text: "On Ala-Too Square. Count 60 to 90 minutes. The museum's older price list says 150 som, and free under 7.", hours: "Closed on Mondays and the last Friday of the month", by: "Advised Traveler, December 2026", link: "https://advised-traveler.com/en/visit-first-time-bichkek/" },
+    { name: "Osh Bazaar", cost: "Free", text: "Food, spices, and felt hats and slippers in the part called Kyyal. Go in the morning and bring cash. The bazaar moves to a new place in March or April 2027.", hours: "Tuesday to Sunday, about 9:00 to 17:00", by: "Central Asia Guide, December 2026", link: "https://central-asia.guide/kyrgyzstan/destinations-kg/bishkek/bazars-of-bishkek/" },
+    { name: "Changing of the guard", cost: "Free", text: "By the big flag on Ala-Too Square. It takes five minutes. One guide says every hour, another says every two hours.", by: "Kyrgyzstan Guides, 2026", link: "https://kyrgyzstanguides.com/things-to-do-in-bishkek/" },
+    { name: "Oak Park and Victory Square", cost: "Free", text: "Oak Park has about 90 sculptures between old trees. On Victory Square there's a granite arch like the top of a yurt, with a flame under it.", by: "Kyrgyzstan Guides, 2026", link: "https://kyrgyzstanguides.com/things-to-do-in-bishkek/" },
+    { name: "Fine Arts Museum", cost: "160 som", text: "Paintings, sculpture and felt work, next to Oak Park. An hour is enough.", hours: "11:00 to 17:00, closed on Mondays", by: "Advised Traveler, December 2026", link: "https://advised-traveler.com/en/visit-first-time-bichkek/" },
+    { name: "Opera or ballet", cost: "300 to 1,000 som", text: "The Nutcracker on 10 January 2027, for example. The shows right around New Year cost 2,000 to 2,500 som. The season is about September to June.", by: "Bishkek Events, January 2027", link: "https://bishkek.events/events/category/theatre/" },
+    { name: "Cook your own noodles", cost: "About $37", text: "You pull the noodles for lagman yourself, for about two hours. Four people at most.", by: "byFood, January 2027", link: "https://www.byfood.com/experiences/central-asian-lagman-cooking-master-class-14171" },
+    { name: "Food tour", cost: "$100 alone, $65 each for two", text: "Four hours with a guide, three stops to eat, Osh Bazaar and the main sights. The food is included.", on: NODATE, by: "Datka Travel", link: "https://datkatravel.com/food-tasting-tour" },
+    { name: "Zhirgal bath house", cost: "500 to 1,000 som", text: "An old Soviet bath house with a big steam room and a pool, at 53 Toktogul. A visitor paid 1,000 som in 2024, and a guide from 2026 says 500.", by: "Kyrgyzstan Guides, 2026", link: "https://kyrgyzstanguides.com/things-to-do-in-bishkek/" },
+    { name: "Dordoi Bazaar", cost: "Free", text: "A town of stacked shipping containers, more than a kilometre long. It's 20 to 30 minutes by taxi.", hours: "Every day, about 8:00 to 18:00", by: "Central Asia Guide, December 2026", link: "https://central-asia.guide/kyrgyzstan/destinations-kg/bishkek/bazars-of-bishkek/" } ],
+  money: { trips: [
+    { how: "One day and one night on your own", parts: [["Airport bus, there and back", "244 som"], ["Bed in a dorm", "700 to 1,050 som"], ["Lunch in a cheap café", "300 som"], ["Dinner in a good tea house", "520 to 870 som"], ["History museum", "200 som"], ["Two city buses", "34 som"]], all: "About 2,000 to 2,700 som, or $23 to $31" },
+    { how: "The same with a guide and a hotel", parts: [["Food tour, alone", "$100"], ["Hotel room", "from about $43"], ["Airport taxi, there and back", "About 1,600 som"]], all: "About $160" } ], note: `Added up by us from the prices on this page. ${RATE} Flights and breakfast aren't in it.` },
+  sleep: [
+    { name: "A bed in a dorm", cost: "$8 to $12", text: "Guesthouses are $25 to $40 and good hotels $50 to $80. You only have to book ahead in July and August. Between Ala-Too Square and Erkindik you can walk to nearly everything.", by: "Kyrgyzstan Guides, 2026", link: "https://kyrgyzstanguides.com/things-to-do-in-bishkek/" },
+    { name: "Apple Hostel", cost: "Bed from about €8, room from €10", text: "Run by a family, about 2.5 km from the centre.", by: "Hostelworld, January 2027", link: "https://www.hostelworld.com/bed-and-breakfasts/asia/kyrgyzstan/bishkek/f/private-rooms/" },
+    { name: "Compass Hostel", cost: "Bed from about €16, room from €22", text: "Close to the centre, with a kitchen. Breakfast is included.", by: "Hostelworld, January 2027", link: "https://www.hostelworld.com/bed-and-breakfasts/asia/kyrgyzstan/bishkek/f/private-rooms/" },
+    { name: "Futuro Hotel", cost: "From about €44 for two", text: "A middle-priced hotel. Breakfast is included.", by: "Kayak, January 2027", link: "https://www.kayak.ie/Bishkek-Hotels-Hotel-Futuro-Bishkek.2075526.ksp" },
+    { name: "Ramada by Wyndham", cost: "From about $72 for two", text: "One of the nicer hotels in the centre.", by: "Kayak, January 2027", link: "https://www.kayak.com/Bishkek-Hotels-Golden-Tulip-Bishkek-Hotel.741394.ksp" } ],
+  eat: [
+    { name: "Faiza", cost: "200 to 400 som a plate", text: "Simple Kyrgyz food, such as beshbarmak, manty and lagman. Come before 13:00 or you may have to queue. 555 Jibek Jolu.", hours: "9:00 to 21:00, Sundays from 10:00", by: "Kyrgyzstan Guides, 2026", link: "https://kyrgyzstanguides.com/things-to-do-in-bishkek/" },
+    { name: "Navat", cost: "440 to 815 som a dish", text: "A chain of tea houses. The lagman without meat is 440 som.", by: "Discover YNN, menu from August 2026", link: "https://discoverynn.ru/blog/kirgiziya/chto-poprobovat-v-kirgizii-beshbarmak-kuurdak-kumys/" },
+    { name: "Supara", text: "Kyrgyz food in a yurt, at the edge of the city in Kok-Jar. Book if you want a yurt. We found no prices.", hours: "11:00 to midnight", by: "Asia Mix Travel, September 2026", link: "https://asiamixtravel.com/blog/where-to-eat-bishkek" },
+    { name: "InLavash", text: "Quick wraps all night, at 163 Moskovskaya. We found no prices.", hours: "Open 24 hours", by: "Asia Mix Travel, September 2026", link: "https://asiamixtravel.com/blog/where-to-eat-bishkek" } ],
+});
+INFO.bishkek.know.push("The price on the menu is what you pay. Since January 2026, cafés and restaurants can't add a service charge.", "Buses to Osh, Jalal-Abad, Batken and Talas moved to a temporary place by the Ak-Kula racecourse in 2024. Check where yours leaves.");
+INFO.bishkek.unknown = ["If the 30 days become 60 again. The plan for 60 days in any 120 was still a draft in November 2026, and we found no sign it was approved.", "If the new Western Bus Station and the new Osh Bazaar really open in March or April 2027. The date has moved before.", "Which rides are open in Panfilov Park. Some were taken down in 2026."];
+
+Object.assign(INFO.karakol, {
+  first: [
+    "Yes. You can see the town in a day on foot, and a minibus is 20 som.",
+    "First time on skis: an instructor told 24.kg that you can learn to brake, turn and get down a practice slope in one day. The ski base has instructors and hire for children too.",
+    "Alone as a woman: a guide from December 2026 says most report friendly treatment. It says to stay off the dark side streets after 22:00 and to watch out for stray dogs.",
+    "The main sights have little information in English, so a local guide helps." ],
+  see: [
+    { name: "Dungan mosque", cost: "20 to 50 som", text: "Built of wood. Women cover arms, legs and head to go in, and you can borrow a coat with a hood. Bring 50 som in cash.", hours: "Every day, 8:00 to 18:00", by: "Destination Karakol, August 2025", link: "https://destinationkarakol.com/what-to-do/attractions-museums/" },
+    { name: "Holy Trinity, the wooden church", cost: "Free", text: "Women cover their head. There are scarves at the door.", hours: "8:00 to 18:00, Sundays to 17:00", by: "Matt's Next Steps, March 2026", link: "https://mattsnextsteps.com/what-to-do-in-karakol-kyrgyzstan-complete-guide/" },
+    { name: "Sunday animal market", cost: "Free", text: "Farmers sell sheep, horses and cows. Come early, because it's nearly over by 10:00. Take minibus 101.", hours: "Sundays from 7:00", by: "Destination Karakol, June 2025", link: "https://destinationkarakol.com/what-to-do/markets-souvenirs/" },
+    { name: "A day of skiing", cost: "1,800 to 2,300 som", text: "The day pass at the Karakol ski base. The highest price is from 26 December to 12 January. Children up to 12 pay 1,400. Skis are 900 som a day, or 1,500 for new ones, and you need your passport.", hours: "9:00 to 16:00, 18 November to 31 March", by: "Karakol ski base, winter 2026/27", link: "https://karakol-ski.kg/price" },
+    { name: "Dinner with a Dungan family", cost: "From 1,600 som", text: "Eight dishes in the village of Yrdyk. They want four people, and try to find others if you're alone. A car there is 1,000 som.", by: "Destination Karakol, April 2025", link: "https://destinationkarakol.com/tours/cultural-tours/dungan-village-family-dinner/" },
+    { name: "Dungan cooking class", cost: "From 1,600 som", text: "Three hours. They ask for at least three people.", by: "Destination Karakol, June 2025", link: "https://destinationkarakol.com/tours/cultural-tours/dungan-cooking-class/" },
+    { name: "Przhevalsky museum", cost: "From 100 som", text: "About a Russian explorer, 15 minutes outside town. Count about an hour and a half with the park.", hours: "Every day, 9:00 to 17:00", by: "Destination Karakol, August 2025", link: "https://destinationkarakol.com/what-to-do/attractions-museums/" },
+    { name: "Hot pools in Ak-Suu", cost: "400 som an hour", text: "Indoor and outdoor pools, 25 minutes from town. A towel is 50 som.", hours: "Every day, 9:00 to 23:00", by: "Arashan Transfer, October 2026", link: "https://arashantransfer.com/guide/karakol-hot-springs/" },
+    { name: "Town history museum", text: "It opened again in August 2026 after a full repair. We found no new price or hours.", by: "24.kg, August 2026", link: "https://24.kg/en/article/386232" } ],
+  money: { trips: [
+    { how: "Three days, two nights, on your own", parts: [["Minibus from Bishkek and back", "1,000 to 1,200 som"], ["Two nights in a simple guesthouse", "4,000 som"], ["Four meals in local cafés", "800 to 1,600 som"], ["Mosque and Przhevalsky museum", "150 som"]], all: "About 6,000 to 7,000 som, or $68 to $80" },
+    { how: "One day of skiing on top", parts: [["Day pass and card", "2,100 to 2,600 som"], ["Skis and boots", "900 som"], ["Shuttle there and back", "1,500 som"]], all: "4,500 to 5,000 som, or $52 to $57" } ], note: `Added up by us from the prices on this page. ${RATE} The shuttle leaves the Kantis hire shop at 8:45 and needs three people.` },
+  sleep: [
+    { name: "Elita Guesthouse", cost: "2,000 som alone, 4,000 for two", text: "Simple rooms not far from the centre, with a kitchen you can use.", on: NODATE, by: "Nomad's Land", link: "https://nomadsland.travel/en/before-you-go/kyrgyzstan/places-to-stay/guest-house/elita-guesthouse" },
+    { name: "Riverside", cost: "From 2,000 som each", text: "A small family hotel. Breakfast is included, and they can take you to the ski base. 170 Shapak Batyr.", by: "Aviasales, December 2026", link: "https://www.aviasales.kz/demalys/article/gornolyzhnyj-kurort-karakol" },
+    { name: "Hills Hotel", cost: "From 4,500 som each", text: "In town, 15 minutes from the ski base, with a sauna.", by: "Aviasales, December 2026", link: "https://www.aviasales.kz/demalys/article/gornolyzhnyj-kurort-karakol" },
+    { name: "Matsunoki Hotel", cost: "From 5,250 som each", text: "One of the best places in town, says Caravanistan. 44 Koenkozov.", by: "Aviasales, December 2026", link: "https://www.aviasales.kz/demalys/article/gornolyzhnyj-kurort-karakol" },
+    { name: "A room at the ski base", cost: "From 5,000 som for two", text: "The cheapest double room, outside the New Year weeks. Food and lifts aren't included.", by: "Karakol ski base, winter 2026/27", link: "https://karakol-ski.kg/price" } ],
+  eat: [
+    { name: "Ashlan-fu at Saida", cost: "90 som a bowl", text: "Cold, spicy noodles. With potato bread and a drink it was 170 som. Cash only.", hours: "8:00 to 19:30, closed on Mondays", by: "Megan Starr, November 2026", link: "https://www.meganstarr.com/?p=96089" },
+    { name: "A normal meal in a café", cost: "200 to 400 som", text: "Most places make lagman without meat if you ask.", by: "Matt's Next Steps, March 2026", link: "https://mattsnextsteps.com/what-to-do-in-karakol-kyrgyzstan-complete-guide/" },
+    { name: "Komuz", text: "Beshbarmak, plov and grilled meat, with live Kyrgyz music. We found no prices.", by: "Aviasales, December 2026", link: "https://www.aviasales.kz/demalys/article/gornolyzhnyj-kurort-karakol" },
+    { name: "Karakolka", text: "A café by the river, known for its trout. We found no prices.", by: "Aviasales, December 2026", link: "https://www.aviasales.kz/demalys/article/gornolyzhnyj-kurort-karakol" } ],
+});
+INFO.karakol.unknown = ["The official bus fare. The last one we found was 450 som, from April 2024. Travelers pay more now.", "If the flight and the GoBus night bus run in January 2027. We found no timetable for either.", "What the town history museum costs since it opened again, and if the zoo is open. It was closed for repairs in 2025."];
+
+Object.assign(INFO.arashan, {
+  first: [
+    "By 4x4, yes. It's about two hours on a bumpy track, so bring tablets if you get carsick. Then there's an easy walk of 45 minutes around the houses.",
+    "On foot, yes, if you're reasonably fit. It's 15 to 17 km up, 5 to 6 hours for most people. You don't need a guide, because it's one track along the river.",
+    "Don't walk up and down in one day. That's 25 to 30 km. Sleep there, or ride one way.",
+    "First time on a horse: say so. You get a calm one, and usually somebody leads it. Children can often ride with an adult.",
+    "Children under 12 go with an adult and pay the same for the 4x4. The pools are too hot for small children to stay in for long.",
+    "There's no doctor and no pharmacy. The nearest help is in Karakol, two hours down." ],
+  see: [
+    { name: "A bath in the hot spring", cost: "200 to 300 som", text: "You get a wooden hut with a pool and close the door. If you sleep at that guesthouse, it's often included. The water is about 35 to 41°C. Bring a swimsuit.", on: NODATE, by: "Arashan Transfer", link: "https://arashantransfer.com/hot-springs/" },
+    { name: "The free pools by the river", cost: "Free", text: "Swallow's Nest and Frog Princess. There's no sign, so ask on the way.", by: "Arashan Transfer", on: NODATE, link: "https://arashantransfer.com/free-hot-springs/" },
+    { name: "A short walk", cost: "Free", text: "A flat loop of 2.8 km around the houses and past the river. It takes about 45 minutes.", on: NODATE, by: "Arashan Transfer", link: "https://arashantransfer.com/valley-walks/" },
+    { name: "A horse for a day", cost: "3,000 som", text: "At Eco Yurt Camp. A guide is another 3,000 som. For an hour there's no fixed price, so agree before you get on.", by: "AdventuresKG, February 2026", link: "https://adventureskg.com/eco-yurt-camp-altyn-arashan/" },
+    { name: "Up to Ala-Kul", text: "17 km and 1,400 m up to the pass. It doesn't fit in a day trip. In winter it's avalanche ground.", hours: "July to September", by: "Arashan Transfer", link: "https://arashantransfer.com/valley-walks/" } ],
+  money: { trips: [
+    { how: "A day trip by 4x4 from Karakol", parts: [["Seat there and back", "3,750 som"], ["Entry fee", "220 to 300 som"], ["Bath", "250 som"], ["Lunch", "700 som"]], all: "About 5,000 som, or $57" },
+    { how: "Walk up, sleep there, walk down", parts: [["Minibus to Ak-Suu and back", "60 to 100 som"], ["Entry fee", "220 to 300 som"], ["Bed in a shared yurt", "2,500 to 3,350 som"], ["Lunch and dinner", "1,550 som"], ["Bath", "250 som"]], all: "About 4,600 to 5,600 som, or $53 to $64" } ], note: `For one person, added up by us from the prices on this page. ${RATE} You also have to get to Karakol: 1,000 to 1,200 som by minibus, there and back.` },
+  sleep: [
+    { name: "Eco Yurt Camp", cost: "3,350 som with breakfast", text: "The camp says it's open all year. Others say the yurt camps close for the winter, so ask first.", by: "AdventuresKG, February 2026", link: "https://adventureskg.com/eco-yurt-camp-altyn-arashan/" },
+    { name: "Ala-Kol guesthouse and yurts", cost: "2,500 som a shared bed, 7,000 for two", text: "Less than 1 km from the springs. The page doesn't say if meals are included.", on: NODATE, by: "Nomad's Land", link: "https://nomadsland.travel/en/before-you-go/kyrgyzstan/places-to-stay/guest-house/ala-kol-guesthouse-and-yurts" },
+    { name: "Elza", cost: "2,500 som in a shared yurt, 8,000 for two", text: "Ten yurts and a guesthouse. The page doesn't say if meals are included.", on: NODATE, by: "Nomad's Land", link: "https://nomadsland.travel/en/before-you-go/kyrgyzstan/places-to-stay/yurt/yurt-camp-elza-altyn-arashan" },
+    { name: "Kyrgyz Life yurt camp", cost: "3,100 som, 6,200 with three meals", text: "In the valley at 2,500 m. You can book it online before you go.", hours: "1 April to 15 October", by: "Kyrgyz Life", on: NODATE, link: "https://kyrgyzlife.com/yurt-camps/" } ],
+  eat: [
+    { name: "Meals at Eco Yurt Camp", cost: "Lunch 700, dinner 850 som", text: "Breakfast comes with the bed.", by: "AdventuresKG, February 2026", link: "https://adventureskg.com/eco-yurt-camp-altyn-arashan/" },
+    { name: "Meals at Kyrgyz Life", cost: "Lunch or dinner 1,200 som", text: "Soup, lagman or a stew called dymdama. They can cook without meat.", on: NODATE, by: "Kyrgyz Life", link: "https://kyrgyzlife.com/yurt-camps/" },
+    { name: "Bring your own lunch", text: "On a day trip you can't be sure of a meal, because the guesthouses cook for the people who sleep there. Don't count on a shop either.", on: NODATE, by: "Arashan Transfer", link: "https://arashantransfer.com/valley/" } ],
+});
+INFO.arashan.ways.find(w => w.how === "A whole 4x4").text = "Prices are far apart, see below. Ask if it's one way or return, and agree before you leave.";
+INFO.arashan.ways.find(w => w.how === "A whole 4x4").cost = "4,000 to 25,000 som"; INFO.arashan.ways.find(w => w.how === "A whole 4x4").on = "for up to four people, 2026";
+INFO.arashan.differ.push({ part: "ways", about: "What does a whole 4x4 cost?", says: [ { text: "4,000 to 6,000 som there and back, says a traveler.", by: "Matt's Next Steps, March 2026", link: "https://mattsnextsteps.com/what-to-do-in-karakol-kyrgyzstan-complete-guide/" }, { text: "25,000 som for four people, 31,000 for eight.", by: "Arashan Transfer, October 2026", link: "https://arashantransfer.com/guide/altyn-arashan-guesthouses/" } ], so: "Ask at two or three places in Karakol before you say yes. A seat in a shared car is the safest price." });
+INFO.arashan.unknown = ["The official entry fee. We found 220 som and 300 som, but no official page.", "Which guesthouses are open this winter. Some are, with a wood stove, so call before you go up.", "A fixed price for an hour on a horse. There isn't one."];
+Object.assign(INFO.arashan.take.find(t => t.who === "AdventuresKG"), { what: "Beds, meals and horses at Eco Yurt Camp, which says it's open all year.", price: "Bed and breakfast 3,350 som, a horse 3,000 som a day", on: "February 2026" });
+
+Object.assign(INFO["song-kul"], {
+  first: [
+    "By car, yes. You don't have to ride at all. You can go up in a 4x4, sleep in a yurt and try a horse for an hour from the camp.",
+    "On a horse for three days, also yes. You don't have to know how to ride, but it's 4 to 6 hours a day. Few guides bring a helmet, so ask before you pay.",
+    "Children: one company takes them on the trek from about 8 years. Another guide says 10 for a ride with a night away. One guide says not to sleep above 3,000 m with children under five, and the lake is at 3,016 m.",
+    "Sleep one night in Kochkor first, at 1,800 m. Headache, nausea and dizziness come from the height. If it gets worse, go down.",
+    "Alone: CBT can often put you in a group that's leaving, and that's cheaper. Shared yurts can be mixed, so ask before you book." ],
+  see: [
+    { name: "A horse for an hour", cost: "800 to 1,200 som", text: "The horseman who rides with you costs about the same again. Up to a viewpoint takes about five hours.", by: "Kyrgyzstan Horse Riding, December 2026", link: "https://kyrgyzstanhorseriding.com/song-kul/" },
+    { name: "The shore by Batai-Aral", cost: "Free", text: "Wet ground in the north-west where many water birds nest. Part of it has a fence, to keep it quiet.", by: "Central Asia Guide, December 2026", link: "https://central-asia.guide/kyrgyzstan/destinations-kg/naryn/song-kul/" },
+    { name: "Felt carpets in Kochkor", cost: "Free or a small tip", text: "You can watch them being made, on the way to the lake.", by: "Take Your Backpack, December 2026", link: "https://www.takeyourbackpack.com/backpacking-in-kyrgyzstan/visit-kochkor/" } ],
+  money: { trips: [
+    { how: "Three days on your own, by car", parts: [["Minibus to Kochkor and back", "700 som"], ["A night in Kochkor with meals", "870 to 1,570 som"], ["Seat in a shared 4x4, up and down", "1,740 to 2,600 som"], ["A yurt with dinner and breakfast", "1,500 to 2,250 som"], ["One hour on a horse, with the horseman", "1,600 to 2,400 som"]], all: "About 6,400 to 9,500 som, or $74 to $109" },
+    { how: "Three days on a horse with a company", parts: [["Minibus to Kyzart and back", "800 som"], ["The ride, if you're four", "$340 each"], ["The ride, if you're two", "$440 each"], ["The ride, if you're alone", "$680"]], all: "About $350 to $690 each" } ], note: `Added up by us from the prices on this page. ${RATE} The shared 4x4 is for four people in the car. Lunches on your own aren't in it.` },
+  sleep: [
+    { name: "A yurt with a local family", cost: "1,500 to 2,250 som", text: "With dinner and breakfast. The toilet is a small hut outside, and most simple camps have no shower. The local tourism office, CBT, can book one.", hours: "July and August, some from June to mid-September", by: "Central Asia Guide, December 2026", link: "https://central-asia.guide/kyrgyzstan/destinations-kg/naryn/song-kul/" },
+    { name: "A yurt with all meals", cost: "2,000 to 3,000 som", text: "In a simple camp. A yurt for just the two of you starts at about $60.", by: "Kyrgyzstan Horse Riding, December 2026", link: "https://kyrgyzstanhorseriding.com/yurt-stay/" },
+    { name: "Ak-Sai camp", cost: "$100 alone with breakfast", text: "A bigger camp with showers and Wi-Fi. When two share it's $65, but the page doesn't say if that's each, so ask.", hours: "June to September", by: "Ak-Sai", on: NODATE, link: "https://ak-sai.com/camps/yurt-camps/son-kul-yurt-camp/" },
+    { name: "A guesthouse in Kochkor", cost: "$10 to $18", text: "For the first night. That's with dinner and breakfast.", by: "Take Your Backpack, December 2026", link: "https://www.takeyourbackpack.com/backpacking-in-kyrgyzstan/visit-kochkor/" } ],
+  eat: [
+    { name: "At your camp", text: "You eat where you sleep. It's eggs or porridge for breakfast, stew for lunch, and soup and plov for dinner. If you don't eat meat, say so before you come.", by: "Passport Nomads, November 2026", link: "https://passportnomads.com/song-kul-kyrgyzstan/" },
+    { name: "Lunch or dinner at Ak-Sai", cost: "$25", text: "You can eat here without sleeping here.", hours: "June to September", by: "Ak-Sai", on: NODATE, link: "https://ak-sai.com/camps/yurt-camps/son-kul-yurt-camp/" },
+    { name: "A café in Kochkor", cost: "$2 to $4 a meal", text: "Eat here before you go up. There's no shop at the lake.", by: "Take Your Backpack, December 2026", link: "https://www.takeyourbackpack.com/backpacking-in-kyrgyzstan/visit-kochkor/" } ],
+});
+INFO["song-kul"].differ.push({ part: "ways", about: "What does the 4x4 from Kochkor cost?", says: [ { text: "2,500 to 3,500 som for the car.", by: "Kyrgyzstan Horse Riding, December 2026", link: "https://kyrgyzstanhorseriding.com/yurt-stay/" }, { text: "About 5,200 som for the car.", by: "Visit Kyrgyzstan, July 2026", link: "https://visitkyrgyzstan.org/where-to-stay-song-kul/" }, { text: "$80 to $120 for the car, one way.", by: "Take Your Backpack, December 2026", link: "https://www.takeyourbackpack.com/backpacking-in-kyrgyzstan/visit-kochkor/" } ], so: "Ask CBT in Kochkor, and ask if the price is one way." });
+INFO["song-kul"].know = INFO["song-kul"].know.map(k => k.startsWith("There's no phone signal") ? "Most guides say there's no phone signal, and there's very little electricity. Bring a power bank, and tell people at home that you'll be offline." : k.startsWith("Stay on the tracks") ? "Stay on the tracks. The fine for driving on the grass goes up to 20,000 som, and 12 drivers were fined in July 2026." : k);
+
+Object.assign(INFO["issyk-kul"], {
+  first: [
+    "Yes. The minibus takes you there, and there's nothing hard about it.",
+    "With children, take the north shore. The city beach in Cholpon-Ata and the one in Tamchy are sandy and get deep slowly. Tamchy is quieter.",
+    "Swim in the morning. The wind comes up in the afternoon, and only the big resorts have lifeguards. Don't leave children alone by the water.",
+    "If you don't walk much, the first waterfall in Barskoon is 15 to 20 minutes from the start, and it's an easy path." ],
+  see: [
+    { name: "Rukh Ordo", cost: "500 som", text: "A park by the lake in Cholpon-Ata about the world's religions. A local guide says 500 to 1,000 som, so ask at the door.", hours: "9:00 to 19:00, in winter to 17:00", by: "Eurasia Travel", on: NODATE, link: "https://eurasia.travel/kyrgyzstan/museums/rukh-ordo/" },
+    { name: "Old drawings on the rocks", cost: "80 to 200 som", text: "An open field in Cholpon-Ata with thousands of stones. There's no shade, so go before 11:00.", hours: "Every day, 8:00 to 20:00", by: "Eurasia Travel", on: NODATE, link: "https://eurasia.travel/kyrgyzstan/museums/petroglyph-museum-cholpon-ata/" },
+    { name: "Fairytale Canyon", cost: "About 50 som", text: "Red and yellow clay hills on the south shore. You need one to two hours. Bring cash and water, because there's no shop or toilet.", by: "This is Kyrgyzstan, September 2026", link: "https://thisis-kyrgyzstan.com/guides/skazka-canyon-guide" },
+    { name: "Barskoon waterfalls", cost: "Free", text: "The second one is another 45 to 60 minutes up, and steeper. A horse there is 1,000 to 1,500 som.", by: "Asia Mix Travel, 2026", link: "https://asiamixtravel.com/blog/barskoon-gorge" },
+    { name: "An eagle show", cost: "2,000 to 5,000 som each", text: "In Bokonbayevo, one to two hours. Ask first if they use a live animal.", by: "Dook International, November 2026", link: "https://www.dookinternational.com/blog/eagle-hunting-kyrgyzstan-issyk-kul/" },
+    { name: "Hot pools in Kara-Oy", cost: "400 som for an hour", text: "Seven pools at Ak-Bermet, 37 to 44°C, a few kilometres from Cholpon-Ata. Children under 6 are free.", hours: "Open all year", by: "Meiman, December 2026", link: "https://meiman.kg/en/journal/hot-springs-kyrgyzstan--28" },
+    { name: "A boat trip", cost: "From 900 som each", text: "From the beach in Bosteri. A boat of your own starts at 8,000 som.", by: "Stay Issyk-Kul", on: NODATE, link: "https://stayissykkul.com/issyk-kul-north-shore/bosteri/" },
+    { name: "A horse in Cholpon-Ata", cost: "500 to 1,200 som an hour", text: "Someone stays next to you, so you don't have to know how to ride.", by: "Visit Cholpon-Ata", on: NODATE, link: "https://visitcholponata.com/" },
+    { name: "The salt lake, Tuz-Kol", cost: "100 som each, 150 for the car", text: "So salty that you float. The road there is bad.", by: "Too.kg", on: NODATE, link: "https://too.kg/en/salt-lake-tuz-kol/" } ],
+  money: { trips: [
+    { how: "Two nights in Cholpon-Ata on your own", parts: [["Minibus from Bishkek and back", "800 to 1,200 som"], ["Two nights with breakfast", "from 3,000 som"], ["Four meals in cafés", "1,600 to 2,800 som"], ["Rukh Ordo", "500 som"], ["The rock drawings", "80 to 200 som"]], all: "About 6,000 to 7,700 som, or $69 to $89" },
+    { how: "One long day with a group from Bishkek", parts: [["Tour to Fairytale Canyon and a beach", "2,300 som"], ["Lunch in a café", "400 to 700 som"]], all: "About 2,700 to 3,000 som, or $31 to $34" } ], note: `For one person, added up by us from the prices on this page and on Meiman, a booking site. ${RATE} The city beach is free.` },
+  sleep: [
+    { name: "A bed with breakfast on the north shore", cost: "From 1,500 som each", text: "In Cholpon-Ata or Bosteri in summer 2026. A simple bed without breakfast started at 500 to 600 som.", by: "Economist.kg, September 2026", link: "https://economist.kg/exclusive/2026/09/01/vik-2026-poezdka-iz-bishkeka/" },
+    { name: "Bel-Tam yurt camp", cost: "2,500 som a bed, 6,000 for two", text: "On the beach near Tong on the south shore. Children up to 6 are free, and up to 12 they pay half.", hours: "Open all year", by: "Nomad's Land", on: NODATE, link: "https://nomadsland.travel/en/before-you-go/kyrgyzstan/places-to-stay/yurt/bel-tam-yurt-camp" },
+    { name: "Goluboy Issyk-Kul", cost: "From 3,000 som for two", text: "An older health resort in Cholpon-Ata. The price is from July to 9 September 2026.", by: "Economist.kg, July 2026", link: "https://economist.kg/society/2026/07/14/stoimost-otdyha-issyk-kul-iyul-2026/" },
+    { name: "A guesthouse in Bokonbayevo", cost: "From 1,200 som", text: "Kyrgyz Horizons, in the village with the eagle hunters.", by: "Meiman, January 2027", link: "https://meiman.kg/en/kyrgyzstan/issyk-kul/bokonbaevo" },
+    { name: "Feel Nomad yurt camp", cost: "6,000 to 6,500 som for two", text: "Near Tong. One person pays 3,500 to 4,000. Lunch and dinner are 1,000 som each.", hours: "25 March to 30 October", by: "Feel Nomad", on: NODATE, link: "https://feelnomad.com/yurt-camp/" },
+    { name: "Baytur Resort", cost: "$158 to $198 for two", text: "A bigger resort on the north shore, price from July 2026.", by: "Economist.kg, July 2026", link: "https://economist.kg/society/2026/07/14/stoimost-otdyha-issyk-kul-iyul-2026/" } ],
+  eat: [
+    { name: "Lagmankhana, Cholpon-Ata", cost: "Lagman 200 to 350 som", text: "Long noodles with meat, next to Rukh Ordo.", by: "Visit Cholpon-Ata", on: NODATE, link: "https://visitcholponata.com/" },
+    { name: "Shashlik Park, Cholpon-Ata", cost: "350 to 600 som", text: "Meat grilled on a stick.", by: "Visit Cholpon-Ata", on: NODATE, link: "https://visitcholponata.com/" },
+    { name: "Trout from the lake", cost: "About 1,400 som a kilo", text: "Ask for forel, fried or smoked. Don't buy it by the road from people without a fridge.", by: "Stay Issyk-Kul", on: NODATE, link: "https://stayissykkul.com/issyk-kul-north-shore/bosteri/" },
+    { name: "Dinner in a guesthouse in Tamchy", cost: "300 to 500 som", text: "Home-cooked.", by: "Stay Issyk-Kul", on: NODATE, link: "https://stayissykkul.com/issyk-kul-north-shore/tamchy/" },
+    { name: "Uncle Misha, Bosteri", cost: "About 250 som", text: "Also cooks without meat.", by: "Stay Issyk-Kul", on: NODATE, link: "https://stayissykkul.com/issyk-kul-north-shore/bosteri/" } ],
+});
+INFO["issyk-kul"].know.push("You're allowed to walk to the shore, also past the resorts. The president's envoy in the region said so again in July 2025.", "Bring cash for the south shore. Guesthouses, yurt camps and village cafés there don't take cards.", "Most hotels on the north shore close from October to April. A few health resorts stay open.");
+INFO["issyk-kul"].sources.push({ by: "Economist.kg", link: "https://economist.kg/society/2025/07/17/polpried-priezidienta-na-issyk-kulie-otdykhaiushchii-nie-prosto-kliient-on-khoziain-etoi-ziemli/", for: "Walking to the shore, July 2025" }, { by: "Asia Mix Travel", link: "https://asiamixtravel.com/blog/issyk-kul-lake", for: "Meals in cafés and hotels in winter, April 2026" }, { by: "Meiman", link: "https://meiman.kg/en/journal/kyrgyzstan-travel-costs--27", for: "The day tour, December 2026" });
+INFO["issyk-kul"].unknown = ["The train's dates for 2027.", "Exactly which hotels are open this winter. We found no official list, so call before you go."];
+
+INFO.bishkek.differ.push({ part: "ways", about: "What does a taxi across the city cost?", says: [ { text: "300 to 600 som for up to 10 km.", by: "Reporter.kg, October 2026", link: "https://reporter.kg/ru/transport-bishkeka-na-chem-segodnya-mozhno-ezdit-v-stolitse-kyrgyzstana/" }, { text: "100 to 250 som.", by: "Kyrgyzstan Guides, 2026", link: "https://kyrgyzstanguides.com/things-to-do-in-bishkek/" } ], so: "The app shows the price before you order." });
