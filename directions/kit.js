@@ -135,7 +135,7 @@ function route() {
   const [v, arg] = (location.hash.slice(1) || "home").split("/"); let view = v;
   if (v === "reel") { if (!LIST.some(r => r.id === arg)) { LIST = ALL; found = ""; } now = Math.max(0, LIST.findIndex(r => r.id === arg)); view = "reels"; }
   $("#app").innerHTML = view === "reels" ? reelsView() : view === "place" ? placeView(arg) : view === "map" ? mapView() : view === "places" ? placesView() : view === "things" ? thingsView() : view === "pasted" ? pastedView(arg) : homeView();
-  document.body.dataset.view = view; $$("[data-nav]").forEach(a => a.toggleAttribute("aria-current", a.dataset.nav === (view === "place" ? "places" : view)));
+  document.body.dataset.view = view; if (window.tint) tint(view === "place" ? arg : view === "reels" ? LIST[now].place : ""); $$("[data-nav]").forEach(a => a.toggleAttribute("aria-current", a.dataset.nav === (view === "place" ? "places" : view)));
   lucide.createIcons(); maps(); scrollTo(0, 0);
   // the wheel over the video: YouTube passes it on to the box around the player, which moves a little and turns that into one reel
   const film = $(".film"); if (film && innerWidth > 900) { film.scrollTop = 60; film.onscroll = () => { const d = film.scrollTop - 60; if (Math.abs(d) < 20) return; if (Date.now() - turned > 700) { turned = Date.now(); step(Math.sign(d)); } else film.scrollTop = 60; }; }
@@ -145,7 +145,7 @@ document.addEventListener("click", e => { if (e.target.closest("[data-all]")) { 
 document.addEventListener("wheel", e => { if (!e.target.closest(".ctl, .rv-next, .rv-stage") || innerWidth < 900) return; e.preventDefault(); if (Date.now() - turned > 700 && Math.abs(e.deltaY) > 20) { turned = Date.now(); step(Math.sign(e.deltaY)); } }, { passive: false });
 addEventListener("hashchange", route);
 document.addEventListener("DOMContentLoaded", () => {
-  document.body.insertAdjacentHTML("beforeend", `<nav class="tabs" aria-label="Main">${NAV.map(([h, t, ic]) => `<a href="#${h}" data-nav="${h}">${i_(ic)}<span>${h === "things" ? "To do" : t}</span></a>`).join("")}</nav><div class="swap">${DRAFTS.map((t, i) => `<a href="${"abc"[i]}.html" ${document.body.dataset.dir === "abc"[i] ? 'aria-current="true"' : ""}>${i + 1}<span> ${t}</span></a>`).join("")}</div>`);
+  document.body.insertAdjacentHTML("beforeend", `<nav class="tabs" aria-label="Main">${NAV.map(([h, t, ic]) => `<a href="#${h}" data-nav="${h}">${i_(ic)}<span>${h === "things" ? "To do" : t}</span></a>`).join("")}</nav><div class="swap">${DRAFTS.map((t, i) => `<a href="${"abcde"[i]}.html" ${document.body.dataset.dir === "abcde"[i] ? 'aria-current="true"' : ""}>${i + 1}<span> ${t}</span></a>`).join("")}</div>`);
   $$(".swap a").forEach(a => a.onclick = () => { a.href = a.href.split("#")[0] + location.hash; });
   route();
 });
