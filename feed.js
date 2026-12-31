@@ -138,6 +138,7 @@ function readOn() {
   if (!phone.matches || !feed.tube) return;
   const gone = $(".feed-body").scrollTop > $("#reels").clientHeight * (reading.on ? .35 : .55); if (gone === reading.on) return;
   readMark(gone);
+  if (gone) textFor(reelNow(), reelNow().place); else { feed.beat = -1; beatNow(); } // the text is about the place of the whole reel, not about where the video happened to stop
   if (gone) { reading.held = !feed.paused; if (reading.held) feed.tube.pause(true); } else if (reading.held) { reading.held = false; feed.tube.pause(false); }
 }
 function goReel(i) {
@@ -187,6 +188,10 @@ function spotOf(r, b, k) { // where this part of the reel is: { lat, lon, name, 
   const w = b.at ? WHERE[b.at] : whereOf(r);
   return "lat" in b ? { ...w, lat: b.lat, lon: b.lon, name: b.in || b.name, close: true } : w;
 }
+function textFor(r, at, way) { // the text beside the reel is about this place
+  if (at !== feed.place) { feed.place = at; Object.entries(placeView(r, at)).forEach(([k, html]) => { $("#place-" + k).innerHTML = html; }); }
+  const name = $("#place-name"); name.textContent = way ? `On the way to ${WHERE[at].name}` : WHERE[at].name; if (name.dataset.spot) { name.dataset.spot = at; name.href = spotPath(at); }
+}
 function beatNow() {
   const r = reelNow(), k = Math.max(0, r.beats.findLastIndex(b => b.sec <= feed.sec + .1)), b = r.beats[k], end = r.end || r.len;
   document.querySelectorAll("#now [data-beat]").forEach((el, i) => { const from = r.beats[i].sec, to = r.beats[i + 1]?.sec ?? end; el.style.setProperty("--done", Math.max(0, Math.min(1, (feed.sec - from) / (to - from)))); });
@@ -194,9 +199,7 @@ function beatNow() {
     feed.beat = k; const said = $("#now-said"); if (!said) return;
     said.innerHTML = `<strong>${esc(b.name)}</strong>${b.text ? `<span>${esc(b.text)}</span>` : ""}`; said.classList.remove("new"); void said.offsetWidth; said.classList.add("new");
     document.querySelectorAll("#now [data-beat]").forEach((el, i) => el.setAttribute("aria-pressed", i === k));
-    const at = b.way ? b.way[1] : b.at || r.place;
-    if (at !== feed.place) { feed.place = at; Object.entries(placeView(r, at)).forEach(([k, html]) => { $("#place-" + k).innerHTML = html; }); }
-    const name = $("#place-name"); name.textContent = b.way ? `On the way to ${WHERE[at].name}` : WHERE[at].name; if (name.dataset.spot) { name.dataset.spot = at; name.href = spotPath(at); }
+    if (!reading.on) textFor(r, b.way ? b.way[1] : b.at || r.place, !!b.way);
     showWhere(spotOf(r, b, k));
   } else if (b.way) liveMark?.setLatLng(spotOf(r, b, k));
 }
