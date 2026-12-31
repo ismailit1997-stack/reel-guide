@@ -75,7 +75,14 @@ function pastedView(arg = "") {
 function kind(n) { LIST = ALL.filter(r => (r.tags || []).includes(WHAT[n - 1])); now = 0; found = WHAT[n - 1]; location.hash = "reels"; }
 
 /* The reel page: one player, information on both sides */
-const DRAFTS = ["Clear", "Cinema", "Bold", "Magazine", "Colour"];
+const DRAFTS = [["f", "New mix"], ["b", "2 Cinema"], ["e", "5 Colour"], ["c", "3 Bold"]];
+const kept = { all() { try { return JSON.parse(localStorage.getItem("draft-saved")) || []; } catch { return []; } }, turn(x) { const a = this.all(), b = a.includes(x) ? a.filter(y => y !== x) : [x, ...a]; try { localStorage.setItem("draft-saved", JSON.stringify(b)); } catch { } } };
+function showSaved() { const a = kept.all(); $$("[data-save]").forEach(b => { const on = a.includes(b.dataset.save); b.setAttribute("aria-pressed", on); $("span", b).textContent = on ? "Saved" : "Save"; }); }
+function savedView() {
+  const a = kept.all().map(x => x.split("/")), ps = a.filter(([t, k]) => t === "place" && WHERE[k]).map(x => x[1]), rs = a.filter(([t, id]) => t === "reel" && reel(id)).map(x => reel(x[1]));
+  return `<section class="grid-page"><h1>Saved</h1>${!ps.length && !rs.length ? `<p class="lead">Nothing here yet. Press Save on a reel or a place and it shows up here, in this browser only.</p>` : ""}${ps.length ? `<div class="places">${ps.map(k => PH[k] ? placeCard(k) : reelCard(k)).join("")}</div>` : ""}${rs.length ? `<h2 style="margin:48px 0 18px">Reels</h2><div class="rail">${rs.map(card).join("")}</div>` : ""}</section>`;
+}
+const reelCard = k => `<a class="pc" href="#place/${k}"><span class="pic">${cover(reelsAt(k)[0])}</span><strong>${e_(at(k).name)}</strong><span>${e_(INFO[k]?.glance?.best || at(k).when || "")}</span><span>${daysText(k)}</span></a>`;
 let now = 0, found = ""; const ALL = WATCH.filter(r => WHERE[r.place] && r.place !== "nowhere" && !r.wide); let LIST = ALL;
 const WHAT = ["Horses", "Lakes", "Hiking", "Food", "Yurts", "Snow"], LONG = ["1 day", "2 days", "3 days", "4 days", "5 days", "6 days", "A week or more"];
 function find(f) {
@@ -89,28 +96,29 @@ function reelsView() {
   return `<section class="rv"><img class="rv-back" src="${still(r)}" alt="">
   <div class="rv-left">${found ? `<p class="found">${LIST.length} ${LIST.length === 1 ? "reel" : "reels"}: ${found} <button data-all>Show all</button></p>` : ""}<a class="where" href="#place/${r.place}">${i_("map-pin")}${e_(w.name)}</a><h1>${e_(r.title)}</h1>
     <dl class="facts"><div><dt>Best time</dt><dd>${e_(g.best || w.when)}</dd></div><div><dt>How long</dt><dd>${daysText(r.place)}</dd></div><div><dt>Cost</dt><dd>${e_(g.cost || w.cost)}</dd></div><div><dt>How hard</dt><dd>${e_(g.hard || "We don't know")}</dd></div></dl>
-    <div class="acts"><a class="btn" href="#place/${r.place}">See how to go</a><button class="btn quiet">${i_("bookmark")}Save</button></div></div>
-  <div class="rv-stage"><div class="film"><div class="in"><div class="fr"><img src="${still(r)}" alt=""><iframe title="${e_(r.title)}" allow="autoplay; encrypted-media" src="https://www.youtube.com/embed/${r.id}?autoplay=1&mute=1&playsinline=1&loop=1&playlist=${r.id}"></iframe></div></div></div>
-    <div class="ctl"><button data-step="-1" aria-label="Previous reel">${i_("chevron-up")}</button><button data-step="1" aria-label="Next reel">${i_("chevron-down")}</button></div></div>
+    <div class="acts"><a class="btn" href="#place/${r.place}">See how to go</a><button class="btn quiet" data-save="reel/${r.id}">${i_("bookmark")}<span>Save</span></button></div></div>
+  <div class="rv-stage"><div class="film"><div class="in"><div class="fr">${window.liveBox ? liveBox(r) : `<img src="${still(r)}" alt=""><iframe title="${e_(r.title)}" allow="autoplay; encrypted-media" src="https://www.youtube.com/embed/${r.id}?autoplay=1&mute=1&playsinline=1&loop=1&playlist=${r.id}"></iframe>`}</div></div></div>
+    <div class="ctl"><button data-step="-1" aria-label="Previous reel">${i_("chevron-up")}</button><button data-step="1" aria-label="Next reel">${i_("chevron-down")}</button>${window.soundButton ? soundButton() : ""}</div></div>
   <div class="rv-next">${nx.map(i => `<button data-reel="${LIST[i].id}">${cover(LIST[i])}<strong>${e_(LIST[i].title)}</strong><span>${e_(at(LIST[i].place).name)}</span></button>`).join("")}</div>
   <div class="rv-right"><div class="mini" data-map="${r.place}"></div><h2>Getting there</h2><p>${e_(w.go || "")}</p><p class="by">Filmed by ${e_(r.by)}</p></div></section>`;
 }
 /* A place: photos, title, one panel with the facts, then the details */
 function placeView(k) {
   const w = at(k), n = INFO[k] || {}, g = n.glance || {}, pics = [k, k + "-2", k + "-3"].filter(x => PH[x]), rs = reelsAt(k);
-  return `<article class="pl"><nav class="crumb"><a href="#home">Kyrgyzstan</a>${i_("chevron-right")}<a href="#places">Places</a>${i_("chevron-right")}<span>${e_(w.name)}</span></nav>
-  <div class="pl-pics n${pics.length + Math.min(3 - Math.min(pics.length, 3), rs.length)}">${pics.map((p, i) => `<figure>${im(p, i ? 960 : 1920, w.name)}</figure>`).join("")}${rs.slice(0, Math.max(0, 3 - pics.length)).map(r => `<figure><a href="#reel/${r.id}">${cover(r)}<b>${i_("play")}</b></a></figure>`).join("")}</div>
-  <div class="pl-body"><div class="pl-top"><h1>${e_(w.name)}</h1><p class="lead">${e_(n.what || "")}</p></div><div class="pl-main">
+  const top = window.placeTop ? placeTop(k) : "";
+  return `${top}<article class="pl">${top ? "" : `<nav class="crumb"><a href="#home">Kyrgyzstan</a>${i_("chevron-right")}<a href="#places">Places</a>${i_("chevron-right")}<span>${e_(w.name)}</span></nav>
+  <div class="pl-pics n${pics.length + Math.min(3 - Math.min(pics.length, 3), rs.length)}">${pics.map((p, i) => `<figure>${im(p, i ? 960 : 1920, w.name)}</figure>`).join("")}${rs.slice(0, Math.max(0, 3 - pics.length)).map(r => `<figure><a href="#reel/${r.id}">${cover(r)}<b>${i_("play")}</b></a></figure>`).join("")}</div>`}
+  <div class="pl-body">${top ? "" : `<div class="pl-top"><h1>${e_(w.name)}</h1><p class="lead">${e_(n.what || "")}</p></div>`}<div class="pl-main">
     <section><h2>When can you go?</h2>${year(k)}${KEY}<ul class="when">${(n.year || []).filter(y => !y.shut).slice(0, 4).map(y => `<li><b>${y.m.length > 1 ? M[y.m[0] - 1] + " to " + M[y.m.at(-1) - 1] : M[y.m[0] - 1]}</b><span>${e_(y.text)}</span></li>`).join("")}</ul></section>
     <section><h2>Reels from ${e_(w.name)}</h2><div class="rail">${rs.map(card).join("")}</div></section>
     <section><h2>Who can take you</h2><ul class="who">${(n.take || []).slice(0, 4).map(t => `<li><div><b>${e_(t.who)}</b><p>${e_(t.what)}</p></div><span>${e_(t.price || "Ask for the price")}</span></li>`).join("")}</ul></section></div>
-  <aside class="pl-side"><dl class="facts"><div><dt>Best time</dt><dd>${e_(g.best)}</dd></div><div><dt>How long</dt><dd>${daysText(k)}</dd></div><div><dt>Cost</dt><dd>${e_(g.cost)}</dd></div><div><dt>How hard</dt><dd>${e_(g.hard)}</dd></div></dl><a class="btn" href="#reel/${rs[0]?.id}">${i_("play")}Watch the reels</a><button class="btn quiet">${i_("bookmark")}Save this place</button><div class="mini" data-map="${k}"></div></aside></div>${PH[k] ? credit([k, k + "-2", k + "-3"].filter(x => PH[x])) : ""}</article>`;
+  <aside class="pl-side"><dl class="facts"><div><dt>Best time</dt><dd>${e_(g.best)}</dd></div><div><dt>How long</dt><dd>${daysText(k)}</dd></div><div><dt>Cost</dt><dd>${e_(g.cost)}</dd></div><div><dt>How hard</dt><dd>${e_(g.hard)}</dd></div></dl><a class="btn" href="#reel/${rs[0]?.id}">${i_("play")}Watch the reels</a><button class="btn quiet" data-save="place/${k}">${i_("bookmark")}<span>Save</span></button><div class="mini" data-map="${k}"></div></aside></div>${PH[k] ? credit([k, k + "-2", k + "-3"].filter(x => PH[x])) : ""}</article>`;
 }
-const card = r => `<a class="rc" href="#reel/${r.id}"><span class="pic">${cover(r)}</span><strong>${e_(r.title)}</strong><span>${e_(at(r.place).name)}</span></a>`;
+const card = r => window.liveCard ? liveCard(r) : `<a class="rc" href="#reel/${r.id}"><span class="pic">${cover(r)}</span><strong>${e_(r.title)}</strong><span>${e_(at(r.place).name)}</span></a>`;
 const ORDER = ["ala-kul", "song-kul", "skazka", "arashan", "jeti-oguz", "bishkek", "tash-rabat", "ala-archa"];
 const placeCard = (k, w = 960) => `<a class="pc" href="#place/${k}"><span class="pic">${im(k, w, at(k).name)}</span><strong>${e_(at(k).name)}</strong><span>${e_(INFO[k]?.glance?.best || "")}</span><span>${daysText(k)}</span></a>`;
 const mapView = () => `<section class="mv"><div class="mv-list"><h1>Map</h1><p>${ALL.length} reels in ${Object.keys(WHERE).length - 1} places</p>${Object.keys(WHERE).filter(k => k !== "nowhere" && reelsAt(k).length).map(k => `<a href="#place/${k}">${cover(reelsAt(k)[0])}<span><strong>${e_(at(k).name)}</strong><span>${reelsAt(k).length} ${reelsAt(k).length === 1 ? "reel" : "reels"}${daysText(k) ? " · " + daysText(k).replace(" and back", "") : ""}</span></span></a>`).join("")}</div><div class="big" data-map="all"></div></section>`;
-const placesView = () => `<section class="grid-page"><h1>Places</h1><div class="places">${ORDER.map(k => placeCard(k)).join("")}</div>${credit(ORDER)}</section>`;
+const placesView = () => window.placesMix ? placesMix() : `<section class="grid-page"><h1>Places</h1><div class="places">${ORDER.map(k => placeCard(k)).join("")}</div>${credit(ORDER)}</section>`;
 const thing = x => {
   const k = WHERE[x.place] ? x.place : "", rs = k ? reelsAt(k) : [], r = rs[EXPERIENCES.filter(y => y.place === x.place).indexOf(x) % (rs.length || 1)];
   return `<a class="th" href="#${k ? "place/" + k : "places"}">${r ? cover(r) : ""}<span><strong>${e_(x.title)}</strong><span>${e_(x.about)}</span></span></a>`;
@@ -134,18 +142,18 @@ function maps() {
 function route() {
   const [v, arg] = (location.hash.slice(1) || "home").split("/"); let view = v;
   if (v === "reel") { if (!LIST.some(r => r.id === arg)) { LIST = ALL; found = ""; } now = Math.max(0, LIST.findIndex(r => r.id === arg)); view = "reels"; }
-  $("#app").innerHTML = view === "reels" ? reelsView() : view === "place" ? placeView(arg) : view === "map" ? mapView() : view === "places" ? placesView() : view === "things" ? thingsView() : view === "pasted" ? pastedView(arg) : homeView();
+  $("#app").innerHTML = view === "reels" ? reelsView() : view === "place" ? placeView(arg) : view === "map" ? mapView() : view === "places" ? placesView() : view === "things" ? thingsView() : view === "pasted" ? pastedView(arg) : view === "saved" ? savedView() : homeView();
   document.body.dataset.view = view; if (window.tint) tint(view === "place" ? arg : view === "reels" ? LIST[now].place : ""); $$("[data-nav]").forEach(a => a.toggleAttribute("aria-current", a.dataset.nav === (view === "place" ? "places" : view)));
-  lucide.createIcons(); maps(); scrollTo(0, 0);
+  lucide.createIcons(); maps(); scrollTo(0, 0); showSaved(); window.after?.();
   // the wheel over the video: YouTube passes it on to the box around the player, which moves a little and turns that into one reel
   const film = $(".film"); if (film && innerWidth > 900) { film.scrollTop = 60; film.onscroll = () => { const d = film.scrollTop - 60; if (Math.abs(d) < 20) return; if (Date.now() - turned > 700) { turned = Date.now(); step(Math.sign(d)); } else film.scrollTop = 60; }; }
 }
 let turned = 0; const step = d => { now = (now + d + LIST.length) % LIST.length; if (location.hash !== "#reels") history.replaceState(null, "", "#reels"); route(); };
-document.addEventListener("click", e => { if (e.target.closest("[data-all]")) { const r = LIST[now]; LIST = ALL; found = ""; now = LIST.indexOf(r); return route(); } const s = e.target.closest("[data-step]"), r = e.target.closest("[data-reel]"); if (s) step(+s.dataset.step); if (r) location.hash = "reel/" + r.dataset.reel; const k = e.target.closest("[data-kind]"); if (k) kind(+k.dataset.kind); });
+document.addEventListener("click", e => { if (e.target.closest("[data-all]")) { const r = LIST[now]; LIST = ALL; found = ""; now = LIST.indexOf(r); return route(); } const sv = e.target.closest("[data-save]"); if (sv) { kept.turn(sv.dataset.save); showSaved(); } const s = e.target.closest("[data-step]"), r = e.target.closest("[data-reel]"); if (s) step(+s.dataset.step); if (r) location.hash = "reel/" + r.dataset.reel; const k = e.target.closest("[data-kind]"); if (k) kind(+k.dataset.kind); });
 document.addEventListener("wheel", e => { if (!e.target.closest(".ctl, .rv-next, .rv-stage") || innerWidth < 900) return; e.preventDefault(); if (Date.now() - turned > 700 && Math.abs(e.deltaY) > 20) { turned = Date.now(); step(Math.sign(e.deltaY)); } }, { passive: false });
 addEventListener("hashchange", route);
 document.addEventListener("DOMContentLoaded", () => {
-  document.body.insertAdjacentHTML("beforeend", `<nav class="tabs" aria-label="Main">${NAV.map(([h, t, ic]) => `<a href="#${h}" data-nav="${h}">${i_(ic)}<span>${h === "things" ? "To do" : t}</span></a>`).join("")}</nav><div class="swap">${DRAFTS.map((t, i) => `<a href="${"abcde"[i]}.html" ${document.body.dataset.dir === "abcde"[i] ? 'aria-current="true"' : ""}>${i + 1}<span> ${t}</span></a>`).join("")}</div>`);
+  document.body.insertAdjacentHTML("beforeend", `<nav class="tabs" aria-label="Main">${NAV.map(([h, t, ic]) => `<a href="#${h}" data-nav="${h}">${i_(ic)}<span>${h === "things" ? "To do" : t}</span></a>`).join("")}</nav><div class="swap">${DRAFTS.map(([f, t]) => `<a href="${f}.html" ${document.body.dataset.dir === f ? 'aria-current="true"' : ""}>${t}</a>`).join("")}</div>`);
   $$(".swap a").forEach(a => a.onclick = () => { a.href = a.href.split("#")[0] + location.hash; });
   route();
 });
