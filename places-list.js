@@ -1,5 +1,5 @@
 // The list page of a city: search, kinds, the map and which reels show each place.
-// The page (places-bishkek.html, places-karakol.html) sets CITY and PLACES first. A new city needs its own places-….js and a copy of one of those small pages
+// The page (places-bishkek.html, places-karakol.html) sets CITY and PLACES first. CITY.lead is for a list that isn't about a town. A new city needs its own places-….js and a copy of one of those small pages
 document.body.insertAdjacentHTML("afterbegin", `<header class="menu">
   <a class="logo" href="./" aria-label="Kyrgyzstan, to the front page">Kg</a>
   <nav id="tabs" aria-label="Main"><a href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="./#reels"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span>Reels</span></a><a href="./#map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5zM9 4v13.5M15 6.5V20"/></svg><span>Map</span></a><a href="./#places" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l6.5-13 4 7.5 2-3.5L21 20zM7.5 11l2 1.6 2-1.6"/></svg><span>Places</span></a><a href="./#drive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3L4 21M16 3l4 18M12 4v3M12 10.5v3M12 17v3"/></svg><span>Drive</span></a><a href="./#things"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Things to do</span></a><a href="./#news"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2h-1M7.5 9h6M7.5 12.5h6M7.5 16h3.5"/></svg><span>News</span></a></nav>
@@ -9,7 +9,7 @@ document.body.insertAdjacentHTML("afterbegin", `<header class="menu">
   <div class="side">
     <a class="back" href="places/${CITY.id}/">Back to ${CITY.name}</a>
     <h1>${CITY.name}, place by place</h1>
-    <p class="lead">Statues, buildings, parks and places to eat, each with its own point on the map. The orange ones are in our reels.</p>
+    <p class="lead">${CITY.lead || "Statues, buildings, parks and places to eat, each with its own point on the map."} The orange ones are in our reels.</p>
     <div class="pick"><input id="find" type="search" placeholder="Search in English, Russian or Kyrgyz" aria-label="Search"><select id="kind" aria-label="Kind of place"></select></div>
     <label class="only"><input type="checkbox" id="seen"> Only the ones in our reels</label>
     <p id="count" role="status"></p>
@@ -21,15 +21,15 @@ document.body.insertAdjacentHTML("afterbegin", `<header class="menu">
 const $ = s => document.querySelector(s), esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const plain = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ё/g, "е").replace(/ң/g, "н").replace(/ө/g, "о").replace(/ү/g, "у").replace(/[’'"«»-]/g, " ");
 const far = (a, b) => Math.hypot((a.lat - b.lat) * 111200, (a.lon - b.lon) * 81500);
-// Which reels show a place: the beats in watch.js that sit on its point. Each beat goes to the place next to it only
+// Which reels show a place: the beats in watch.js that sit on its point. Each beat goes to the place next to it only. CITY.near: how many metres away it may be
 const reels = {};
 for (const r of WATCH) for (const b of r.beats || []) {
   if (!("lat" in b)) continue;
   const p = PLACES.map(p => [far(p, b), p]).sort((x, y) => x[0] - y[0])[0];
-  if (p[0] < 120) { const l = reels[p[1].id] ??= []; if (l.at(-1)?.r !== r) l.push({ r, b }); }
+  if (p[0] < (CITY.near ?? 120)) { const l = reels[p[1].id] ??= []; if (l.at(-1)?.r !== r) l.push({ r, b }); }
 }
 const words = PLACES.map(p => plain([p.en, p.ru, p.ky, p.look, p.fact, ...p.also].join(" ")));
-const kinds = [...new Set(PLACES.map(p => p.kind))], KIND = { statue: "Statues", memorial: "Memorials", landmark: "Other things to spot", art: "Murals and mosaics", square: "Squares", building: "Buildings", museum: "Museums", theatre: "Theatres and cinemas", faith: "Mosques and churches", park: "Parks", market: "Bazaars", food: "Food" };
+const kinds = [...new Set(PLACES.map(p => p.kind))], KIND = { statue: "Statues", memorial: "Memorials", landmark: "Other things to spot", nature: "Canyons, waterfalls and rocks", spring: "Hot springs", beach: "Beaches and piers", ruin: "Old ruins", art: "Murals and mosaics", square: "Squares", building: "Buildings", museum: "Museums", theatre: "Theatres and cinemas", faith: "Mosques and churches", park: "Parks", market: "Bazaars", food: "Food" };
 $("#kind").innerHTML = `<option value="">All kinds</option>` + kinds.map(k => `<option value="${k}">${KIND[k]} (${PLACES.filter(p => p.kind === k).length})</option>`).join("");
 const map = L.map("map").setView(CITY.at, CITY.zoom), marks = {};
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: `<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>` }).addTo(map);
