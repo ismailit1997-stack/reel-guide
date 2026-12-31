@@ -50,6 +50,8 @@ function spotWho(id) {
 }
 const spotCard = r => `<li data-spotreel="${r.id}"><div class="spot-film"><button data-spotplay="${r.id}" aria-label="Play ${esc(r.title)}, by ${esc(r.by)}"><img src="${poster(r)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${r.id}/hqdefault.jpg'"><i aria-hidden="true">${icon("play")}</i></button></div>
     <strong>${esc(r.title)}</strong><span>Filmed by ${out(channel(r), esc(r.by))}</span>${r.views || r.sure ? `<small>${[r.sure === "looks" && "The place is our best guess", r.views && seen(r.views)].filter(Boolean).join("<br>")}</small>` : ""}</li>`;
+// The cities with a list of their own (places-….html)
+const SEE = { bishkek: "We have a list of almost 200 statues, buildings, parks, bazaars and places to eat in Bishkek.", karakol: "We have a list of about 120 statues, old houses, mosques, bazaars and places to eat in and around Karakol." };
 function spotView(id) {
   const w = WHERE[id], p = INFO[id], reels = spotReels(id), eat = eatAt(id), things = EXPERIENCES.filter(x => x.place === id || x.id === w.exp);
   const part = (name, title, html) => `<section class="spot-part" id="spot-${name}"><h2>${title}</h2><div>${html}</div></section>`;
@@ -57,7 +59,7 @@ function spotView(id) {
     ${newsBox("spot", id)}
     <dl class="glance"><div><dt>Best months</dt><dd>${esc(p.glance.best)}</dd></div><div><dt>Fewest days from Bishkek</dt><dd>${w.days ? count(w.days, "day") : "We don't know"}${id === "bishkek" ? "" : `<small>there and back</small>`}</dd></div><div><dt>Cost</dt><dd>${esc(p.glance.cost)}</dd></div><div><dt>How hard</dt><dd>${esc(p.glance.hard)}</dd></div></dl>
     ${part("when", "Can you go?", spotWhen(id))}
-    ${id === "bishkek" ? part("see", "What to see in the city", `<p class="lead">We have a list of almost 200 statues, buildings, parks, bazaars and places to eat in Bishkek. Each one has its own point on the map.</p><a class="go" href="places-bishkek.html">See the list and the map</a>`) : ""}
+    ${SEE[id] ? part("see", "What to see in the city", `<p class="lead">${SEE[id]} Each one has its own point on the map.</p><a class="go" href="places-${id}.html">See the list and the map</a>`) : ""}
     ${part("ways", id === "bishkek" ? "Getting there and around" : "Getting there from Bishkek", `${id === "bishkek" ? "" : `<p class="lead">${esc(w.stay)}</p>`}${spotWays(p)}`)}
     ${part("who", "Who can take you", spotWho(id))}
     ${part("reels", reels.length === 1 ? "A reel from here" : `${reels.length} reels from here`, `<p class="lead">Tap one to play it here. The videos stay on YouTube, on the channels of the people who made them.</p><ul class="spot-reels">${reels.map(spotCard).join("")}</ul>${reels.length > 1 ? `<button class="go second" data-spotall="${id}">Scroll through them in the reels</button>` : ""}`)}

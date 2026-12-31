@@ -5,122 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Bishkek, place by place</title>
-<!-- The list in places-bishkek.js. The Bishkek place page links to it (spotView in place.js) -->
+<!-- The list is in places-bishkek.js, the page itself in places-list.js and places-list.css. The Bishkek place page links to it (spotView in place.js) -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin>
-<style>
-:root { --ink:#f4f5f5; --soft:#a9b0b5; --bg:#0f1113; --card:#1b1f22; --edge:#59636b; --mark:#f5a83c; color-scheme:dark; }
-* { box-sizing:border-box; margin:0; }
-body { font:400 16px/1.5 "Schibsted Grotesk",system-ui,sans-serif; color:var(--ink); background:var(--bg); }
-button, input, select { font:inherit; color:inherit; } button { border:0; background:none; cursor:pointer; text-align:left; } a { color:inherit; } ul { list-style:none; padding:0; }
-:focus-visible { outline:3px solid #fff; outline-offset:2px; }
-main { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); height:100dvh; }
-#map { position:relative; min-width:0; z-index:0; font-family:inherit; background:#d9dcdd; }
-.side { overflow-y:auto; padding:32px clamp(18px,2.6vw,40px) 60px; }
-.back { display:inline-flex; align-items:center; margin-bottom:6px; min-height:44px; font-weight:600; text-underline-offset:4px; }
-h1 { font-size:clamp(1.9rem,3vw,2.8rem); line-height:1.05; letter-spacing:-.035em; text-wrap:balance; }
-.lead { margin-top:10px; color:var(--soft); max-width:60ch; }
-.pick { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,auto); gap:10px; margin:22px 0 10px; }
-.pick :is(input,select) { min-width:0; min-height:48px; padding:0 14px; border:1.5px solid var(--edge); border-radius:12px; background:var(--card); }
-.pick option { background:var(--card); } .pick label { display:contents; }
-.only { display:flex; align-items:center; gap:10px; min-height:44px; } .only input { width:20px; height:20px; accent-color:var(--mark); }
-#count { color:var(--soft); margin-bottom:8px; }
-.place { border-top:1px solid #2d3338; }
-.place > button { display:grid; grid-template-columns:112px minmax(0,1fr); gap:16px; width:100%; padding:16px 0; align-items:start; }
-.place > button:hover strong { text-decoration:underline; text-underline-offset:4px; }
-.shot { width:112px; height:84px; border-radius:12px; object-fit:cover; background:var(--card); display:grid; place-items:center; color:var(--soft); font-size:.82rem; }
-.place strong { display:block; font-size:1.1rem; line-height:1.3; } .place em { display:block; font-style:normal; color:var(--soft); overflow-wrap:anywhere; }
-.seen { color:var(--mark); font-weight:600; }
-.more { padding:0 0 20px; } .more[hidden] { display:none; } .more p + p, .more ul + p, .more p + ul { margin-top:8px; }
-.more img { display:block; width:100%; max-height:420px; object-fit:cover; border-radius:14px; margin-bottom:6px; } .more small { color:var(--soft); display:block; margin-bottom:12px; font-size:.88rem; overflow-wrap:anywhere; }
-.more li a { display:inline-block; padding:8px 0; } .more b { font-weight:600; }
-.foot { margin-top:32px; color:var(--soft); font-size:.9rem; }
-.dot { display:block; width:16px; height:16px; border-radius:50%; background:#0f1113; border:2.5px solid #fff; box-shadow:0 1px 4px #0007; } .dot.on-reel { background:var(--mark); } .dot.now { transform:scale(1.7); background:#c22f45; }
-.leaflet-control-attribution, .leaflet-control-attribution a { color:#333; }
-@media (max-width:799px) { main { display:flex; flex-direction:column; height:auto; } #map { order:-1; flex:none; position:sticky; top:52px; height:32dvh; z-index:2; } .side { overflow:visible; padding-top:22px; } .pick { grid-template-columns:minmax(0,1fr); } .place { scroll-margin-top:calc(32dvh + 60px); } .place > button { grid-template-columns:92px minmax(0,1fr); gap:14px; } .shot { width:92px; height:72px; } }
-/* The same menu as on the rest of the site: on the left, and at the bottom on a phone. It's a copy of the one in index.html and look.css, so change both */
-.menu { position:fixed; z-index:40; inset:0 auto 0 0; width:92px; display:flex; flex-direction:column; align-items:center; padding:18px 0; background:#0f1113; } .menu a { text-decoration:none; }
-.menu svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
-.logo { display:grid; place-items:center; width:44px; height:44px; margin-bottom:22px; border-radius:12px; background:#fff; color:#0f1113; font-size:1.35rem; font-weight:800; letter-spacing:-.06em; }
-#tabs { display:grid; gap:4px; } #tabs a, #mine { position:relative; display:grid; justify-items:center; gap:5px; width:80px; padding:11px 0; border-radius:14px; color:var(--soft); font-size:.8rem; font-weight:500; line-height:1.2; text-align:center; transition:background .3s, color .2s; }
-#tabs a:hover, #mine:hover { color:#fff; } #tabs [aria-current=page] { background:#7d5410; color:#fff; }
-#mine { margin-top:auto; } #mine b { position:absolute; top:5px; right:14px; min-width:20px; padding:3px 5px; border-radius:99px; background:#fff; color:#0f1113; font-size:.78rem; font-weight:700; line-height:1.1; }
-@media (min-width:800px) { body { padding-left:92px; } } @media (min-width:800px) and (max-width:1150px) { .pick { grid-template-columns:minmax(0,1fr); } }
-@media (min-width:800px) and (max-height:600px) { .menu { padding:10px 0; } .logo { margin-bottom:8px; } #tabs a, #mine { padding:7px 0; } }
-@media (max-width:799px) {
-  body { padding-bottom:calc(62px + env(safe-area-inset-bottom)); } .menu { position:sticky; inset:0 0 auto; width:auto; height:52px; flex-direction:row; padding:0 18px; } .logo { width:36px; height:36px; margin:0 auto 0 0; border-radius:10px; font-size:1.1rem; }
-  #mine { display:flex; align-items:center; gap:7px; width:auto; min-height:44px; margin:0; padding:0; color:#fff; font-size:1rem; font-weight:600; } #mine svg { width:20px; height:20px; } #mine b { position:static; }
-  #tabs { position:fixed; z-index:50; inset:auto 0 0; grid-template-columns:repeat(4, 1fr) 1.35fr; gap:0; padding:5px 0 max(5px, env(safe-area-inset-bottom)); background:#0f1113; border-top:1px solid #2d3338; } #tabs a { width:auto; gap:2px; padding:5px 0; font-size:.75rem; background:none !important; white-space:nowrap; } #tabs svg { width:23px; height:23px; }
-}
-</style>
+<link rel="stylesheet" href="places-list.css?v=202612312054">
 </head>
 <body>
-<header class="menu">
-  <a class="logo" href="./" aria-label="Kyrgyzstan, to the front page">Kg</a>
-  <nav id="tabs" aria-label="Main"><a href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="./#reels"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span>Reels</span></a><a href="./#map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5zM9 4v13.5M15 6.5V20"/></svg><span>Map</span></a><a href="./#places" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l6.5-13 4 7.5 2-3.5L21 20zM7.5 11l2 1.6 2-1.6"/></svg><span>Places</span></a><a href="./#things"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Things to do</span></a></nav>
-  <a id="mine" href="./#my-trip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4.5L6 20z"/></svg><span>My trip</span></a>
-</header>
-<main>
-  <div class="side">
-    <a class="back" href="places/bishkek/">Back to Bishkek</a>
-    <h1>Bishkek, place by place</h1>
-    <p class="lead">Statues, buildings, parks and places to eat, each with its own point on the map. The orange ones are in our reels.</p>
-    <div class="pick"><input id="find" type="search" placeholder="Search in English, Russian or Kyrgyz" aria-label="Search"><select id="kind" aria-label="Kind of place"></select></div>
-    <label class="only"><input type="checkbox" id="seen"> Only the ones in our reels</label>
-    <p id="count" role="status"></p>
-    <ul id="list"></ul>
-    <p class="foot">Points and names: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, under the Open Database License. Photos: Wikimedia Commons, with the name of each photographer under the photo.</p>
-  </div>
-  <div id="map" role="region" aria-label="Map of the places"></div>
-</main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin></script>
 <script>const YEAR = [1,2,3,4,5,6,7,8,9,10,11,12];</script>
-<script src="watch.js?v=202612311855"></script>
-<script src="places-bishkek.js?v=202612311855"></script>
-<script>
-const $ = s => document.querySelector(s), esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-const plain = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ё/g, "е").replace(/ң/g, "н").replace(/ө/g, "о").replace(/ү/g, "у").replace(/[’'"«»-]/g, " ");
-const far = (a, b) => Math.hypot((a.lat - b.lat) * 111200, (a.lon - b.lon) * 81500);
-// Which reels show a place: the beats in watch.js that sit on its point. Each beat goes to the place next to it only
-const reels = {};
-for (const r of WATCH) for (const b of r.beats || []) {
-  if (!("lat" in b)) continue;
-  const p = BISHKEK.map(p => [far(p, b), p]).sort((x, y) => x[0] - y[0])[0];
-  if (p[0] < 120) { const l = reels[p[1].id] ??= []; if (l.at(-1)?.r !== r) l.push({ r, b }); }
-}
-const words = BISHKEK.map(p => plain([p.en, p.ru, p.ky, p.look, ...p.also].join(" ")));
-const kinds = [...new Set(BISHKEK.map(p => p.kind))], KIND = { statue: "Statues", memorial: "Memorials", landmark: "Other things to spot", art: "Murals and mosaics", square: "Squares", building: "Buildings", museum: "Museums", theatre: "Theatres and cinemas", faith: "Mosques and churches", park: "Parks", market: "Bazaars", food: "Food" };
-$("#kind").innerHTML = `<option value="">All kinds</option>` + kinds.map(k => `<option value="${k}">${KIND[k]} (${BISHKEK.filter(p => p.kind === k).length})</option>`).join("");
-const map = L.map("map").setView([42.8746, 74.6037], 13), marks = {};
-L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: `<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>` }).addTo(map);
-for (const p of BISHKEK) marks[p.id] = L.marker([p.lat, p.lon], { alt: p.en, icon: L.divIcon({ className: "", iconSize: [16, 16], html: `<span class="dot ${reels[p.id] ? "on-reel" : ""}"></span>` }) }).bindTooltip(esc(p.en), { direction: "top", offset: [0, -8] }).on("click", () => open(p.id, true));
-const inside = p => `${p.photo ? `<img src="${esc(p.photo.src)}" alt="${esc(p.en)}" loading="lazy"><small>Photo: <a href="${esc(p.photo.page)}" target="_blank" rel="noopener">${esc(p.photo.by)}</a>, ${esc(p.photo.lic)}</small>` : ""}
-  ${p.look ? `<p>${esc(p.look)}.</p>` : ""}${p.also.length ? `<p><b>Also written</b> ${esc(p.also.join(", "))}</p>` : ""}
-  ${reels[p.id] ? `<p><b>In our reels</b></p><ul>${reels[p.id].map(({ r, b }) => `<li><a href="./#watch-${r.id}">${esc(r.title)}, from second ${Math.floor(b.sec)}</a></li>`).join("")}</ul>` : ""}
-  <p><a href="https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lon}" target="_blank" rel="noopener">Open the point in Google Maps</a></p>`;
-let now = null;
-function open(id, fromMap) {
-  if (now) { document.getElementById("p-" + now)?.classList.remove("on"); const m = $(`#p-${now} .more`); if (m) { m.hidden = true; m.innerHTML = ""; } $(`#p-${now} > button`)?.setAttribute("aria-expanded", "false"); marks[now].getElement()?.firstChild.classList.remove("now"); marks[now].setZIndexOffset(0); }
-  if (now === id && !fromMap) { now = null; return; }
-  now = id; const p = BISHKEK.find(p => p.id === id), li = $("#p-" + id), m = li.querySelector(".more");
-  m.innerHTML = inside(p); m.hidden = false; li.querySelector("button").setAttribute("aria-expanded", "true");
-  marks[id].getElement()?.firstChild.classList.add("now"); marks[id].setZIndexOffset(1000);
-  if (fromMap) li.scrollIntoView({ block: "start" }); else map.setView([p.lat, p.lon], Math.max(map.getZoom(), 16), { animate: false });
-}
-function draw() {
-  const q = plain($("#find").value).split(/\s+/).filter(Boolean), k = $("#kind").value, s = $("#seen").checked; now = null;
-  const some = BISHKEK.filter((p, i) => (!k || p.kind === k) && (!s || reels[p.id]) && q.every(w => words[i].includes(w)));
-  $("#count").textContent = some.length === 1 ? "1 place" : `${some.length} places`;
-  $("#list").innerHTML = some.map(p => `<li class="place" id="p-${p.id}"><button aria-expanded="false" data-id="${p.id}">${p.photo ? `<img class="shot" src="${esc(p.photo.src)}" alt="" loading="lazy">` : `<span class="shot">No photo yet</span>`}<span><strong>${esc(p.en)}</strong><em>${esc([p.ru, p.ky].filter((x, i, a) => x && a.indexOf(x) === i && x !== p.en).join(" · "))}</em>${reels[p.id] ? `<span class="seen">In ${reels[p.id].length === 1 ? "1 reel" : reels[p.id].length + " reels"}</span>` : ""}</span></button><div class="more" hidden></div></li>`).join("") || `<li class="place"><p style="padding:18px 0">Nothing with that name. Try a shorter word.</p></li>`;
-  for (const p of BISHKEK) some.includes(p) ? marks[p.id].addTo(map) : marks[p.id].remove();
-  if (some.length && (q.length || k || s)) map.fitBounds(L.latLngBounds(some.map(p => [p.lat, p.lon])), { padding: [40, 40], maxZoom: 16, animate: false });
-}
-$("#list").addEventListener("click", e => { const b = e.target.closest("[data-id]"); if (b) open(b.dataset.id); });
-$("#find").addEventListener("input", draw); $("#kind").addEventListener("change", draw); $("#seen").addEventListener("change", draw);
-draw();
-// How many things are saved in "My trip" (mytrip.js keeps them in this browser)
-try { const n = JSON.parse(localStorage.getItem("my-trip"))?.length; if (n) $("#mine").insertAdjacentHTML("beforeend", `<b>${Number(n)}</b>`); } catch {}
-</script>
+<script src="watch.js?v=202612312054"></script>
+<script src="places-bishkek.js?v=202612312054"></script>
+<script>const CITY = { id: "bishkek", name: "Bishkek", at: [42.8746, 74.6037], zoom: 13 }, PLACES = BISHKEK;</script>
+<script src="places-list.js?v=202612312054"></script>
 </body>
 </html>
