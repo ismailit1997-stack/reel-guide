@@ -15,22 +15,29 @@ const seasons = (() => {
   const isBest = id => !!state.month && spotBest(id).includes(state.month);
   const shortDays = id => WHERE[id].days === 1 ? id === "bishkek" ? "One day is enough" : "Day trip from Bishkek" : `${WHERE[id].days} days from Bishkek`;
   const columns = () => innerWidth > 1240 ? 6 : innerWidth > 799 ? 4 : 2;
-  const goingPart = () => `<section class="going" id="going"><div class="going-top"><h2>When are you going?</h2><div class="going-days" role="group" aria-label="How many days do you have?"><p>How many days do you have?</p><div>${["Any", 1, 2, 3, 4, 5, 6, "7+"].map((d, i) => `<button data-goingdays="${i}">${d}</button>`).join("")}</div></div></div>
+  const goingPart = () => `<section class="part going" id="going"><header><h2>When are you going?</h2><label class="when">How many days?<select id="going-days">${["Any"].concat(DAYS.slice(1)).map((d, i) => `<option value="${i}">${d}</option>`).join("")}</select></label></header>
     <div class="going-months" role="group" aria-label="Which month?">${LONG.map((m, i) => `<button data-goingmonth="${i + 1}"><strong>${m}</strong><span></span></button>`).join("")}</div>
-    <p class="going-said" role="status"></p>
-    <ul class="going-places">${every().map(id => `<li data-place="${id}"><a ${spotTo(id)}>${PHOTOS[id] ? `<img src="${PHOTOS[id].src(500)}" alt="" loading="lazy">` : shotOf(upright(id)[0])}<strong>${esc(WHERE[id].name)}</strong><span class="fit"></span><span>${shortDays(id)}</span></a></li>`).join("")}</ul>
+    <div class="going-row"><p class="going-said" role="status"></p><button class="see-all" data-goingreels hidden></button><button class="see-all" data-goingclear hidden>Clear</button></div>
+    <ul class="cards places">${every().map(id => `<li data-place="${id}"><a ${spotTo(id)}><span class="pic">${usual(id)}</span><strong>${esc(WHERE[id].name)}</strong><span class="fit"></span><span>${shortDays(id)}</span></a></li>`).join("")}</ul>
     <p class="going-not"></p>
-    <div class="going-end"><button class="go" data-goingreels hidden></button><button class="go second" data-goingall></button><button class="go second" data-goingclear hidden>Clear</button></div></section>`;
+    <p class="going-more"><button class="go second" data-goingall></button></p></section>`;
+  const usual = id => PHOTOS[id] ? `<img src="${PHOTOS[id].src(500)}" alt="" loading="lazy">` : shotOf(upright(id)[0]);
+  function cardPic(card, id, m) { // the picture follows the month too, so January doesn't show a summer meadow
+    const box = card.querySelector(".pic"), p = m && picFor(id, m), key = p ? picUrl(p, 500) : ""; if ((box.dataset.is || "") === key) return; box.dataset.is = key;
+    if (!p) return void (box.innerHTML = usual(id));
+    const img = new Image(); img.alt = ""; img.style.objectPosition = `50% ${p.y ?? 50}%`;
+    img.onload = () => { if (box.dataset.is === key) box.replaceChildren(img); }; img.onerror = () => { if (box.dataset.is === key) box.innerHTML = usual(id); }; img.src = key;
+  }
   function drawGoing(moving) {
     const box = $("#going"); if (!box) return;
-    const all = every(), m = state.month, d = state.days, list = box.querySelector(".going-places"), cards = allOf("li", list), place = c => { const b = c.getBoundingClientRect(); return [b.left, b.top]; };
+    const all = every(), m = state.month, d = state.days, list = box.querySelector(".cards"), cards = allOf("li", list), place = c => { const b = c.getBoundingClientRect(); return [b.left, b.top]; };
     const was = new Map(cards.filter(c => !c.hidden).map(c => [c, place(c)]));
     going.cols = columns(); const few = going.cols === 6 ? 6 : 4;
     const ok = all.filter(id => works(id)).sort((a, b) => isBest(b) - isBest(a) || all.indexOf(a) - all.indexOf(b)), show = going.all ? 99 : few;
     allOf("[data-goingmonth]", box).forEach(b => { const x = +b.dataset.goingmonth; b.setAttribute("aria-pressed", x === m); b.querySelector("span").textContent = count(all.filter(id => works(id, x)).length, "place"); });
-    allOf("[data-goingdays]", box).forEach(b => b.setAttribute("aria-pressed", +b.dataset.goingdays === d));
+    box.querySelector("#going-days").value = d;
     cards.forEach(c => { c.hidden = true; });
-    ok.forEach((id, i) => { const c = cards.find(c => c.dataset.place === id), f = c.querySelector(".fit"); list.append(c); c.hidden = i >= show; f.hidden = !m; f.classList.toggle("best", isBest(id)); f.textContent = isBest(id) ? "Best time" : spotBest(id).length ? "Possible" : "Works all year"; });
+    ok.forEach((id, i) => { const c = cards.find(c => c.dataset.place === id), f = c.querySelector(".fit"); list.append(c); c.hidden = i >= show; if (!c.hidden) cardPic(c, id, m); f.hidden = !m; f.classList.toggle("best", isBest(id)); f.textContent = isBest(id) ? "Best time" : spotBest(id).length ? "Possible" : "Works all year"; });
     const when = [m && "in " + LONG[m - 1], d && (d === 7 ? "with a week or more" : `with ${count(d, "day")}`)].filter(Boolean).join(" ");
     box.querySelector(".going-said").innerHTML = !when ? "Choose a month to see which places you can go to." : ok.length ? `<strong>${ok.length} of ${all.length} places</strong> ${ok.length === 1 ? "works" : "work"} ${when}.${d && ok.length > 1 ? " Each one fits by itself, not all in one trip." : ""}` : `None of our places work ${when}. Try another month or more days.`;
     const name = id => `<a ${spotTo(id)}>${esc(WHERE[id].name)}</a>`, wrong = m ? all.filter(id => !spotMonths(id).includes(m)) : [], long = all.filter(id => !works(id) && !wrong.includes(id));
@@ -47,11 +54,11 @@ const seasons = (() => {
     if ("goingreels" in d) { clearPick(); ask.gone = true; return openWatch(watchList()[0].id); }
     if ("goingall" in d) { going.all = !going.all; drawGoing(true); if (!going.all) $("#going").scrollIntoView({ block: "nearest" }); return; }
     if (d.goingmonth) state.month = state.month === +d.goingmonth ? 0 : +d.goingmonth;
-    if (d.goingdays) state.days = state.days === +d.goingdays ? 0 : +d.goingdays;
     if ("goingclear" in d) { clearTrip(); going.all = false; }
     ask.gone = true; paintTrip(); drawGoing(true);
     if ("goingclear" in d) $("#going button").focus({ preventScroll: true }); // the button that had the focus is gone
   });
+  document.addEventListener("change", e => { if (e.target.id !== "going-days") return; state.days = +e.target.value; ask.gone = true; paintTrip(); drawGoing(true); });
   addEventListener("resize", () => { if (columns() !== going.cols) drawGoing(); });
 
   /* Press a month at a place */
@@ -68,7 +75,7 @@ const seasons = (() => {
     return Math.round(2 * Math.acos((Math.sin(-.833 * rad) - Math.sin(f) * Math.sin(d)) / (Math.cos(f) * Math.cos(d))) / rad / 15);
   }
   const picFor = (id, m) => [...SEASON_PICS[id] || []].sort((a, b) => fitTo(id, a, m) - fitTo(id, b, m))[0];
-  const picUrl = p => p.reel ? `https://i.ytimg.com/vi/${p.reel}/${p.frame}.jpg` : commons(...p.src);
+  const picUrl = (p, w) => p.reel ? `https://i.ytimg.com/vi/${p.reel}/${p.frame}.jpg` : commons(p.src[0], p.src[1], w || p.src[2]);
   function picSays(p, m) {
     const from = p.sure === "none" ? "We don't know which month this picture is from. There's no snow in it." : !p.m.includes(m) ? `We have no picture from ${LONG[m - 1]} yet. This one ${p.sure === "looks" ? "looks like" : "is from"} ${p.on}.` : p.sure === "looks" ? `The picture looks like ${p.on}. We don't know the month.` : `${p.reel ? "Filmed" : "Photo taken"} ${when(p.on)}.${p.sure === "season" ? " We don't know the month." : ""}`;
     return `${from}${p.note ? " " + p.note : ""} ${p.reel ? `From <a href="#watch-${p.reel}" data-watch="${p.reel}">the reel by ${esc(WATCH.find(r => r.id === p.reel).by)}</a>.` : `By ${out("https://commons.wikimedia.org/wiki/File:" + p.src[1], esc(p.by))}, ${out(p.licUrl, esc(p.lic))}, cropped.`}`;
@@ -81,9 +88,9 @@ const seasons = (() => {
     const by = known.filter(x => x.n <= known[0].n + 1), all = [...by, ...none].slice(0, 3);
     return { say: `We have no reel from ${LONG[m - 1]} yet. ${all.some(x => x.n === 99) ? "This is what we have." : all.length > 1 ? "These are the nearest we have." : "This is the nearest we have."}`, l: all };
   }
-  const HINT = `<p>Press a month to see what it's like then.</p>`;
+  const hint = id => `<p>Press a month to see what it's like then.${spotBest(id).length ? " White is the best time." : ""}</p>`;
   const verdict = (id, m) => spotBest(id).includes(m) ? "One of the best months" : !spotMonths(id).includes(m) || partOf(id, m).shut ? "Not the usual season" : spotBest(id).length ? "Possible" : "Works all year";
-  const buttons = id => `<div class="pick-month" role="group" aria-label="Choose a month">${LONG.map((m, i) => `<button data-mo="${i + 1}" aria-pressed="false" aria-label="${m}, ${low(verdict(id, i + 1))}"${spotBest(id).includes(i + 1) ? ` class="best"` : spotMonths(id).includes(i + 1) ? ` class="ok"` : ""}>${MONTHS[i]}</button>`).join("")}</div><div class="month-said" aria-live="polite">${HINT}</div>`;
+  const buttons = id => `<div class="pick-month" role="group" aria-label="Choose a month">${LONG.map((m, i) => `<button data-mo="${i + 1}" aria-pressed="false" aria-label="${m}, ${low(verdict(id, i + 1))}"${spotBest(id).includes(i + 1) ? ` class="best"` : spotMonths(id).includes(i + 1) ? ` class="ok"` : ""}>${MONTHS[i]}</button>`).join("")}</div><div class="month-said" aria-live="polite">${hint(id)}</div>`;
   const thumbs = l => l.map((x, i) => `<button data-swap="${x.r.id}" aria-pressed="${!i}" aria-label="Play: ${esc(x.r.title)}. ${esc(filmed(x.s))}">${shotOf(x.r)}<span>${esc(filmed(x.s))}</span></button>`).join("");
   function showReel(box, r) {
     const h = box.querySelector(".clip"), t = box.querySelector(".now-title"); t.textContent = r.title; t.dataset.watch = r.id; t.setAttribute("href", "#watch-" + r.id);
@@ -105,7 +112,7 @@ const seasons = (() => {
     box.month = m; box.classList.toggle("in-month", !!m);
     allOf("[data-mo]", box).forEach(b => b.setAttribute("aria-pressed", +b.dataset.mo === m)); if (go) go.textContent = `See how to go${m ? " in " + LONG[m - 1] : ""}`;
     const p = m && picFor(id, m), says = m && (SEASON_TEXT[id]?.[m] || partOf(id, m).text || "We found nothing about this month.");
-    box.querySelector(".month-said").innerHTML = m ? `<div><strong>${LONG[m - 1]}</strong><span>${verdict(id, m)}</span><button data-mo="0">All year</button></div><p>${esc(says)} About ${light(id, m)} hours of daylight.</p>${p ? `<p class="cap">${picSays(p, m)}</p>` : ""}` : HINT;
+    box.querySelector(".month-said").innerHTML = m ? `<div><strong>${LONG[m - 1]}</strong><span>${verdict(id, m)}</span><button data-mo="0">All year</button></div><p>${esc(says)} About ${light(id, m)} hours of daylight.</p>${p ? `<p class="cap">${picSays(p, m)}</p>` : ""}` : hint(id);
     showPic(box, p);
     const f = m ? reelsFor(id, m) : null, one = f?.l.length === 1;
     box.querySelector(".reel-says").textContent = f ? f.say + (one ? (/\.$/.test(f.say) ? " " : ". ") + filmed(f.l[0].s) + "." : "") : "";
