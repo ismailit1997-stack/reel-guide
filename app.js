@@ -383,7 +383,7 @@ function paint() {
   const x = current(), f = theFood(), panel = $("#panel"), top = panel.scrollTop;
   const open = !!x || !!state.answer || state.example || !!state.food || !!state.unknown || !!state.mine || !!state.place;
   document.body.classList.toggle("open", open); showMap(false); stopFilm(); closeSpot(); ex.sec = 0;
-  document.title = state.place ? spotTitle(state.place) : x ? `${x.title}, ${placeOf(x).name}` : state.answer ? ANSWERS[state.answer].title : state.example ? ex.tab === "form" ? "Add your trip" : `${custom() ? MINE.title || "Your trip" : "Ride to Kok-Jaiyk"}${MINE.who ? ` with ${MINE.who}` : ""}` : f ? `${f.name}, ${TOWNS[f.place]}` : state.unknown ? "A reel we don't know yet" : state.mine ? "My trip" : { places: "Places in Kyrgyzstan", news: "News for visitors: closures, snow and roads in Kyrgyzstan", map: "Map of the reels, Kyrgyzstan", list: "Things to do in Kyrgyzstan" }[state.view] || "Kyrgyzstan, reel by reel";
+  document.title = state.place ? spotTitle(state.place) : x ? `${x.title}, ${placeOf(x).name}` : state.answer ? ANSWERS[state.answer].title : state.example ? ex.tab === "form" ? "Add your trip" : `${custom() ? MINE.title || "Your trip" : "Ride to Kok-Jaiyk"}${MINE.who ? ` with ${MINE.who}` : ""}` : f ? `${f.name}, ${TOWNS[f.place]}` : state.unknown ? "A reel we don't know yet" : state.mine ? "My trip" : { places: "Places in Kyrgyzstan", drive: "Plan your drive", news: "News for visitors: closures, snow and roads in Kyrgyzstan", map: "Map of the reels, Kyrgyzstan", list: "Things to do in Kyrgyzstan" }[state.view] || "Kyrgyzstan, reel by reel";
   panel.innerHTML = state.place ? spotView(state.place) : x ? expView(x) : state.answer ? answerView(state.answer) : state.example ? (ex.tab === "form" ? exampleForm() : guidePage()) : f ? foodView(f) : state.opening ? `<div class="bar-top"><button class="back" data-back>${backName()}</button></div><p class="empty">Opening the trip.</p>` : state.unknown ? newView(state.unknown) : state.mine ? planView() : homeView();
   panel.scrollTop = top;
   showView(state.place ? "place" : open || state.opening ? "page" : state.view); if (state.place) mountSpot(state.place);
@@ -428,6 +428,7 @@ function openHash() {
   const h = pageName(), a = h.replace(/^reel-/, ""), w = h.startsWith("watch-") && WATCH.find(r => r.id === h.slice(6));
   if (w) return state.view = "reels", feed.want = w.id, feed.moved = true, goHome(), true;
   const view = { map: "map", things: "list", places: "places", news: "news", reels: "reels" }[h]; if (view) return state.view = view, goHome(), true;
+  if (h.startsWith("drive") && readDrive(h)) return state.view = "drive", goHome(), drawDrive(), true;
   if (h === "my-trip" || h.startsWith("plan-")) return openPlan(h), true;
   if (h.startsWith("new-")) return openNew(h);
   if (h.startsWith("place-") && spotOn(h.slice(6))) { // an old link with #place-... gets the real address, without an extra step back

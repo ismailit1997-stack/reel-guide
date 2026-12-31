@@ -426,11 +426,11 @@ function showView(view) { // called from paint()
   paintTop();
   if (view === "reels") { openFeed(feed.want); feed.want = null; if (before !== view) { liveMap?.invalidateSize({ pan: false }); feed.where = ""; feed.beat = -1; if (reelNow()) beatNow(); } }
   if (view === "map" && !(before !== view && restoreMap())) { if (before !== view) fitWide(); drawExplore(); }
-  if (["page", "list"].includes(view) && ["home", "places", "news", "reels", "map", "place", ""].includes(before)) map?.invalidateSize({ pan: false });
+  if (["page", "list"].includes(view) && ["home", "places", "news", "drive", "reels", "map", "place", ""].includes(before)) map?.invalidateSize({ pan: false });
   if (before !== view) drawFront(view, before); resetClips(); freshNews();
 }
-const HASH = { news: () => "news", home: () => "", places: () => "places", reels: () => feed.moved && reelNow() ? "watch-" + reelNow().id : "reels", map: () => "map", list: () => "things" };
-const backName = () => ({ home: "← Back to the front page", places: "← All places", news: "← Back to the news", reels: "← Back to the reels", map: "← Back to the map", list: "← All things to do" }[state.view]);
+const HASH = { drive: () => driveHash(), news: () => "news", home: () => "", places: () => "places", reels: () => feed.moved && reelNow() ? "watch-" + reelNow().id : "reels", map: () => "map", list: () => "things" };
+const backName = () => ({ home: "← Back to the front page", places: "← All places", news: "← Back to the news", drive: "← Back to the drive", reels: "← Back to the reels", map: "← Back to the map", list: "← All things to do" }[state.view]);
 function goView(view) { state.view = view; setHash(HASH[view]()); goHome(); }
 function openWatch(id) { state.view = "reels"; feed.want = id; feed.moved = true; setHash("watch-" + id); goHome(); }
 $("#top").addEventListener("click", e => { const b = e.target.closest("button, a"); if (!b || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; if (b.dataset.view) { e.preventDefault(); goView(b.dataset.view); } if (b.id === "mine") openPlan(); });

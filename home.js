@@ -70,6 +70,7 @@ function frontView() {
     <p class="more-places"><a class="go second" href="#places" data-go="places">See all ${Object.keys(INFO).filter(spotOn).length} places</a></p>
     ${stripPart("Snow and frozen lakes", "Snow")}${stripPart("On horseback", "Horses")}${stripPart("What people eat", "Food")}
     <section class="part"><header><h2>On the map</h2><a class="see-all" href="#map" data-go="map">Open the map</a></header><div id="front-map" role="region" aria-label="Map of the places"></div></section>
+    <section class="drive-teaser"><div><h2>Driving yourself?</h2><p>Pick where you start and where you're going. See videos of what's on the way, and keep the stops you like.</p></div><a class="go" href="#drive" data-go="drive">Plan the drive</a></section>
     <section class="part"><header><h2>Things to do</h2><a class="see-all" href="#things" data-go="list">See all</a></header><ul class="cards">${varied(EXPERIENCES.filter(inSeason)).slice(0, 6).map(row).join("")}</ul></section>
     <footer class="part">${credit(["song-kul", "ala-kul", "skazka", "song-kul-2", "jeti-oguz", "bishkek"])}<p class="credit">Early demo. The companies and creators shown haven't been contacted. Satellite pictures: ${CREDIT}.</p></footer>`;
 }
@@ -78,13 +79,13 @@ function placesView() {
   return `<header class="places-head"><h1>Places</h1><p>${BIG.length + rest.length} places, each with the reels filmed there.</p></header>${BIG.map(id => band(id, id === "bishkek" ? { first: BAZAAR } : {})).join("")}
     <section class="part"><header><h2>More places</h2></header><ul class="cards places">${rest.map(placeCard).join("")}</ul></section><footer class="part">${credit(BIG)}</footer>`;
 }
-const FRONT = ["home", "places", "news"]; // the views drawn in #front
+const FRONT = ["home", "places", "news", "drive"]; // the views drawn in #front
 const front = { map: null, y: {}, back: false };
 function drawFront(view, before) { // called from showView()
   if (FRONT.includes(before)) front.y[before] = front.last || 0;
   front.map?.remove(); front.map = null;
-  $("#front").innerHTML = view === "home" ? frontView() : view === "places" ? placesView() : view === "news" ? newsBox("page") : "";
-  if (view === "home") frontMap();
+  $("#front").innerHTML = view === "home" ? frontView() : view === "places" ? placesView() : view === "news" ? newsBox("page") : view === "drive" ? driveView() : "";
+  if (view === "home") frontMap(); driveMap();
   const y = front.back ? front.y[view] || 0 : 0; front.back = false; if (FRONT.includes(view)) setTimeout(() => scrollTo(0, y));
 }
 addEventListener("scroll", () => { if (FRONT.includes(document.body.dataset.view)) front.last = scrollY; }, { passive: true });

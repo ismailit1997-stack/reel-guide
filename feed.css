@@ -1,4 +1,4 @@
-body[data-view=reels] :is(main, #explore, .map-toggle), body[data-view=map] :is(main, #feed, .map-toggle), body:not([data-view=reels], [data-view=map]) :is(#feed, #explore), body:is([data-view=home], [data-view=places], [data-view=news]) :is(main, .map-toggle), body:not([data-view=home], [data-view=places], [data-view=news]) #front { display:none !important; }
+body[data-view=reels] :is(main, #explore, .map-toggle), body[data-view=map] :is(main, #feed, .map-toggle), body:not([data-view=reels], [data-view=map]) :is(#feed, #explore), body:is([data-view=home], [data-view=places], [data-view=news], [data-view=drive]) :is(main, .map-toggle), body:not([data-view=home], [data-view=places], [data-view=news], [data-view=drive]) #front { display:none !important; }
 main { grid-template-columns:minmax(0,1fr) minmax(320px,34vw); } @media (min-width:800px) { .panel > * { max-width:640px; margin-inline:auto; } .panel > .moments { max-width:688px; } }
 
 /* How many days, which month. In one row with the chips, so the question takes no extra room */
