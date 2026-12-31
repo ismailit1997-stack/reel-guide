@@ -75,7 +75,7 @@ function pastedView(arg = "") {
 function kind(n) { LIST = ALL.filter(r => (r.tags || []).includes(WHAT[n - 1])); now = 0; found = WHAT[n - 1]; location.hash = "reels"; }
 
 /* The reel page: one player, information on both sides */
-const DRAFTS = ["Clear", "Cinema", "Bold"];
+const DRAFTS = ["Clear", "Cinema", "Bold", "Magazine", "Colour"];
 let now = 0, found = ""; const ALL = WATCH.filter(r => WHERE[r.place] && r.place !== "nowhere" && !r.wide); let LIST = ALL;
 const WHAT = ["Horses", "Lakes", "Hiking", "Food", "Yurts", "Snow"], LONG = ["1 day", "2 days", "3 days", "4 days", "5 days", "6 days", "A week or more"];
 function find(f) {
