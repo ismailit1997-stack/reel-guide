@@ -328,7 +328,7 @@ function itemCard(p, i) {
   return `<li class="item${on ? " on" : ""}"><button data-pick="${i}" aria-expanded="${on}">${thumb(p)}<span class="row-text"><strong>${i + 1}. ${esc(p.name)}</strong><span>${esc(p.land)}</span><em class="${status[0]}">${status[1]}</em></span></button>
     ${on ? `<div class="item-more"><p>${esc(p.says)}</p>${p.months.length ? bars(p.months) : ""}<p>${esc(p.when)}</p><div class="item-links"><a class="go" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.linkText)}</a><button class="link see-map" data-map>See on the map</button></div></div>` : ""}</li>`;
 }
-const bars = (ok, best = []) => `<ol class="bar" aria-hidden="true">${MONTHS.map((n, i) => { const m = i + 1; return `<li class="${best.includes(m) ? "best" : ok.includes(m) ? "ok" : ""}${state.month === m ? " mine" : ""}"><span>${n[0]}</span></li>`; }).join("")}</ol>`;
+const bars = (ok, best = []) => `<ol class="bar" aria-hidden="true">${MONTHS.map((n, i) => { const m = i + 1; return `<li class="${best.includes(m) ? "best" : ok.includes(m) ? "ok" : ""}${state.month === m ? " mine" : ""}"><span>${n}</span></li>`; }).join("")}</ol>`;
 const items = a => a.items.map(a.kind === "list" ? itemCard : a.kind === "mix" ? pieceCard : sceneCard).join("");
 // Update the list and the map only, so a reel that is playing keeps playing
 function refreshItems() { const ol = $(".items"); if (ol) ol.innerHTML = items(ANSWERS[state.answer]); paintMap(); }

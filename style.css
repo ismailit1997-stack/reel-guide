@@ -40,7 +40,8 @@ header p { margin-top:10px; color:var(--soft); }
 .reel blockquote { padding:24px; } .reel iframe { margin:0 !important; width:100% !important; min-width:0 !important; }
 .play { text-decoration:none; background:var(--hi); color:var(--on-hi); font-weight:600; font-size:1rem; padding:12px 22px; border-radius:10px; } .play:hover { background:#dfe4e7; }
 .panel section { margin-top:28px; } h3 { font-size:1.05rem; font-weight:600; margin-bottom:8px; }
-.bar { display:grid; grid-template-columns:repeat(12,1fr); gap:3px; margin-bottom:10px; }
+/* Jan to Dec in one row, or in two rows of six where the bar is narrower than 420px */
+.bar { --g:3px; display:grid; grid-template-columns:repeat(auto-fill, minmax(max((100% - 11 * var(--g)) / 12 - .1px, clamp(0px, (420px - 100%) * 999, (100% - 5 * var(--g)) / 6 - .1px)), 1fr)); gap:var(--g); margin-bottom:10px; }
 .bar li { height:32px; display:grid; place-items:center; font-size:.8rem; background:var(--ice); color:var(--soft); border-radius:4px; }
 .bar .ok { background:var(--season); color:var(--ink); } .bar .best { background:var(--hi); color:var(--on-hi); font-weight:600; } .bar .mine { box-shadow:0 0 0 2.5px var(--ink); }
 .match { font-size:.9rem; color:var(--ok); margin-bottom:8px; } .match.found { color:var(--bad); } .match.none { color:var(--soft); }
