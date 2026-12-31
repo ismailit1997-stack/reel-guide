@@ -1,5 +1,5 @@
 // "My trip": pages the visitor saved, at #my-trip. The list stays in their own browser, no account needed.
-// Each page is saved by the name in its link: "eagle-hunt", "jeti-oguz-ride.river", "dastorkon", "reel-...", "trip-...", "guide-...".
+// Each page is saved by the name in its link: "eagle-hunt", "jeti-oguz-ride.river", "place-kel-suu", "dastorkon", "reel-...", "trip-...", "guide-...".
 // A whole trip also keeps the parts they left out: "reel-...~1~3". A link to #plan-... carries the whole list, to send to somebody.
 const store = {
   get() { try { const l = JSON.parse(localStorage.getItem("my-trip")); return Array.isArray(l) ? l.filter(s => typeof s?.k === "string") : []; } catch { return []; } },
@@ -12,6 +12,7 @@ const fromGuide = k => /^(trip|guide)-/.test(k);
 function lookUp({ k, card }) {
   if (fromGuide(k)) return card && Array.isArray(card.months) ? { k, title: String(card.title), name: String(card.name), months: YEAR.filter(m => card.months.includes(m)), ...(typeof card.lat === "number" && typeof card.lon === "number" ? { lat: card.lat, lon: card.lon } : {}) } : null;
   const w = k.startsWith("watch-") && WATCH.find(r => r.id === k.slice(6)); if (w) { const p = whereOf(w); return { k, title: w.title, name: p.none ? "A reel, place unknown" : `A reel from ${p.name}`, pin: p.name, months: monthsOf(w), img: w.id, ...(p.none ? {} : { lat: p.lat, lon: p.lon }) }; }
+  if (k.startsWith("place-")) { const id = k.slice(6), w = WHERE[id]; return spotOn(id) ? { k, title: w.name, name: "A place", months: spotMonths(id), img: INFO[id].pic.id, lat: w.lat, lon: w.lon } : null; }
   const f = FOOD.find(f => f.id === k); if (f) return { k, title: f.title, name: `${f.name}, ${TOWNS[f.place]}`, pin: f.name, months: YEAR, lat: f.lat, lon: f.lon, img: f.video.id, note: "Open " + f.hours };
   if (k.startsWith("reel-")) {
     const [id, ...out] = k.slice(5).split("~"), a = Object.hasOwn(ANSWERS, id) && ANSWERS[id]; if (!a?.items) return null;
@@ -26,10 +27,11 @@ const planItems = () => (state.mine === "sent" ? state.plan : store.get()).map(l
 
 /* The button on every page */
 function pageKey() { // the page that is open now
+  if (state.place) return "place-" + state.place;
   const x = current(); if (x) return expHash(x);
   if (state.answer) return "reel-" + [state.answer, ...(ANSWERS[state.answer].kind === "mix" ? [...leftOut].sort() : [])].join("~");
   if (state.food) return state.food;
-  return state.example && ex.mode === "link" ? location.hash.slice(1) : null;
+  return state.example && ex.mode === "link" ? pageName() : null;
 }
 const saveInside = (k, note = "") => { const on = isSaved(k), n = store.get().length; return `<button class="save" data-save aria-pressed="${on}">${on ? "Saved" : "Save to my trip"}</button>${n ? `<button class="link" data-mytrip>See my trip (${n})</button>` : ""}<span class="small" role="status">${note}</span>`; };
 const saveBox = () => { const k = pageKey(); return k ? `<div class="save-box">${saveInside(k)}</div>` : ""; };
@@ -60,7 +62,8 @@ function planVerdict(list) {
   return ["similar", "No month works for everything", `The most you can do at once is ${most} of ${n}, ${during(best)}.`];
 }
 const planRow = (p, i, sent) => { const open = !state.month || p.months.includes(state.month);
-  return `<li><button class="row" data-go="${esc(p.k)}">${p.img ? `<i class="thumb eat" aria-hidden="true"><img src="https://i.ytimg.com/vi/${p.img}/mq2.jpg" alt="" loading="lazy" onerror="this.remove()"></i>` : "lat" in p ? thumb(p) : ""}<span class="row-text"><strong>${i + 1}. ${esc(p.title)}</strong><span>${esc(p.name)}</span><em class="${!state.month ? "" : open ? "now" : "shut"}">${!p.months.length ? "Ask when it runs" : open ? p.note || span(p.months) : `Not in ${month()}, ${span(p.months)}`}</em></span></button>${sent ? "" : `<button class="link drop" data-drop="${esc(p.k)}" aria-label="Remove ${esc(p.title)}">Remove</button>`}</li>`; };
+  // A saved reel starts playing when you tap it, so its picture is wide enough for YouTube's rule (at least 120 x 70)
+  return `<li><button class="row" data-go="${esc(p.k)}">${p.img ? `<i class="thumb eat${p.k.startsWith("watch-") ? " plays" : ""}" aria-hidden="true"><img src="https://i.ytimg.com/vi/${p.img}/mq2.jpg" alt="" loading="lazy" onerror="this.remove()"></i>` : "lat" in p ? thumb(p) : ""}<span class="row-text"><strong>${i + 1}. ${esc(p.title)}</strong><span>${esc(p.name)}</span><em class="${!state.month ? "" : open ? "now" : "shut"}">${!p.months.length ? "Ask when it runs" : open ? p.note || span(p.months) : `Not in ${month()}, ${span(p.months)}`}</em></span></button>${sent ? "" : `<button class="link drop" data-drop="${esc(p.k)}" aria-label="Remove ${esc(p.title)}">Remove</button>`}</li>`; };
 function planView() {
   const sent = state.mine === "sent", list = planItems(), top = `<div class="bar-top"><button class="back" data-back>${backName()}</button>${list.length ? whenBox() : ""}</div>`;
   if (!list.length) return `${top}<header class="place"><h1>${sent ? "This trip is empty" : "My trip"}</h1><p>${sent ? "The link doesn't have anything in it that we know. Ask them to send it again." : "Nothing saved yet. Open something you'd like to do and tap “Save to my trip”."}</p></header>${sent ? "" : tryMore()}`;
@@ -81,7 +84,7 @@ function openPlan(hash) {
   setHash(sent ? hash : "my-trip"); paint(); $("#panel").scrollTop = 0; $("#panel").focus({ preventScroll: true }); if (map) fit(); if (phone.matches) scrollTo(0, 0);
 }
 function goSaved(k) {
-  state.back = state.mine === "sent" ? location.hash.slice(1) : "my-trip";
+  state.back = state.mine === "sent" ? pageName() : "my-trip";
   if (k.startsWith("reel-")) { const [id, ...out] = k.slice(5).split("~"); leftOut.clear(); out.forEach(i => leftOut.add(+i)); return openAnswer(id); }
   setHash(k); openHash();
 }

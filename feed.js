@@ -103,7 +103,8 @@ function openFeed(id) { // (re)builds the list. id: the reel to stand on, if it'
   $("#reels").innerHTML = feed.list.map(slide).join("") + `<div class="tube" id="tube"></div>`;
   feed.tube = tube($("#tube"), { play: () => playing(true), pause: () => playing(false), muted: () => { feed.muted = true; drawRail(); }, stuck: () => playing(false), fail: () => { const n = $("#now"); if (n) n.innerHTML = `<p>This reel doesn't play here. <a href="https://www.youtube.com/shorts/${reelNow().id}" target="_blank" rel="noopener">Watch it on YouTube</a></p>`; } });
   feed.tube.mute(feed.muted);
-  $("#reels").scrollTop = feed.i * $("#reels").clientHeight; stand(true);
+  if (liveMap) { const had = liveMap.getSize().x; liveMap.invalidateSize({ pan: false }); if (!had) feed.where = ""; } // the map was hidden, so it has to measure itself again
+  freeReel(); feed.h = $("#reels").clientHeight; $("#reels").scrollTop = feed.i * feed.h; stand(true);
   feed.timer = setInterval(tick, 150);
 }
 function closeFeed() { clearInterval(feed.timer); clearTimeout(feed.load); feed.tube?.stop(); feed.tube = null; }
@@ -115,15 +116,43 @@ function stand(now) { // the visitor stopped on a reel: everything beside it cha
   document.querySelectorAll("[data-slide]").forEach((s, i) => s.classList.toggle("here", i === feed.i));
   const back = $("#feed-back"), old = back.lastElementChild, img = Object.assign(new Image(), { alt: "", src: poster(r) }); back.append(img); setTimeout(() => old?.remove(), 700);
   $("#reel-info").innerHTML = infoView(r); $("#reel-info").scrollTop = 0; drawRail(); beatNow();
-  if (feed.moved) try { history.replaceState(null, "", "#watch-" + r.id); } catch {}
+  if (feed.moved) try { history.replaceState(null, "", address("watch-" + r.id)); } catch {}
   document.title = r.title;
   clearTimeout(feed.load); feed.load = setTimeout(() => { const t = $("#tube"); if (!t || !feed.tube) return; t.style.top = feed.i * 100 + "%"; t.classList.toggle("wide", !!r.wide); feed.tube.load(r.id, r.start, r.end); }, now ? 0 : 180);
 }
 function goReel(i) {
   if (i < 0 || i >= feed.list.length) return; feed.moved = true;
-  const box = $("#reels"); box.scrollTo({ top: i * box.clientHeight, behavior: calm.matches || Math.abs(i - feed.i) > 1 ? "instant" : "smooth" });
+  const box = $("#reels"); holdReel(i * box.clientHeight); box.scrollTo({ top: i * box.clientHeight, behavior: calm.matches || Math.abs(i - feed.i) > 1 ? "instant" : "smooth" });
 }
-function scrolled() { const box = $("#reels"), i = Math.round(box.scrollTop / box.clientHeight); if (!box.clientHeight || i === feed.i || !feed.list[i]) return; feed.i = i; feed.moved = true; if (i > 1 && ask.on()) { ask.gone = true; paintTrip(); } stand(); }
+// Mouse wheel and touchpad: one reel per scroll. Over the video YouTube's player gets the wheel and passes it on, so there we only see that
+// the list has moved a little (scrolled). Everywhere else we get the wheel itself (wheeled). Nothing is put over the player.
+const mouse = matchMedia("(hover: hover) and (pointer: fine)"), wheel = { hold: null, at: 0, size: 0, sum: 0, step: 0 };
+function freeReel() { clearInterval(wheel.hold); $("#reels").classList.remove("moving"); }
+function holdReel(top) { // no second step until the reel has arrived
+  freeReel(); if (!mouse.matches) return; const box = $("#reels"), from = Date.now(); box.classList.add("moving");
+  wheel.hold = setInterval(() => { const gone = Date.now() - from; if (gone > 500 && Math.abs(box.scrollTop - top) < 2 || gone > 1500) freeReel(); }, 50);
+}
+function nudged() { // true when a small move over the video became a step to the next reel
+  const box = $("#reels"), h = box.clientHeight; if (!mouse.matches || !h || box.classList.contains("moving")) return false;
+  if (h !== feed.h) { feed.h = h; box.scrollTop = feed.i * h; return true; }
+  const off = box.scrollTop - feed.i * h, to = feed.i + Math.sign(off);
+  return Math.abs(off) > 30 && Math.abs(off) < h && feed.list[to] ? (goReel(to), true) : false;
+}
+function wheeled(e) {
+  if (e.ctrlKey || !feed.list.length || Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.target.closest(".leaflet-container")) return;
+  for (let el = e.target; el && el.id !== "feed"; el = el.parentElement) if (el.id !== "reels" && el.scrollHeight > el.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(el).overflowY)) return; // longer texts scroll as usual
+  e.preventDefault();
+  const now = Date.now(), d = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 600 : 1), size = Math.abs(d), rest = now - wheel.at;
+  // A touchpad keeps rolling after the fingers are gone, slower and slower. That tail isn't a new scroll
+  const fresh = rest > 150 || size > wheel.size * 1.2 + 4 || size >= 100 && size === wheel.size;
+  if (rest > 200 || Math.sign(d) !== Math.sign(wheel.sum)) wheel.sum = 0;
+  wheel.at = now; wheel.size = size;
+  if ($("#reels").classList.contains("moving") || wheel.step && !fresh) { wheel.sum = 0; return; }
+  wheel.step = 0; wheel.sum += d;
+  if (Math.abs(wheel.sum) >= 30) { wheel.step = 1; const way = Math.sign(wheel.sum); wheel.sum = 0; goReel(feed.i + way); }
+}
+$("#feed").addEventListener("wheel", wheeled, { passive: false });
+function scrolled() { if (nudged()) return; const box = $("#reels"), i = Math.round(box.scrollTop / box.clientHeight); if (!box.clientHeight || i === feed.i || !feed.list[i]) return; feed.i = i; feed.moved = true; if (i > 1 && ask.on()) { ask.gone = true; paintTrip(); } stand(); }
 function tick() {
   const s = feed.tube?.time(); if (typeof s !== "number" || !reelNow()) return;
   feed.sec = s; beatNow();
@@ -145,8 +174,8 @@ function beatNow() {
     said.innerHTML = `<strong>${esc(b.name)}</strong>${b.text ? `<span>${esc(b.text)}</span>` : ""}`; said.classList.remove("new"); void said.offsetWidth; said.classList.add("new");
     document.querySelectorAll("#now [data-beat]").forEach((el, i) => el.setAttribute("aria-pressed", i === k));
     const at = b.way ? b.way[1] : b.at || r.place;
-    if (at !== feed.place) { feed.place = at; $("#place-info").innerHTML = placeView(r, at); }
-    $("#place-name").textContent = b.way ? `On the way to ${WHERE[at].name}` : WHERE[at].name;
+    if (at !== feed.place) { feed.place = at; Object.entries(placeView(r, at)).forEach(([k, html]) => { $("#place-" + k).innerHTML = html; }); }
+    const name = $("#place-name"); name.textContent = b.way ? `On the way to ${WHERE[at].name}` : WHERE[at].name; if (name.dataset.spot) { name.dataset.spot = at; name.href = spotPath(at); }
     showWhere(spotOf(r, b, k));
   } else if (b.way) liveMark?.setLatLng(spotOf(r, b, k));
 }
@@ -187,29 +216,28 @@ function takesYou(r, at) {
   return `${rows.length ? `<h3>Who can take you</h3><ul class="offers">${rows.map(o => `<li><span><strong>${esc(o.who)}</strong><small>${esc(o.price)}</small></span><a href="${esc(o.link)}" ${o.link.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>${o.link.startsWith("tel:") ? "Call" : o.link.includes("youtube.com") ? "Channel" : "Open"}</a></li>`).join("")}</ul>` : ""}
     ${f ? `<button class="go" data-food="${f.id}">Where to eat it</button>` : x ? `<button class="go" data-exp="${x.id}"${r.version ? ` data-from="${r.id}"` : ""}>How to do this yourself</button>` : ""}${w.link ? `<a class="go${x || f ? " second" : ""}" href="${w.link}" target="_blank" rel="noopener">${w.linkText}</a>` : ""}`;
 }
-function placeView(r, at) {
+function placeView(r, at) { // three parts: can I go (when), who can take me (who), how to get there and what it costs (facts)
   const w = WHERE[at], here = at === r.place, x = here ? expOf(r) : EXPERIENCES.find(x => x.id === w.exp);
-  if (w.none) return `<p>We only put a reel on the map when we know where it was filmed, or have a good guess.</p>`;
+  if (w.none) return { when: "<p>We only put a reel on the map when we know where it was filmed, or have a good guess.</p>", who: "", facts: "" };
   const ms = here ? monthsOf(r) : w.months || x.months, best = here ? bestOf(r) : w.best || x?.best || [], when = here && r.winter ? "This is only possible in winter, when the ice is thick enough." : w.when || x.when, cost = w.cost || x?.price;
-  return `${takesYou(r, at)}
-    ${daysView(here ? r : null, w)}
+  return { who: takesYou(r, at).trim(), when: `${daysView(here ? r : null, w)}
     <h3>When to go</h3>${state.month ? `<p class="status ${ms.includes(state.month) ? "now" : "shut"}">${ms.includes(state.month) ? "Works" : "Not"} in ${month()}</p>` : ""}${bars(ms, best)}<p>${esc(when)}</p>
-    ${w.tip ? `<p class="heads">${esc(w.tip)}</p>` : ""}
-    <dl class="info-facts"><dt>Getting there</dt><dd>${esc(w.go)}</dd>${cost ? `<dt>What it costs</dt><dd>${esc(cost)}</dd>` : ""}</dl>`;
+    ${w.tip ? `<p class="heads">${esc(w.tip)}</p>` : ""}`,
+    facts: `<dl class="info-facts"><dt>Getting there</dt><dd>${esc(w.go)}</dd>${cost ? `<dt>What it costs</dt><dd>${esc(cost)}</dd>` : ""}</dl>` };
 }
 function daysView(r, w) { // how many days the place takes from Bishkek
   const n = r?.days || w.days; if (!n) return "";
   return `<h3>How many days</h3>${state.days ? `<p class="status ${n <= state.days ? "now" : "shut"}">${n <= state.days ? `Fits in ${DAYS[state.days]}` : `Too long for ${DAYS[state.days]}`}</p>` : ""}<p><strong>At least ${count(n, "day")}${w === WHERE.bishkek ? "" : ", there and back from Bishkek"}.</strong> ${esc(r?.stay || w.stay)}</p>`;
 }
 function infoView(r) {
-  const end = r.end || r.len, from = r.start || 0;
-  return `<p class="info-place"><span id="place-name">${esc(whereOf(r).name)}</span>${r.sure === "looks" ? ` <b class="sure looks">Our best guess</b>` : r.sure === "no" ? ` <b class="sure no">We don't know where</b>` : ""}</p>
+  const end = r.end || r.len, from = r.start || 0, p = placeView(r, r.place);
+  return `<div class="info-main"><p class="info-place">${spotOn(r.place) ? `<a id="place-name" ${spotTo(r.place)}>${esc(whereOf(r).name)}</a>` : `<span id="place-name">${esc(whereOf(r).name)}</span>`}${r.sure === "looks" ? ` <b class="sure looks">Our best guess</b>` : r.sure === "no" ? ` <b class="sure no">We don't know where</b>` : ""}</p>
     <h1>${esc(r.title)}</h1>
     <div id="now"><div class="beats" role="group" aria-label="Parts of this reel">${r.beats.map((b, i) => `<button data-beat="${i}" aria-label="${clock(b.sec - from)} ${esc(b.name)}" title="${esc(b.name)}" style="flex-grow:${((r.beats[i + 1]?.sec ?? end) - b.sec).toFixed(1)}"></button>`).join("")}</div><p id="now-said"></p></div>
     <p class="info-about">${esc(r.about)}${r.sure === "looks" ? ` The reel doesn't say where it was filmed. Many eagle hunters who welcome visitors live around here.` : ""}</p>
-    ${fewView(watchList().length)}
-    <div id="place-info">${placeView(r, r.place)}</div>
-    <p class="info-by">Filmed by <a href="${channel(r)}" target="_blank" rel="noopener">${esc(r.by)}</a>${r.views ? `, ${seen(r.views)}` : ""}. ${sameHere(r)}</p>`;
+    ${fewView(watchList().length)}<div id="place-when">${p.when}</div></div>
+    <div class="info-more"><div id="place-who">${p.who}</div><div id="place-facts">${p.facts}</div>
+    <p class="info-by">Filmed by <a href="${channel(r)}" target="_blank" rel="noopener">${esc(r.by)}</a>${r.views ? `, ${seen(r.views)}` : ""}. ${sameHere(r)}</p></div>`;
 }
 function sameHere(r) { const n = WATCH.filter(q => q.place === r.place && q !== r && fitsTrip(q)).length; return n && !whereOf(r).none ? `<button class="link" data-only="${r.place}">See ${n === 1 ? "one more reel" : n + " more reels"} from ${esc(whereOf(r).name)}</button>` : ""; }
 function keepReel(k) { const l = store.get(), on = isSaved(k); store.set(on ? l.filter(s => plain(s.k) !== k) : [...l, { k }]); paintTop(); }
@@ -241,7 +269,7 @@ const feedClick = e => {
 };
 $("#feed").addEventListener("click", feedClick); $("#trip-row").addEventListener("click", feedClick);
 $("#reels").addEventListener("scroll", scrolled, { passive: true });
-addEventListener("resize", () => { if (document.body.dataset.view !== "reels" || !feed.list.length) return; $("#reels").scrollTop = feed.i * $("#reels").clientHeight; liveMap?.invalidateSize(); });
+addEventListener("resize", () => { if (document.body.dataset.view !== "reels" || !feed.list.length) return; freeReel(); feed.h = $("#reels").clientHeight; $("#reels").scrollTop = feed.i * feed.h; liveMap?.invalidateSize(); });
 addEventListener("keydown", e => {
   if (document.body.dataset.view !== "reels" || e.ctrlKey || e.metaKey || e.altKey || e.target.closest("input, select, textarea, .leaflet-container")) return;
   const step = { ArrowDown: 1, j: 1, PageDown: 1, ArrowUp: -1, k: -1, PageUp: -1 }[e.key];
@@ -281,7 +309,7 @@ function drawExplore() {
     <p class="foot">Videos play from YouTube. Views were read on 31 December 2026. The number of days per place is our own count, from travel times we checked that same day.</p>`;
   drawBubbles();
 }
-function openExplore(ids) { if (ids !== undefined) pick.place = ids; goView("map"); }
+function openExplore(ids) { if (ids !== undefined) { pick.place = ids; mapWas = null; } goView("map"); }
 function fitWide() {
   if (!wideMap) return; wideMap.invalidateSize({ pan: false });
   const some = state.days || state.month ? [...new Set(watchList().map(r => r.place))].filter(k => !WHERE[k].none) : [];
@@ -311,20 +339,24 @@ function drawBubbles() {
 }
 function hover(g, m) { // stills of different creators, one after the other
   const top = variedReels(g.reels).slice(0, 4), at = wideMap.latLngToContainerPoint(m.getLatLng()), size = wideMap.getSize(), right = at.x < size.x - 230;
-  $("#hover").innerHTML = `<div class="hover-card" style="left:${right ? at.x + 34 : at.x - 34 - 180}px;top:${Math.max(8, Math.min(size.y - 330, at.y - 130))}px"><div class="fade n${top.length}">${top.map(r => `<img src="${poster(r)}" alt="">`).join("")}</div><strong>${esc(nameOf(g))}</strong><span>${count(g.reels.length, "reel")} by ${count(creators(g.reels), "creator")}</span><small>Click to play a mix</small></div>`;
+  $("#hover").innerHTML = `<div class="hover-card" style="left:${right ? at.x + 34 : at.x - 34 - 180}px;top:${Math.max(8, Math.min(size.y - 330, at.y - 130))}px"><div class="fade n${top.length}">${top.map(r => `<img src="${poster(r)}" alt="">`).join("")}</div><strong>${esc(nameOf(g))}</strong><span>${count(g.reels.length, "reel")} by ${count(creators(g.reels), "creator")}</span><small>Click to see them</small></div>`;
 }
-/* The card for one place: a few seconds from each creator, one after the other */
+/* The card for one place: a few seconds from each creator, one after the other. It starts when the big picture is tapped, not by itself:
+   YouTube wants every picture that starts a video to be at least 120 x 70, and the round ones on the map are smaller */
 const cutOf = r => (r.beats.length > 2 ? r.beats[1] : r.beats[0]).sec || r.start || 0;
 const thingsAt = ids => ({ do: ids.flatMap(at).filter(x => !state.month || inSeason(x)), eat: ids.flatMap(eatAt) });
 function openPeek(ids, list, name) {
   closePeek(); const things = thingsAt(ids); Object.assign(peek, { ids, list, i: 0, muted: true });
   $("#peek").innerHTML = `<div class="peek-head"><div><h2 tabindex="-1">${esc(name)}</h2><p>${list.length ? `${count(list.length, "reel")} by ${count(creators(list), "creator")}` : "No reels that can play here yet"}</p></div><button class="peek-x" data-closepeek aria-label="Close">×</button></div>
-    ${list.length ? `<div class="peek-play"><div class="peek-film"><img id="peek-still" src="${poster(list[0])}" alt=""><div class="tube" id="peek-tube"></div></div>
-      <ul class="who">${list.map((r, i) => `<li><button data-open="${r.id}" data-cutto="${i}"><img src="${poster(r)}" alt="" loading="lazy"><span><strong>${esc(r.by)}</strong><small>${esc(ids.length > 1 ? whereOf(r).name : r.title)}</small></span></button></li>`).join("")}</ul></div>
+    ${list.length ? `<div class="peek-play"><div class="peek-film"><img id="peek-still" src="${poster(list[0])}" alt=""><div class="tube" id="peek-tube"></div><button class="peek-start" data-startpeek aria-label="${list.length === 1 ? "Play the reel" : "Play a few seconds of each reel"}"><i aria-hidden="true">${icon("play")}</i></button></div>
+      ${list.length === 1 ? `<div class="who-one"><strong>${esc(list[0].title)}</strong><span>Filmed by ${esc(list[0].by)}</span>${list[0].views ? `<small>${seen(list[0].views)}</small>` : ""}</div>` : `<ul class="who">${list.map((r, i) => `<li><button data-open="${r.id}" data-cutto="${i}"><img src="${poster(r)}" alt="" loading="lazy"><strong>${esc(r.by)}</strong><small>${esc(ids.length > 1 ? whereOf(r).name : r.title)}</small></button></li>`).join("")}</ul>`}</div>
       <button class="go" data-watchall>${list.length === 1 ? "Watch the reel" : `Watch all ${list.length} reels`}</button>` : ""}
+    ${ids.some(spotOn) ? `<div class="spot-links">${ids.filter(spotOn).map(id => `<a class="go second" ${spotTo(id)}>All about ${esc(WHERE[id].name)}</a>`).join("")}</div>` : ""}
     ${things.do.length || things.eat.length ? `<h3>Things to do here</h3><ul class="peek-do">${things.do.map(x => `<li><button data-exp="${x.id}"><strong>${esc(x.title)}</strong><small>${span(x.months)}${x.price ? `, ${esc(x.price)}` : ""}</small></button></li>`).join("")}${things.eat.map(f => `<li><button data-food="${f.id}"><strong>${esc(f.title)}</strong><small>${esc(f.name)}</small></button></li>`).join("")}</ul>` : ""}`;
   $("#explore").classList.add("peeking"); $("#peek").scrollTop = 0; $("#peek h2").focus({ preventScroll: true });
-  if (!list.length) return;
+}
+function startPeek() {
+  $(".peek-start")?.remove(); if (peek.tube || !peek.list.length) return;
   peek.tube = tube($("#peek-tube"), { play: () => { peek.until = Date.now() + 5000; }, fail: () => nextCut(), end: () => nextCut() });
   cutTo(0); peek.timer = setInterval(() => { if (peek.until && Date.now() > peek.until && peek.list.length > 1) nextCut(); }, 250);
 }
@@ -341,6 +373,7 @@ $("#explore").addEventListener("click", e => {
   if (d.try) return takeTry(b);
   if ("clearpick" in d) { clearPick(); clearTrip(); closePeek(); paint(); return fitWide(); }
   if ("closepeek" in d) return closePeek();
+  if ("startpeek" in d) return startPeek();
   if ("watchall" in d) { const ids = peek.ids.join("+"), first = peek.list[0].id; pick.place = ids; feed.moved = true; return openWatch(first); }
   if (d.open) { feed.moved = true; return openWatch(d.open); }
   if (d.food) return openFood(d.food);
@@ -380,8 +413,8 @@ function showView(view) { // called from paint()
   if (view !== "reels") closeFeed(); if (view !== "map") closePeek();
   paintTop();
   if (view === "reels") { openFeed(feed.want); feed.want = null; if (before !== view) { liveMap?.invalidateSize({ pan: false }); feed.where = ""; feed.beat = -1; if (reelNow()) beatNow(); } }
-  if (view === "map") { if (before !== view) fitWide(); drawExplore(); }
-  if (!["reels", "map"].includes(view) && ["reels", "map", ""].includes(before)) map?.invalidateSize({ pan: false });
+  if (view === "map" && !(before !== view && restoreMap())) { if (before !== view) fitWide(); drawExplore(); }
+  if (["page", "list"].includes(view) && ["reels", "map", "place", ""].includes(before)) map?.invalidateSize({ pan: false });
 }
 const HASH = { reels: () => feed.moved && reelNow() ? "watch-" + reelNow().id : "", map: () => "map", list: () => "things" };
 const backName = () => ({ reels: "← Back to the reels", map: "← Back to the map", list: "← All things to do" }[state.view]);
@@ -395,5 +428,5 @@ $("#paste-top").addEventListener("submit", e => { e.preventDefault(); const v = 
 
 const KEEP = ["version", "month", "days", "tag", "text", "exp", "answer", "pick", "reel", "pasted", "link", "food", "view"];
 window.claude?.hot?.snapshot(() => Object.fromEntries(KEEP.map(k => [k, state[k]])));
-function start(before) { if (location.hash) openHash(); Object.assign(state, before); paint(); loadTrips(); }
+function start(before) { if (pageName()) openHash(); Object.assign(state, before); paint(); loadTrips(); }
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start();

@@ -58,7 +58,7 @@ const WINTER_RIDE = { who: "Kyrgyzstan Adventure Tours", close: "similar", match
 const EXPERIENCES = [
   { id: "ala-kul-horse", place: "ala-kul", title: "Ride to Ala-Kul lake in 3 days", about: "A turquoise lake at about 3,500 m, above Karakol.",
     tags: ["Horse riding", "Hot springs"], months: [6,7,8,9,10], best: [7,8], when: "June to mid-October. July and August are the most reliable.",
-    days: "3 days", level: "Moderate", price: "€190 to $400 each", start: "Karakol",
+    days: "3 days", level: "Moderate", price: "€190 to $450 each", start: "Karakol",
     reels: ["DYHUchPtQUf"],
     options: [
       { who: "Kyrgyz Wow Travel", close: "same", match: "named", price: "From $400 each, group of four", text: "The guides in the reel, and part of the post.", link: "https://kyrgyzwowtravel.kg/ala-kul-horseback-riding-tour", linkText: "See this exact ride" },
@@ -80,18 +80,18 @@ const EXPERIENCES = [
     days: "One night or more", level: "Easy", price: "From $28 each", start: "Ak-Say village",
     reels: ["DexapP9zT59", "DXy9CmxJZT0"],
     options: [
-      { who: "Feel Nomad Yurt Camp", close: "same", match: "named", price: "From $28 each", text: "The camp in the reel. Another traveler quotes $65, so check the price for your dates.", link: "https://feelnomad.com/yurt-camp", linkText: "Feel Nomad website" },
+      { who: "Feel Nomad Yurt Camp", close: "same", match: "named", price: "From $28 each", text: "The camp in the reel. That's with four in a yurt. Alone you pay 3,500 to 4,000 som.", link: "https://feelnomad.com/yurt-camp", linkText: "Feel Nomad website" },
       { who: "Ak-Tengir", close: "similar", match: "found", months: YEAR, price: "20% off in winter", text: "A yurt resort in Tosor, also on the south shore. Heated and open all year.", link: "https://aktengir.com/en", linkText: "Ak-Tengir website" } ],
     tip: "The last road is rough, and some taxis refuse it. Ask the camp to arrange a ride from Ak-Say village." },
 
   { id: "eagle-hunt", place: "bokonbayevo", title: "See a golden eagle hunt", about: "Several eagle-hunting families live around this small town.",
     tags: ["Nomad culture"], months: YEAR, best: [8], when: "Demonstrations run all year. The Birds of Prey festival in the first reel is held around August. Real hunting is in winter, roughly November to February.",
-    days: "About an hour", level: "Easy", price: "$20 to $40 each", start: "Bokonbayevo",
+    days: "About an hour", level: "Easy", price: "About 4,500 to 5,000 som a show", start: "Bokonbayevo",
     reels: ["DLSOzPRo2rC", "Db-0rNqCZxh"],
     options: [
-      { who: "CBT Bokonbaevo", close: "same", match: "self", price: "About $20 to $40 each", text: "The local tourism office. It arranges demonstrations with local hunters.", link: "tel:+996705001723", linkText: "Call +996 705 001 723" },
+      { who: "CBT Bokonbaevo", close: "same", match: "self", price: "Ask for the price", text: "The local tourism office. It arranges demonstrations with local hunters. Ask if the price is per person or for the whole show.", link: "tel:+996779455045", linkText: "Call +996 779 455 045" },
       { ...NOMADS, text: "A 6-day winter tour that includes an eagle demonstration here. Next dates: 23 to 28 January and 20 to 25 February 2027." } ],
-    tip: "Book one or two days ahead. Festival dates change each year, so ask before you plan around it." },
+    tip: "Book one or two days ahead. The next Birds of Prey festival is on 7 August 2027." },
 
   { id: "fairytale-canyon", place: "skazka", title: "Walk the red canyon at sunset", about: "Red sandstone shaped by wind and rain, also called Skazka.",
     tags: ["Canyons", "Hiking"], months: YEAR, best: [], when: "All year. Late afternoon has the best colour.",
@@ -103,10 +103,10 @@ const EXPERIENCES = [
 
   { id: "seven-bulls", place: "jeti-oguz", title: "Stand under the Seven Bulls", about: "A row of red cliffs above a green valley.",
     tags: ["Canyons", "Hiking"], months: YEAR, best: [6,7,8,9], when: "The rocks look good all year. The meadows above them are best from June to September.",
-    days: "Half a day", level: "Easy", price: "Taxi from 700 som", start: "Karakol, 30 km",
+    days: "Half a day", level: "Easy", price: "Taxi from about 1,000 som", start: "Karakol, 30 km",
     reels: ["DhGQXjEOE3_", "DdOdIV8l86X"],
     options: [
-      { who: "Go on your own", close: "same", match: "none", price: "Taxi about 700 som", text: "The cliffs are next to the road. Agree on waiting time before you leave.", link: directions(42.3368, 78.2387), linkText: "Open directions" },
+      { who: "Go on your own", close: "same", match: "none", price: "Taxi about 1,000 to 1,500 som", text: "The cliffs are next to the road. Agree on waiting time before you leave.", link: directions(42.3368, 78.2387), linkText: "Open directions" },
       { who: "Arashan Transfer", close: "same", match: "found", price: "3,000 som a seat", text: "A shared day tour from Karakol, daily from 09:00 to 15:00. It runs with at least three seats booked.", link: "https://arashantransfer.com/jeti-oguz-tour/", linkText: "See the day tour" },
       { who: "@_alikov", close: "similar", match: "found", text: "Horse rides through the same valley. Ask for dates and price.", link: "https://www.instagram.com/_alikov/", linkText: "@_alikov on Instagram" } ],
     tip: "A short, steep path near the shops leads up to the full view. Wear proper shoes." },
@@ -153,8 +153,8 @@ const EXPERIENCES = [
     tip: "The route can change with the snow and the roads, so ask before you book flights." },
 
   { id: "ala-kul-hike", place: "ala-kul", title: "Hike over the Ala-Kul pass in 3 days", about: "A turquoise lake at about 3,500 m, then down to hot springs.",
-    tags: ["Hiking", "Hot springs", "Yurt stays"], months: [7,8,9], best: [], when: "End of June to end of September, when the pass is usually clear of snow.",
-    days: "3 days, 38 km", level: "Hard", price: "Up to $298 each", start: "Karakol",
+    tags: ["Hiking", "Hot springs", "Yurt stays"], months: [7,8,9], best: [], when: "July to mid-September, when the pass is usually clear of snow.",
+    days: "3 days, 40 to 50 km", level: "Hard", price: "About $298 each with a guide", start: "Karakol",
     reels: ["DaRrErmzDty", "C-7buHzsDvu", "DXUHn2RiEAl"],
     options: [
       { who: "Duet Hostel, Karakol", close: "same", match: "named", text: "The first travelers hiked without a guide and booked their first yurt through this hostel.", link: "https://tourismkyrgyzstan.com/hotels/duet-hostel-hotel", linkText: "Duet Hostel details" },
@@ -164,13 +164,13 @@ const EXPERIENCES = [
 
   { id: "karakol-skiing", place: "karakol-ski", title: "Ski above the lake", about: "Runs through spruce forest, with the lake in view from the top.",
     tags: ["Snow"], months: [11,12,1,2,3], best: [], when: "Mid-November to the end of March. The creator says it can run into April.",
-    days: "A day or more", level: "Any level", price: "1,500 to 2,000 som a day", start: "Karakol, 7 km",
+    days: "A day or more", level: "Any level", price: "1,800 to 2,300 som a day", start: "Karakol, 7 km",
     reels: ["DSo4TfACN20", "DRZ6xasCEOX", "DeugwbvRIMO"],
     options: [
-      { who: "Karakol Ski Resort", close: "same", match: "named", price: "Day pass about 1,500 to 2,000 som", text: "The resort in the reel, and part of the post.", link: "tel:+996772534081", linkText: "Call +996 772 53 40 81" },
+      { who: "Karakol Ski Resort", close: "same", match: "named", price: "Day pass 1,800 to 2,300 som", text: "The resort in the reel, and part of the post.", link: "tel:+996772534081", linkText: "Call +996 772 53 40 81" },
       { who: "Ala-Too Resort", close: "similar", match: "found", months: [12,1,2,3], price: "Day pass 2,500 som in December", text: "A new resort in Jyrgalan, opened on 1 December 2026. More runs, but no lake view.", link: "https://alatooresort.kg/en/", linkText: "Ala-Too website" },
       { ...NOMADS, match: "self", text: "The company behind the winter tour reel. Six days, with a full day at this resort. Next dates: 23 to 28 January and 20 to 25 February 2027." } ],
-    tip: "There's no regular ski bus, so take a taxi from Karakol." },
+    tip: "Take a taxi from Karakol, or the shuttle that runs when three seats are booked. Call first, because opening depends on the snow." },
 
   { id: "jyrgalan-snowcat", place: "jyrgalan", title: "Snowboard fresh powder by snowcat", about: "An old mining village with some of the deepest snow in the region.",
     tags: ["Snow"], months: [12,1,2,3], best: [1,2,3], when: "December to March. The best snow is usually mid-January to mid-March.",

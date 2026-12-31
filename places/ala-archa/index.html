@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Made by make-pages.mjs. Don't change this file, change the facts and run it again -->
+<base href="../../">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ala-Archa: when to go, how to get there and what it costs</title>
+<meta name="description" content="A mountain gorge about 40 km south of Bishkek, with easy river paths and hard trails up to waterfalls and glaciers. It's the quickest way from the city into real mountains. Best months: June to September.">
+<link rel="canonical" href="https://ismailit1997-stack.github.io/reel-guide/places/ala-archa/">
+<meta property="og:title" content="Ala-Archa: when to go, how to get there and what it costs">
+<meta property="og:description" content="A mountain gorge about 40 km south of Bishkek, with easy river paths and hard trails up to waterfalls and glaciers. It's the quickest way from the city into real mountains. Best months: June to September.">
+<meta property="og:url" content="https://ismailit1997-stack.github.io/reel-guide/places/ala-archa/">
+<meta property="og:image" content="https://i.ytimg.com/vi/MN_NY_Ino1k/oar3.jpg">
+<meta name="theme-color" content="#0f2f5a">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin>
+<link rel="stylesheet" href="style.css?v=202612311539">
+<link rel="stylesheet" href="feed.css?v=202612311539">
+<link rel="stylesheet" href="place.css?v=202612311539">
+</head>
+<body data-view="place" class="open">
+<header class="top" id="top">
+  <a class="brand-link" href="./" data-view="reels">Kyrgyzstan<span>, reel by reel</span></a>
+  <nav id="tabs" aria-label="Main"><button data-view="reels">Reels</button><button data-view="map">Map</button><button data-view="list">Things to do</button></nav>
+  <div class="top-tools">
+    <button id="paste-open" aria-expanded="false" aria-controls="paste-top">Paste<span>a reel</span></button>
+    <button id="mine" aria-label="My trip"></button>
+    <select id="when-top" aria-label="When are you going?"></select>
+  </div>
+  <form id="paste-top" hidden><label for="link-top">Saw a reel somewhere else?</label><div><input id="link-top" name="link" inputmode="url" autocomplete="off" placeholder="Instagram or YouTube link"><button>Find it</button></div><p>We'll tell you where in Kyrgyzstan it is, if we know it.</p></form>
+</header>
+<div class="trip-row" id="trip-row">
+  <div id="trip" role="group" aria-labelledby="trip-ask">
+    <p id="trip-ask">How many days do you have, and which month?</p>
+    <select id="days-top" aria-label="How many days do you have?"></select>
+    <button id="trip-skip" data-skiptrip>Skip</button>
+    <button id="trip-clear" data-cleartrip aria-label="Clear the days and the month">Clear</button>
+    <p id="trip-said" role="status"></p>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="What do you want to see?"></div>
+</div>
+<section id="feed" aria-label="Reels">
+  <div class="feed-body">
+    <div id="feed-back" aria-hidden="true"></div>
+    <div id="reels" tabindex="0" role="region" aria-label="Scroll for the next reel"></div>
+    <div class="rail" id="rail"></div>
+    <div class="live"><div id="reel-map" role="region" aria-label="Where the reel is"></div><div id="country"></div></div>
+    <div id="reel-info"></div>
+  </div>
+</section>
+<section id="explore" aria-label="Map of the reels">
+  <div class="explore-map"><div id="wide-map" role="region" aria-label="Map"></div><div id="hover" aria-hidden="true"></div><div id="peek"></div></div>
+  <div class="explore-list"><div id="filters"></div><div id="found"></div></div>
+</section>
+<main>
+  <section class="panel" id="panel" aria-live="polite" tabindex="-1"><div class="bar-top"><button class="back" data-back>← Back to the reels</button><label class="when"><span>When?</span><select id="when-home" data-when><option value="0" selected>Any month</option><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select></label></div><article class="spot">
+    <header class="spot-head"><div><h1 tabindex="-1"><span class="whole">Ala-Archa</span></h1><p>A mountain gorge about 40 km south of Bishkek, with easy river paths and hard trails up to waterfalls and glaciers. It's the quickest way from the city into real mountains.</p></div>
+      <figure><img src="https://i.ytimg.com/vi/MN_NY_Ino1k/oar3.jpg" alt="A rocky ridge high above the Ala-Archa gorge" style="object-position:50% 100%" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/MN_NY_Ino1k/hqdefault.jpg'"><figcaption>From the reel by <a href="https://www.youtube.com/@aLbaThron88" target="_blank" rel="noopener">Игорь Гришко</a></figcaption></figure>
+      <dl class="glance"><div><dt>Best months</dt><dd>June to September</dd></div><div><dt>Fewest days from Bishkek</dt><dd>1 day<small>there and back</small></dd></div><div><dt>Cost</dt><dd>250 som to get in, 40 som for the bus</dd></div><div><dt>How hard</dt><dd>Easy by the river, hard higher up</dd></div></dl></header>
+    <section class="spot-part" id="spot-when"><h2>Can you go?</h2><div>
+    <ol class="bar" aria-hidden="true"><li class="ok"><span>J</span></li><li class="ok"><span>F</span></li><li class="ok"><span>M</span></li><li class="ok"><span>A</span></li><li class="ok"><span>M</span></li><li class="best"><span>J</span></li><li class="best"><span>J</span></li><li class="best"><span>A</span></li><li class="best"><span>S</span></li><li class="ok"><span>O</span></li><li class="ok"><span>N</span></li><li class="ok"><span>D</span></li></ol><p class="legend"><span class="best">Best</span><span class="ok">Possible</span></p>
+    <ul class="year"><li class="ok"><strong>December to March</strong><span>Snow. The marked paths near the alpine camp are fine in good weather. Leave the waterfall and the Ratsek hut to people with winter gear and experience.</span></li><li class="ok"><strong>April</strong><span>Muddy, and icy in places.</span></li><li class="ok"><strong>May</strong><span>The low paths are good. There's still snow higher up.</span></li><li class="best"><strong>June to September</strong><span>The season for the high trails, though snow can stay on the upper Ak-Sai trail until late June. Thunderstorms are common on July and August afternoons.</span></li><li class="ok"><strong>October and November</strong><span>October can be good when it's dry. In November the ice and snow come back.</span></li></ul>
+    <h3>Permits</h3><p class="">You only need the park ticket. Two travel companies say there's no border permit here. We didn't find a government page about it.</p></div></section>
+    <section class="spot-part" id="spot-ways"><h2>Getting there from Bishkek</h2><div><p class="lead">It's a day trip from Bishkek.</p><ul class="ways"><li><div><strong>Bus 1</strong><p>Goes from the city to the park gate every 20 to 30 minutes, 08:00 to 19:00. From the gate a free electric bus takes you up to the alpine camp, where the trails start.</p></div><dl><div><dt>Time</dt><dd>40 to 60 minutes</dd></div><div><dt>Cost</dt><dd>40 som <small>by card or QR code, December 2026</small></dd></div></dl></li><li><div><strong>Yandex taxi</strong><p>Easy to get in the city, hard to find at the gate. Arrange the way back before you walk off.</p></div><dl><div><dt>Time</dt><dd>40 to 50 minutes</dd></div><div><dt>Cost</dt><dd>800 to 1,200 som <small>one way, November 2026</small></dd></div></dl></li><li><div><strong>Driver who waits for you</strong><p>There and back with waiting time.</p></div><dl><div><dt>Time</dt><dd>Half a day</dd></div><div><dt>Cost</dt><dd>3,000 to 4,500 som <small>for the car, November 2026</small></dd></div></dl></li></ul><div class="differ"><h4>Where does bus 1 leave from? Sources don't agree</h4><ul><li>Old Square, in the centre. <a href="https://central-asia.guide/?p=894" target="_blank" rel="noopener">Central Asia Guide, December 2026</a></li><li>The stop by the circus on Zhumabek Street. <a href="https://weproject.media/articles/detail/iz-bishkeka-v-ala-archu-zimoy-bez-mashiny-kak-dobratsya-i-gde-otdokhnut/?amp=y" target="_blank" rel="noopener">Weproject, December 2026</a></li></ul><p>There were roadworks on the route in summer 2026. Look up bus 1 in the 2GIS app on the day.</p></div></div></section>
+    <section class="spot-part" id="spot-who"><h2>Who can take you</h2><div><div class="own yes"><h3>You can go on your own</h3><p>The bus and the free shuttle take you to the trails. There's a board with all the trails in the park.</p></div>
+    <h3>Companies and local offices we know</h3><ul class="takers"><li><div><strong>Datka Travel</strong><p>Day trip with lunch.</p><p class="cost">$100 alone, $65 each for two, $50 each for three or four <small>no date on their page</small></p></div><a href="https://datkatravel.com/hiking-at-ala-archa-national-park-with-lunch" target="_blank" rel="noopener">Open their page</a></li><li><div><strong>Too.kg</strong><p>Half a day in a private car, park tickets included.</p><p class="cost">$115 for one person, up to $170 for six <small>no date on their page</small></p></div><a href="https://tours.too.kg/ala-archa-tour-private" target="_blank" rel="noopener">Open their page</a></li><li><div><strong>RideKG</strong><p>Private car and driver for the day.</p><p class="cost">From $100 for the car <small>no date on their page</small></p></div><a href="https://ridekg.com/" target="_blank" rel="noopener">Open their page</a></li></ul>
+    <p class="small-note">Nobody pays to be on this list. We haven't travelled with these companies, so check the price and what's included before you pay.</p></div></section>
+    <section class="spot-part" id="spot-reels"><h2>3 reels from here</h2><div><p class="lead">Tap one to play it here. The videos stay on YouTube, on the channels of the people who made them.</p><ul class="spot-reels"><li data-spotreel="5AaP2qH9ZaU"><div class="spot-film"><button data-spotplay="5AaP2qH9ZaU" aria-label="Play From Bishkek to the mountains by bus, by DominiqueTravels"><img src="https://i.ytimg.com/vi/5AaP2qH9ZaU/oar2.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/5AaP2qH9ZaU/hqdefault.jpg'"><i aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></i></button></div>
+    <strong>From Bishkek to the mountains by bus</strong><span>Filmed by <a href="https://www.youtube.com/@DominiqueTravels" target="_blank" rel="noopener">DominiqueTravels</a></span><small>4,860 views</small></li><li data-spotreel="98EocTFnWes"><div class="spot-film"><button data-spotplay="98EocTFnWes" aria-label="Play A snowy morning in Ala-Archa, by Wayne dsilva"><img src="https://i.ytimg.com/vi/98EocTFnWes/oardefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/98EocTFnWes/hqdefault.jpg'"><i aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></i></button></div>
+    <strong>A snowy morning in Ala-Archa</strong><span>Filmed by <a href="https://www.youtube.com/@waynedsilva" target="_blank" rel="noopener">Wayne dsilva</a></span><small>1,267 views</small></li><li data-spotreel="MN_NY_Ino1k"><div class="spot-film"><button data-spotplay="MN_NY_Ino1k" aria-label="Play Up to 3,560 m in Ala-Archa, by Игорь Гришко"><img src="https://i.ytimg.com/vi/MN_NY_Ino1k/oardefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/MN_NY_Ino1k/hqdefault.jpg'"><i aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></i></button></div>
+    <strong>Up to 3,560 m in Ala-Archa</strong><span>Filmed by <a href="https://www.youtube.com/@aLbaThron88" target="_blank" rel="noopener">Игорь Гришко</a></span><small>1,333 views</small></li></ul><button class="go second" data-spotall="ala-archa">Scroll through them in the reels</button></div></section>
+    
+    <section class="spot-part" id="spot-know"><h2>Good to know</h2><div><ul class="know"><li>Tickets went up on 8 June 2026: 250 som for adults and 180 som for children from 7 to 14. Under 7 is free.</li><li>The Ak-Sai waterfall is 3.8 km and 700 m up, so 2 to 3 hours one way. The Ratsek hut takes 4 to 6 hours. The river path is easy and takes about 2 hours in all.</li><li>A cable car opened in February 2026. It costs 600 som return, 400 for children. It stops in strong wind and doesn't run every day.</li><li>Petrol and diesel cars can't go in. They park at the gate for 50 som.</li><li>They're building a hotel and a rail sled in the lower valley, so expect dust, trucks and some closed paths.</li><li>Fridays to Sundays are the busiest.</li><li>Bring a warm layer and shoes with grip, also in summer. Phone signal comes and goes.</li><li>In winter, stay off the frozen river. The emergency number is 112.</li></ul><div class="differ"><h4>How do you pay at the gate? Sources don't agree</h4><ul><li>Card or QR code only. <a href="https://central-asia.guide/?p=894" target="_blank" rel="noopener">Central Asia Guide, December 2026</a></li><li>By card, or cash in a machine that gives no change. <a href="https://travelbelka.ru/ekskursii/mesta/ala-archa/" target="_blank" rel="noopener">Travelbelka, September 2026</a></li></ul><p>Bring a card and some small notes.</p></div></div></section>
+    <section class="spot-part" id="spot-near"><h2>On the map</h2><div><div class="spot-map" id="spot-map" role="region" aria-label="Map with Ala-Archa and places nearby"></div><p class="map-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=42.563,74.482" target="_blank" rel="noopener">Open in Google Maps</a><button class="link" data-spotmap="ala-archa">See it on our big map</button></p>
+      <h3>Places nearby</h3><ul class="near"><li><a href="places/bishkek/" data-spot="bishkek"><strong>Bishkek</strong><span>About 35 km in a straight line</span></a></li><li><a href="places/burana/" data-spot="burana"><strong>Burana Tower</strong><span>About 65 km in a straight line</span></a></li></ul>
+      <details class="rest all-places"><summary>All 17 places</summary><ul><li><a href="places/bishkek/" data-spot="bishkek">Bishkek</a></li><li>Ala-Archa</li><li><a href="places/burana/" data-spot="burana">Burana Tower</a></li><li><a href="places/issyk-kul/" data-spot="issyk-kul">Issyk-Kul</a></li><li><a href="places/karakol/" data-spot="karakol">Karakol</a></li><li><a href="places/karakol-ski/" data-spot="karakol-ski">Karakol ski resort</a></li><li><a href="places/ala-kul/" data-spot="ala-kul">Ala-Kul lake</a></li><li><a href="places/arashan/" data-spot="arashan">Altyn-Arashan</a></li><li><a href="places/jeti-oguz/" data-spot="jeti-oguz">Jeti-Oguz</a></li><li><a href="places/skazka/" data-spot="skazka">Fairytale Canyon</a></li><li><a href="places/ak-say/" data-spot="ak-say">Ak-Say canyons</a></li><li><a href="places/bokonbayevo/" data-spot="bokonbayevo">Bokonbayevo</a></li><li><a href="places/song-kul/" data-spot="song-kul">Song-Kul</a></li><li><a href="places/kel-suu/" data-spot="kel-suu">Kel-Suu</a></li><li><a href="places/tash-rabat/" data-spot="tash-rabat">Tash-Rabat</a></li><li><a href="places/arslanbob/" data-spot="arslanbob">Arslanbob</a></li><li><a href="places/osh/" data-spot="osh">Sulaiman-Too, Osh</a></li></ul></details>
+      </div></section>
+    <section class="spot-part" id="spot-next"><h2>Keep it for later</h2><div><p class="lead">Save this place, and see which months work for everything on your list.</p><div class="save-box"><button class="save" data-save aria-pressed="false">Save to my trip</button><span class="small" role="status"></span></div><button class="go second" data-copy="page">Copy the link to this page</button><p class="small" id="copy-said" role="status"></p></div></section>
+    <section class="spot-part" id="spot-from"><h2>Where this comes from</h2><div><p>We read these pages on 31 December 2026. Prices change, so take them as a guide.</p><ul class="sources"><li><a href="https://kaktus.media/doc/547793_v_parke_ala_archa_povysili_stoimost_posesheniia_i_vezda_elektromobiley.html" target="_blank" rel="noopener">Kaktus.media</a><span>Ticket prices, 11 June 2026</span></li><li><a href="https://24.kg/a/1032130" target="_blank" rel="noopener">24.kg</a><span>The park director on opening times and building work, 4 November 2026</span></li><li><a href="https://weproject.media/articles/detail/iz-bishkeka-v-ala-archu-zimoy-bez-mashiny-kak-dobratsya-i-gde-otdokhnut/?amp=y" target="_blank" rel="noopener">Weproject</a><span>Bus, cable car and winter advice, 17 December 2026</span></li><li><a href="https://central-asia.guide/?p=894" target="_blank" rel="noopener">Central Asia Guide</a><span>Trails and season, 27 December 2026</span></li><li><a href="https://www.thetraveler.org/how-to-visit-ala-archa-national-park-independently-from-bishkek/" target="_blank" rel="noopener">The Traveler</a><span>Taxi prices and what to bring, 10 November 2026</span></li><li><a href="https://en.kabar.kg/news/new-cable-car-to-be-opened-in-ala-archa-park/" target="_blank" rel="noopener">Kabar</a><span>The cable car, 18 February 2026</span></li><li><a href="https://tours.too.kg/permit" target="_blank" rel="noopener">Too.kg</a><span>Permits, 8 October 2026</span></li></ul>
+      <h3>What we don't know</h3><ul class="know"><li>When the last shuttle goes down.</li><li>The cable car's opening hours.</li><li>If the rail sled is open yet, and what it costs.</li></ul></div></section>
+  </article></section>
+  <div id="map" role="region" aria-label="Map"></div>
+</main>
+<div id="sheet" class="sheet" aria-live="polite"></div>
+<button id="map-toggle" class="map-toggle">Map</button>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin></script>
+<script src="reels.js?v=202612311539"></script>
+<script src="food.js?v=202612311539"></script>
+<script src="watch.js?v=202612311539"></script>
+<script src="placeinfo.js?v=202612311539"></script>
+<script src="example.js?v=202612311539"></script>
+<script src="guide.js?v=202612311539"></script>
+<script src="own.js?v=202612311539"></script>
+<script src="save.js?v=202612311539"></script>
+<script src="trips.js?v=202612311539"></script>
+<script src="pieces.js?v=202612311539"></script>
+<script src="mytrip.js?v=202612311539"></script>
+<script src="unknown.js?v=202612311539"></script>
+<script src="place.js?v=202612311539"></script>
+<script src="app.js?v=202612311539"></script>
+<script src="feed.js?v=202612311539"></script>
+</body>
+</html>
