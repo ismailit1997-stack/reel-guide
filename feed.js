@@ -91,6 +91,8 @@ function rail() {
     + railButton("keep", "save", on ? "Saved" : "Save", `aria-pressed="${!!on}"`) + railButton("share", "share", "Share")
     + `<span class="steps-ud">${railButton("prev", "up", "Previous", feed.i ? "" : "disabled")}${railButton("next", "down", "Next", feed.i < feed.list.length - 1 ? "" : "disabled")}</span>`;
 }
+// On a wide screen the next two reels stand beside this one. After the last reel it starts again with the first
+function nextUp() { const l = feed.list, n = Math.min(2, l.length - 1); return Array.from({ length: n }, (_, k) => (feed.i + 1 + k) % l.length).map(i => `<button data-goto="${i}"><img src="${poster(l[i])}" alt="" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${l[i].id}/hqdefault.jpg'"><strong>${esc(l[i].title)}</strong><span>${esc(whereOf(l[i]).name)}</span></button>`).join(""); }
 function openFeed(id) { // (re)builds the list. id: the reel to stand on, if it's in there
   const box = $("#feed"), keep = id || reelNow()?.id; feed.list = watchList();
   // A reel somebody opened by a link, "My trip" or the back button is always shown. If it doesn't fit the days or the month, it goes in front and says so
@@ -99,7 +101,7 @@ function openFeed(id) { // (re)builds the list. id: the reel to stand on, if it'
   $("#chips").innerHTML = chipRow(); paintTrip();
   Object.entries(liveDots).forEach(([place, m]) => WATCH.some(r => r.place === place && fitsTrip(r)) ? m.addTo(liveMap) : m.remove());
   box.classList.toggle("none", !feed.list.length);
-  if (!feed.list.length) { $("#reels").innerHTML = ""; $("#rail").innerHTML = ""; $("#reel-info").innerHTML = `<h1>No reels for that yet</h1><p>${noneText()}</p>${nearestView()}<button class="link" data-clearpick>Show all the reels</button>`; document.title = "Kyrgyzstan, reel by reel"; return; }
+  if (!feed.list.length) { $("#reels").innerHTML = ""; $("#rail").innerHTML = ""; $("#next-up").innerHTML = ""; $("#reel-info").innerHTML = `<h1>No reels for that yet</h1><p>${noneText()}</p>${nearestView()}<button class="link" data-clearpick>Show all the reels</button>`; document.title = "Kyrgyzstan, reel by reel"; return; }
   $("#reels").innerHTML = feed.list.map(slide).join("") + `<div class="tube" id="tube"></div>`;
   feed.tube = tube($("#tube"), { play: () => playing(true), pause: () => playing(false), muted: () => { feed.muted = true; drawRail(); }, stuck: () => playing(false), fail: () => { const n = $("#now"); if (n) n.innerHTML = `<p>This reel doesn't play here. <a href="https://www.youtube.com/shorts/${reelNow().id}" target="_blank" rel="noopener">Watch it on YouTube</a></p>`; } });
   feed.tube.mute(feed.muted);
@@ -115,7 +117,7 @@ function stand(now) { // the visitor stopped on a reel: everything beside it cha
   $("#tube").classList.remove("on");
   document.querySelectorAll("[data-slide]").forEach((s, i) => s.classList.toggle("here", i === feed.i));
   const back = $("#feed-back"), old = back.lastElementChild, img = Object.assign(new Image(), { alt: "", src: poster(r) }); back.append(img); setTimeout(() => old?.remove(), 700);
-  $("#reel-info").innerHTML = infoView(r); $("#reel-info").scrollTop = 0; drawRail(); beatNow();
+  $("#reel-info").innerHTML = infoView(r); $("#reel-info").scrollTop = 0; $("#next-up").innerHTML = nextUp(); drawRail(); beatNow();
   if (feed.moved) try { history.replaceState(null, "", address("watch-" + r.id)); } catch {}
   document.title = r.title;
   clearTimeout(feed.load); feed.load = setTimeout(() => { const t = $("#tube"); if (!t || !feed.tube) return; t.style.top = feed.i * 100 + "%"; t.classList.toggle("wide", !!r.wide); feed.tube.load(r.id, r.start, r.end); }, now ? 0 : 180);
@@ -257,6 +259,7 @@ const feedClick = e => {
   if ("clearpick" in d) { clearPick(); clearTrip(); return paint(); }
   if (d.view) return goView(d.view);
   if (d.only) { clearPick(); pick.place = d.only; const id = reelNow().id; feed.moved = true; paint(); return goReel(feed.list.findIndex(r => r.id === id) + 1 < feed.list.length ? feed.list.findIndex(r => r.id === id) + 1 : 0); }
+  if (d.goto) return goReel(+d.goto);
   if (d.beat) { feed.sec = reelNow().beats[d.beat].sec; feed.tube?.seek(feed.sec); return beatNow(); }
   if ("sound" in d) { feed.muted = !feed.muted; feed.tube.mute(feed.muted); return drawRail(); }
   if ("pause" in d) { feed.tube.pause(!feed.paused); return playing(feed.paused); }
