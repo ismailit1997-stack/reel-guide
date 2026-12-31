@@ -12,11 +12,32 @@ const channel = r => r.at ? `https://www.youtube.com/@${r.at}` : `https://www.yo
 const seen = n => n >= 1e6 ? (n / 1e6).toFixed(1) + " million views" : n ? n.toLocaleString("en-US") + (n === 1 ? " view" : " views") : "";
 const count = (n, one) => `${n} ${one}${n === 1 ? "" : "s"}`;
 const creators = list => new Set(list.map(r => r.by)).size;
-const suits = (r, skip) => (!pick.tag || r.tags.includes(pick.tag)) && (!pick.near || whereOf(r).near) && (!pick.by || r.by === pick.by) && (!pick.made || r.made === pick.made)
-  && (!pick.views || (r.views || 0) >= pick.views) && (skip === "place" || !pick.place || pick.place.split("+").includes(r.place)) && (!state.month || monthsOf(r).includes(state.month));
+// The start question: state.days and state.month. Both count for the reels and the map. 7 means a week or more
+const daysOf = r => r.days || whereOf(r).days, longEnough = (r, days) => !days || daysOf(r) <= days; // unknown days never fit
+const fitsTrip = (r, t = state) => longEnough(r, t.days) && (!t.month || monthsOf(r).includes(t.month));
+const DAYS = ["", "1 day", "2 days", "3 days", "4 days", "5 days", "6 days", "7 days or more"];
+const tripName = (t = state) => [DAYS[t.days], t.month && LONG[t.month - 1]].filter(Boolean).join(" in ");
+const suits = (r, skip, t = state) => (!pick.tag || r.tags.includes(pick.tag)) && (!pick.near || whereOf(r).near) && (!pick.by || r.by === pick.by) && (!pick.made || r.made === pick.made)
+  && (!pick.views || (r.views || 0) >= pick.views) && (skip === "place" || !pick.place || pick.place.split("+").includes(r.place)) && fitsTrip(r, t);
 function watchList(skip) { const l = WATCH.filter(r => suits(r, skip)); return pick.most ? l.sort((a, b) => (b.views || 0) - (a.views || 0)) : l; }
 const picked = () => pick.tag || pick.near || pick.by || pick.made || pick.views || pick.place;
 const clearPick = () => Object.assign(pick, { tag: "", near: false, by: "", made: "", views: 0, place: "" });
+const clearTrip = () => { state.days = state.month = 0; };
+// When little or nothing fits: the smallest change that gives more reels
+function nearest() {
+  const n = watchList().length, tryOut = t => WATCH.filter(r => suits(r, "", t)).length, out = [], { days, month: m } = state;
+  const more = days && [1,2,3,4,5,6,7].find(d => d > days && tryOut({ days: d, month: m }) > n);
+  if (more) out.push({ days: more, month: m, name: `With ${DAYS[more]}`, n: tryOut({ days: more, month: m }) });
+  const near = m && [1,-1,2,-2,3,-3,4,-4,5,-5,6].map(s => (m + s + 11) % 12 + 1).find(x => tryOut({ days, month: x }) > n);
+  if (near) out.push({ days, month: near, name: `In ${LONG[near - 1]}`, n: tryOut({ days, month: near }) });
+  const all = picked() ? WATCH.filter(r => fitsTrip(r)).length : 0;
+  if (all > n) out.push({ days, month: m, drop: true, name: "Without the other filters", n: all });
+  return out;
+}
+const nearestView = () => { const l = nearest(); return l.length ? `<ul class="nearest">${l.map(o => `<li><button data-try="${o.days},${o.month}"${o.drop ? " data-drop" : ""}><strong>${o.name}</strong><span>${count(o.n, "reel")}</span></button></li>`).join("")}</ul>` : ""; };
+const FEW = 3, fewView = n => (state.days || state.month) && n && n <= FEW && nearest().length ? `<div class="few"><p>Only ${count(n, "reel")} ${n === 1 ? "fits" : "fit"} ${tripName()}${picked() ? " with your other filters" : ""}. To see more:</p>${nearestView()}</div>` : "";
+const noneText = () => state.days || state.month ? `We have no reels for ${tripName()}${picked() ? " with your other filters" : ""}. ${nearest().length ? "These come closest:" : ""}` : "Take a filter away and try again.";
+function takeTry(b) { const [days, m] = b.dataset.try.split(",").map(Number); if ("drop" in b.dataset) clearPick(); setTrip({ days, month: m }); }
 const groupName = ids => { const [a, ...more] = ids.split("+"); return WHERE[a].name + (more.length ? " and nearby" : ""); };
 
 const ICON = { sound: "M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11", mute: "M4 9v6h4l5 4V5L8 9zM17 9.5l5 5M22 9.5l-5 5", pause: "M8 5v14M16 5v14", play: "M7 4.5v15l12-7.5z", save: "M6 4h12v16l-6-4.5L6 20z", share: "M12 15V4M8 7.5 12 3.5l4 4M5 12v8h14v-8", up: "M5 15l7-7 7 7", down: "M5 9l7 7 7-7" };
@@ -72,11 +93,13 @@ function rail() {
 }
 function openFeed(id) { // (re)builds the list. id: the reel to stand on, if it's in there
   const box = $("#feed"), keep = id || reelNow()?.id; feed.list = watchList();
-  if (id && !feed.list.some(r => r.id === id)) { clearPick(); if (!suits(WATCH.find(r => r.id === id))) state.month = 0; paintTop(); feed.list = watchList(); }
+  // A reel somebody opened by a link, "My trip" or the back button is always shown. If it doesn't fit the days or the month, it goes in front and says so
+  if (id && !feed.list.some(r => r.id === id)) { clearPick(); feed.list = watchList(); const r = WATCH.find(r => r.id === id); if (!feed.list.includes(r)) feed.list = [r, ...feed.list]; }
   feed.i = Math.max(0, feed.list.findIndex(r => r.id === keep)); closeFeed();
-  $("#chips").innerHTML = chipRow();
+  $("#chips").innerHTML = chipRow(); paintTrip();
+  Object.entries(liveDots).forEach(([place, m]) => WATCH.some(r => r.place === place && fitsTrip(r)) ? m.addTo(liveMap) : m.remove());
   box.classList.toggle("none", !feed.list.length);
-  if (!feed.list.length) { $("#reels").innerHTML = ""; $("#rail").innerHTML = ""; $("#reel-info").innerHTML = `<h1>No reels for that yet</h1><p>${state.month ? `Nothing here works in ${month()}, or nobody filmed it. ` : ""}Take a filter away and try again.</p><button class="go" data-clearpick>Show all the reels</button>`; return; }
+  if (!feed.list.length) { $("#reels").innerHTML = ""; $("#rail").innerHTML = ""; $("#reel-info").innerHTML = `<h1>No reels for that yet</h1><p>${noneText()}</p>${nearestView()}<button class="link" data-clearpick>Show all the reels</button>`; document.title = "Kyrgyzstan, reel by reel"; return; }
   $("#reels").innerHTML = feed.list.map(slide).join("") + `<div class="tube" id="tube"></div>`;
   feed.tube = tube($("#tube"), { play: () => playing(true), pause: () => playing(false), muted: () => { feed.muted = true; drawRail(); }, stuck: () => playing(false), fail: () => { const n = $("#now"); if (n) n.innerHTML = `<p>This reel doesn't play here. <a href="https://www.youtube.com/shorts/${reelNow().id}" target="_blank" rel="noopener">Watch it on YouTube</a></p>`; } });
   feed.tube.mute(feed.muted);
@@ -100,7 +123,7 @@ function goReel(i) {
   if (i < 0 || i >= feed.list.length) return; feed.moved = true;
   const box = $("#reels"); box.scrollTo({ top: i * box.clientHeight, behavior: calm.matches || Math.abs(i - feed.i) > 1 ? "instant" : "smooth" });
 }
-function scrolled() { const box = $("#reels"), i = Math.round(box.scrollTop / box.clientHeight); if (!box.clientHeight || i === feed.i || !feed.list[i]) return; feed.i = i; feed.moved = true; stand(); }
+function scrolled() { const box = $("#reels"), i = Math.round(box.scrollTop / box.clientHeight); if (!box.clientHeight || i === feed.i || !feed.list[i]) return; feed.i = i; feed.moved = true; if (i > 1 && ask.on()) { ask.gone = true; paintTrip(); } stand(); }
 function tick() {
   const s = feed.tube?.time(); if (typeof s !== "number" || !reelNow()) return;
   feed.sec = s; beatNow();
@@ -169,9 +192,14 @@ function placeView(r, at) {
   if (w.none) return `<p>We only put a reel on the map when we know where it was filmed, or have a good guess.</p>`;
   const ms = here ? monthsOf(r) : w.months || x.months, best = here ? bestOf(r) : w.best || x?.best || [], when = here && r.winter ? "This is only possible in winter, when the ice is thick enough." : w.when || x.when, cost = w.cost || x?.price;
   return `${takesYou(r, at)}
+    ${daysView(here ? r : null, w)}
     <h3>When to go</h3>${state.month ? `<p class="status ${ms.includes(state.month) ? "now" : "shut"}">${ms.includes(state.month) ? "Works" : "Not"} in ${month()}</p>` : ""}${bars(ms, best)}<p>${esc(when)}</p>
     ${w.tip ? `<p class="heads">${esc(w.tip)}</p>` : ""}
     <dl class="info-facts"><dt>Getting there</dt><dd>${esc(w.go)}</dd>${cost ? `<dt>What it costs</dt><dd>${esc(cost)}</dd>` : ""}</dl>`;
+}
+function daysView(r, w) { // how many days the place takes from Bishkek
+  const n = r?.days || w.days; if (!n) return "";
+  return `<h3>How many days</h3>${state.days ? `<p class="status ${n <= state.days ? "now" : "shut"}">${n <= state.days ? `Fits in ${DAYS[state.days]}` : `Too long for ${DAYS[state.days]}`}</p>` : ""}<p><strong>At least ${count(n, "day")}${w === WHERE.bishkek ? "" : ", there and back from Bishkek"}.</strong> ${esc(r?.stay || w.stay)}</p>`;
 }
 function infoView(r) {
   const end = r.end || r.len, from = r.start || 0;
@@ -179,10 +207,11 @@ function infoView(r) {
     <h1>${esc(r.title)}</h1>
     <div id="now"><div class="beats" role="group" aria-label="Parts of this reel">${r.beats.map((b, i) => `<button data-beat="${i}" aria-label="${clock(b.sec - from)} ${esc(b.name)}" title="${esc(b.name)}" style="flex-grow:${((r.beats[i + 1]?.sec ?? end) - b.sec).toFixed(1)}"></button>`).join("")}</div><p id="now-said"></p></div>
     <p class="info-about">${esc(r.about)}${r.sure === "looks" ? ` The reel doesn't say where it was filmed. Many eagle hunters who welcome visitors live around here.` : ""}</p>
+    ${fewView(watchList().length)}
     <div id="place-info">${placeView(r, r.place)}</div>
     <p class="info-by">Filmed by <a href="${channel(r)}" target="_blank" rel="noopener">${esc(r.by)}</a>${r.views ? `, ${seen(r.views)}` : ""}. ${sameHere(r)}</p>`;
 }
-function sameHere(r) { const n = WATCH.filter(q => q.place === r.place && q !== r).length; return n && !whereOf(r).none ? `<button class="link" data-only="${r.place}">See ${n === 1 ? "one more reel" : n + " more reels"} from ${esc(whereOf(r).name)}</button>` : ""; }
+function sameHere(r) { const n = WATCH.filter(q => q.place === r.place && q !== r && fitsTrip(q)).length; return n && !whereOf(r).none ? `<button class="link" data-only="${r.place}">See ${n === 1 ? "one more reel" : n + " more reels"} from ${esc(whereOf(r).name)}</button>` : ""; }
 function keepReel(k) { const l = store.get(), on = isSaved(k); store.set(on ? l.filter(s => plain(s.k) !== k) : [...l, { k }]); paintTop(); }
 async function shareReel(b) {
   const r = reelNow(), url = `${LIVE}#watch-${r.id}`, said = b.querySelector("span");
@@ -190,11 +219,14 @@ async function shareReel(b) {
   try { await navigator.clipboard.writeText(url); said.textContent = "Link copied"; } catch { said.textContent = "Didn't copy"; }
   setTimeout(() => { said.textContent = "Share"; }, 2000);
 }
-$("#feed").addEventListener("click", e => {
+const feedClick = e => {
   const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
   if ("chip" in d) { takeChip(d.chip); return paint(); }
   if (d.cut) { cutPick(d.cut); return paint(); }
-  if ("clearpick" in d) { clearPick(); state.month = 0; return paint(); }
+  if ("skiptrip" in d) { ask.gone = true; return paintTrip(); }
+  if ("cleartrip" in d) { setTrip({ days: 0, month: 0 }); return $("#days-top").focus({ preventScroll: true }); }
+  if (d.try) return takeTry(b);
+  if ("clearpick" in d) { clearPick(); clearTrip(); return paint(); }
   if (d.view) return goView(d.view);
   if (d.only) { clearPick(); pick.place = d.only; const id = reelNow().id; feed.moved = true; paint(); return goReel(feed.list.findIndex(r => r.id === id) + 1 < feed.list.length ? feed.list.findIndex(r => r.id === id) + 1 : 0); }
   if (d.beat) { feed.sec = reelNow().beats[d.beat].sec; feed.tube?.seek(feed.sec); return beatNow(); }
@@ -206,7 +238,8 @@ $("#feed").addEventListener("click", e => {
   if ("next" in d) return goReel(feed.i + 1);
   if (d.food) return openFood(d.food);
   if (d.exp) return openExp(d.exp, d.from);
-});
+};
+$("#feed").addEventListener("click", feedClick); $("#trip-row").addEventListener("click", feedClick);
 $("#reels").addEventListener("scroll", scrolled, { passive: true });
 addEventListener("resize", () => { if (document.body.dataset.view !== "reels" || !feed.list.length) return; $("#reels").scrollTop = feed.i * $("#reels").clientHeight; liveMap?.invalidateSize(); });
 addEventListener("keydown", e => {
@@ -241,17 +274,18 @@ function filterBar() {
 }
 const card = r => `<li><button data-open="${r.id}"><img src="${poster(r)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${r.id}/hqdefault.jpg'"><strong>${esc(r.title)}</strong><span>${esc(whereOf(r).none ? "Place unknown" : whereOf(r).name)}</span><small>${esc(r.by)}${r.views ? `<br>${seen(r.views)}` : ""}</small></button></li>`;
 function drawExplore() {
-  const list = watchList(), more = picked() || state.month;
+  const list = watchList(), more = picked() || state.month || state.days;
   $("#filters").innerHTML = filterBar();
-  $("#found").innerHTML = `<p class="found-line"><strong>${count(list.length, "reel")}</strong> by ${count(creators(list), "creator")}${state.month ? `, for ${month()}` : ""}${more ? ` <button class="link" data-clearpick>Clear the filters</button>` : ""}</p>
-    ${list.length ? `<ul class="wall">${list.map(card).join("")}</ul>` : `<p class="empty">No reels match all of that. Take one filter away.</p>`}
-    <p class="foot">Videos play from YouTube. Views were read on 31 December 2026.</p>`;
+  $("#found").innerHTML = `<p class="found-line"><strong>${count(list.length, "reel")}</strong> by ${count(creators(list), "creator")}${tripName() ? `, for ${tripName()}` : ""}${more ? ` <button class="link" data-clearpick>Clear the filters</button>` : ""}</p>${state.days && list.length > 1 ? `<p class="each">Each place fits on its own. They won't all fit in one trip.</p>` : ""}
+    ${fewView(list.length)}${list.length ? `<ul class="wall">${list.map(card).join("")}</ul>` : `<p class="empty">${noneText()}</p>${nearestView()}`}
+    <p class="foot">Videos play from YouTube. Views were read on 31 December 2026. The number of days per place is our own count, from travel times we checked that same day.</p>`;
   drawBubbles();
 }
 function openExplore(ids) { if (ids !== undefined) pick.place = ids; goView("map"); }
 function fitWide() {
   if (!wideMap) return; wideMap.invalidateSize({ pan: false });
-  const ids = pick.place ? pick.place.split("+") : Object.keys(WHERE).filter(k => !WHERE[k].none), at = ids.map(k => [WHERE[k].lat, WHERE[k].lon]);
+  const some = state.days || state.month ? [...new Set(watchList().map(r => r.place))].filter(k => !WHERE[k].none) : [];
+  const ids = pick.place ? pick.place.split("+") : some.length ? some : Object.keys(WHERE).filter(k => !WHERE[k].none), at = ids.map(k => [WHERE[k].lat, WHERE[k].lon]);
   at.length === 1 ? wideMap.setView(at[0], 9.5, { animate: false }) : wideMap.fitBounds(at, { animate: false, maxZoom: 10, paddingTopLeft: phone.matches ? [36, 40] : [44, 60], paddingBottomRight: phone.matches ? [36, 60] : [60, 60] });
 }
 // Places that would touch at this zoom share one bubble, named after the one with most reels
@@ -265,7 +299,7 @@ const variedReels = reels => { const by = new Map(); reels.forEach(r => by.set(r
 const nameOf = g => g.w.name.replace("Sulaiman-Too, ", "") + (g.ids.length > 1 ? phone.matches ? ` +${g.ids.length - 1}` : ` and ${g.ids.length - 1} nearby` : "");
 function drawBubbles() {
   if (!wideMap || document.body.dataset.view !== "map") return; bubbles.clearLayers();
-  const plainOnes = picked() ? [] : OTHERS;
+  const plainOnes = picked() || state.days || state.month ? [] : OTHERS;
   groups().forEach(g => {
     const top = variedReels(g.reels), chosen = pick.place && pick.place.split("+").some(k => g.ids.includes(k));
     const m = L.marker(g.w, { alt: nameOf(g), riseOnHover: true, zIndexOffset: 100 + g.reels.length, icon: L.divIcon({ className: `bubble${pick.place && !chosen ? " dim" : ""}`, iconSize: [48, 48], html: `<img src="${poster(top[0])}" alt="" onerror="this.remove()"><b>${g.reels.length}</b>` }) }).addTo(bubbles);
@@ -304,7 +338,8 @@ function closePeek() { clearInterval(peek.timer); peek.tube?.stop(); Object.assi
 $("#explore").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
   if ("chip" in d) { takeChip(d.chip); if (!d.chip) pick.tag = ""; closePeek(); return paint(); }
-  if ("clearpick" in d) { clearPick(); state.month = 0; closePeek(); paint(); return fitWide(); }
+  if (d.try) return takeTry(b);
+  if ("clearpick" in d) { clearPick(); clearTrip(); closePeek(); paint(); return fitWide(); }
   if ("closepeek" in d) return closePeek();
   if ("watchall" in d) { const ids = peek.ids.join("+"), first = peek.list[0].id; pick.place = ids; feed.moved = true; return openWatch(first); }
   if (d.open) { feed.moved = true; return openWatch(d.open); }
@@ -318,9 +353,25 @@ $("#explore").addEventListener("change", e => {
 addEventListener("keydown", e => { if (e.key === "Escape") { if (peek.ids) closePeek(); showPaste(false); } });
 
 /* The bar at the top, and moving between the three views */
+// The days and the month. Kept for this visit, so a reload doesn't lose them
+const ask = { gone: false, on: () => !ask.gone && !state.days && !state.month };
+const tripStore = { get() { try { return JSON.parse(sessionStorage.getItem("trip")) || {}; } catch { return {}; } }, set(o) { try { sessionStorage.setItem("trip", JSON.stringify(o)); } catch {} } };
+{ const t = tripStore.get(); state.days = DAYS[t.days] ? t.days : 0; state.month = LONG[t.month - 1] ? t.month : 0; ask.gone = !!t.gone; }
+function setTrip(t) { Object.assign(state, t); ask.gone = true; closePeek(); paint(); if (state.view === "map") fitWide(); }
+function paintTrip() {
+  const n = state.days || state.month ? watchList().length : 0, row = $("#trip-row");
+  $("#days-top").innerHTML = option(0, state.days ? "Any number of days" : "How many days?", !state.days) + `<optgroup label="Full days, without your flights">${DAYS.slice(1).map((d, i) => option(i + 1, d, i + 1 === state.days)).join("")}</optgroup>`;
+  $("#when-top").innerHTML = [state.month ? "Any month" : "Which month?", ...LONG].map((m, i) => option(i, m, i === state.month)).join("");
+  $("#days-top").classList.toggle("set", !!state.days); $("#when-top").classList.toggle("set", !!state.month);
+  row.classList.toggle("asking", ask.on()); $("#trip-clear").hidden = !state.days && !state.month;
+  $("#trip-said").textContent = state.days || state.month ? `${count(n, "reel")} ${n === 1 ? "fits" : "fit"}` : "";
+  tripStore.set({ days: state.days, month: state.month, gone: ask.gone });
+}
 function paintTop() {
   document.querySelectorAll("#tabs [data-view]").forEach(b => b.setAttribute("aria-current", document.body.dataset.view === b.dataset.view ? "page" : "false"));
-  $("#when-top").innerHTML = ["Any month", ...LONG].map((n, i) => option(i, n, i === state.month)).join("");
+  // One month select: beside the days for the reels and the map, in the top bar on the other pages
+  if (["reels", "map"].includes(document.body.dataset.view)) { if ($("#when-top").parentElement.id !== "trip") $("#days-top").after($("#when-top")); } else if ($("#when-top").parentElement.id === "trip") $(".top-tools").append($("#when-top"));
+  paintTrip();
   const n = store.get().length; $("#mine").innerHTML = `${icon("save")}<span>My trip</span>${n ? `<b>${n}</b>` : ""}`;
 }
 let shown = "";
@@ -338,10 +389,11 @@ function goView(view) { state.view = view; showPaste(false); setHash(HASH[view](
 function openWatch(id) { state.view = "reels"; feed.want = id; feed.moved = true; setHash("watch-" + id); goHome(); }
 function showPaste(on) { $("#paste-top").hidden = !on; $("#paste-open").setAttribute("aria-expanded", on); if (on) { const i = $("#paste-top input"); i.value = ""; i.focus(); } }
 $("#top").addEventListener("click", e => { const b = e.target.closest("button, a"); if (!b) return; if (b.dataset.view) { e.preventDefault(); goView(b.dataset.view); } if (b.id === "paste-open") showPaste($("#paste-top").hidden); if (b.id === "mine") { showPaste(false); openPlan(); } });
-$("#when-top").onchange = e => { state.month = +e.target.value; paint(); };
+$("#when-top").onchange = e => setTrip({ month: +e.target.value });
+$("#days-top").onchange = e => setTrip({ days: +e.target.value });
 $("#paste-top").addEventListener("submit", e => { e.preventDefault(); const v = e.target.elements.link.value; showPaste(false); findReel(v); });
 
-const KEEP = ["version", "month", "tag", "text", "exp", "answer", "pick", "reel", "pasted", "link", "food", "view"];
+const KEEP = ["version", "month", "days", "tag", "text", "exp", "answer", "pick", "reel", "pasted", "link", "food", "view"];
 window.claude?.hot?.snapshot(() => Object.fromEntries(KEEP.map(k => [k, state[k]])));
 function start(before) { if (location.hash) openHash(); Object.assign(state, before); paint(); loadTrips(); }
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start();

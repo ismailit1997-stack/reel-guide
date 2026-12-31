@@ -11,9 +11,18 @@
 body[data-view=reels] :is(main, #explore, .map-toggle), body[data-view=map] :is(main, #feed, .map-toggle), body:not([data-view=reels], [data-view=map]) :is(#feed, #explore) { display:none !important; }
 main { grid-template-columns:minmax(0,1fr) minmax(320px,34vw); } @media (min-width:800px) { .panel > * { max-width:640px; margin-inline:auto; } .panel > .moments { max-width:688px; } }
 
+/* How many days, which month. In one row with the chips, so the question takes no extra room */
+.trip-row { flex:none; display:flex; align-items:center; gap:8px; padding:8px 24px; overflow-x:auto; scrollbar-width:none; background:var(--snow); } .trip-row::-webkit-scrollbar { display:none; } .trip-row.asking { background:#fde3bd; }
+body:not([data-view=reels], [data-view=map]) .trip-row, body[data-view=map] #chips { display:none; }
+#trip { flex:none; display:flex; align-items:center; gap:8px; } #trip-ask { margin-right:6px; font-weight:600; white-space:nowrap; } .trip-row:not(.asking) :is(#trip-ask, #trip-skip), #trip [hidden] { display:none; }
+#trip select { field-sizing:content; min-height:44px; max-width:210px; padding:0 10px 0 14px; border:1.5px solid var(--lake); border-radius:10px; background:#fff; color:var(--ink); font:500 1rem/1 "Golos Text",sans-serif; cursor:pointer; } #trip select.set { border-color:var(--apricot); background:var(--apricot); font-weight:600; }
+#trip button { min-height:44px; padding:0 10px; color:var(--lake); text-decoration:underline; white-space:nowrap; } .asking #trip button { color:var(--ink); } #trip-said { margin-right:8px; font-weight:600; white-space:nowrap; } #trip-said:empty { display:none; }
+.nearest { display:grid; gap:8px; margin:12px 0; } .nearest button { display:flex; justify-content:space-between; align-items:center; gap:12px; width:100%; max-width:420px; min-height:48px; padding:8px 16px; border-radius:12px; background:var(--apricot); text-align:left; } .nearest button:hover { filter:brightness(1.05); } .nearest strong { font-weight:600; } .nearest span { white-space:nowrap; }
+.each { margin:-6px 0 16px; color:var(--soft); } .few { margin-top:16px; padding:14px 16px; border-radius:14px; background:#fde3bd; } .few .nearest { margin:10px 0 0; } .few .nearest button { max-width:none; background:#fff; } .explore-list .few { margin:0 0 18px; } #reel-info .link { min-height:44px; } #place-info p strong { font-weight:600; }
+
 /* Reels */
-#feed { flex:1; min-height:0; display:grid; grid-template-rows:auto minmax(0,1fr); --tall:calc(100dvh - 64px - 60px - 40px); }
-.chips { display:flex; gap:8px; padding:8px 24px; overflow-x:auto; scrollbar-width:none; background:var(--snow); } .chips::-webkit-scrollbar { display:none; }
+#feed { flex:1; min-height:0; display:grid; grid-template-rows:minmax(0,1fr); --tall:calc(100dvh - 64px - 60px - 40px); }
+.chips { flex:none; display:flex; gap:8px; }
 .chips button, .chips2 button { flex:none; min-height:44px; padding:0 16px; border-radius:99px; background:var(--ice); white-space:nowrap; } .chips button:hover, .chips2 button:hover { background:#c8d9ec; } :is(.chips, .chips2) [aria-pressed=true] { background:var(--lake) !important; color:#fff; } .chips .cut { background:var(--ink) !important; color:#fff; } .chips .cut b { margin-left:4px; font-weight:600; } .chips .more-filters { background:none; color:var(--lake); text-decoration:underline; }
 .feed-body { position:relative; min-height:0; display:grid; grid-template-columns:minmax(0,1fr) calc(var(--tall) * 9 / 16) 92px minmax(0,1fr) clamp(380px, 33vw, 500px); grid-template-rows:clamp(180px, 30vh, 270px) minmax(0,1fr); }
 #feed-back { grid-column:1/5; grid-row:1/3; position:relative; overflow:hidden; background:var(--deep); } #feed-back img { position:absolute; inset:-60px; width:calc(100% + 120px); height:calc(100% + 120px); object-fit:cover; filter:blur(38px) brightness(.62) saturate(1.25); animation:appear .6s; } @keyframes appear { from { opacity:0; } }
@@ -47,7 +56,7 @@ main { grid-template-columns:minmax(0,1fr) minmax(320px,34vw); } @media (min-wid
 .peek-play { display:grid; grid-template-columns:202px minmax(0,1fr); gap:12px; } .peek-film { position:relative; height:359px; border-radius:14px; overflow:hidden; background:#0b1c33; } .peek-film > img { display:block; width:100%; height:100%; object-fit:cover; }
 .who { position:relative; height:359px; overflow-y:auto; display:grid; align-content:start; gap:4px; } .who button { display:flex; align-items:center; gap:10px; width:100%; padding:6px; border-radius:12px; text-align:left; line-height:1.25; } .who button:hover { background:var(--ice); } .who button.on { background:var(--deep); color:#fff; } .who img { flex:none; width:40px; height:54px; border-radius:8px; object-fit:cover; background:var(--ice); } .who span { min-width:0; } .who :is(strong, small) { display:block; overflow:hidden; text-overflow:ellipsis; } .who strong { font-weight:600; font-size:.95rem; } .who small { font-size:.85rem; color:var(--soft); } .who .on small { color:#dbe7f5; }
 #peek .go { width:100%; text-align:center; } .peek-do { display:grid; gap:6px; } .peek-do button { width:100%; padding:11px 14px; border-radius:12px; background:#fff; text-align:left; line-height:1.3; } .peek-do button:hover { background:var(--ice); } .peek-do :is(strong, small) { display:block; } .peek-do strong { font-weight:600; } .peek-do small { margin-top:2px; font-size:.92rem; color:var(--soft); }
-#feed.none :is(#feed-back, #reels, .rail, .live) { visibility:hidden; }
+#feed.none :is(#feed-back, #reels, .rail, .live) { display:none; } #feed.none #reel-info { grid-column:1/-1; grid-row:1/-1; padding-top:32px; } #feed.none #reel-info > * { width:100%; max-width:560px; margin-inline:auto; } #feed.none #reel-info > p { margin-top:12px; } #feed.none #reel-info > .link { text-align:left; }
 
 @media (max-width:1180px) { .brand-link span { display:none; } .top { gap:8px 12px; } #mine span { display:none; } .feed-body { grid-template-columns:minmax(0,1fr) calc(var(--tall) * 9 / 16) 88px 0 minmax(330px, 36vw); } #feed { --tall:min(calc(100dvh - 164px), calc((64vw - 100px) * 16 / 9)); } }
 
@@ -58,7 +67,7 @@ main { grid-template-columns:minmax(0,1fr) minmax(320px,34vw); } @media (min-wid
 
   body[data-view=page] .top { position:static; } body[data-view=list]:not(.map-open) .map-toggle { display:none; } .browse { grid-template-columns:1fr; } .browse .when { display:none; }
   body[data-view=reels], body[data-view=map] { overflow:hidden; height:100dvh; display:flex; flex-direction:column; }
-  #feed { --tall:clamp(356px, calc(100dvh - 100px - 52px - 236px), 470px); } .chips { padding:6px 12px 8px; } .chips button { min-height:38px; padding:0 13px; font-size:.95rem; }
+  #feed { --tall:clamp(356px, calc(100dvh - 100px - 52px - 236px), 470px); } .trip-row { gap:7px; padding:6px 12px 8px; } #trip { gap:7px; } .trip-row.asking #chips, .asking #trip-ask { display:none; } #trip select { min-height:38px; padding:0 6px 0 11px; font-size:.95rem; } #trip button { min-height:38px; } .chips { gap:7px; } .chips button { min-height:38px; padding:0 13px; font-size:.95rem; }
   .feed-body { grid-template-columns:calc(var(--tall) * 9 / 16 + 12px) minmax(0,1fr); grid-template-rows:calc(var(--tall) - 200px) 216px minmax(0,1fr); }
   #feed-back { grid-column:1/3; grid-row:1/3; } #reels { grid-column:1; grid-row:1/3; margin-left:12px; border-radius:14px; }
   .live { grid-column:2; grid-row:1; margin:8px 12px 0; border-radius:14px; } #country { left:5px; bottom:5px; width:64px; padding:4px 5px 3px; border-radius:7px; } .live .leaflet-control-attribution { max-width:100%; font-size:7px; line-height:1.2; }
@@ -68,4 +77,5 @@ main { grid-template-columns:minmax(0,1fr) minmax(320px,34vw); } @media (min-wid
   .explore-list { display:flex; flex-direction:column; } #peek { position:fixed; z-index:60; inset:auto 0 0; width:auto; max-height:86dvh; border-radius:20px 20px 0 0; padding:16px 16px calc(20px + env(safe-area-inset-bottom)); } .peek-play { grid-template-columns:202px minmax(0,1fr); gap:10px; } .who img { width:34px; height:46px; } .who button { padding:5px; gap:8px; }
 }
 @media (max-width:799px) and (max-height:700px) { .rail { gap:4px 0; } .rail button { gap:2px; } .rail svg { width:36px; height:36px; padding:8px; } .feed-body { grid-template-rows:calc(var(--tall) - 168px) 184px minmax(0,1fr); } }
+@media (max-width:384px) { .trip-row, #trip { gap:5px; } #trip select { padding:0 2px 0 9px; font-size:.9rem; } #trip button { padding:0 7px; } }
 @media (prefers-reduced-motion:reduce) { #feed-back img, #now-said.new, .fade img { animation:none !important; } }
