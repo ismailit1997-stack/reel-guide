@@ -927,5 +927,53 @@ const INFO = {
       { by: "24.kg", link: "https://24.kg/obschestvo/348229_vnaryine_posle_rekonstruktsii_otkryit_obnovlennyiy_avtovokzal/", for: "The bus station, 23 October 2025" },
       { by: "24.kg", link: "https://24.kg/english/343949__New_bridge_on_NarynOruktam_road_commissioned", for: "The new bridge" },
       { by: "24.kg", link: "https://24.kg/obschestvo/374041_naryin_ojivlyaet_traditsii_byivshuyu_galereyu_prevratili_vtsentr_remesel/", for: "The craft centre" },
-      { by: "Economist.kg", link: "https://economist.kg/novosti/2026/07/15/naryn-pitomnik-blagorodnye-oleni-82-ga/", for: "The deer nursery, 15 July 2026" } ] }
+      { by: "Economist.kg", link: "https://economist.kg/novosti/2026/07/15/naryn-pitomnik-blagorodnye-oleni-82-ga/", for: "The deer nursery, 15 July 2026" } ] },
+  talas: {
+    what: "A quiet farming town at about 1,250 m, in a wide green valley. People come for Manas Ordo, the park about the hero of the Kyrgyz epic. There are blue lakes in the mountains south of the town, and a dam with a huge head of Lenin to the west.",
+    checked: "1 January 2027", pic: { id: "cYJOqwS_RKU", frame: "oar1", y: 50, alt: "Talas and its green river forest from the air" },
+    glance: { best: "May, June and September", cost: "1,000 to 1,500 som for a shared taxi from Bishkek. Family guest houses are about $15 to $25 a night", hard: "Easy in town. Medium at Besh-Tash" },
+    year: [
+      { m: [12,1,2], text: "Cold. It's about 3 to 4°C by day and around -8 to -10°C at night. Heavy snow can shut the passes on the road from Bishkek." },
+      { m: [3,4,5], text: "About 10°C by day in March and 22°C in May. April and May are the wettest months. There are tulips at Besh-Tash in May and June." },
+      { m: [6,7,8], text: "Warm and dry, about 27 to 29°C by day and 12 to 14°C at night. This is the time for the high lakes and the yurt camps." },
+      { m: [9,10,11], text: "Still about 23°C by day in September, and 17°C in October. Snow can already lie in the mountains in November." } ],
+    permit: { need: "", text: "We found nothing that says you need a permit for the town, Manas Ordo, Besh-Tash or the dam. You need a passport on the GoBus coach, because it drives through Kazakhstan. If you want to go on over the Kara-Buura pass to Chatkal, ask about a border permit first." },
+    ways: [
+      { how: "Shared taxi from Bishkek", text: "From the Western bus station, over the Too-Ashuu and Otmok passes. It leaves when it's full.", time: "5 to 6 hours", cost: "1,000 to 1,500 som", on: "a seat, no date on the page" },
+      { how: "Fly from Bishkek", text: "Asman Airlines, up to twice a week. The days change, so check first.", time: "About 40 minutes", cost: "From 2,100 som", on: "one way, December 2026" },
+      { how: "GoBus coach from Bishkek", text: "It left Bishkek at 8:00 and Talas at 22:30 when it started. It goes through Kazakhstan, so check if you may enter. We don't know if it still runs.", time: "About 8 hours", cost: "500 som", on: "a seat, June 2025" },
+      { how: "To Manas Ordo", text: "It's 10 to 15 km east of the town. Minibuses and taxis go often, most of all in summer. Talas also got 30 electric buses in September 2026, but we don't know their routes.", cost: "We don't know" },
+      { how: "To Besh-Tash lake", text: "It's 47 km south. A normal road goes to the ranger post, then 20 to 25 km of gravel. A 4x4 is better for the last part.", cost: "See below" } ],
+    own: { ok: true, text: "You don't need a guide in town or at Manas Ordo. For the walk over the Besh-Tash pass, go with somebody who knows the way." },
+    take: [
+      { who: "Community Based Tourism", what: "A trip of 3 days: Manas Ordo, a night with a family, then on foot or on a horse past Besh-Tash lake to the Chychkan gorge. From the end of May to the end of August. No price on the page.", link: "https://cbtkyrgyzstan.com/tour/besh-tash-land-of-legends/" } ],
+    differ: [
+      { part: "know", about: "What does a car to Besh-Tash cost?", says: [
+        { text: "$25 to $40 for a car for the day.", by: "Take Your Backpack, December 2026", link: "https://www.takeyourbackpack.com/backpacking-in-kyrgyzstan/visit-talas/" },
+        { text: "2,000 som, only to the entrance of the park.", by: "Caravanistan, no date on their page", link: "https://caravanistan.com/kyrgyzstan/north/talas/" } ], so: "Ask two drivers, and say if you want to go all the way to the lake." } ],
+    know: [
+      "Manas Ordo was closed for work from August 2025 and opened again on 11 September 2026. The museum is bigger, and the road up the hill is new.",
+      "The writing on the mausoleum says it's for a woman, Kenizek-Khatun. The legend says Manas lies there, and that his wife wrote another name to fool his enemies.",
+      "Walk up the Karool hill behind the museum. You can see the whole valley from there.",
+      "Besh-Tash is a nature park. One page says 250 som for a person and 400 som for a car, but it has no date.",
+      "We found no bus to Kopuro-Bazar, the village in the mountains to the east. Ask CBT Talas about a car or a bed with a family.",
+      "Bring cash with you. The bank machines in Talas don't always work, and the villages have none.",
+      "Talas is known for beans and honey. You can buy both at the bazaar.",
+      "The Kara-Buura pass to Chatkal is usually open from June to September or October.",
+      "Cover your shoulders and knees at the mosque and at the mausoleum." ],
+    unknown: [ "What Manas Ordo costs after the rebuild, and when it's open. An older page says 200 som for foreigners.", "Where exactly the new central mosque, the new park in the centre and the new Talas arch are. They aren't on the map we use yet.", "The opening hours of the new Aitmatov museum in Sheker, and what it costs.", "The routes and prices of the new electric buses.", "Our photos and most map points at Manas Ordo are from before the rebuild." ],
+    sources: [
+      { by: "Economist.kg", link: "https://economist.kg/vlast/2026/09/11/zhaparov-manas-ordo-100-sotsobektov/", for: "Manas Ordo, the mosque and the electric buses, 11 September 2026" },
+      { by: "Economist.kg", link: "https://economist.kg/society/2026/09/12/sheker-aytmatov-aalamy-foto/", for: "The new museum in Sheker, 12 September 2026" },
+      { by: "Knews", link: "https://knews.kg/2026/09/11/sadyr-zhaparov-otkryl-tsentralnuyu-mechet-goroda-talas", for: "The new mosque" },
+      { by: "Central Asia Guide", link: "https://central-asia.guide/?p=1766", for: "The mausoleum and how to get to Manas Ordo" },
+      { by: "Visit Kyrgyzstan", link: "https://www.visitkyrgyzstan.org/destinations/talas/", for: "The shared taxi, guest houses, bank machines and honey" },
+      { by: "Asman Airways tickets", link: "https://asmanairways.com/bishkek-talas/", for: "The flight, December 2026" },
+      { by: "24.kg", link: "https://24.kg/obschestvo/333023_GoBus_zapuskaet_novyie_marshrutyi_vtalas_iosh_tsenyi_imarshrutyi_/", for: "The coach through Kazakhstan, June 2025" },
+      { by: "Nomad.kg", link: "https://nomad.kg/priroda-i-landshafty/12-v-glubine-talasskogo-hrebta-prirodnyj-park-besh-tash.html", for: "Besh-Tash park: the road, prices and tulips" },
+      { by: "Too.kg", link: "https://too.kg/ozero-besh-tash/", for: "Besh-Tash lake" },
+      { by: "Wikipedia", link: "https://en.wikipedia.org/wiki/Kirov_Reservoir", for: "The dam" },
+      { by: "Wikipedia", link: "https://en.wikipedia.org/wiki/Kara-Buura_Pass", for: "When the pass is open" },
+      { by: "Climates to Travel", link: "https://climatestotravel.com/climate/kyrgyzstan/talas", for: "Temperatures and rain, 1991 to 2020" },
+      { by: "Take Your Backpack", link: "https://www.takeyourbackpack.com/backpacking-in-kyrgyzstan/visit-talas/", for: "Cars and the bazaar, December 2026" } ] }
 };

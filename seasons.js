@@ -166,6 +166,19 @@ const SEASON_PICS = {
     { m: [11], sure: "looks", on: "autumn", reel: "KElW7VU33yc", frame: "oar1", y: 55, alt: "The main street of Naryn under rocky mountains" },
     { m: [12], sure: "looks", on: "winter", reel: "jXr2NnBh7a4", frame: "oar1", y: 40, alt: "A heart-shaped swing in the snow above Naryn" }
   ],
+  talas: [
+    { m: [1], sure: "looks", on: "winter", reel: "tVQC5K26Ahk", frame: "oar1", y: 75, alt: "The new Talas arch over a snowy road" },
+    { m: [2], sure: "month", on: "February 2026", reel: "eEqycbVujU0", frame: "oar2", y: 40, alt: "Deep snow in Talas in February 2026" },
+    { m: [3], sure: "month", on: "14 March 2026", reel: "GmoKHoc_WBg", frame: "oar3", y: 60, alt: "Snowy hills, bare trees and horses near Talas in March" },
+    { m: [5], sure: "looks", on: "spring", reel: "fjyxiVcucQE", frame: "oar2", y: 45, alt: "Besh-Tash lake with some ice left, under snowy mountains" },
+    { m: [6], sure: "month", on: "2 June 2025", by: "Aktan Sovetbekov", lic: "CC BY-SA 4.0", licUrl: "https://creativecommons.org/licenses/by-sa/4.0/", src: ["4/47", "Aytmatov_and_Manas_Peaks_at_Sunset.jpg", 1280], alt: "Rocky peaks with snow above the Talas valley in June" },
+    { m: [7], sure: "looks", on: "summer", reel: "LuYikEMCafI", frame: "oar3", y: 50, alt: "A green lake between green slopes at Besh-Tash" },
+    { m: [8], sure: "looks", on: "summer", reel: "cYJOqwS_RKU", frame: "oar1", y: 55, alt: "Talas and its green river forest from the air" },
+    { m: [9], sure: "month", on: "20 September 2024", by: "Mheidegger", lic: "CC BY 4.0", licUrl: "https://creativecommons.org/licenses/by/4.0/", src: ["4/46", "Manas_Mausoleum_2024.jpg", 1280], alt: "The Manas mausoleum in September", note: "It's at Manas Ordo, 10 to 15 km east of the town. The photo is from before the rebuild." },
+    { m: [10], sure: "season", on: "autumn 2026", reel: "1SJNeXtTcHk", frame: "oar3", y: 60, alt: "The new fountain in Talas with coloured lights at night" },
+    { m: [11], sure: "looks", on: "late autumn", reel: "2LcazzlpF_g", frame: "oar3", y: 60, alt: "The blue yurt building at Manas Ordo under a grey sky" },
+    { m: [12], sure: "month", on: "23 December 2026", reel: "d0WbuynKRno", frame: "oar1", y: 50, alt: "A road near Talas between trees white with frost" }
+  ],
   "bokonbayevo": [
     { m: [9], sure: "month", on: "27 September 2009", by: "Peretz Partensky", lic: "CC BY-SA 2.0", licUrl: "https://creativecommons.org/licenses/by-sa/2.0/", src: ["a/a5", "Ishenbek_and_Berkut_scout_for_prey._%283968888530%29.jpg", 960], alt: "An eagle hunter on the hills above Issyk-Kul in September", note: "On the hills above Issyk-Kul." }
   ],
@@ -199,6 +212,22 @@ const SEASON_TEXT = {
 
 // When each reel was filmed. is: the words on the page. why: how we know
 const SEASON_REELS = {
+  "2LcazzlpF_g": { m: [10, 11], sure: "looks", is: "Late autumn", why: "Few leaves and a grey sky. It was put online on 9 November 2026" },
+  "pA2VC1y_CDM": { m: [4, 5], sure: "looks", is: "Spring", why: "Fresh green trees. It was put online on 14 May 2025" },
+  "1oqmM8S8AdI": { m: [9], sure: "looks", is: "September", why: "Green trees and people in jackets. It was put online on 15 September 2026" },
+  "BuYDF7agjT4": { m: [9], sure: "looks", is: "September", why: "The mosque opened on 11 September 2026, and this was put online on 27 September" },
+  "pc_I7ehZ2AA": { m: [6, 7, 8], sure: "looks", is: "Summer", why: "Green slopes with a little snow at the top. It was put online on 22 September 2025" },
+  "3DdP_-g7t10": { m: [4, 5], sure: "looks", is: "Spring", why: "Green fields and bare hills. It was put online on 31 May 2025" },
+  "QCCTYaf2-QE": { m: [9], sure: "looks", is: "September", why: "The museum opened on 12 September 2026, and this was put online on 25 September" },
+  "d0WbuynKRno": { m: [12], sure: "month", is: "23 December 2026", why: "The title gives the date" },
+  "tVQC5K26Ahk": { m: [12, 1], sure: "looks", is: "Winter", why: "Snow everywhere. It was put online on 7 January 2026" },
+  "eEqycbVujU0": { m: [2], sure: "month", is: "February 2026", why: "It was in the news on 12 February 2026" },
+  "GmoKHoc_WBg": { m: [3], sure: "month", is: "14 March 2026", why: "The title gives the date" },
+  "fjyxiVcucQE": { m: [4, 5], sure: "looks", is: "Spring", why: "There is still ice on the lake. It was put online on 9 May 2025" },
+  "LuYikEMCafI": { m: [6, 7], sure: "looks", is: "Summer", why: "Green slopes. It was put online on 8 July 2026" },
+  "cYJOqwS_RKU": { m: [6, 7, 8], sure: "looks", is: "Summer", why: "Green trees and fields. It was put online on 23 August 2025" },
+  "1SJNeXtTcHk": { m: [9, 10, 11], sure: "season", is: "Autumn 2026", why: "The title says autumn 2026" },
+  "7qLtgLAgzjA": { m: [11], sure: "month", is: "5 November 2025", why: "The title gives the date" },
   "0KTJlpRYYsQ": { m: [5, 6, 7], sure: "looks", is: "Late spring or summer", why: "The hills are green and the river is brown and full" },
   "L-HH6nm2VDM": { m: [12, 1, 2], sure: "looks", is: "Winter", why: "Snow on the ground and ice on the river. It was put online on 3 March 2026" },
   "jXr2NnBh7a4": { m: [12, 1, 2], sure: "looks", is: "Winter", why: "Snow everywhere. It was put online on 30 December 2026" },
@@ -348,7 +377,16 @@ const SEASON_WATCH = [
   { id: "KElW7VU33yc", by: "Эсте калган көз ирмем", at: "AizaKerim", made: "traveler", views: 1925, len: 30, place: "naryn", tags: ["City"], title: "A clear autumn day in Naryn", about: "The main street, with rocky mountains right behind it.", beats: [{ sec: 0, name: "The main street" }] },
   { id: "BM3gTiYicK0", by: "Нурлан Данияров", at: "НурланДанияров-г9й", made: "traveler", views: 7290, len: 20, place: "naryn", tags: ["Yurts", "Food"], title: "Lunch by a yurt in Salkyn-Tor", about: "Meat on the fire and a kettle for tea, on 2 August 2026.", beats: [{ sec: 0, name: "A yurt in Salkyn-Tor", ...SPOT.nrSalkyn }] },
   { id: "WFRi_MPYzkc", by: "Words of wisdom", at: "ТахТах-ц5ь", made: "traveler", views: 4309, len: 29, place: "naryn", tags: ["Canyons"], title: "Spring at Eki-Naryn", about: "Spruce slopes, brown water and red cliffs.", beats: [{ sec: 0, name: "Spruces above the river", ...SPOT.nrRivers }, { sec: 17.3, name: "The bend under the red cliffs", ...SPOT.nrRivers }] },
-  { id: "KpXw-_FCsLQ", by: "guli travels", at: "gulayimyrysbaeva2411", made: "traveler", views: 5012, len: 24, place: "naryn", tags: ["City"], title: "A summer day in Naryn", about: "New buildings, the bus station, the electric bus and a big Ferris wheel.", beats: [{ sec: 0, name: "New buildings going up" }, { sec: 14.3, name: "The bus station", ...SPOT.nrBus }, { sec: 16.5, name: "Along the street" }, { sec: 18.3, name: "Flats and an electric bus" }, { sec: 21, name: "The Ferris wheel", text: "We don't know if it runs yet." }] }
+  { id: "KpXw-_FCsLQ", by: "guli travels", at: "gulayimyrysbaeva2411", made: "traveler", views: 5012, len: 24, place: "naryn", tags: ["City"], title: "A summer day in Naryn", about: "New buildings, the bus station, the electric bus and a big Ferris wheel.", beats: [{ sec: 0, name: "New buildings going up" }, { sec: 14.3, name: "The bus station", ...SPOT.nrBus }, { sec: 16.5, name: "Along the street" }, { sec: 18.3, name: "Flats and an electric bus" }, { sec: 21, name: "The Ferris wheel", text: "We don't know if it runs yet." }] },
+  { id: "d0WbuynKRno", by: "Azamat Jumabekov", at: "AzamatJumabekov-x8z", made: "traveler", views: 1441, len: 19, place: "talas", tags: ["Snow"], title: "A frosty road near Talas", about: "Trees white with frost along the road, on 23 December 2026.", beats: [{ sec: 0, name: "The road between white trees" }] },
+  { id: "tVQC5K26Ahk", by: "WILDKG", at: "JanekErkebai", made: "traveler", views: 39548, len: 17, place: "talas", tags: ["Snow"], title: "The new Talas arch in the snow", about: "An arch over the road, with a flag and a statue on the hill next to it.", beats: [{ sec: 0, name: "The new arch", text: "We don't know exactly where on the road it stands." }, { sec: 3, name: "Snowy hills" }, { sec: 8.4, name: "The flag and the statue" }, { sec: 13, name: "Back to the arch" }] },
+  { id: "eEqycbVujU0", by: "УТРК", at: "UTRKkgchannel", made: "traveler", views: 120763, len: 54, place: "talas", tags: ["Snow"], title: "The big snow of February 2026", about: "About 70 cm of snow fell in Talas, says the state broadcaster.", beats: [{ sec: 0, name: "Tractors clear the road" }, { sec: 33.5, name: "Snow up to the knees" }] },
+  { id: "GmoKHoc_WBg", by: "Aiylvibe", at: "Aiylvibe", made: "traveler", views: 1370, len: 24, place: "talas", tags: ["Snow", "Nomad life"], title: "March in a village near Talas", about: "Snow on the hills, the first green and horses in the field.", beats: [{ sec: 0, name: "Fields under snowy hills" }] },
+  { id: "fjyxiVcucQE", by: "Lakes-996", at: "Lakes-996", made: "traveler", views: 10350, len: 27, place: "talas", tags: ["Lakes", "Snow"], title: "Besh-Tash lake in spring", about: "Ice on the water and snow on the mountains.", beats: [{ sec: 0, name: "By car up the valley" }, { sec: 8.8, name: "Over the big stones" }, { sec: 11.3, name: "The lake with ice", ...SPOT.taBesh }, { sec: 21.5, name: "A break on the grass" }] },
+  { id: "LuYikEMCafI", by: "гид Любовь alatoo_travels", at: "gid_Lyubov_alatoo", made: "company", views: 1316, len: 16, place: "talas", tags: ["Lakes"], title: "Besh-Tash lake in summer", about: "Green water between green slopes.", beats: [{ sec: 0, name: "The lake in summer", ...SPOT.taBesh }] },
+  { id: "cYJOqwS_RKU", by: "UlanTashmatov", at: "Ulan_Tashmatov", made: "traveler", views: 5087, len: 61, place: "talas", tags: ["City"], title: "Talas from the air", about: "The river forest, the straight streets and the fields around the town.", beats: [{ sec: 0, name: "The river forest" }, { sec: 13, name: "The straight streets" }, { sec: 46, name: "The south side and the hills" }] },
+  { id: "1SJNeXtTcHk", by: "Albert_Talas_Raduga", at: "Albert_Talas_Raduga", made: "traveler", views: 1226, len: 73, place: "talas", tags: ["City"], title: "The new fountain at night", about: "Coloured water in the new centre of Talas, autumn 2026.", beats: [{ sec: 0, name: "The fountain from afar" }, { sec: 4, name: "A small train with lights" }, { sec: 25, name: "The fountain up close" }, { sec: 61, name: "Lights along the path" }, { sec: 71, name: "Red water" }] },
+  { id: "7qLtgLAgzjA", by: "Александр Мячин", at: "АлександрМячин-б5т", made: "traveler", views: 1891, len: 10, place: "talas", tags: ["Snow"], title: "Snow in Kopuro-Bazar", about: "A village in the mountains east of Talas, on 5 November 2025.", beats: [{ sec: 0, name: "Snow in the village" }] }
 ];
 // The sharpest still of each, where it isn't the usual one
-const SEASON_STILLS = {"7Ej_8mhyC6A": "oar3", "KElW7VU33yc": "oar1", "BM3gTiYicK0": "oar3", "WFRi_MPYzkc": "oar3", "KpXw-_FCsLQ": "oar3", "N4ohssU3mbM": "oar3", "9zkOnSxffHI": "oar1", "qAkEuByrMCI": "oar3", "xafKqDIwHJw": "oar3", "q5DKXTY1gAE": "oar2", "OroYvLcpe_g": "oar2", "00DdxxNU0H4": "oar2", "bmpSKodzLec": "oar3", "ug6EwSGcEzc": "oar3", "8B9SUO-muZo": "oar1", "8tf6DRnao44": "oar3", "hUQUMsBX8sM": "oar1", "AVetnSmcLJc": "oar3", "0pyvN2S8VsU": "oar3"};
+const SEASON_STILLS = {"d0WbuynKRno": "oar1", "tVQC5K26Ahk": "oar1", "eEqycbVujU0": "oar2", "GmoKHoc_WBg": "oar3", "fjyxiVcucQE": "oar2", "LuYikEMCafI": "oar3", "cYJOqwS_RKU": "oar1", "1SJNeXtTcHk": "oar3", "7qLtgLAgzjA": "oar2", "7Ej_8mhyC6A": "oar3", "KElW7VU33yc": "oar1", "BM3gTiYicK0": "oar3", "WFRi_MPYzkc": "oar3", "KpXw-_FCsLQ": "oar3", "N4ohssU3mbM": "oar3", "9zkOnSxffHI": "oar1", "qAkEuByrMCI": "oar3", "xafKqDIwHJw": "oar3", "q5DKXTY1gAE": "oar2", "OroYvLcpe_g": "oar2", "00DdxxNU0H4": "oar2", "bmpSKodzLec": "oar3", "ug6EwSGcEzc": "oar3", "8B9SUO-muZo": "oar1", "8tf6DRnao44": "oar3", "hUQUMsBX8sM": "oar1", "AVetnSmcLJc": "oar3", "0pyvN2S8VsU": "oar3"};
