@@ -759,5 +759,98 @@ const INFO = {
       { by: "This is Kyrgyzstan", link: "https://thisis-kyrgyzstan.com/guides/sulaiman-too-osh-guide", for: "Best months, the climb and clothes, 12 September 2026" },
       { by: "Visit Ala-Too", link: "https://visitalatoo.com/guide/bishkek-to-osh/", for: "Flights and the road, 3 November 2026" },
       { by: "Kyrgyzstan Guides", link: "https://kyrgyzstanguides.com/bishkek-to-osh/", for: "Taxi and minibus, 7 October 2026" },
-      { by: "Bookit.kg", link: "https://bookit.kg/en/flight/fru/oss", for: "Flight time, 30 December 2026" } ] }
+      { by: "Bookit.kg", link: "https://bookit.kg/en/flight/fru/oss", for: "Flight time, 30 December 2026" } ] },
+
+  uzgen: {
+    what: "A small old town above a river, about an hour from Osh. It has a brick minaret and three tombs that are about 900 years old, and a bazaar known for its red rice.",
+    checked: READ, pic: { id: "G47Eu9Hk9O4", frame: "oar3", y: 40, alt: "The brick minaret of Uzgen above the trees" },
+    glance: { best: "April, May, September and October", cost: "About 80 to 150 som from Osh. We found no firm price for the ticket", hard: "Easy. The stairs in the minaret are steep and dark" },
+    year: [
+      { m: [12,1,2], text: "About -9 to 2°C in January. Quiet and grey, but the old buildings stay open." },
+      { m: [3,4,5], text: "About 8 to 18°C in April. May gets the most rain." },
+      { m: [6,7,8], text: "Hot, about 18 to 32°C in July. Go early in the day." },
+      { m: [9,10,11], text: "About 7 to 18°C in October. Good for walking around." } ],
+    permit: { need: "", text: "We found nothing that says you need a permit for Uzgen. We didn't find an official page about it either." },
+    ways: [
+      { how: "Fly to Osh, then go by road", text: "Shared taxis and minibuses to Uzgen leave from the New Bus Station in Osh, about every 40 minutes.", time: "1 to 1.5 hours from Osh", cost: "About 80 to 150 som", on: "from Osh, July 2026" },
+      { how: "Private taxi from Osh", text: "The driver waits while you look around and takes you back.", time: "Half a day", cost: "About $25 to $45", on: "July 2026" },
+      { how: "Shared taxi from Bishkek", text: "The same cars that go to Osh. The road passes close to Uzgen, so ask the driver before you get in if they can let you out there.", time: "11 to 14 hours", cost: "2,000 to 2,500 som", on: "to Osh, December 2026" },
+      { how: "From Jalal-Abad", text: "Shared taxis go this way. We don't know the price." } ],
+    own: { ok: true, text: "You don't need a guide. The minaret and the tombs are in one park, and the bazaar is a short walk away." },
+    take: [
+      { who: "Best of Osh", what: "Minaret, tombs, bazaar, a rice mill and plov, from 9:00 to 15:00. WhatsApp +996 222 990 190.", price: "From $140 for the trip", on: "page from February 2026", link: "https://bestofosh.com/tour-to-uzgen/" },
+      { who: "Eurasia Travel", what: "One day from Osh with a guide and a car.", price: "$190 alone, $115 each for two, $85 each for four", on: "no date on the page", link: "https://eurasia.travel/tour/uzgen-city-tour-from-osh/" },
+      { who: "OrexCA", what: "One day from Osh with a guide and a driver.", price: "$230 alone, $140 each for two, $90 each for four", on: "no date on the page", link: "https://www.orexca.com/kyrgyzstan/tours/uzgen-tour.htm" } ],
+    differ: [
+      { part: "when", about: "When is the best time?", says: [
+        { text: "March to May, and September to October.", by: "Visit Kyrgyzstan, July 2026", link: "https://visitkyrgyzstan.org/destinations/uzgen" },
+        { text: "May to September.", by: "Where And When, December 2026", link: "https://www.whereandwhen.net/when/central-and-south-asia/kyrgyzstan/uzgen/" } ], so: "May and September fit both." },
+      { part: "know", about: "Which day is the bazaar busiest?", says: [
+        { text: "Sunday.", by: "Take Your Backpack", link: "https://www.takeyourbackpack.com/backpacking-in-kyrgyzstan/visit-osh/" },
+        { text: "Friday, after the noon prayer.", by: "Visit Kyrgyzstan, July 2026", link: "https://visitkyrgyzstan.org/destinations/uzgen" } ], so: "Both days should be lively." } ],
+    know: [
+      "You can usually climb the minaret, and reels from 2026 show the stairs and the view. Work on the old buildings is being planned, so ask at the gate if you can go up.",
+      "Cover your shoulders and knees, and take off your shoes where people ask you to.",
+      "Bring small notes. Hardly anyone takes cards.",
+      "Most people sleep in Osh. There are a few simple guesthouses in Uzgen, for about $15 to $35 a night.",
+      "The minaret is on the 50 som note, so bring one if you want to hold it up next to the real thing.",
+      "Try plov with the local rice. It's called devzira and has a reddish colour.",
+      "A new bazaar is being built outside the centre. We found no report that it has opened." ],
+    unknown: [ "The ticket price and the opening hours. We found no page that is sure.", "When the new bazaar opens, and if the old one closes then.", "The exact spot of the new Manas statue on the central square." ],
+    sources: [
+      { by: "Visit Kyrgyzstan", link: "https://visitkyrgyzstan.org/destinations/uzgen", for: "The way from Osh, the season and sleeping, July 2026" },
+      { by: "Journey Beyond Horizon", link: "https://journeybeyondhorizon.com/uzgen-ferghana-valley-kyrgyzstan/", for: "Climbing the minaret and the plans for the work, 26 November 2026" },
+      { by: "Eurasia Travel", link: "https://eurasia.travel/kyrgyzstan/uzgen/minaret/", for: "The height of the minaret and the 50 som note" },
+      { by: "24.kg", link: "https://24.kg/obschestvo/370831_ssha_pomogli_otrestavrirovat_muzeynyiy_kompleks_vuzgene/", for: "The mausoleums, 17 April 2026" },
+      { by: "24.kg", link: "https://24.kg/obschestvo/367246_bazar_perenosyat_vuzgene_nachali_stroit_novyiy_ryinok_bereke/", for: "The new bazaar, 24 March 2026" },
+      { by: "24.kg", link: "https://24.kg/english/319464_Monument_to_Manas_erected_in_Uzgen_for_52_million_soms/", for: "The new Manas statue, 10 February 2025" },
+      { by: "Eurasia Travel", link: "https://eurasia.travel/forum/transport-kyrgyzstan/how-to-travel-from-osh-to-uzgen/", for: "Where the minibuses leave, 11 January 2025" },
+      { by: "Visit Kyrgyzstan", link: "https://visitkyrgyzstan.org/bishkek-to-osh/", for: "The road from Bishkek, December 2026" },
+      { by: "Where And When", link: "https://www.whereandwhen.net/when/central-and-south-asia/kyrgyzstan/uzgen/", for: "Temperatures, 15 December 2026" } ] },
+
+  "jalal-abad": {
+    what: "The third biggest city in the country, warm and quiet, with mineral springs on a hill and a big bazaar. Most travellers stop here on the way to Arslanbob. Since September 2025 its official name is Manas.",
+    checked: READ, pic: { id: "OD1qCErLmfA", frame: "oar1", y: 30, alt: "The big white Manas letters on the hill above the city" },
+    glance: { best: "April, May, September and October", cost: "About 1,500 som for a seat from Bishkek. Hotels are about $20 to $40 a night", hard: "Easy" },
+    year: [
+      { m: [12,1,2], text: "About -5 to 7°C. Quiet, and the resort on the hill stays open." },
+      { m: [3,4,5], text: "About 4 to 26°C. Green and mild from April. Heavy rain can bring mud onto the roads, as it did in April and May 2026." },
+      { m: [6,7,8], text: "Hot, about 18 to 34°C. Go to the bazaar early in the day." },
+      { m: [9,10,11], text: "Warm in September with up to 29°C, and about 21°C in October. The walnut harvest in Arslanbob is at this time." } ],
+    permit: { need: "", text: "We found nothing that says you need a permit for the city. For Sary-Chelek lake you pay about $10 to $15 at the entrance of the reserve." },
+    ways: [
+      { how: "Shared taxi from Bishkek", text: "About 580 km over the mountains. Most guides say 1,500 som, but it may be more, because a seat to Osh is 2,000 to 2,500 som.", time: "8 to 10 hours", cost: "About 1,500 som", on: "a seat, September 2026" },
+      { how: "Fly from Bishkek", text: "There aren't many flights, so check the date you want.", time: "About 50 minutes", cost: "From 4,800 som", on: "for February 2027" },
+      { how: "From Osh", text: "About 100 km by shared taxi, past Uzgen. More planes fly to Osh, so many people come this way.", time: "2 to 3 hours", cost: "About 500 som", on: "July 2026" },
+      { how: "From Issyk-Kul or Naryn, through Kazarman", text: "A new road with a tunnel opened in June 2026 and closed again on 1 November. We don't know when it opens in 2027.", cost: "We don't know" } ],
+    own: { ok: true, text: "You don't need a guide in the city. The bazaar, the theatre and the parks are close together. Take a taxi to the resort and to the letters on the hill." },
+    take: [
+      { who: "CBT Jalalabat", what: "Local tourism office at 3A Sovietskiy Lane, for beds with families and trips to Arslanbob and Sary-Chelek. WhatsApp +996 772 376602. No prices on the page.", link: "https://cbtkyrgyzstan.kg/cbt-groups/cbt-jalalabat/" },
+      { who: "Central Asia Guide", what: "Private tours in the south. They can add a stop in Jalal-Abad if you ask.", link: "https://central-asia.guide/kyrgyzstan/destinations-kg/jalalabad/" } ],
+    differ: [
+      { part: "know", about: "Can you count on the plane?", says: [
+        { text: "One or two flights a day.", by: "Central Asia Guide, December 2026", link: "https://central-asia.guide/kyrgyzstan/destinations-kg/jalalabad/" },
+        { text: "Flights come and go. Most people fly to Osh instead.", by: "This is Kyrgyzstan, September 2026", link: "https://thisis-kyrgyzstan.com/guides/jalal-abad-travel-guide" } ], so: "Look for a flight first, and use Osh as your second choice." } ],
+    know: [
+      "Tickets, maps and signs can say Manas, Jalal-Abad or Jalalabad. It's the same city. Manas airport is the one in Bishkek.",
+      "The old health resort is on a hill about 5 km from the centre. You can walk in, look around and taste the spring water.",
+      "The animal market is on Saturday, north of the city across the Kugart river. Come early in the morning.",
+      "The new bus station opened in August 2026, in the Kok-Art part of the city. Older guides still send you to the old one.",
+      "The city museum has labels in Kyrgyz and Russian only.",
+      "Manas Park was rebuilt in 2026 and has 27 rides.",
+      "Cover your shoulders and knees at the mosques and the holy spring.",
+      "One night is enough for the city. Arslanbob is about 1.5 to 2 hours away." ],
+    unknown: [ "What the resort costs for a day or a night. We found no official price.", "The opening hours and the ticket price of the museum.", "If the old statues still stand in Manas Park after the work.", "When the road through Kazarman opens again." ],
+    sources: [
+      { by: "Central Asia Guide", link: "https://central-asia.guide/kyrgyzstan/destinations-kg/jalalabad/", for: "The resort, the museum, the market and the road, 28 December 2026" },
+      { by: "This is Kyrgyzstan", link: "https://thisis-kyrgyzstan.com/guides/jalal-abad-travel-guide", for: "The season, flights and the road from Osh, 12 September 2026" },
+      { by: "Visit Kyrgyzstan", link: "https://visitkyrgyzstan.org/destinations/jalal-abad", for: "Prices for the road and sleeping, July 2026" },
+      { by: "Kaktus.media", link: "https://kaktus.media/doc/532326_djalal_abad_oficialno_stal_manasom.html", for: "The new name, 27 September 2025" },
+      { by: "Kaktus.media", link: "https://kaktus.media/doc/533241_v_gorode_manas_otkryli_novyu_stely.html", for: "The letters on the hill, 11 October 2025" },
+      { by: "24.kg", link: "https://24.kg/obschestvo/385454_vgorode_manase_zarabotal_novyiy_avtovokzal/", for: "The new bus station, 17 August 2026" },
+      { by: "Akchabar", link: "https://www.akchabar.kg/en/news/v-dzhalal-abade-modernizirovali-park-manas-po-mekhanizmu-gchp", for: "Manas Park, 29 June 2026" },
+      { by: "24.kg", link: "https://24.kg/en/article/tunnel-on-kyrgyzstans-north-south-road-to-be-closed-on-november-1", for: "The road through Kazarman" },
+      { by: "Visit Silk Road", link: "https://visitsilkroad.org/destination/jalal-abad-sanatorium/", for: "The health resort, June 2024" },
+      { by: "Bookit.kg", link: "https://bookit.kg/en/flight/fru/jbd", for: "Flight prices, 29 December 2026" },
+      { by: "Wikipedia", link: "https://en.wikipedia.org/wiki/Manas_(city)", for: "Temperatures" } ] }
 };
