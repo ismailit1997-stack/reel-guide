@@ -78,6 +78,12 @@ function chipRow() {
   const extra = [pick.place && ["place", groupName(pick.place)], pick.by && ["by", pick.by], pick.made && ["made", MADE[pick.made]], pick.views && ["views", `Over ${pick.views.toLocaleString("en-US")} views`], pick.tag && !CHIPS.includes(pick.tag) && ["tag", pick.tag]].filter(Boolean);
   return extra.map(([k, n]) => `<button class="cut" data-cut="${k}" aria-label="Remove the filter ${esc(n)}">${esc(n)} <b aria-hidden="true">×</b></button>`).join("") + CHIPS.map(chip).join("") + `<button class="more-filters" data-view="map">More filters</button>`;
 }
+// The same choices as one list, for the wide screen, where they share one line with the days and the month
+const cuts = () => [pick.place && groupName(pick.place), pick.by, pick.made && MADE[pick.made], pick.views && `Over ${pick.views.toLocaleString("en-US")} views`, pick.tag && !CHIPS.includes(pick.tag) && pick.tag].filter(Boolean);
+function kindRow() {
+  const c = CHIPS.find(c => c && chipOn(c)) || "", more = cuts(), n = state.days || state.month || picked() ? ` (${feed.list.length})` : "", name = c => c === "near" ? "Near Bishkek" : c || "Everything";
+  return (more.length ? `<option value="now" selected>${esc([...more, c && name(c)].filter(Boolean).join(", "))}${n}</option>` : "") + CHIPS.map(x => `<option value="${x}"${!more.length && x === c ? " selected" : ""}>${!x && !c && n && !more.length ? "All" : name(x)}${!more.length && x === c ? n : ""}</option>`).join("") + `<option value="more">More filters</option>`;
+}
 function cutPick(k) { pick[k] = k === "views" ? 0 : ""; }
 function takeChip(c) { const on = chipOn(c); if (!c) return clearPick(); pick.near = c === "near" && !on; pick.tag = c !== "near" && !on ? c : ""; }
 
@@ -99,6 +105,7 @@ function openFeed(id) { // (re)builds the list. id: the reel to stand on, if it'
   if (id && !feed.list.some(r => r.id === id)) { clearPick(); feed.list = watchList(); const r = WATCH.find(r => r.id === id); if (!feed.list.includes(r)) feed.list = [r, ...feed.list]; }
   feed.i = Math.max(0, feed.list.findIndex(r => r.id === keep)); closeFeed();
   $("#chips").innerHTML = chipRow(); paintTrip();
+  $("#kind-top").innerHTML = kindRow(); $("#kind-top").classList.toggle("set", !!picked());
   Object.entries(liveDots).forEach(([place, m]) => WATCH.some(r => r.place === place && fitsTrip(r)) ? m.addTo(liveMap) : m.remove());
   box.classList.toggle("none", !feed.list.length);
   if (!feed.list.length) { $("#reels").innerHTML = ""; $("#rail").innerHTML = ""; $("#next-up").innerHTML = ""; $("#reel-info").innerHTML = `<h1>No reels for that yet</h1><p>${noneText()}</p>${nearestView()}<button class="link" data-clearpick>Show all the reels</button>`; document.title = "Kyrgyzstan, reel by reel"; return; }
@@ -124,15 +131,16 @@ function stand(now) { // the visitor stopped on a reel: everything beside it cha
 }
 function goReel(i) {
   if (i < 0 || i >= feed.list.length) return; feed.moved = true;
-  const box = $("#reels"); holdReel(i * box.clientHeight); box.scrollTo({ top: i * box.clientHeight, behavior: calm.matches || Math.abs(i - feed.i) > 1 ? "instant" : "smooth" });
+  const box = $("#reels"), top = i * box.clientHeight, jump = calm.matches || Math.abs(i - feed.i) > 1;
+  if (mouse.matches) return holdReel(top, jump); box.scrollTo({ top, behavior: jump ? "instant" : "smooth" });
 }
 // Mouse wheel and touchpad: one reel per scroll. Over the video YouTube's player gets the wheel and passes it on, so there we only see that
 // the list has moved a little (scrolled). Everywhere else we get the wheel itself (wheeled). Nothing is put over the player.
 const mouse = matchMedia("(hover: hover) and (pointer: fine)"), wheel = { hold: null, at: 0, size: 0, sum: 0, step: 0 };
 function freeReel() { clearInterval(wheel.hold); $("#reels").classList.remove("moving"); }
-function holdReel(top) { // no second step until the reel has arrived
-  freeReel(); if (!mouse.matches) return; const box = $("#reels"), from = Date.now(); box.classList.add("moving");
-  wheel.hold = setInterval(() => { const gone = Date.now() - from; if (gone > 500 && Math.abs(box.scrollTop - top) < 2 || gone > 1500) freeReel(); }, 50);
+function holdReel(top, jump) { // moves the list itself: the browser's own smooth scroll sometimes stops halfway and falls back. No second step until the reel has arrived
+  freeReel(); const box = $("#reels"), start = box.scrollTop, from = Date.now(); box.classList.add("moving"); if (jump) box.scrollTop = top;
+  wheel.hold = setInterval(() => { const gone = Date.now() - from, t = Math.min(1, gone / 380); if (!jump) box.scrollTop = start + (top - start) * (1 - (1 - t) ** 3); if (gone > 480) { box.scrollTop = top; freeReel(); } }, 12);
 }
 function nudged() { // true when a small move over the video became a step to the next reel
   const box = $("#reels"), h = box.clientHeight; if (!mouse.matches || !h || box.classList.contains("moving")) return false;
@@ -146,14 +154,15 @@ function wheeled(e) {
   e.preventDefault();
   const now = Date.now(), d = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 600 : 1), size = Math.abs(d), rest = now - wheel.at;
   // A touchpad keeps rolling after the fingers are gone, slower and slower. That tail isn't a new scroll
-  const fresh = rest > 150 || size > wheel.size * 1.2 + 4 || size >= 100 && size === wheel.size;
+  const fresh = rest > 150 || size > wheel.size * 1.2 + 4 || size >= 48 && size === wheel.size; // the last one: a mouse wheel that keeps turning
   if (rest > 200 || Math.sign(d) !== Math.sign(wheel.sum)) wheel.sum = 0;
   wheel.at = now; wheel.size = size;
   if ($("#reels").classList.contains("moving") || wheel.step && !fresh) { wheel.sum = 0; return; }
   wheel.step = 0; wheel.sum += d;
   if (Math.abs(wheel.sum) >= 30) { wheel.step = 1; const way = Math.sign(wheel.sum); wheel.sum = 0; goReel(feed.i + way); }
 }
-$("#feed").addEventListener("wheel", wheeled, { passive: false });
+// On the body, not on #feed: on a wide screen #feed has no box of its own (display:contents), and then the browser never sends it the real wheel
+document.body.addEventListener("wheel", e => { if (document.body.dataset.view === "reels" && e.target.closest("#feed")) wheeled(e); }, { passive: false });
 function scrolled() { if (nudged()) return; const box = $("#reels"), i = Math.round(box.scrollTop / box.clientHeight); if (!box.clientHeight || i === feed.i || !feed.list[i]) return; feed.i = i; feed.moved = true; if (i > 1 && ask.on()) { ask.gone = true; paintTrip(); } stand(); }
 function tick() {
   const s = feed.tube?.time(); if (typeof s !== "number" || !reelNow()) return;
@@ -270,6 +279,7 @@ const feedClick = e => {
   if (d.food) return openFood(d.food);
   if (d.exp) return openExp(d.exp, d.from);
 };
+$("#kind-top").onchange = e => { const c = e.target.value; if (c === "more") return goView("map"); clearPick(); if (c) { pick.near = c === "near"; pick.tag = c === "near" ? "" : c; } paint(); };
 $("#feed").addEventListener("click", feedClick); $("#trip-row").addEventListener("click", feedClick);
 $("#reels").addEventListener("scroll", scrolled, { passive: true });
 addEventListener("resize", () => { if (document.body.dataset.view !== "reels" || !feed.list.length) return; freeReel(); feed.h = $("#reels").clientHeight; $("#reels").scrollTop = feed.i * feed.h; liveMap?.invalidateSize(); });
@@ -394,9 +404,10 @@ const ask = { gone: false, on: () => !ask.gone && !state.days && !state.month };
 const tripStore = { get() { try { return JSON.parse(sessionStorage.getItem("trip")) || {}; } catch { return {}; } }, set(o) { try { sessionStorage.setItem("trip", JSON.stringify(o)); } catch {} } };
 { const t = tripStore.get(); state.days = DAYS[t.days] ? t.days : 0; state.month = LONG[t.month - 1] ? t.month : 0; ask.gone = !!t.gone; }
 function setTrip(t) { Object.assign(state, t); ask.gone = true; closePeek(); paint(); if (state.view === "map") fitWide(); }
+const roomy = matchMedia("(min-width:1360px)"); roomy.addEventListener("change", () => paintTrip()); // the reel stands in the middle, and the days, the month and the kind share one short line
 function paintTrip() {
   const n = state.days || state.month ? watchList().length : 0, row = $("#trip-row");
-  $("#days-top").innerHTML = option(0, state.days ? "Any number of days" : "How many days?", !state.days) + `<optgroup label="Full days, without your flights">${DAYS.slice(1).map((d, i) => option(i + 1, d, i + 1 === state.days)).join("")}</optgroup>`;
+  $("#days-top").innerHTML = option(0, state.days ? "Any number of days" : roomy.matches && document.body.dataset.view === "reels" ? "How long?" : "How many days?", !state.days) + `<optgroup label="Full days, without your flights">${DAYS.slice(1).map((d, i) => option(i + 1, d, i + 1 === state.days)).join("")}</optgroup>`;
   $("#when-top").innerHTML = [state.month ? "Any month" : "Which month?", ...LONG].map((m, i) => option(i, m, i === state.month)).join("");
   $("#days-top").classList.toggle("set", !!state.days); $("#when-top").classList.toggle("set", !!state.month);
   row.classList.toggle("asking", ask.on()); $("#trip-clear").hidden = !state.days && !state.month;
