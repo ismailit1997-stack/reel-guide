@@ -62,8 +62,9 @@ function showSecond() {
   });
 }
 function stopFilm() { clearInterval(ex.timer); ex.timer = null; try { player?.destroy(); } catch {} player = null; }
-const youtube = () => window.YT?.Player ? Promise.resolve() : new Promise((ok, no) => {
-  window.onYouTubeIframeAPIReady = ok; const s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; s.onerror = () => { s.remove(); no(); }; document.head.append(s);
+let ytComing = null; // asked for once, also when two parts of the page want it
+const youtube = () => window.YT?.Player ? Promise.resolve() : ytComing ||= new Promise((ok, no) => {
+  window.onYouTubeIframeAPIReady = ok; const s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; s.onerror = () => { s.remove(); ytComing = null; no(); }; document.head.append(s);
 });
 async function playFrom(sec) {
   if (SHARED) return;
@@ -87,7 +88,7 @@ function stepList() {
     return `<li>${SHARED ? `<a data-step="${k}" href="${yt(film().id, s.sec)}" target="_blank" rel="noopener">${inside}</a>` : `<button data-step="${k}" aria-pressed="${k === nowStep()}">${inside}</button>`}</li>`; }).join("");
 }
 
-const exTop = () => `<div class="bar-top"><button class="back" data-back>← All experiences</button></div><p class="badge region"><strong>${custom() ? "This is your trip" : "This form starts with an example"}</strong><span>${custom() ? "Only you see it, until you send the link to somebody." : "Change anything you like, then look at your page."}</span></p>`;
+const exTop = () => `<div class="bar-top"><button class="back" data-back>${backName()}</button></div><p class="badge region"><strong>${custom() ? "This is your trip" : "This form starts with an example"}</strong><span>${custom() ? "Only you see it, until you send the link to somebody." : "Change anything you like, then look at your page."}</span></p>`;
 function viewsList() {
   const m = state.month, away = v => Math.min(Math.abs(v.m - m), 12 - Math.abs(v.m - m)), near = Math.min(...VIEWS.map(away));
   const list = m ? VIEWS.filter(v => away(v) === near) : VIEWS, v = VIEWS[ex.view];

@@ -6,14 +6,8 @@ a { color:var(--lake); } ul,ol { list-style:none; padding:0; }
 :focus-visible { outline:3px solid var(--apricot); outline-offset:2px; } .panel:focus { outline:none; }
 h1 { font:600 2.1rem/1.1 "Unbounded",sans-serif; letter-spacing:-.03em; text-wrap:balance; }
 
-.season { display:flex; align-items:center; gap:20px; padding:10px 24px; background:var(--deep); color:#fff; }
-.season-q { font-weight:600; white-space:nowrap; }
-.months { flex:1; display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; padding:3px; }
-.months button { flex:1 0 50px; min-height:44px; border-radius:8px; color:#d5e2f3; }
-.months button:hover { background:#ffffff1f; }
-.months button[aria-pressed=true] { background:var(--apricot); color:var(--ink); font-weight:600; }
 
-main { flex:1; min-height:0; display:grid; grid-template-columns:430px 1fr; }
+main { flex:1; min-height:0; display:grid; }
 .panel { overflow-y:auto; padding:28px 24px 32px; background:var(--snow); }
 #map { background:var(--ice); min-width:0; z-index:0; font-family:inherit; }
 header p { margin-top:10px; color:var(--soft); }
@@ -114,7 +108,7 @@ header p { margin-top:10px; color:var(--soft); }
 #guides .facts { margin:12px 0 16px; } .rest { margin-top:12px; } .rest summary { min-height:48px; padding:12px 16px; border-radius:12px; background:var(--ice); font-weight:600; cursor:pointer; } .rest[open] summary { margin-bottom:12px; } .also { margin:18px 0 6px; font-weight:600; }
 .facts .wide { grid-column:1/-1; } #guides .street + .small-note { margin-top:6px; } .saw .tags { flex-wrap:wrap; overflow:visible; margin:12px 0 0; padding:0; } .saw .tags button { min-height:44px; } .panel #close { margin-top:26px; } .close-note { margin-bottom:10px; } .requests .link { text-align:left; }
 .next textarea { display:block; width:100%; margin-top:10px; padding:12px 14px; border:1.5px solid #9fb3cb; border-radius:10px; background:#fff; color:inherit; font:inherit; line-height:1.45; resize:vertical; }
-@media (min-width:800px) { .sheet:not(:empty) { display:block; position:fixed; z-index:10; left:454px; bottom:24px; width:340px; padding:18px 20px 20px; border-radius:16px; background:var(--snow); box-shadow:0 4px 24px #14233a59; } }
+@media (min-width:800px) { .sheet:not(:empty) { display:block; position:fixed; z-index:10; right:24px; bottom:24px; width:340px; padding:18px 20px 20px; border-radius:16px; background:var(--snow); box-shadow:0 4px 24px #14233a59; } }
 
 /* The example of a full page */
 .full-link { margin:0 0 8px; width:100%; padding:14px 16px; background:#fff; border:1.5px dashed var(--lake); } .full-link.in-trip { margin-top:14px; }
@@ -171,7 +165,7 @@ header p { margin-top:10px; color:var(--soft); }
 /* Phones: a page of its own, not a squeezed desktop */
 @media (max-width:799px) {
   html { -webkit-text-size-adjust:100%; } body { display:block; overflow-x:clip; height:auto; min-height:100dvh; }
-  .season { display:none; } main { display:block; }
+  main { display:block; }
   .panel { overflow:visible; padding:0 20px 110px; }
   #map { display:none; }
 
@@ -189,7 +183,7 @@ header p { margin-top:10px; color:var(--soft); }
   .later .thumb { filter:grayscale(.8); } .result .row { background:var(--snow); }
 
   .bar-top { position:sticky; top:0; z-index:5; margin:0 -20px 18px; padding:8px 20px; background:var(--deep); color:#fff; }
-  .bar-top .back { margin:0; min-height:44px; color:#fff; font-size:0; } .bar-top .back::before { content:"← All trips"; font-size:1rem; } .bar-top .to-trip::before { content:"← The whole trip"; } .bar-top .to-reel::before { content:"← Your reel"; } .bar-top .to-plan::before { content:"← My trip"; } .bar-top .to-plan:not([data-plan=my-trip])::before { content:"← The trip"; }
+  .bar-top .back { margin:0; min-height:44px; color:#fff; }
   .bar-top .when span { position:absolute; clip-path:inset(50%); } .bar-top .when select { min-height:44px; margin:0; border:0; background:var(--apricot); font-weight:600; }
   .place h1 { font-size:clamp(1.7rem, 8vw, 2.1rem); }
   .watch h3 { margin-bottom:10px; } .switch { display:flex; overflow-x:auto; margin:0 -20px 16px; padding:3px 20px; scrollbar-width:none; } .switch::-webkit-scrollbar { display:none; } .switch button { flex:none; display:grid; max-width:300px; } .switch span { white-space:nowrap; }

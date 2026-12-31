@@ -69,7 +69,7 @@ const SAMPLE_PAGE = { who: "Example guide", about: "I grew up in this valley and
 function openGuide(mode, data, hash, status = null) {
   ex.status = status; // a trip on the site: "yes" when it was approved, "new" when it wasn't yet
   if (mode === "own") { if (ex.mode) { ex.mode = null; loadOwn(); } }
-  else if (!data || !usePage(data)) { loadOwn(); goHome(); state.error = "This guide's link is broken. Ask them to send it again."; return paint(); }
+  else if (!data || !usePage(data)) { loadOwn(); state.view = "list"; goHome(); state.error = "This guide's link is broken. Ask them to send it again."; return paint(); }
   openExample("page", mode, hash);
 }
 function guidePage() {
