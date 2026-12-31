@@ -3,7 +3,8 @@
 const spotOn = id => !!id && Object.hasOwn(INFO, id) && !!WHERE[id];
 const spotTitle = id => `${WHERE[id].name}: when to go, how to get there and what it costs`;
 const spotAbout = id => `${INFO[id].what} Best months: ${INFO[id].glance.best.replace(/\.$/, "")}.`; // what a search result shows
-const spotReels = id => variedReels(WATCH.filter(r => r.place === id));
+const spotParts = id => [id, ...Object.keys(WHERE).filter(k => WHERE[k].part === id)];
+const spotReels = id => variedReels(WATCH.filter(r => spotParts(id).includes(r.place)));
 const spotMonths = id => INFO[id].months || WHERE[id].months || EXPERIENCES.find(x => x.id === WHERE[id].exp).months;
 const spotBest = id => INFO[id].best || WHERE[id].best || EXPERIENCES.find(x => x.id === WHERE[id].exp)?.best || [];
 const spotLink = id => `${LIVE}places/${id}/`;
@@ -11,7 +12,7 @@ const spotPath = id => WEB ? `places/${id}/` : `#place-${id}`;
 const spotTo = id => `href="${spotPath(id)}" data-spot="${id}"`; // a real link, so it can be opened in a new tab and Google can follow it
 const out = (link, text) => `<a href="${esc(link)}" ${link.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>${text}</a>`;
 const kmApart = (a, b) => metres([a.lat, a.lon], [b.lat, b.lon]) / 1000;
-const nearSpots = id => Object.entries(WHERE).filter(([k, w]) => k !== id && !w.none).map(([k, w]) => ({ k, w, km: kmApart(WHERE[id], w) })).sort((a, b) => a.km - b.km).filter((n, i) => i < 2 || n.km < 90).slice(0, 4);
+const nearSpots = id => Object.entries(WHERE).filter(([k]) => k !== id && spotOn(k)).map(([k, w]) => ({ k, w, km: kmApart(WHERE[id], w) })).sort((a, b) => a.km - b.km).filter((n, i) => i < 2 || n.km < 90).slice(0, 4);
 const roundKm = km => km < 10 ? Math.max(1, Math.round(km)) : Math.round(km / 5) * 5;
 // "December to March", from [12,1,2,3]
 function monthsName(ms) {
@@ -128,6 +129,6 @@ document.addEventListener("click", e => {
 // Returns true when the click belonged to a place page
 function spotClick(d) {
   if (d.spotplay) return playSpot(d.spotplay), true;
-  if (d.spotall) { clearPick(); clearTrip(); pick.place = d.spotall; return openWatch(spotReels(d.spotall)[0].id), true; }
+  if (d.spotall) { clearPick(); clearTrip(); pick.place = spotParts(d.spotall).join("+"); return openWatch(spotReels(d.spotall)[0].id), true; }
   if (d.spotmap) { mapWas = null; clearPick(); clearTrip(); return openExplore(d.spotmap), true; }
 }
