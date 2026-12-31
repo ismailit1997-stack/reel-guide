@@ -637,7 +637,10 @@ const INFO = {
       "A boat was 1,500 som for 20 minutes and 3,000 som for 2.5 hours in August 2025.",
       "A yurt bed with meals is about 1,500 to 3,500 som.",
       "Buy food, fuel and cash in Naryn. There's nothing after it.",
-      "Phone signal ends at Ak-Muz village.",
+      "Phone signal ends at Ak-Muz village. Some yurt camps have wifi.",
+      "Your papers are checked twice on the road, at the Kynda pass and again further down. Don't take photos there.",
+      "There are a few old bridges on the road. Get out and look before you drive over one.",
+      "Since 2025 cars may not drive up to the lake. You walk or ride the last part.",
       "Old videos of cars on the ice still go around, and one of the reels here shows it. Don't copy it. The police call it a danger to life." ],
     unknown: [ "If you can get the permit yourself through the new state service, Tunduk Travel. It was announced for September 2026, and we found no proof that it works.", "How strict they are about “organised tours only” in summer.", "Tour dates and prices for 2027, and how full the lake will be." ],
     sources: [
@@ -650,6 +653,9 @@ const INFO = {
       { by: "This is Kyrgyzstan", link: "https://thisis-kyrgyzstan.com/guides/kel-suu-lake-guide", for: "Car and driver from Naryn, 12 September 2026" },
       { by: "Caravanistan forum", link: "https://caravanistan.com/forum/viewtopic.php?t=11469&start=10", for: "Boat prices, the road and phone signal, trip in August 2025" },
       { by: "Caravanistan forum", link: "https://caravanistan.com/forum/viewtopic.php?f=9&t=25261", for: "Exact places on the permit, July 2026" },
+      { by: "Economist.kg", link: "https://economist.kg/transport/2026/08/25/v-at-bashinskom-raione-vyravnivaiut-dorogu-k-ozeru-kel-suu/", for: "The road was levelled for the summer, 25 August 2026" },
+      { by: "OunTravela", link: "https://www.ountravela.com/en/overlanding-off-road-trip/kyrgyzstan/lake-kol-suu/", for: "The bridges and the walk" },
+      { by: "Eurasia.travel", link: "https://eurasia.travel/kyrgyzstan/naryn/kel-suu-lake/", for: "The two border posts" },
       { by: "Economist.kg", link: "https://economist.kg/technology/2026/09/08/v-seredine-sentiabria-v-kyrgyzstane-zapustiat-servis-tunduk-travel/", for: "Tunduk Travel, 8 September 2026" } ] },
 
   "tash-rabat": {
