@@ -660,7 +660,7 @@ const INFO = {
 
   "tash-rabat": {
     what: "A stone building with a dome, alone in a valley at 3,200 m. Traders on the Silk Road probably slept here. It's being restored now, so you'll see a fence and a cover around it.",
-    checked: READ, pic: { id: "irj4nDFDn3g", frame: "oar2", y: 75, alt: "Tash-Rabat in its valley, before the restoration" },
+    checked: READ, pic: { id: "irj4nDFDn3g", frame: "oar2", y: 75, alt: "Tash-Rabat in autumn, with the metal roof for the repairs over it" },
     glance: { best: "June to September, but wait for the restoration", cost: "150 som to get in when it's open", hard: "Easy, at 3,200 m" },
     year: [
       { m: [10], shut: true, text: "The road is usually still open, but the yurt camps are gone." },
@@ -688,7 +688,9 @@ const INFO = {
     know: [
       "Bring cash, a torch and warm clothes. There's no phone signal in the valley.",
       "A yurt bed with meals is about 1,500 to 3,500 som.",
-      "Don't walk over to Chatyr-Kul without a permit.",
+      "You can walk or ride to Panda pass, see Chatyr-Kul lake from there and come back the same day. You don't need a permit for that, but you do if you go down to the lake.",
+      "There's a hill to the left of the building with a view over the valley. It takes about 20 minutes to walk up.",
+      "At-Bashy has a big animal market on Sundays. It started at about 7:00 when we last read about it, in 2019.",
       "It's on UNESCO's waiting list. Some sites call it a World Heritage Site, but it isn't one yet." ],
     unknown: [ "When it opens again. The newest page we found is from November 2026.", "If you can go inside now, and if they still ask 150 som during the work." ],
     sources: [
@@ -698,6 +700,8 @@ const INFO = {
       { by: "Visit Ala-Too", link: "https://visitalatoo.com/destinations/naryn-tash-rabat/", for: "Taxi from Naryn and permits, 3 November 2026" },
       { by: "CBT Naryn", link: "https://www.cbt-naryn.com/bus.html", for: "Minibus prices, May 2026" },
       { by: "UNESCO", link: "https://whc.unesco.org/en/tentativelists/5518/", for: "Age and size" },
+      { by: "Journal of Nomads", link: "https://www.journalofnomads.com/tash-rabat-caravanserai-kyrgyzstan/", for: "The hill and the walk to Panda pass" },
+      { by: "IDN-InDepthNews", link: "https://indepthnews.net/animal-market-nerve-centre-of-local-economy-in-kyrgyzstan/", for: "The animal market, 29 April 2019" },
       { by: "Caravanistan", link: "https://caravanistan.com/visa/kyrgyzstan/inylchek-permit/", for: "Permits further on, 27 November 2026" } ] },
 
   arslanbob: {
