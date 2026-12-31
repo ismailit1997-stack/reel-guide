@@ -56,6 +56,7 @@ function spotView(id) {
   return `<div class="bar-top">${backButton()}${whenBox()}</div>${band(id, { top: true, first: id === "bishkek" ? BAZAAR : "" })}<article class="spot">
     <dl class="glance"><div><dt>Best months</dt><dd>${esc(p.glance.best)}</dd></div><div><dt>Fewest days from Bishkek</dt><dd>${w.days ? count(w.days, "day") : "We don't know"}${id === "bishkek" ? "" : `<small>there and back</small>`}</dd></div><div><dt>Cost</dt><dd>${esc(p.glance.cost)}</dd></div><div><dt>How hard</dt><dd>${esc(p.glance.hard)}</dd></div></dl>
     ${part("when", "Can you go?", spotWhen(id))}
+    ${id === "bishkek" ? part("see", "What to see in the city", `<p class="lead">We have a list of almost 200 statues, buildings, parks, bazaars and places to eat in Bishkek. Each one has its own point on the map.</p><a class="go" href="places-bishkek.html">See the list and the map</a>`) : ""}
     ${part("ways", id === "bishkek" ? "Getting there and around" : "Getting there from Bishkek", `${id === "bishkek" ? "" : `<p class="lead">${esc(w.stay)}</p>`}${spotWays(p)}`)}
     ${part("who", "Who can take you", spotWho(id))}
     ${part("reels", reels.length === 1 ? "A reel from here" : `${reels.length} reels from here`, `<p class="lead">Tap one to play it here. The videos stay on YouTube, on the channels of the people who made them.</p><ul class="spot-reels">${reels.map(spotCard).join("")}</ul>${reels.length > 1 ? `<button class="go second" data-spotall="${id}">Scroll through them in the reels</button>` : ""}`)}

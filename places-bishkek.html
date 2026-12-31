@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Bishkek, place by place</title>
-<!-- A working page to look through places-bishkek.js. Nothing on the site links to it. -->
+<!-- The list in places-bishkek.js. The Bishkek place page links to it (spotView in place.js) -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin>
@@ -18,6 +18,7 @@ button, input, select { font:inherit; color:inherit; } button { border:0; backgr
 main { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); height:100dvh; }
 #map { min-width:0; z-index:0; font-family:inherit; background:#d9dcdd; }
 .side { overflow-y:auto; padding:32px clamp(18px,2.6vw,40px) 60px; }
+.top { display:flex; align-items:center; gap:14px; margin-bottom:20px; } .logo { display:grid; place-items:center; width:44px; height:44px; border-radius:12px; background:#fff; color:#111; font-weight:800; font-size:1.15rem; letter-spacing:-.04em; text-decoration:none; } .back { display:flex; align-items:center; min-height:44px; font-weight:600; text-underline-offset:4px; }
 h1 { font-size:clamp(1.9rem,3vw,2.8rem); line-height:1.05; letter-spacing:-.035em; text-wrap:balance; }
 .lead { margin-top:10px; color:var(--soft); max-width:60ch; }
 .pick { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,auto); gap:10px; margin:22px 0 10px; }
@@ -43,6 +44,7 @@ h1 { font-size:clamp(1.9rem,3vw,2.8rem); line-height:1.05; letter-spacing:-.035e
 <body>
 <main>
   <div class="side">
+    <nav class="top" aria-label="Back to the site"><a class="logo" href="./" aria-label="Kyrgyzstan, home">Kg</a><a class="back" href="places/bishkek/">Back to Bishkek</a></nav>
     <h1>Bishkek, place by place</h1>
     <p class="lead">Statues, buildings, parks and places to eat, each with its own point on the map. The orange ones are in our reels.</p>
     <div class="pick"><input id="find" type="search" placeholder="Search in English, Russian or Kyrgyz" aria-label="Search"><select id="kind" aria-label="Kind of place"></select></div>
@@ -55,8 +57,8 @@ h1 { font-size:clamp(1.9rem,3vw,2.8rem); line-height:1.05; letter-spacing:-.035e
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin></script>
 <script>const YEAR = [1,2,3,4,5,6,7,8,9,10,11,12];</script>
-<script src="watch.js?v=202612311845"></script>
-<script src="places-bishkek.js?v=202612311845"></script>
+<script src="watch.js?v=202612311855"></script>
+<script src="places-bishkek.js?v=202612311855"></script>
 <script>
 const $ = s => document.querySelector(s), esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const plain = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ё/g, "е").replace(/ң/g, "н").replace(/ө/g, "о").replace(/ү/g, "у").replace(/[’'"«»-]/g, " ");
