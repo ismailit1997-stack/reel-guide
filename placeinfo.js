@@ -283,12 +283,12 @@ const INFO = {
       { m: [6], shut: true, text: "The camps start to open, but there can still be snow on the pass. Not for beginners." },
       { m: [7,8], text: "The main season. The camps are open and full, so book ahead. It can still hail or snow." },
       { m: [9], text: "Good until about the middle of the month, and colder. Many camps close around the 20th." } ],
-    permit: { need: "", text: "You don't need a border permit or a trekking permit. You pay a park fee in cash at the gate of the Karakol gorge, about 250 to 300 som in 2026." },
+    permit: { need: "", text: "You don't need a border permit or a trekking permit. You pay a park fee in cash, about 250 to 300 som in 2026, at the gate of the Karakol gorge or at the second bridge. You may pay again at Altyn-Arashan, because it's a different park." },
     ways: [
       { how: "Bishkek to Karakol", text: "Go to Karakol first and sleep there a night or two, to get used to the height. See the Karakol page.", time: "5 to 7 hours", cost: "About 500 to 600 som", on: "by minibus, 2026" },
-      { how: "Karakol to the park gate", text: "Minibus 101 goes to the start of the gorge.", },
-      { how: "Taxi to the trailhead", text: "Saves you the first part of the road.", cost: "1,500 to 2,000 som", on: "one way, 2026" },
-      { how: "4x4 up the gorge", text: "To the first bridge. Going further up, to Ayu-Tor, costs 9,000 som or more.", cost: "3,000 som", on: "for a car with four seats, " + NODATE },
+      { how: "Karakol to the park gate", text: "Minibus 101 goes to the start of the gorge.", cost: "30 som", on: "one way, 2026" },
+      { how: "Taxi to the first bridge", text: "Saves you about 7 km on the road. Drivers mix up the two bridges, so show the point on our map.", cost: "1,500 to 2,000 som", on: "one way, 2026" },
+      { how: "4x4 to the second bridge", text: "The road mostly ends here, and the climb to Sirota camp starts on the other side. It's about 10 km further than the first bridge.", cost: "6,000 to 9,000 som", on: "for the car, 2026" },
       { how: "Back from Altyn-Arashan", text: "A seat in a 4x4 at 16:00, or 15 km down on foot to Ak-Suu and minibus 350 from there.", cost: "2,750 som", on: "a seat, " + NODATE } ],
     own: { ok: true, text: "Fit hikers with experience do it without a guide from July to mid-September. If it's your first high trek, go with a guide." },
     take: [
@@ -310,15 +310,21 @@ const INFO = {
       "If you get a bad headache or feel sick, go down.",
       "There's no phone signal. Download the map first.",
       "Filter the water you drink.",
-      "A yurt bed with meals is about 2,500 to 4,500 som. In Karakol you can rent a tent for 400 to 600 som a day." ],
+      "The path passes a waterfall right before the lake. You climb around it.",
+      "Heavy rain can flood the road in the gorge and wash away the second bridge. Ask in Karakol before you go.",
+      "There are no beds at the lake. You sleep at Sirota before it, at Keldike right after the pass, or in your own tent.",
+      "A yurt bed with meals is about 2,500 to 5,000 som. In Karakol you can rent a tent for 400 to 600 som a day." ],
     unknown: [ "The official park fee. We only have what hikers paid.", "If foreigners will pay more in 2027. A member of parliament proposed $20 to $50 in June 2026, and we found no decision.", "The date the pass was clear of snow in 2026." ],
     sources: [
       { by: "Journal of Nomads", link: "https://www.journalofnomads.com/ala-kul-trek/", for: "Route, dangers and season, 28 December 2026" },
       { by: "Visit Kyrgyzstan (private guide)", link: "https://visitkyrgyzstan.org/ala-kul-trek/", for: "Permits, park fee and rental, December 2026" },
       { by: "BucketListly", link: "https://www.bucketlistly.blog/posts/two-day-ala-kul-trekking-kyrgyzstan-daypack", for: "Season and bed prices, 27 December 2026" },
       { by: "Caravanistan", link: "https://caravanistan.com/kyrgyzstan/things-to-do/trekking/karakol/", for: "Park fee, 19 October 2026" },
+      { by: "Chasing ADVNTR", link: "https://chasingadvntr.com/ala-kol-trek/", for: "The two bridges, the camps and the second fee, October 2026" },
+      { by: "Beyond Wild Places", link: "https://beyondwildplaces.com/guide-to-the-ala-kul-trek-kyrgyzstan/", for: "The fee at the second bridge, August 2026" },
+      { by: "The Planet Edit", link: "https://www.theplanetedit.com/ala-kul-trek/", for: "Beds and prices, November 2026" },
       { by: "Visit Karakol", link: "https://visitkarakol.com/alakul_lake", for: "Height of the lake" },
-      { by: "AdventuresKG", link: "https://adventureskg.com/russian-trucks/", for: "4x4 prices" },
+      { by: "AdventuresKG", link: "https://adventureskg.com/", for: "Beds at Sirota and Keldike" },
       { by: "Arashan Transfer", link: "https://arashantransfer.com/ala-kul/", for: "The seat back to Karakol" },
       { by: "24.kg", link: "https://24.kg/vlast/378894_deputat_predlagaet_vzimat_do50s_inostrantsev_zaposeschenie_natsionalnyih_parkov/", for: "The proposed fee for foreigners, 22 June 2026" } ] },
 
@@ -331,7 +337,7 @@ const INFO = {
       { m: [4,5], text: "The worst time for the road. The mud can be worse than the snow." },
       { m: [6,7,8,9], text: "Green meadows, and all the camps are open. Early June can still be wet. Nights are cold even in July." },
       { m: [10], text: "Possible, but cold. The summer yurts close." } ],
-    permit: { need: "", text: "Altyn-Arashan isn't on any list of border areas we read. There's a small entry fee on the road from Ak-Suu, about 220 to 300 som in cash." },
+    permit: { need: "", text: "You don't need a border pass, says a car rental site that checked in December 2026. There's a small entry fee on the road from Ak-Suu, about 220 to 300 som in cash." },
     ways: [
       { how: "Bishkek to Karakol", text: "Go to Karakol first. There's no direct transport from Bishkek. See the Karakol page.", time: "5 to 7 hours", cost: "About 500 to 600 som", on: "by minibus, 2026" },
       { how: "Seat in a 4x4 from Karakol", text: "Arashan Transfer leaves at 08:00 from Giraffe Coffee and is back at 16:00. It goes from two seats.", time: "2 to 2.5 hours each way", cost: "3,750 som", on: "there and back, 2,750 one way, December 2026" },
@@ -348,7 +354,8 @@ const INFO = {
         { text: "220 som a person and 80 som a car.", by: "Passport Nomads, December 2026", link: "https://passportnomads.com/altyn-arashan-kyrgyzstan/" },
         { text: "About 300 som.", by: "Arashan Transfer", link: "https://arashantransfer.com/" } ], so: "Bring 300 som in cash. You pay it on foot too." } ],
     know: [
-      "A bath house costs about 250 to 300 som. The small pools by the river are free.",
+      "A bath house costs about 250 to 300 som. The ones at the guesthouses have a door you can close.",
+      "Two free pools by the river have names: Swallow's Nest and Frog Princess. They're about 700 m below the first guesthouse. There's no sign, so ask on the way.",
       "Don't use soap in the pools. They run into the river.",
       "Stay in the hot water for 15 to 20 minutes at a time.",
       "Bring cash. There's no ATM and almost no phone signal.",
@@ -362,6 +369,8 @@ const INFO = {
       { by: "Visit Kyrgyzstan (private guide)", link: "https://visitkyrgyzstan.org/altyn-arashan/", for: "Walking up and what to bring, December 2026" },
       { by: "Kyrgyzstan Planner", link: "https://kyrgyzstanplanner.com/altyn-arashan/", for: "Best months, 28 September 2026" },
       { by: "Passport Nomads", link: "https://passportnomads.com/altyn-arashan-kyrgyzstan/", for: "Entry fee and baths, 3 December 2026" },
+      { by: "Arashan Transfer", link: "https://arashantransfer.com/free-hot-springs/", for: "The free pools" },
+      { by: "rent.kg", link: "https://rent.kg/routes/altyn-arashan", for: "No border pass, 4 December 2026" },
       { by: "Visit Karakol", link: "https://visitkarakol.com/altyn_arashan_valley", for: "Height of the valley" } ] },
 
   "jeti-oguz": {
