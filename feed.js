@@ -188,6 +188,8 @@ function spotOf(r, b, k) { // where this part of the reel is: { lat, lon, name, 
   const w = b.at ? WHERE[b.at] : whereOf(r);
   return "lat" in b ? { ...w, lat: b.lat, lon: b.lon, name: b.in || b.name, close: true } : w;
 }
+const START_TOWNS = ["bishkek", "karakol"]; // a trip to the mountains starts here, but the reel is not about the town. The map still follows the video
+const aboutPlace = (r, id) => START_TOWNS.includes(id) ? r.place : id;
 function textFor(r, at, way) { // the text beside the reel is about this place
   if (at !== feed.place) { feed.place = at; Object.entries(placeView(r, at)).forEach(([k, html]) => { $("#place-" + k).innerHTML = html; }); }
   const name = $("#place-name"); name.textContent = way ? `On the way to ${WHERE[at].name}` : WHERE[at].name; if (name.dataset.spot) { name.dataset.spot = at; name.href = spotPath(at); }
@@ -199,7 +201,7 @@ function beatNow() {
     feed.beat = k; const said = $("#now-said"); if (!said) return;
     said.innerHTML = `<strong>${esc(b.name)}</strong>${b.text ? `<span>${esc(b.text)}</span>` : ""}`; said.classList.remove("new"); void said.offsetWidth; said.classList.add("new");
     document.querySelectorAll("#now [data-beat]").forEach((el, i) => el.setAttribute("aria-pressed", i === k));
-    if (!reading.on) textFor(r, b.way ? b.way[1] : b.at || r.place, !!b.way);
+    if (!reading.on) { const to = b.way ? b.way[1] : b.at || r.place, at = aboutPlace(r, to); textFor(r, at, !!b.way && at === to); }
     showWhere(spotOf(r, b, k));
   } else if (b.way) liveMark?.setLatLng(spotOf(r, b, k));
 }
