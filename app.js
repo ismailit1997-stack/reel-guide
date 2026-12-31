@@ -422,7 +422,7 @@ function openHash() {
   if (h === "example-ride") openExp("jeti-oguz-ride", VIDEO.id); else if (h === "add-trip") openExample(); else if (h === "my-page") openGuide("own"); else if (h === "example-guide") openGuide("sample", SAMPLE_PAGE); else if (h.startsWith("trip-")) openTrip(h.slice(5)); else if (h.startsWith("guide-")) openGuide("link", fromLink(h.slice(6)), h); else if (FOOD.some(f => f.id === h)) openFood(h); else if (h !== a && ANSWERS[a]) openAnswer(a); else if (EXPERIENCES.some(x => x.id === h.split(".")[0])) { const [id, v] = h.split("."); openExp(id, EXPERIENCES.find(x => x.id === id).versions?.find(o => o.icon === v)?.reels[0]); } else return false;
   return true;
 }
-addEventListener("popstate", () => openHash() || goHome());
+addEventListener("popstate", () => { if (!openHash()) { state.view = "reels"; goHome(); } }); // no name in the address is the front page
 
 $("#panel").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
