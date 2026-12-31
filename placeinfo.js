@@ -560,7 +560,7 @@ const INFO = {
       { how: "4x4 from Kochkor to the lake", text: "The local tourism office, CBT, can book one. Share it with others to pay less.", time: "2 to 3 hours", cost: "About 4,000 to 6,000 som", on: "for the car, one way, 2026" },
       { how: "On a horse from Kyzart", text: "Usually three days and two nights, with 4 to 6 hours a day in the saddle. A direct minibus from Bishkek to Kyzart is 400 som.", time: "3 days", cost: "About €300", on: "each, in a group, November 2026" },
       { how: "On foot from Kyzart", text: "About 27 km over a pass.", time: "2 days" },
-      { how: "Your own car from Bishkek", text: "See below for what kind of car.", time: "5 to 7 hours" } ],
+      { how: "Your own car from Bishkek", text: "The road from Kochkor over the Kalmak-Ashuu pass is the easiest. Three more roads go up: from Naryn, from the south and from the west. See below for what kind of car.", time: "5 to 7 hours" } ],
     own: { ok: true, text: "In summer you can take the minibus to Kochkor and share a 4x4 from there, or walk in from Kyzart. No bus goes to the lake. In winter you need a guide." },
     take: [
       { who: "CBT Kochkor", what: "The local tourism office. Cars, horses and yurts, mid-June to mid-September. Call +996 776 467 565. No prices on the page.", link: "https://cbtkyrgyzstan.kg/cbt-groups/tos-kochkor/" },
@@ -573,13 +573,18 @@ const INFO = {
         { text: "No, but a high car is better. All four roads are decent gravel.", by: "Caravanistan, September 2025", link: "https://caravanistan.com/kyrgyzstan/center/song-kol/" },
         { text: "Normal cars get there, and often break down.", by: "Central Asia Guide, December 2026", link: "https://central-asia.guide/kyrgyzstan/destinations-kg/naryn/song-kul/" },
         { text: "Normal cars can't make it.", by: "Kyrgyzstan Tourism, April 2026", link: "https://kyrgyzstan-tourism.com/blog/best-time-to-visit-song-kol-lake/" } ], so: "Take a high car at least, and a 4x4 if there's rain or snow about." },
+      { part: "ways", about: "How bad is the road with the 33 turns?", says: [
+        { text: "Good gravel, with wonderful views.", by: "Caravanistan, September 2025", link: "https://caravanistan.com/kyrgyzstan/center/song-kol/" },
+        { text: "Steep and in bad condition. Not for small cars.", by: "Central Asia Guide, December 2026", link: "https://central-asia.guide/kyrgyzstan/destinations-kg/naryn/song-kul/" } ], so: "Only drive it when it's dry, and ask at your camp first. It's the road towards Naryn." },
       { part: "know", about: "What does a yurt cost?", says: [
         { text: "$15 to $25 with dinner and breakfast.", by: "Visit Kyrgyzstan, July 2026", link: "https://visitkyrgyzstan.org/where-to-stay-song-kul/" },
         { text: "About $25 with breakfast only.", by: "Journal of Nomads, November 2026", link: "https://www.journalofnomads.com/song-kul-horse-trek/" } ], so: "Count on about $25, and ask which meals are included." } ],
     know: [
       "Bring a warm jacket and a hat, even in August.",
       "Bring all your cash in small notes. The last ATMs are in Kochkor and Naryn, and there's no shop at the lake.",
+      "There's no phone signal and very little electricity. Bring a power bank, and tell people at home that you'll be offline.",
       "If you get a headache that gets worse, go down.",
+      "You can swim, but the water is cold. Don't fish, because you need a special permit.",
       "Stay on the tracks. In July 2026, 12 drivers were fined for driving on the grass.",
       "Look at the saddle and the horse before you pay. You may not get a helmet." ],
     unknown: [ "When the pass opens in 2027. In 2025 it was 27 April.", "What CBT Kochkor charges now." ],
@@ -590,6 +595,7 @@ const INFO = {
       { by: "Economist.kg", link: "https://economist.kg/transport/2025/04/18/pierieval-kalmak-ashuu-v-narynskoi-oblasti-otkroiut-v-kontsie-aprielia/", for: "The main pass, 18 April 2025" },
       { by: "Nomad's Land", link: "https://nomadsland.travel/en/before-you-go/kyrgyzstan/places-to-stay/yurt/yurt-camp-song-kul-travel", for: "The winter camp" },
       { by: "WeRent", link: "https://werent.kg/blog/song-kul-by-car", for: "Driving, cash and cold nights, 10 August 2026" },
+      { by: "Caravanistan", link: "https://caravanistan.com/kyrgyzstan/center/song-kol/", for: "The four roads and the horse routes, September 2025" },
       { by: "Economist.kg", link: "https://economist.kg/transport/2026/07/27/son-kul-shtrafy-ezda-pastbishcha/", for: "The fines, 27 July 2026" },
       { by: "Wikipedia", link: "https://en.wikipedia.org/wiki/Song-K%C3%B6l", for: "Height, ice and temperatures" } ] },  "kel-suu": {
     what: "A long, narrow lake between high cliffs at 3,514 m, close to the Chinese border. You need a border permit, a long drive and a walk or a ride to see it.",

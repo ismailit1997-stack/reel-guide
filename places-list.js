@@ -9,7 +9,7 @@ document.body.insertAdjacentHTML("afterbegin", `<header class="menu">
   <div class="side">
     <a class="back" href="places/${CITY.id}/">Back to ${CITY.name}</a>
     <h1>${CITY.name}, place by place</h1>
-    <p class="lead">${CITY.lead || "Statues, buildings, parks and places to eat, each with its own point on the map."} The orange ones are in our reels.</p>
+    <p class="lead">${CITY.lead || "Statues, buildings, parks and places to eat, each with its own point on the map."}<span id="orange"> The orange ones are in our reels.</span></p>
     <div class="pick"><input id="find" type="search" placeholder="Search in English, Russian or Kyrgyz" aria-label="Search"><select id="kind" aria-label="Kind of place"></select></div>
     <label class="only"><input type="checkbox" id="seen"> Only the ones in our reels</label>
     <p id="count" role="status"></p>
@@ -29,6 +29,7 @@ for (const r of WATCH) for (const b of r.beats || []) {
   if (p[0] < (CITY.near ?? 120)) { const l = reels[p[1].id] ??= []; if (l.at(-1)?.r !== r) l.push({ r, b }); }
 }
 const words = PLACES.map(p => plain([p.en, p.ru, p.ky, p.look, p.fact, ...p.also].join(" ")));
+if (!Object.keys(reels).length) { $("#orange").remove(); $("label.only").style.display = "none"; } // no reel with an exact spot here yet
 const kinds = [...new Set(PLACES.map(p => p.kind))], KIND = { statue: "Statues", memorial: "Memorials", landmark: "Other things to spot", nature: "Canyons, waterfalls and rocks", stay: "Places to sleep", spring: "Hot springs", beach: "Beaches and piers", ruin: "Old ruins", art: "Murals and mosaics", square: "Squares", building: "Buildings", museum: "Museums", theatre: "Theatres and cinemas", faith: "Mosques and churches", park: "Parks", market: "Bazaars", food: "Food", ...CITY.kinds };
 $("#kind").innerHTML = `<option value="">All kinds</option>` + kinds.map(k => `<option value="${k}">${KIND[k]} (${PLACES.filter(p => p.kind === k).length})</option>`).join("");
 const map = L.map("map").setView(CITY.at, CITY.zoom), marks = {};
