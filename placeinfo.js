@@ -881,5 +881,51 @@ const INFO = {
       { by: "24.kg", link: "https://24.kg/en/article/tunnel-on-kyrgyzstans-north-south-road-to-be-closed-on-november-1", for: "The road through Kazarman" },
       { by: "Visit Silk Road", link: "https://visitsilkroad.org/destination/jalal-abad-sanatorium/", for: "The health resort, June 2024" },
       { by: "Bookit.kg", link: "https://bookit.kg/en/flight/fru/jbd", for: "Flight prices, 29 December 2026" },
-      { by: "Wikipedia", link: "https://en.wikipedia.org/wiki/Manas_(city)", for: "Temperatures" } ] }
+      { by: "Wikipedia", link: "https://en.wikipedia.org/wiki/Manas_(city)", for: "Temperatures" } ] },
+  naryn: {
+    what: "A small town at about 2,040 m, in a narrow valley between red hills and rocky mountains. Most people sleep here on the way to Tash-Rabat, Kel-Suu or Song-Kul. There's a green gorge and a place where two rivers meet not far away.",
+    checked: "1 January 2027", pic: { id: "0KTJlpRYYsQ", frame: "oar1", y: 55, alt: "Naryn and its brown river between red hills" },
+    glance: { best: "June, July and August", cost: "600 som for the minibus from Bishkek. Family guest houses are about $12 to $25 a night", hard: "Easy" },
+    year: [
+      { m: [12,1,2], text: "Very cold. In January it's about -4°C by day, and nights often go below -20°C. The road over the Dolon pass can be icy." },
+      { m: [3,4,5], text: "Still cold in March. May is green, and it's the wettest month." },
+      { m: [6,7,8], text: "The warmest time, about 20 to 27°C by day and 5 to 10°C at night. Bring something warm for the evening." },
+      { m: [9,10,11], text: "The trees in Salkyn-Tor are at their most colourful at the end of September. By the end of October they're bare." } ],
+    permit: { need: "", text: "We found nothing that says you need a permit for the town, Salkyn-Tor or Eki-Naryn. The deer nursery is inside a nature reserve, so ask in Naryn before you go. You need a border permit for Kel-Suu and Chatyr-Kul, and CBT Naryn can help you get one." },
+    ways: [
+      { how: "Minibus from Bishkek", text: "From the new bus station. They start boarding at 7:00 and leave through the day. There are night buses too.", time: "5 to 7 hours", cost: "600 som", on: "a seat, May 2026" },
+      { how: "Shared taxi from Bishkek", text: "It leaves when it's full.", time: "5 to 6 hours", cost: "900 to 1,300 som", on: "a seat, December 2026" },
+      { how: "Fly from Bishkek", text: "Asman Airlines, once a week, on Saturdays. Check the day before you plan around it.", time: "About 45 minutes", cost: "About 2,100 som", on: "one way, December 2026" },
+      { how: "Minibus from Kochkor", text: "Good if you come from Song-Kul.", cost: "250 som", on: "a seat, May 2026" },
+      { how: "To Salkyn-Tor and Eki-Naryn", text: "We found no bus, so take a taxi. Salkyn-Tor is 18 to 20 km east. Eki-Naryn is about 44 km on a bad road, about an hour. Agree on the price first, with the waiting time.", cost: "We don't know" } ],
+    own: { ok: true, text: "You don't need a guide in town. A taxi inside the town is about $1 to $2. For the lakes and Tash-Rabat, most people hire a driver here." },
+    take: [
+      { who: "CBT Naryn", what: "Local tourism office at Lenina street 8. Trips to Kel-Suu, Tash-Rabat, Kol-Tor lake and Song-Kul, border permits and beds with families. WhatsApp +996 559 567 685. No prices on the page.", link: "https://www.cbt-naryn.com/tours.html" } ],
+    differ: [
+      { part: "know", about: "When is the history museum open?", says: [
+        { text: "Every day from 9:00 to 18:00.", by: "Nomad's Land, no date on their page", link: "https://nomadsland.travel/en/before-you-go/kyrgyzstan/museum/kaken-mambetaliev-historical-and-ethnographic-museum" },
+        { text: "Only on weekdays.", by: "Take Your Backpack, December 2026", link: "https://www.takeyourbackpack.com/backpacking-in-kyrgyzstan/visit-naryn/" } ], so: "Go on a weekday, late in the morning." } ],
+    know: [
+      "Take out cash before you come. The bank machines can be empty at weekends.",
+      "The bus station opened again in October 2025 after a full repair.",
+      "The bridge on the way to Eki-Naryn fell down in August 2025. A new metal bridge opened in September 2025.",
+      "You can see the deer up close at the nursery near Tash-Bashat. Since July 2026 they have 82 hectares behind a fence.",
+      "There's a craft centre in the old art gallery since May 2026, with a shop for felt rugs.",
+      "The rivers are fast and cold, so don't go into the water.",
+      "Cover your shoulders and knees at the mosque.",
+      "Parts of the town are being rebuilt, so a street or a park can look different from the reels." ],
+    unknown: [ "Which hill the I love Naryn letters and the heart swing are on. We couldn't find them on any map.", "If the new Ferris wheel runs, and where exactly it stands.", "What Salkyn-Tor costs now. One page says $1 and an old one says 20 som.", "What a taxi to Eki-Naryn or Salkyn-Tor costs.", "The day of the animal market." ],
+    sources: [
+      { by: "Weproject", link: "https://weproject.media/articles/detail/iz-bishkeka-v-naryn-zimoy-kak-dobratsya-chto-posmotret-i-gde-ostanovitsya/", for: "The road, the flight, food and beds, 3 December 2026" },
+      { by: "CBT Naryn", link: "https://www.cbt-naryn.com/bus.html", for: "Minibus prices, May 2026" },
+      { by: "Visit Kyrgyzstan", link: "https://visitkyrgyzstan.org/destinations/naryn", for: "Prices for sleeping, and the bank machines" },
+      { by: "Take Your Backpack", link: "https://www.takeyourbackpack.com/backpacking-in-kyrgyzstan/visit-naryn/", for: "Temperatures in summer and winter, taxis and the museum" },
+      { by: "Where And When", link: "https://www.whereandwhen.net/when/central-and-south-asia/kyrgyzstan/naryn/", for: "Temperatures and rain" },
+      { by: "Central Asia Guide", link: "https://central-asia.guide/?p=2189", for: "Salkyn-Tor" },
+      { by: "Central Asia Guide", link: "https://central-asia.guide/?p=5746", for: "Eki-Naryn" },
+      { by: "KG Labs", link: "https://www.youtube.com/shorts/AhViWHxB3J8", for: "When the leaves turn in Salkyn-Tor, 4 November 2026" },
+      { by: "24.kg", link: "https://24.kg/obschestvo/348229_vnaryine_posle_rekonstruktsii_otkryit_obnovlennyiy_avtovokzal/", for: "The bus station, 23 October 2025" },
+      { by: "24.kg", link: "https://24.kg/english/343949__New_bridge_on_NarynOruktam_road_commissioned", for: "The new bridge" },
+      { by: "24.kg", link: "https://24.kg/obschestvo/374041_naryin_ojivlyaet_traditsii_byivshuyu_galereyu_prevratili_vtsentr_remesel/", for: "The craft centre" },
+      { by: "Economist.kg", link: "https://economist.kg/novosti/2026/07/15/naryn-pitomnik-blagorodnye-oleni-82-ga/", for: "The deer nursery, 15 July 2026" } ] }
 };

@@ -10,7 +10,7 @@
 const NEWS_CHECKED = "2026-12-31"; // the last day somebody went through all of this. Change it even when nothing else changed
 const NEWS_EXAMPLE = true; // true while nothing updates the weather warnings: the ones in news-live.json stay on the page as an example, with their date. Make it false when the hourly job runs
 const REGIONS = { chuy: "Bishkek and Chuy", "issyk-kul": "Issyk-Kul", naryn: "Naryn", osh: "Osh", "jalal-abad": "Jalal-Abad", batken: "Batken", talas: "Talas" };
-const REGION_OF = { bishkek: "chuy", "ala-archa": "chuy", burana: "chuy", karakol: "issyk-kul", "karakol-ski": "issyk-kul", "ala-kul": "issyk-kul", arashan: "issyk-kul", "jeti-oguz": "issyk-kul", skazka: "issyk-kul", "ak-say": "issyk-kul", bokonbayevo: "issyk-kul", "issyk-kul": "issyk-kul", "song-kul": "naryn", "kel-suu": "naryn", "tash-rabat": "naryn", arslanbob: "jalal-abad", osh: "osh", "osh-city": "osh", uzgen: "osh", "jalal-abad": "jalal-abad" };
+const REGION_OF = { bishkek: "chuy", "ala-archa": "chuy", burana: "chuy", karakol: "issyk-kul", "karakol-ski": "issyk-kul", "ala-kul": "issyk-kul", arashan: "issyk-kul", "jeti-oguz": "issyk-kul", skazka: "issyk-kul", "ak-say": "issyk-kul", bokonbayevo: "issyk-kul", "issyk-kul": "issyk-kul", "song-kul": "naryn", "kel-suu": "naryn", "tash-rabat": "naryn", arslanbob: "jalal-abad", osh: "osh", "osh-city": "osh", uzgen: "osh", "jalal-abad": "jalal-abad", naryn: "naryn" };
 
 const NEWS = [
   { id: "tash-rabat-repairs", kind: "closed", places: ["tash-rabat"], from: "2026-08-06", checked: "2026-12-31", again: 14, short: "Closed for repairs",

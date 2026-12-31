@@ -17,7 +17,7 @@ const PHOTOS = {
   "ala-archa": { src: w => commons("6/69","%D0%90%D0%BB%D0%B0-%D0%90%D1%80%D1%87%D0%B0_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83_%281%29.jpg", w), by: "Nikolai Bulykin", lic: "CC BY-SA 4.0" },
   bokonbayevo: { src: flickr("65535/48215442356_e5605f0393"), by: "Kalpak Travel", lic: "CC BY 2.0", page: "https://www.flickr.com/photos/147403441@N04/48215442356" }
 };
-const HUE = { "ala-kul": "#0b6a6c", skazka: "#b23c1c", "song-kul": "#4c6a1e", arashan: "#1f553f", "jeti-oguz": "#9a3022", bishkek: "#7d5410", "tash-rabat": "#5d5145", "ala-archa": "#2f5f8c", bokonbayevo: "#8a5a18", "issyk-kul": "#12609a", "karakol-ski": "#3c5a86", "ak-say": "#9b4a20", karakol: "#6b3f7a", "kel-suu": "#2b6474", burana: "#85561f", arslanbob: "#3f6b2e", osh: "#6d4a86", "osh-city": "#8a4a2c", uzgen: "#8c5a2b", "jalal-abad": "#2f6a5a" };
+const HUE = { "ala-kul": "#0b6a6c", skazka: "#b23c1c", "song-kul": "#4c6a1e", arashan: "#1f553f", "jeti-oguz": "#9a3022", bishkek: "#7d5410", "tash-rabat": "#5d5145", "ala-archa": "#2f5f8c", bokonbayevo: "#8a5a18", "issyk-kul": "#12609a", "karakol-ski": "#3c5a86", "ak-say": "#9b4a20", karakol: "#6b3f7a", "kel-suu": "#2b6474", burana: "#85561f", arslanbob: "#3f6b2e", osh: "#6d4a86", "osh-city": "#8a4a2c", uzgen: "#8c5a2b", "jalal-abad": "#2f6a5a", naryn: "#7a4b5c" };
 const hue = k => HUE[k] || "#0b6a6c";
 const photoPage = p => p.page || "https://commons.wikimedia.org/wiki/File:" + p.src(960).split("/").at(-2);
 const licencePage = l => l === "CC0" ? "https://creativecommons.org/publicdomain/zero/1.0/" : `https://creativecommons.org/licenses/${l.slice(3).toLowerCase().replace(" ", "/")}/`;
