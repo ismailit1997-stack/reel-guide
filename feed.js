@@ -149,8 +149,7 @@ function nudged() { // true when a small move over the video became a step to th
   return Math.abs(off) > 30 && Math.abs(off) < h && feed.list[to] ? (goReel(to), true) : false;
 }
 function wheeled(e) {
-  if (e.ctrlKey || !feed.list.length || Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.target.closest(".leaflet-container")) return;
-  for (let el = e.target; el && el.id !== "feed"; el = el.parentElement) if (el.id !== "reels" && el.scrollHeight > el.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(el).overflowY)) return; // longer texts scroll as usual
+  if (e.ctrlKey || !feed.list.length || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
   e.preventDefault();
   const now = Date.now(), d = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 600 : 1), size = Math.abs(d), rest = now - wheel.at;
   // A touchpad keeps rolling after the fingers are gone, slower and slower. That tail isn't a new scroll
@@ -161,8 +160,8 @@ function wheeled(e) {
   wheel.step = 0; wheel.sum += d;
   if (Math.abs(wheel.sum) >= 30) { wheel.step = 1; const way = Math.sign(wheel.sum); wheel.sum = 0; goReel(feed.i + way); }
 }
-// On the body, not on #feed: on a wide screen #feed has no box of its own (display:contents), and then the browser never sends it the real wheel
-document.body.addEventListener("wheel", e => { if (document.body.dataset.view === "reels" && e.target.closest("#feed")) wheeled(e); }, { passive: false });
+// Only over the reels, not over the text or the map. On the body, not on #feed: on a wide screen #feed has no box of its own (display:contents), and then the browser never sends it the real wheel
+document.body.addEventListener("wheel", e => { if (document.body.dataset.view === "reels" && e.target.closest("#feed-back, #reels, #rail, #next-up")) wheeled(e); }, { passive: false });
 function scrolled() { if (nudged()) return; const box = $("#reels"), i = Math.round(box.scrollTop / box.clientHeight); if (!box.clientHeight || i === feed.i || !feed.list[i]) return; feed.i = i; feed.moved = true; if (i > 1 && ask.on()) { ask.gone = true; paintTrip(); } stand(); }
 function tick() {
   const s = feed.tube?.time(); if (typeof s !== "number" || !reelNow()) return;
