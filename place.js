@@ -54,6 +54,7 @@ function spotView(id) {
   const w = WHERE[id], p = INFO[id], reels = spotReels(id), eat = eatAt(id), things = EXPERIENCES.filter(x => x.place === id || x.id === w.exp);
   const part = (name, title, html) => `<section class="spot-part" id="spot-${name}"><h2>${title}</h2><div>${html}</div></section>`;
   return `<div class="bar-top">${backButton()}${whenBox()}</div>${band(id, { top: true, first: id === "bishkek" ? BAZAAR : "" })}<article class="spot">
+    ${newsBox("spot", id)}
     <dl class="glance"><div><dt>Best months</dt><dd>${esc(p.glance.best)}</dd></div><div><dt>Fewest days from Bishkek</dt><dd>${w.days ? count(w.days, "day") : "We don't know"}${id === "bishkek" ? "" : `<small>there and back</small>`}</dd></div><div><dt>Cost</dt><dd>${esc(p.glance.cost)}</dd></div><div><dt>How hard</dt><dd>${esc(p.glance.hard)}</dd></div></dl>
     ${part("when", "Can you go?", spotWhen(id))}
     ${id === "bishkek" ? part("see", "What to see in the city", `<p class="lead">We have a list of almost 200 statues, buildings, parks, bazaars and places to eat in Bishkek. Each one has its own point on the map.</p><a class="go" href="places-bishkek.html">See the list and the map</a>`) : ""}

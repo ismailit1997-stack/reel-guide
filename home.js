@@ -65,6 +65,7 @@ function frontView() {
       <div class="ask-reel"><h1>Saw it in a reel?</h1><p>Paste the link. We'll tell you where in Kyrgyzstan it is, when to go and what it costs.</p>
         <form id="paste-home" novalidate><div><input name="link" inputmode="url" autocomplete="off" aria-label="Link to the reel you saw" placeholder="${phone.matches ? "Paste the link here" : "Paste the Instagram or YouTube link"}"><button>Find it</button></div><p class="paste-said" role="alert"></p></form>
         <p>No link at hand? <button class="link" data-example>Try an example</button></p>${loudButton()}</div>${side("tPjvXc6OlQo")}</div></section>
+    <section class="part now-part">${newsBox("home")}</section>
     ${band("ala-kul")}${band("skazka")}${band("song-kul", { photo: "song-kul-2" })}${band("jeti-oguz")}${band("bishkek", { first: BAZAAR })}
     <p class="more-places"><a class="go second" href="#places" data-go="places">See all ${Object.keys(INFO).filter(spotOn).length} places</a></p>
     ${stripPart("Snow and frozen lakes", "Snow")}${stripPart("On horseback", "Horses")}${stripPart("What people eat", "Food")}
@@ -77,15 +78,16 @@ function placesView() {
   return `<header class="places-head"><h1>Places</h1><p>${BIG.length + rest.length} places, each with the reels filmed there.</p></header>${BIG.map(id => band(id, id === "bishkek" ? { first: BAZAAR } : {})).join("")}
     <section class="part"><header><h2>More places</h2></header><ul class="cards places">${rest.map(placeCard).join("")}</ul></section><footer class="part">${credit(BIG)}</footer>`;
 }
+const FRONT = ["home", "places", "news"]; // the views drawn in #front
 const front = { map: null, y: {}, back: false };
 function drawFront(view, before) { // called from showView()
-  if (["home", "places"].includes(before)) front.y[before] = front.last || 0;
+  if (FRONT.includes(before)) front.y[before] = front.last || 0;
   front.map?.remove(); front.map = null;
-  $("#front").innerHTML = view === "home" ? frontView() : view === "places" ? placesView() : "";
+  $("#front").innerHTML = view === "home" ? frontView() : view === "places" ? placesView() : view === "news" ? newsBox("page") : "";
   if (view === "home") frontMap();
-  const y = front.back ? front.y[view] || 0 : 0; front.back = false; if (["home", "places"].includes(view)) setTimeout(() => scrollTo(0, y));
+  const y = front.back ? front.y[view] || 0 : 0; front.back = false; if (FRONT.includes(view)) setTimeout(() => scrollTo(0, y));
 }
-addEventListener("scroll", () => { if (["home", "places"].includes(document.body.dataset.view)) front.last = scrollY; }, { passive: true });
+addEventListener("scroll", () => { if (FRONT.includes(document.body.dataset.view)) front.last = scrollY; }, { passive: true });
 function frontMap() {
   const el = $("#front-map"); if (!window.L) return el.closest("section").remove();
   const ids = Object.keys(INFO).filter(spotOn), m = front.map = L.map(el, { zoomControl: !phone.matches, attributionControl: false, zoomSnap: .25, maxZoom: 13, scrollWheelZoom: false, dragging: !phone.matches, touchZoom: !phone.matches, doubleClickZoom: !phone.matches });

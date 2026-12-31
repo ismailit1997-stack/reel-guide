@@ -241,7 +241,7 @@ function daysView(r, w) { // how many days the place takes from Bishkek
 }
 function infoView(r) {
   const end = r.end || r.len, from = r.start || 0, p = placeView(r, r.place);
-  return `<div class="info-main"><p class="info-place">${spotOn(r.place) ? `<a id="place-name" ${spotTo(r.place)}>${esc(whereOf(r).name)}</a>` : `<span id="place-name">${esc(whereOf(r).name)}</span>`}${r.sure === "looks" ? ` <b class="sure looks">Our best guess</b>` : r.sure === "no" ? ` <b class="sure no">We don't know where</b>` : ""}</p>
+  return `<div class="info-main"><p class="info-place">${spotOn(r.place) ? `<a id="place-name" ${spotTo(r.place)}>${esc(whereOf(r).name)}</a>` : `<span id="place-name">${esc(whereOf(r).name)}</span>`}${r.sure === "looks" ? ` <b class="sure looks">Our best guess</b>` : r.sure === "no" ? ` <b class="sure no">We don't know where</b>` : ""}</p>${reelNews(r.place)}
     <h1>${esc(r.title)}</h1>
     <div id="now"><div class="beats" role="group" aria-label="Parts of this reel">${r.beats.map((b, i) => `<button data-beat="${i}" aria-label="${clock(b.sec - from)} ${esc(b.name)}" title="${esc(b.name)}" style="flex-grow:${((r.beats[i + 1]?.sec ?? end) - b.sec).toFixed(1)}"></button>`).join("")}</div><p id="now-said"></p></div>
     <p class="info-about">${esc(r.about)}${r.sure === "looks" ? ` The reel doesn't say where it was filmed. Many eagle hunters who welcome visitors live around here.` : ""}</p>
@@ -426,11 +426,11 @@ function showView(view) { // called from paint()
   paintTop();
   if (view === "reels") { openFeed(feed.want); feed.want = null; if (before !== view) { liveMap?.invalidateSize({ pan: false }); feed.where = ""; feed.beat = -1; if (reelNow()) beatNow(); } }
   if (view === "map" && !(before !== view && restoreMap())) { if (before !== view) fitWide(); drawExplore(); }
-  if (["page", "list"].includes(view) && ["home", "places", "reels", "map", "place", ""].includes(before)) map?.invalidateSize({ pan: false });
-  if (before !== view) drawFront(view, before); resetClips();
+  if (["page", "list"].includes(view) && ["home", "places", "news", "reels", "map", "place", ""].includes(before)) map?.invalidateSize({ pan: false });
+  if (before !== view) drawFront(view, before); resetClips(); freshNews();
 }
-const HASH = { home: () => "", places: () => "places", reels: () => feed.moved && reelNow() ? "watch-" + reelNow().id : "reels", map: () => "map", list: () => "things" };
-const backName = () => ({ home: "← Back to the front page", places: "← All places", reels: "← Back to the reels", map: "← Back to the map", list: "← All things to do" }[state.view]);
+const HASH = { news: () => "news", home: () => "", places: () => "places", reels: () => feed.moved && reelNow() ? "watch-" + reelNow().id : "reels", map: () => "map", list: () => "things" };
+const backName = () => ({ home: "← Back to the front page", places: "← All places", news: "← Back to the news", reels: "← Back to the reels", map: "← Back to the map", list: "← All things to do" }[state.view]);
 function goView(view) { state.view = view; setHash(HASH[view]()); goHome(); }
 function openWatch(id) { state.view = "reels"; feed.want = id; feed.moved = true; setHash("watch-" + id); goHome(); }
 $("#top").addEventListener("click", e => { const b = e.target.closest("button, a"); if (!b || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; if (b.dataset.view) { e.preventDefault(); goView(b.dataset.view); } if (b.id === "mine") openPlan(); });
@@ -439,5 +439,5 @@ $("#days-top").onchange = e => setTrip({ days: +e.target.value });
 
 const KEEP = ["version", "month", "days", "tag", "text", "exp", "answer", "pick", "reel", "pasted", "link", "food", "view"];
 window.claude?.hot?.snapshot(() => Object.fromEntries(KEEP.map(k => [k, state[k]])));
-function start(before) { if (pageName()) openHash(); Object.assign(state, before); paint(); loadTrips(); }
+function start(before) { news.on = true; if (pageName()) openHash(); Object.assign(state, before); paint(); loadTrips(); }
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start();

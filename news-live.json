@@ -1,0 +1,115 @@
+{
+ "storm": {
+  "read": "2026-12-31T12:58:26.214Z",
+  "items": [
+   {
+    "region": "chuy",
+    "level": "yellow",
+    "known": true,
+    "text": "Fog in places",
+    "day": "2026-12-31",
+    "when": "31 December, at night and in the morning"
+   },
+   {
+    "region": "chuy",
+    "level": "orange",
+    "known": true,
+    "text": "Packed snow and ice on the roads",
+    "day": "",
+    "when": ""
+   },
+   {
+    "region": "talas",
+    "level": "yellow",
+    "known": true,
+    "text": "Fog in places",
+    "day": "2026-12-31",
+    "when": "31 December, at night and in the morning"
+   },
+   {
+    "region": "osh",
+    "level": "",
+    "known": true,
+    "text": "Fog in places",
+    "day": "2026-12-31",
+    "when": "31 December, at night and in the morning"
+   },
+   {
+    "region": "osh",
+    "level": "orange",
+    "known": true,
+    "text": "Packed snow and ice on the roads",
+    "day": "",
+    "when": ""
+   },
+   {
+    "region": "jalal-abad",
+    "level": "orange",
+    "known": true,
+    "text": "Packed snow and ice on the roads",
+    "day": "",
+    "when": ""
+   },
+   {
+    "region": "jalal-abad",
+    "level": "yellow",
+    "known": true,
+    "text": "Fog in places",
+    "day": "2026-12-31",
+    "when": "31 December, at night and in the morning"
+   },
+   {
+    "region": "batken",
+    "level": "yellow",
+    "known": true,
+    "text": "Fog in places",
+    "day": "2026-12-31",
+    "when": "31 December, at night and in the morning"
+   },
+   {
+    "region": "batken",
+    "level": "",
+    "known": true,
+    "text": "Packed snow and ice on the roads",
+    "day": "",
+    "when": ""
+   },
+   {
+    "region": "issyk-kul",
+    "level": "orange",
+    "known": true,
+    "text": "West wind of 55 to 70 km/h in places",
+    "day": "2026-12-31",
+    "when": "31 December"
+   },
+   {
+    "region": "issyk-kul",
+    "level": "orange",
+    "known": true,
+    "text": "Packed snow and ice on the roads",
+    "day": "",
+    "when": ""
+   },
+   {
+    "region": "naryn",
+    "level": "orange",
+    "known": true,
+    "text": "Packed snow and ice on the roads",
+    "day": "",
+    "when": ""
+   },
+   {
+    "region": "naryn",
+    "level": "yellow",
+    "known": true,
+    "text": "Fog in places",
+    "day": "2026-12-31",
+    "when": "31 December, at night and in the morning"
+   }
+  ]
+ },
+ "avalanche": {
+  "read": "2026-12-31T12:58:26.363Z",
+  "items": []
+ }
+}

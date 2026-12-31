@@ -72,6 +72,7 @@ function planView() {
   return `${top}<header class="place"><p class="where">${list.length} ${list.length === 1 ? "thing" : "things"} saved<button class="link see-map" data-map>See on the map</button></p><h1>${sent ? "A trip somebody sent you" : "My trip"}</h1></header>
     <div class="answer ${kind}"><p><strong>${big}</strong></p>${small ? `<p>${small}</p>` : ""}</div>
     ${sent ? `<div class="save-box">${fresh ? `<button class="save" data-saveall>Save ${fresh === list.length ? "it all" : `the other ${fresh}`} to my trip</button>` : `<button class="link" data-mytrip>You have all of it in your trip</button>`}</div>` : ""}
+    ${newsBox("trip")}
     <section><h3>What's in it</h3><ul class="plan">${list.map((p, i) => planRow(p, i, sent)).join("")}</ul></section>
     ${dated.length > 1 && all.length ? `<section><h3>When everything works</h3>${bars(all)}<p>${all.length === 12 ? "All year." : span(all) + "."}</p></section>` : ""}
     ${sent ? "" : `<section class="next"><h3>Send it, or open it on another phone or computer</h3><p>Your trip is only saved in this browser. The link has the whole list in it.</p><button class="go" data-copy="plan">Copy the link to my trip</button><p class="small" id="copy-said" role="status"></p>${asks ? `<p class="small-note">Trips that guides made themselves aren't in the link.</p>` : ""}</section>`}`;
