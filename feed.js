@@ -110,7 +110,7 @@ function openFeed(id) { // (re)builds the list. id: the reel to stand on, if it'
   box.classList.toggle("none", !feed.list.length);
   if (!feed.list.length) { $("#reels").innerHTML = ""; $("#rail").innerHTML = ""; $("#next-up").innerHTML = ""; $("#reel-info").innerHTML = `<h1>No reels for that yet</h1><p>${noneText()}</p>${nearestView()}<button class="link" data-clearpick>Show all the reels</button>`; document.title = "Kyrgyzstan, reel by reel"; return; }
   $("#reels").innerHTML = feed.list.map(slide).join("") + `<div class="tube" id="tube"></div>`;
-  feed.tube = tube($("#tube"), { play: () => playing(true), pause: () => playing(false), muted: () => { feed.muted = true; drawRail(); }, stuck: () => playing(false), fail: () => { const n = $("#now"); if (n) n.innerHTML = `<p>This reel doesn't play here. <a href="https://www.youtube.com/shorts/${reelNow().id}" target="_blank" rel="noopener">Watch it on YouTube</a></p>`; } });
+  feed.tube = tube($("#tube"), { play: () => { playing(true); if (reading.on) { reading.held = true; feed.tube.pause(true); } }, pause: () => playing(false), muted: () => { feed.muted = true; drawRail(); }, stuck: () => playing(false), fail: () => { const n = $("#now"); if (n) n.innerHTML = `<p>This reel doesn't play here. <a href="https://www.youtube.com/shorts/${reelNow().id}" target="_blank" rel="noopener">Watch it on YouTube</a></p>`; } });
   feed.tube.mute(feed.muted);
   if (liveMap) { const had = liveMap.getSize().x; liveMap.invalidateSize({ pan: false }); if (!had) feed.where = ""; } // the map was hidden, so it has to measure itself again
   freeReel(); feed.h = $("#reels").clientHeight; $("#reels").scrollTop = feed.i * feed.h; stand(true);
@@ -124,10 +124,21 @@ function stand(now) { // the visitor stopped on a reel: everything beside it cha
   $("#tube").classList.remove("on");
   document.querySelectorAll("[data-slide]").forEach((s, i) => s.classList.toggle("here", i === feed.i));
   const back = $("#feed-back"), old = back.lastElementChild, img = Object.assign(new Image(), { alt: "", src: poster(r) }); back.append(img); setTimeout(() => old?.remove(), 700);
-  $("#reel-info").innerHTML = infoView(r); $("#reel-info").scrollTop = 0; $("#next-up").innerHTML = nextUp(); drawRail(); beatNow();
+  $("#reel-info").innerHTML = infoView(r); $("#reel-info").scrollTop = 0; readFrom(); $("#next-up").innerHTML = nextUp(); drawRail(); beatNow();
   if (feed.moved) try { history.replaceState(null, "", address("watch-" + r.id)); } catch {}
   document.title = r.title;
   clearTimeout(feed.load); feed.load = setTimeout(() => { const t = $("#tube"); if (!t || !feed.tube) return; t.style.top = feed.i * 100 + "%"; t.classList.toggle("wide", !!r.wide); feed.tube.load(r.id, r.start, r.end); }, now ? 0 : 180);
+}
+// On a phone the whole page scrolls: the reel goes up while somebody reads, pauses when most of it is gone, and goes on when they come back
+const reading = { on: false, held: false };
+const readMark = on => { reading.on = on; document.body.classList.toggle("reading", on); };
+function readFrom() { $(".feed-body").scrollTop = 0; reading.held = false; readMark(false); } // a new reel starts at the top
+const toReel = () => $(".feed-body").scrollTo({ top: 0, behavior: calm.matches ? "instant" : "smooth" });
+function readOn() {
+  if (!phone.matches || !feed.tube) return;
+  const gone = $(".feed-body").scrollTop > $("#reels").clientHeight * (reading.on ? .35 : .55); if (gone === reading.on) return;
+  readMark(gone);
+  if (gone) { reading.held = !feed.paused; if (reading.held) feed.tube.pause(true); } else if (reading.held) { reading.held = false; feed.tube.pause(false); }
 }
 function goReel(i) {
   if (i < 0 || i >= feed.list.length) return; feed.moved = true;
@@ -218,13 +229,27 @@ function showWhere(p) {
 }
 
 /* The information next to the reel */
+// Companies from the place page, for reels without a page about how to do it. The ones that fit what you see come first
+const FITS = { Horses: /horse/i, Hiking: /on foot|walk|hik|trek|days with a guide/i, Yurts: /yurt/i, "Nomad life": /eagle|yurt|horse/i, Food: /dinner|lunch|cooking|food/i, "Hot springs": /hot springs/i };
+const sameName = (a, b) => a.toLowerCase().replace(/[^a-z0-9]/g, "") === b.toLowerCase().replace(/[^a-z0-9]/g, "");
+function placeTakers(r, at) {
+  const id = WHERE[at].part || at; if (!spotOn(id)) return null;
+  const ms = spotMonths(id), said = t => t.what + " " + (t.price || ""), fit = t => r.tags.some(k => FITS[k]?.test(said(t)));
+  const cold = ms.length < 12 && r.tags.includes("Snow"), shut = !!state.month && !ms.includes(state.month); // most companies only go in the season
+  let list = takers(id).filter(t => !sameName(t.who, r.by) && !t.link.includes("youtube.com"));
+  if (cold || shut) list = list.filter(t => /winter/i.test(said(t)));
+  if (r.tags[0] === "Food") list = list.filter(fit); // somebody eating isn't looking for a city tour
+  list = list.map((t, i) => ({ t, i })).sort((a, b) => fit(b.t) - fit(a.t) || !!b.t.price - !!a.t.price || a.i - b.i).map(o => o.t);
+  return { id, own: INFO[id].own, cold: cold || shut, list: list.slice(0, 3).map(t => ({ who: t.who, text: cold || shut ? t.what : t.what.split(/(?<=\.)\s/)[0], price: [t.price, t.price && t.on !== NODATE && t.on].filter(Boolean).join(", "), link: t.link })) };
+}
 // "at" is the place on screen now. Some reels go from one place to the next, and then this part changes with them
 function takesYou(r, at) {
   const w = WHERE[at], x = at === r.place ? expOf(r) : EXPERIENCES.find(x => x.id === w.exp), f = at === r.place && FOOD.find(f => f.id === r.food);
   const open = x && !f ? x.options.filter(o => o.price && optionOpen(x, o)).slice(0, 2) : [];
-  const rows = [...(r.made === "company" ? [{ who: r.by, price: r.offer || "Posted this reel", link: channel(r) }] : []), ...open];
-  return `${rows.length ? `<h3>Who can take you</h3><ul class="offers">${rows.map(o => `<li><span><strong>${esc(o.who)}</strong><small>${esc(o.price)}</small></span><a href="${esc(o.link)}" ${o.link.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>${o.link.startsWith("tel:") ? "Call" : o.link.includes("youtube.com") ? "Channel" : "Open"}</a></li>`).join("")}</ul>` : ""}
-    ${f ? `<button class="go" data-food="${f.id}">Where to eat it</button>` : x ? `<button class="go" data-exp="${x.id}"${r.version ? ` data-from="${r.id}"` : ""}>How to do this yourself</button>` : ""}${w.link ? `<a class="go${x || f ? " second" : ""}" href="${w.link}" target="_blank" rel="noopener">${w.linkText}</a>` : ""}`;
+  const more = f || open.length ? null : placeTakers(r, at), alone = more && !x && r.tags[0] !== "Food" && !more.cold ? more.own : null, name = more && esc(WHERE[more.id].name);
+  const rows = [...(r.made === "company" ? [{ who: r.by, price: r.offer || "Posted this reel", link: channel(r) }] : []), ...open.map(({ who, price, link }) => ({ who, price, link })), ...(more?.list || [])]; // their text is about the reel on their own page
+  return `${rows.length || alone || more?.cold ? `<h3>Who can take you</h3>` : ""}${alone ? `<p class="alone"><strong>${alone.ok ? "You can go on your own." : "It's not easy on your own."}</strong> ${esc(alone.text)}</p>` : ""}${rows.length ? `<ul class="offers">${rows.map(o => `<li><span><strong>${esc(o.who)}</strong>${[o.text, o.price].filter(Boolean).map(t => `<small>${esc(t)}</small>`).join("")}</span><a href="${esc(o.link)}" ${o.link.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>${o.link.startsWith("tel:") ? "Call" : o.link.includes("youtube.com") ? "Channel" : "Open"}</a></li>`).join("")}</ul>` : ""}${more?.list.length ? `<p class="small-note">These companies go to ${name}, but maybe not on exactly this trip. Ask before you pay.</p>` : ""}${more?.cold ? `<p class="small-note">${more.list.length ? "Few companies go" : `We don't know ${rows.length ? "another" : "a"} company that goes`} there at this time of year.</p>` : ""}
+    ${f ? `<button class="go" data-food="${f.id}">Where to eat it</button>` : x ? `<button class="go" data-exp="${x.id}"${r.version ? ` data-from="${r.id}"` : ""}>How to do this yourself</button>` : more ? `<a class="go" ${spotTo(more.id)}>Everything about ${name}</a>` : ""}${w.link ? `<a class="go${x || f || more ? " second" : ""}" href="${w.link}" target="_blank" rel="noopener">${w.linkText}</a>` : ""}`;
 }
 function placeView(r, at) { // three parts: can I go (when), who can take me (who), how to get there and what it costs (facts)
   const w = WHERE[at], here = at === r.place, x = here ? expOf(r) : EXPERIENCES.find(x => x.id === w.exp);
@@ -268,11 +293,13 @@ const feedClick = e => {
   if (d.view) return goView(d.view);
   if (d.only) { clearPick(); pick.place = d.only; const id = reelNow().id; feed.moved = true; paint(); return goReel(feed.list.findIndex(r => r.id === id) + 1 < feed.list.length ? feed.list.findIndex(r => r.id === id) + 1 : 0); }
   if (d.goto) return goReel(+d.goto);
+  if (reading.on && (d.beat || "pause" in d)) { reading.held = true; toReel(); if (!d.beat) return; } // they want to watch again
   if (d.beat) { feed.sec = reelNow().beats[d.beat].sec; feed.tube?.seek(feed.sec); return beatNow(); }
   if ("sound" in d) { feed.muted = !feed.muted; feed.tube.mute(feed.muted); return drawRail(); }
   if ("pause" in d) { feed.tube.pause(!feed.paused); return playing(feed.paused); }
   if ("keep" in d) { keepReel("watch-" + reelNow().id); return drawRail(); }
   if ("share" in d) return shareReel(b);
+  if ("toreel" in d) return toReel();
   if ("prev" in d) return goReel(feed.i - 1);
   if ("next" in d) return goReel(feed.i + 1);
   if (d.food) return openFood(d.food);
@@ -280,7 +307,7 @@ const feedClick = e => {
 };
 $("#kind-top").onchange = e => { const c = e.target.value; if (c === "more") return goView("map"); clearPick(); if (c) { pick.near = c === "near"; pick.tag = c === "near" ? "" : c; } paint(); };
 $("#feed").addEventListener("click", feedClick); $("#trip-row").addEventListener("click", feedClick);
-$("#reels").addEventListener("scroll", scrolled, { passive: true });
+$("#reels").addEventListener("scroll", scrolled, { passive: true }); $(".feed-body").addEventListener("scroll", readOn, { passive: true });
 addEventListener("resize", () => { if (document.body.dataset.view !== "reels" || !feed.list.length) return; freeReel(); feed.h = $("#reels").clientHeight; $("#reels").scrollTop = feed.i * feed.h; liveMap?.invalidateSize(); });
 addEventListener("keydown", e => {
   if (document.body.dataset.view !== "reels" || e.ctrlKey || e.metaKey || e.altKey || e.target.closest("input, select, textarea, .leaflet-container")) return;
@@ -439,5 +466,5 @@ $("#days-top").onchange = e => setTrip({ days: +e.target.value });
 
 const KEEP = ["version", "month", "days", "tag", "text", "exp", "answer", "pick", "reel", "pasted", "link", "food", "view"];
 window.claude?.hot?.snapshot(() => Object.fromEntries(KEEP.map(k => [k, state[k]])));
-function start(before) { news.on = true; if (pageName()) openHash(); Object.assign(state, before); paint(); loadTrips(); }
+function start(before) { news.on = true; if (pageName()) openHash(); Object.assign(state, before); if (state.view === "reels") feed.want = reelNow()?.id; paint(); loadTrips(); } // want: this draws a second time, and a reel from a link has to stay, also when it doesn't fit the month somebody chose before
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start();

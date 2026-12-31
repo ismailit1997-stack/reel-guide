@@ -57,24 +57,20 @@ function band(id, { photo = id, first = "", top = false } = {}) {
 const BIG = ["ala-kul", "skazka", "song-kul", "jeti-oguz", "ala-archa", "bishkek", "arashan", "bokonbayevo", "tash-rabat"]; // the places with a good photo, in the order they are shown
 const BAZAAR = "lyjUdYnMTm8"; // the reel that goes with the photo of Bishkek
 const placeCard = id => `<li><a ${spotTo(id)}><span class="pic">${shotOf(upright(id)[0])}</span><strong>${esc(WHERE[id].name)}</strong><span>${esc(INFO[id].glance.best)}</span><span>${daysAway(id)}</span></a></li>`;
-const strip = tag => { const l = variedReels(WATCH.filter(r => r.tags.includes(tag) && !r.wide)); return `<ul class="strip">${l.map(r => `<li>${clip(r, true)}<a href="#watch-${r.id}" data-watch="${r.id}"><strong>${esc(r.title)}</strong><span>${esc(whereOf(r).none ? "Place unknown" : whereOf(r).name + guess(r))}</span></a></li>`).join("")}</ul>`; };
-const stripPart = (title, tag) => `<section class="part"><header><h2>${title}</h2>${loudButton()}<button class="see-all" data-alltag="${tag}">See all</button></header>${strip(tag)}</section>`;
-const homeThings = () => varied(EXPERIENCES.filter(inSeason)).slice(0, 6).map(row).join("");
+const strip = l => `<ul class="strip">${l.map(r => `<li>${clip(r, true)}<a href="#watch-${r.id}" data-watch="${r.id}"><strong>${esc(r.title)}</strong><span>${esc(whereOf(r).name + guess(r))}</span></a></li>`).join("")}</ul>`;
+const MORE = [["#drive", "drive", "Plan a drive", "Pick a start and an end, and see what's on the way."], ["#things", "list", "Things to do", "Rides, hikes and yurts, and who can take you."], ["#map", "map", "Reels on the map", "See where the reels were filmed."]]; // the rest of the site, in short
 function frontView() {
   const side = id => { const r = WATCH.find(r => r.id === id); return `<figure>${clip(r, true)}<figcaption><a href="#watch-${id}" data-watch="${id}">${esc(r.title)}</a><span>${esc(whereOf(r).name + guess(r))}</span></figcaption></figure>`; };
   return `<section class="first"><img src="${PHOTOS["song-kul"].src(1920)}" alt=""><div class="duo">${side("yF3OU8UeqRs")}
-      <div class="ask-reel"><h1>Saw it in a reel?</h1><p>Paste the link. We'll tell you where in Kyrgyzstan it is, when to go and what it costs.</p>
+      <div class="ask-reel"><h1>Saw it in a reel?</h1><p>Paste the link. If it's one of the ${knownReels()} reels we know, you'll see where it is, when to go and who can take you.</p>
         <form id="paste-home" novalidate><div><input name="link" inputmode="url" autocomplete="off" aria-label="Link to the reel you saw" placeholder="${phone.matches ? "Paste the link here" : "Paste the Instagram or YouTube link"}"><button>Find it</button></div><p class="paste-said" role="alert"></p></form>
         <p>No link at hand? <button class="link" data-example>Try an example</button></p>${loudButton()}</div>${side("tPjvXc6OlQo")}</div></section>
     ${seasons.goingPart()}
+    <section class="part"><header><h2>Reels from all over the country</h2>${loudButton()}<a class="see-all" href="#reels" data-go="reels">See all</a></header>${strip(BIG.map(id => upright(id).find(r => !r.sure) || upright(id)[0]))}</section>
+    ${band("bishkek", { first: BAZAAR })}
     <section class="part now-part">${newsBox("home")}</section>
-    ${band("ala-kul")}${band("skazka")}${band("song-kul", { photo: "song-kul-2" })}${band("jeti-oguz")}${band("bishkek", { first: BAZAAR })}
-    <p class="more-places"><a class="go second" href="#places" data-go="places">See all ${Object.keys(INFO).filter(spotOn).length} places</a></p>
-    ${stripPart("Snow and frozen lakes", "Snow")}${stripPart("On horseback", "Horses")}${stripPart("What people eat", "Food")}
-    <section class="part"><header><h2>On the map</h2><a class="see-all" href="#map" data-go="map">Open the map</a></header><div id="front-map" role="region" aria-label="Map of the places"></div></section>
-    <section class="drive-teaser"><div><h2>Driving yourself?</h2><p>Pick where you start and where you're going. See videos of what's on the way, and keep the stops you like.</p></div><a class="go" href="#drive" data-go="drive">Plan the drive</a></section>
-    <section class="part"><header><h2>Things to do</h2><a class="see-all" href="#things" data-go="list">See all</a></header><ul class="cards" id="home-things">${homeThings()}</ul></section>
-    <footer class="part">${credit([...BIG, "song-kul-2"])}<p class="credit">Early demo. The companies and creators shown haven't been contacted. Satellite pictures: ${CREDIT}.</p></footer>`;
+    <section class="part"><header><h2>More to look at</h2></header><ul class="more-ways">${MORE.map(([to, go, name, text]) => `<li><a href="${to}" data-go="${go}"><strong>${name}</strong><span>${text}</span></a></li>`).join("")}<li><button data-alltag="Food"><strong>What people eat</strong><span>Reels with food, and where to find it.</span></button></li></ul></section>
+    <footer class="part"><details class="credits"><summary>Who took the photos</summary>${credit(BIG)}</details><p class="credit">Early demo. The companies and creators shown haven't been contacted. Satellite pictures: ${CREDIT}.</p></footer>`;
 }
 function placesView() {
   const rest = Object.keys(INFO).filter(id => spotOn(id) && !BIG.includes(id));
@@ -82,27 +78,14 @@ function placesView() {
     <section class="part"><header><h2>More places</h2></header><ul class="cards places">${rest.map(placeCard).join("")}</ul></section><footer class="part">${credit(BIG)}</footer>`;
 }
 const FRONT = ["home", "places", "news", "drive"]; // the views drawn in #front
-const front = { map: null, y: {}, back: false };
+const front = { y: {}, back: false };
 function drawFront(view, before) { // called from showView()
   if (FRONT.includes(before)) front.y[before] = front.last || 0;
-  front.map?.remove(); front.map = null;
   $("#front").innerHTML = view === "home" ? frontView() : view === "places" ? placesView() : view === "news" ? newsBox("page") : view === "drive" ? driveView() : "";
-  if (view === "home") { seasons.drawGoing(); frontMap(); } driveMap();
+  if (view === "home") seasons.drawGoing(); driveMap();
   const y = front.back ? front.y[view] || 0 : 0; front.back = false; if (FRONT.includes(view)) setTimeout(() => scrollTo(0, y));
 }
 addEventListener("scroll", () => { if (FRONT.includes(document.body.dataset.view)) front.last = scrollY; }, { passive: true });
-function frontMap() {
-  const el = $("#front-map"); if (!window.L) return el.closest("section").remove();
-  const ids = Object.keys(INFO).filter(spotOn), m = front.map = L.map(el, { zoomControl: !phone.matches, attributionControl: false, zoomSnap: .25, maxZoom: 13, scrollWheelZoom: false, dragging: !phone.matches, touchZoom: !phone.matches, doubleClickZoom: !phone.matches });
-  L.control.attribution({ prefix: false }).addTo(m); layer("land").addTo(m);
-  m.fitBounds(ids.map(id => [WHERE[id].lat, WHERE[id].lon]), { animate: false, padding: phone.matches ? [24, 34] : [60, 50] });
-  const kept = [];
-  [...BIG, ...ids.filter(id => !BIG.includes(id))].forEach(id => { // names that would cover each other only show when you point at the pin
-    const w = WHERE[id], p = L.marker(w, { alt: w.name, icon: L.divIcon({ className: "pin", iconSize: [22, 22] }) }).addTo(m).on("click", () => openSpot(id)); p.getElement().style.background = hue(id);
-    p.bindTooltip(esc(w.name), { permanent: true, direction: "right", offset: [12, 0], className: "pin-label" }); const b = p.getTooltip().getElement().getBoundingClientRect();
-    if (phone.matches || kept.some(k => k.left < b.right && b.left < k.right && k.top < b.bottom && b.top < k.bottom)) p.unbindTooltip().bindTooltip(esc(w.name), { direction: "top", offset: [0, -11], className: "pin-label" }); else kept.push(b);
-  });
-}
 const tint = id => document.body.style.setProperty("--accent", hue(id));
 
 document.addEventListener("click", e => {

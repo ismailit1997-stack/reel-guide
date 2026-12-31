@@ -46,7 +46,6 @@ const seasons = (() => {
     reels.hidden = !n; reels.textContent = n === 1 ? "Watch the reel" : `Watch the ${n} reels`;
     more.hidden = ok.length <= few; more.textContent = going.all ? "Show fewer places" : `See all ${ok.length} places`; more.setAttribute("aria-expanded", going.all);
     box.querySelector("[data-goingclear]").hidden = !when;
-    const things = $("#home-things"); if (things && moving) things.innerHTML = homeThings(); // "Things to do" further down follows the month too
     if (moving && move()) cards.forEach(c => { if (c.hidden) return; const a = was.get(c), b = place(c); if (!a) c.animate([{ opacity: 0 }, {}], { duration: 280 }); else if (a[0] !== b[0] || a[1] !== b[1]) c.animate([{ transform: `translate(${a[0] - b[0]}px,${a[1] - b[1]}px)` }, { transform: "none" }], { duration: 380, easing: "cubic-bezier(.2,.8,.2,1)" }); });
   }
   document.addEventListener("click", e => {

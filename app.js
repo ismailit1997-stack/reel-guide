@@ -75,6 +75,8 @@ function readLink(text) {
   return null;
 }
 const linkError = link => !link ? "That isn't a link to a reel or video. In Instagram, tap Share, then Copy link, and paste it here." : link.share ? "This is a short share link, and it hides which reel it is. Open it in your browser, then copy the address from there." : "";
+// How many reels and videos have an answer here. The page says this number, so nobody expects an answer to every link
+const knownReels = () => new Set([...EXPERIENCES.flatMap(x => x.reels), ...FOOD.map(f => f.video.id), ...Object.keys(ANSWERS), ...WATCH.map(r => r.id)]).size;
 function findReel(text) {
   const link = readLink(text.trim());
   Object.assign(state, { error: "", unknown: null, pasted: null, link: text.trim() });
@@ -236,7 +238,7 @@ function homeView() {
     ${stuck ? `<div class="stuck">${state.error ? form : ""}${pasteResult()}</div>` : ""}${tripLink()}
     <div class="browse"><label class="search"><span>Search</span><input id="q" type="search" placeholder="Horse, noodles" value="${esc(state.text)}"></label>${whenBox()}</div>
     <div class="tags">${tags.map(t => `<button data-tag="${t}" aria-pressed="${state.tag === t}">${t}</button>`).join("")}</div>
-    <div id="list">${listItems()}</div>${stuck ? "" : `<section class="ask-more"><h2>Saw it in a reel?</h2><p>Paste the link and we'll look it up.</p>${form}</section>`}${requests()}
+    <div id="list">${listItems()}</div>${stuck ? "" : `<section class="ask-more"><h2>Saw it in a reel?</h2><p>Paste the link. We know ${knownReels()} reels so far. If yours is new to us, we'll show you the closest things we know.</p>${form}</section>`}${requests()}
     <p class="foot">Do you take people on trips? <button class="link" data-extab="form">Add your own trip</button></p>
     <p class="foot">Early demo. Details checked 30 December 2026. The companies and creators shown haven't been contacted. Satellite pictures: ${CREDIT}.</p>`;
 }
