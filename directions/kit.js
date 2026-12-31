@@ -75,7 +75,7 @@ function pastedView(arg = "") {
 function kind(n) { LIST = ALL.filter(r => (r.tags || []).includes(WHAT[n - 1])); now = 0; found = WHAT[n - 1]; location.hash = "reels"; }
 
 /* The reel page: one player, information on both sides */
-const DRAFTS = [["f", "New mix"], ["b", "2 Cinema"], ["e", "5 Colour"], ["c", "3 Bold"]];
+const DRAFTS = [["g", "New 3"], ["c", "Old 3"], ["f", "Mix"], ["b", "2 Cinema"], ["e", "5 Colour"]];
 const kept = { all() { try { return JSON.parse(localStorage.getItem("draft-saved")) || []; } catch { return []; } }, turn(x) { const a = this.all(), b = a.includes(x) ? a.filter(y => y !== x) : [x, ...a]; try { localStorage.setItem("draft-saved", JSON.stringify(b)); } catch { } } };
 function showSaved() { const a = kept.all(); $$("[data-save]").forEach(b => { const on = a.includes(b.dataset.save); b.setAttribute("aria-pressed", on); $("span", b).textContent = on ? "Saved" : "Save"; }); }
 function savedView() {
@@ -120,7 +120,7 @@ const placeCard = (k, w = 960) => `<a class="pc" href="#place/${k}"><span class=
 const mapView = () => `<section class="mv"><div class="mv-list"><h1>Map</h1><p>${ALL.length} reels in ${Object.keys(WHERE).length - 1} places</p>${Object.keys(WHERE).filter(k => k !== "nowhere" && reelsAt(k).length).map(k => `<a href="#place/${k}">${cover(reelsAt(k)[0])}<span><strong>${e_(at(k).name)}</strong><span>${reelsAt(k).length} ${reelsAt(k).length === 1 ? "reel" : "reels"}${daysText(k) ? " · " + daysText(k).replace(" and back", "") : ""}</span></span></a>`).join("")}</div><div class="big" data-map="all"></div></section>`;
 const placesView = () => window.placesMix ? placesMix() : `<section class="grid-page"><h1>Places</h1><div class="places">${ORDER.map(k => placeCard(k)).join("")}</div>${credit(ORDER)}</section>`;
 const thing = x => {
-  const k = WHERE[x.place] ? x.place : "", rs = k ? reelsAt(k) : [], r = rs[EXPERIENCES.filter(y => y.place === x.place).indexOf(x) % (rs.length || 1)];
+  const k = WHERE[x.place] ? x.place : "", rs = k ? reelsAt(k).filter(r => r.id !== "dYLxrQlq3A4") : [], r = rs[EXPERIENCES.filter(y => y.place === x.place).indexOf(x) % (rs.length || 1)];
   return `<a class="th" href="#${k ? "place/" + k : "places"}">${r ? cover(r) : ""}<span><strong>${e_(x.title)}</strong><span>${e_(x.about)}</span></span></a>`;
 };
 const thingsView = () => `<section class="grid-page"><h1>Things to do</h1><div class="things">${EXPERIENCES.map(thing).join("")}</div></section>`;
