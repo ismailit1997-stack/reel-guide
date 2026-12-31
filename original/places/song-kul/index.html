@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Made by make-pages.mjs. Don't change this file, change the facts and run it again -->
+<base href="../../">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Song-Kul: when to go, how to get there and what it costs</title>
+<meta name="description" content="A wide lake at 3,016 m with open grass all around it and no shops. In summer, families bring their animals up and rent out beds in their yurts. Best months: July and August.">
+<link rel="canonical" href="https://ismailit1997-stack.github.io/reel-guide/original/places/song-kul/">
+<meta property="og:title" content="Song-Kul: when to go, how to get there and what it costs">
+<meta property="og:description" content="A wide lake at 3,016 m with open grass all around it and no shops. In summer, families bring their animals up and rent out beds in their yurts. Best months: July and August.">
+<meta property="og:url" content="https://ismailit1997-stack.github.io/reel-guide/original/places/song-kul/">
+<meta property="og:image" content="https://i.ytimg.com/vi/ujD7kTQ_sqc/oar1.jpg">
+<meta name="theme-color" content="#0f2f5a">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin>
+<link rel="stylesheet" href="style.css?v=202612311616">
+<link rel="stylesheet" href="feed.css?v=202612311616">
+<link rel="stylesheet" href="place.css?v=202612311616">
+</head>
+<body data-view="place" class="open">
+<header class="top" id="top">
+  <a class="brand-link" href="./" data-view="reels">Kyrgyzstan<span>, reel by reel</span></a>
+  <nav id="tabs" aria-label="Main"><button data-view="reels">Reels</button><button data-view="map">Map</button><button data-view="list">Things to do</button></nav>
+  <div class="top-tools">
+    <button id="paste-open" aria-expanded="false" aria-controls="paste-top">Paste<span>a reel</span></button>
+    <button id="mine" aria-label="My trip"></button>
+    <select id="when-top" aria-label="When are you going?"></select>
+  </div>
+  <form id="paste-top" hidden><label for="link-top">Saw a reel somewhere else?</label><div><input id="link-top" name="link" inputmode="url" autocomplete="off" placeholder="Instagram or YouTube link"><button>Find it</button></div><p>We'll tell you where in Kyrgyzstan it is, if we know it.</p></form>
+</header>
+<div class="trip-row" id="trip-row">
+  <div id="trip" role="group" aria-labelledby="trip-ask">
+    <p id="trip-ask">How many days do you have, and which month?</p>
+    <select id="days-top" aria-label="How many days do you have?"></select>
+    <button id="trip-skip" data-skiptrip>Skip</button>
+    <button id="trip-clear" data-cleartrip aria-label="Clear the days and the month">Clear</button>
+    <p id="trip-said" role="status"></p>
+  </div>
+  <select id="kind-top" aria-label="What do you want to see?"></select>
+  <div class="chips" id="chips" role="group" aria-label="What do you want to see?"></div>
+</div>
+<section id="feed" aria-label="Reels">
+  <div class="feed-body">
+    <div id="feed-back" aria-hidden="true"></div>
+    <div id="reels" tabindex="0" role="region" aria-label="Scroll for the next reel"></div>
+    <div class="rail" id="rail"></div>
+    <div class="next-up" id="next-up" role="group" aria-label="The next reels"></div>
+    <div class="live"><div id="reel-map" role="region" aria-label="Where the reel is"></div><div id="country"></div></div>
+    <div id="reel-info"></div>
+  </div>
+</section>
+<section id="explore" aria-label="Map of the reels">
+  <div class="explore-map"><div id="wide-map" role="region" aria-label="Map"></div><div id="hover" aria-hidden="true"></div><div id="peek"></div></div>
+  <div class="explore-list"><div id="filters"></div><div id="found"></div></div>
+</section>
+<main>
+  <section class="panel" id="panel" aria-live="polite" tabindex="-1"><div class="bar-top"><button class="back" data-back>← Back to the reels</button><label class="when"><span>When?</span><select id="when-home" data-when><option value="0" selected>Any month</option><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select></label></div><article class="spot">
+    <header class="spot-head"><div><h1 tabindex="-1"><span class="whole">Song-Kul</span></h1><p>A wide lake at 3,016 m with open grass all around it and no shops. In summer, families bring their animals up and rent out beds in their yurts.</p></div>
+      <figure><img src="https://i.ytimg.com/vi/ujD7kTQ_sqc/oar1.jpg" alt="Yurts in the grass by Song-Kul from above" style="object-position:50% 50%" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/ujD7kTQ_sqc/hqdefault.jpg'"><figcaption>From the reel by <a href="https://www.youtube.com/@KyrgyzstanAlatoo" target="_blank" rel="noopener">Kyrgyzstan Ala Too</a></figcaption></figure>
+      <dl class="glance"><div><dt>Best months</dt><dd>July and August</dd></div><div><dt>Fewest days from Bishkek</dt><dd>2 days<small>there and back</small></dd></div><div><dt>Cost</dt><dd>About $25 a night in a simple yurt</dd></div><div><dt>How hard</dt><dd>Easy by car, but you sleep at 3,000 m</dd></div></dl></header>
+    <section class="spot-part" id="spot-when"><h2>Can you go?</h2><div>
+    <ol class="bar" aria-hidden="true"><li class=""><span>J</span></li><li class=""><span>F</span></li><li class=""><span>M</span></li><li class=""><span>A</span></li><li class=""><span>M</span></li><li class="ok"><span>J</span></li><li class="best"><span>J</span></li><li class="best"><span>A</span></li><li class="ok"><span>S</span></li><li class=""><span>O</span></li><li class=""><span>N</span></li><li class=""><span>D</span></li></ol><p class="legend"><span class="best">Best</span><span class="ok">Possible</span><span class="shut">Outside the season</span></p>
+    <ul class="year"><li class="shut"><strong>October and November</strong><span>The yurts are gone and the main pass closes for the winter.</span></li><li class="shut"><strong>December to March</strong><span>Thick ice and about -20°C on average in January. You can only get in on a horse, skis or snowshoes. One winter camp takes up to 12 people from December to April.</span></li><li class="shut"><strong>April and May</strong><span>The main pass is cleared around the end of April and the ice melts in May. Hardly any yurts yet.</span></li><li class="ok"><strong>June</strong><span>Camps go up, most of them from mid-June. It can still snow.</span></li><li class="best"><strong>July and August</strong><span>All camps are open. Days are around 11°C on average, and nights get close to freezing.</span></li><li class="ok"><strong>September</strong><span>Most camps leave by the middle of the month. Frost at night.</span></li></ul>
+    <h3>Permits</h3><p class="">You don't need a border permit for the lake. Three different guides say so.</p></div></section>
+    <section class="spot-part" id="spot-ways"><h2>Getting there from Bishkek</h2><div><p class="lead">Two days with a driver or on a tour, with about six hours in the car each day. Take three if you go by minibus through Kochkor or on a horse.</p><ul class="ways"><li><div><strong>Minibus to Kochkor</strong><p>From Bishkek. Sleep here a night if you can, to get used to the height.</p></div><dl><div><dt>Time</dt><dd>3 to 4 hours</dd></div><div><dt>Cost</dt><dd>350 som <small>December 2026</small></dd></div></dl></li><li><div><strong>4x4 from Kochkor to the lake</strong><p>The local tourism office, CBT, can book one. Share it with others to pay less.</p></div><dl><div><dt>Time</dt><dd>2 to 3 hours</dd></div><div><dt>Cost</dt><dd>About 4,000 to 6,000 som <small>for the car, one way, 2026</small></dd></div></dl></li><li><div><strong>On a horse from Kyzart</strong><p>Usually three days and two nights, with 4 to 6 hours a day in the saddle. A direct minibus from Bishkek to Kyzart is 400 som.</p></div><dl><div><dt>Time</dt><dd>3 days</dd></div><div><dt>Cost</dt><dd>About €300 <small>each, in a group, November 2026</small></dd></div></dl></li><li><div><strong>On foot from Kyzart</strong><p>About 27 km over a pass.</p></div><dl><div><dt>Time</dt><dd>2 days</dd></div><div><dt>Cost</dt><dd>We don't know</dd></div></dl></li><li><div><strong>Your own car from Bishkek</strong><p>See below for what kind of car.</p></div><dl><div><dt>Time</dt><dd>5 to 7 hours</dd></div><div><dt>Cost</dt><dd>We don't know</dd></div></dl></li></ul><div class="differ"><h4>Do you need a 4x4? Sources don't agree</h4><ul><li>No, but a high car is better. All four roads are decent gravel. <a href="https://caravanistan.com/kyrgyzstan/center/song-kol/" target="_blank" rel="noopener">Caravanistan, September 2025</a></li><li>Normal cars get there, and often break down. <a href="https://central-asia.guide/kyrgyzstan/destinations-kg/naryn/song-kul/" target="_blank" rel="noopener">Central Asia Guide, December 2026</a></li><li>Normal cars can't make it. <a href="https://kyrgyzstan-tourism.com/blog/best-time-to-visit-song-kol-lake/" target="_blank" rel="noopener">Kyrgyzstan Tourism, April 2026</a></li></ul><p>Take a high car at least, and a 4x4 if there's rain or snow about.</p></div></div></section>
+    <section class="spot-part" id="spot-who"><h2>Who can take you</h2><div><div class="own yes"><h3>You can go on your own</h3><p>In summer you can take the minibus to Kochkor and share a 4x4 from there, or walk in from Kyzart. No bus goes to the lake. In winter you need a guide.</p></div>
+    <h3>Companies and local offices we know</h3><ul class="takers"><li><div><strong>CBT Kochkor</strong><p>The local tourism office. Cars, horses and yurts, mid-June to mid-September. Call +996 776 467 565. No prices on the page.</p></div><a href="https://cbtkyrgyzstan.kg/cbt-groups/tos-kochkor/" target="_blank" rel="noopener">Open their page</a></li><li><div><strong>CBT Travel</strong><p>Three days on a horse.</p><p class="cost">$245 each <small>summer 2026. For one or two people it looks higher, so ask</small></p></div><a href="https://www.wetravel.com/trips/jailoo-hopping-to-the-song-kol-lake-for-1-2-people-2026-cbt-travel-5950880173" target="_blank" rel="noopener">Open their page</a></li><li><div><strong>Kyrgyzstan Tourism</strong><p>Three days on a horse from Kyzart, June to September. They also ride in winter.</p><p class="cost">$680 alone, $440 each for two, $340 each for four. In winter $880 each for two <small>2026/27</small></p></div><a href="https://kyrgyzstan-tourism.com/tours/song-kol-horse-riding-tour-3-days-from-kyzart/" target="_blank" rel="noopener">Open their page</a></li><li><div><strong>Central Asia Guide</strong><p>Three days on a horse.</p><p class="cost">From $480 each <small>2027</small></p></div><a href="https://central-asia.guide/kyrgyzstan/kyrgyzstan-tours/son-kol-lake-3-days-horseback-tour/" target="_blank" rel="noopener">Open their page</a></li><li><div><strong>Journal of Nomads</strong><p>Three days on a horse from Kochkor, at least four people.</p><p class="cost">€440 to €500 each <small>2027</small></p></div><a href="https://www.journalofnomads.com/song-kul-lake-horse-riding-tours/" target="_blank" rel="noopener">Open their page</a></li><li><div><strong>Mountland Kyrgyzstan</strong><b class="posted">Posted a reel from here</b><p>Posted one of the reels below. We didn't find a page with this trip and its price.</p></div><a href="https://www.youtube.com/@MountlandKyrgyzstan" target="_blank" rel="noopener">See the channel</a></li></ul>
+    <p class="small-note">Nobody pays to be on this list. We haven't travelled with these companies, so check the price and what's included before you pay.</p></div></section>
+    <section class="spot-part" id="spot-reels"><h2>3 reels from here</h2><div><p class="lead">Tap one to play it here. The videos stay on YouTube, on the channels of the people who made them.</p><ul class="spot-reels"><li data-spotreel="FK1Y6F0ESmU"><div class="spot-film"><button data-spotplay="FK1Y6F0ESmU" aria-label="Play A night in a yurt at 3,000 m, by Mountland Kyrgyzstan"><img src="https://i.ytimg.com/vi/FK1Y6F0ESmU/oardefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/FK1Y6F0ESmU/hqdefault.jpg'"><i aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></i></button></div>
+    <strong>A night in a yurt at 3,000 m</strong><span>Filmed by <a href="https://www.youtube.com/@MountlandKyrgyzstan" target="_blank" rel="noopener">Mountland Kyrgyzstan</a></span><small>1,257 views</small></li><li data-spotreel="yF3OU8UeqRs"><div class="spot-film"><button data-spotplay="yF3OU8UeqRs" aria-label="Play On a horse at Song-Kul, by Salma Masrour"><img src="https://i.ytimg.com/vi/yF3OU8UeqRs/oardefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/yF3OU8UeqRs/hqdefault.jpg'"><i aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></i></button></div>
+    <strong>On a horse at Song-Kul</strong><span>Filmed by <a href="https://www.youtube.com/@salma.masrour" target="_blank" rel="noopener">Salma Masrour</a></span><small>4,958 views</small></li><li data-spotreel="ujD7kTQ_sqc"><div class="spot-film"><button data-spotplay="ujD7kTQ_sqc" aria-label="Play Song-Kul from above, by Kyrgyzstan Ala Too"><img src="https://i.ytimg.com/vi/ujD7kTQ_sqc/oardefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/ujD7kTQ_sqc/hqdefault.jpg'"><i aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></i></button></div>
+    <strong>Song-Kul from above</strong><span>Filmed by <a href="https://www.youtube.com/@KyrgyzstanAlatoo" target="_blank" rel="noopener">Kyrgyzstan Ala Too</a></span><small>1,278 views</small></li></ul><button class="go second" data-spotall="song-kul">Scroll through them in the reels</button></div></section>
+    
+    <section class="spot-part" id="spot-know"><h2>Good to know</h2><div><ul class="know"><li>Bring a warm jacket and a hat, even in August.</li><li>Bring all your cash in small notes. The last ATMs are in Kochkor and Naryn, and there's no shop at the lake.</li><li>If you get a headache that gets worse, go down.</li><li>Stay on the tracks. In July 2026, 12 drivers were fined for driving on the grass.</li><li>Look at the saddle and the horse before you pay. You may not get a helmet.</li></ul><div class="differ"><h4>What does a yurt cost? Sources don't agree</h4><ul><li>$15 to $25 with dinner and breakfast. <a href="https://visitkyrgyzstan.org/where-to-stay-song-kul/" target="_blank" rel="noopener">Visit Kyrgyzstan, July 2026</a></li><li>About $25 with breakfast only. <a href="https://www.journalofnomads.com/song-kul-horse-trek/" target="_blank" rel="noopener">Journal of Nomads, November 2026</a></li></ul><p>Count on about $25, and ask which meals are included.</p></div></div></section>
+    <section class="spot-part" id="spot-near"><h2>On the map</h2><div><div class="spot-map" id="spot-map" role="region" aria-label="Map with Song-Kul and places nearby"></div><p class="map-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=41.8414,75.1552" target="_blank" rel="noopener">Open in Google Maps</a><button class="link" data-spotmap="song-kul">See it on our big map</button></p>
+      <h3>Places nearby</h3><ul class="near"><li><a href="places/ala-archa/" data-spot="ala-archa"><strong>Ala-Archa</strong><span>About 100 km in a straight line</span></a></li><li><a href="places/burana/" data-spot="burana"><strong>Burana Tower</strong><span>About 100 km in a straight line</span></a></li></ul>
+      <details class="rest all-places"><summary>All 17 places</summary><ul><li><a href="places/bishkek/" data-spot="bishkek">Bishkek</a></li><li><a href="places/ala-archa/" data-spot="ala-archa">Ala-Archa</a></li><li><a href="places/burana/" data-spot="burana">Burana Tower</a></li><li><a href="places/issyk-kul/" data-spot="issyk-kul">Issyk-Kul</a></li><li><a href="places/karakol/" data-spot="karakol">Karakol</a></li><li><a href="places/karakol-ski/" data-spot="karakol-ski">Karakol ski resort</a></li><li><a href="places/ala-kul/" data-spot="ala-kul">Ala-Kul lake</a></li><li><a href="places/arashan/" data-spot="arashan">Altyn-Arashan</a></li><li><a href="places/jeti-oguz/" data-spot="jeti-oguz">Jeti-Oguz</a></li><li><a href="places/skazka/" data-spot="skazka">Fairytale Canyon</a></li><li><a href="places/ak-say/" data-spot="ak-say">Ak-Say canyons</a></li><li><a href="places/bokonbayevo/" data-spot="bokonbayevo">Bokonbayevo</a></li><li>Song-Kul</li><li><a href="places/kel-suu/" data-spot="kel-suu">Kel-Suu</a></li><li><a href="places/tash-rabat/" data-spot="tash-rabat">Tash-Rabat</a></li><li><a href="places/arslanbob/" data-spot="arslanbob">Arslanbob</a></li><li><a href="places/osh/" data-spot="osh">Sulaiman-Too, Osh</a></li></ul></details>
+      </div></section>
+    <section class="spot-part" id="spot-next"><h2>Keep it for later</h2><div><p class="lead">Save this place, and see which months work for everything on your list.</p><div class="save-box"><button class="save" data-save aria-pressed="false">Save to my trip</button><span class="small" role="status"></span></div><button class="go second" data-copy="page">Copy the link to this page</button><p class="small" id="copy-said" role="status"></p></div></section>
+    <section class="spot-part" id="spot-from"><h2>Where this comes from</h2><div><p>We read these pages on 31 December 2026. Prices change, so take them as a guide.</p><ul class="sources"><li><a href="https://visitkyrgyzstan.org/bishkek-to-song-kul/" target="_blank" rel="noopener">Visit Kyrgyzstan (private guide)</a><span>Transport and prices, 26 December 2026</span></li><li><a href="https://central-asia.guide/kyrgyzstan/destinations-kg/naryn/song-kul/" target="_blank" rel="noopener">Central Asia Guide</a><span>Season and roads, 30 December 2026</span></li><li><a href="https://www.journalofnomads.com/song-kul-horse-trek/" target="_blank" rel="noopener">Journal of Nomads</a><span>Horse treks and yurts, November 2026</span></li><li><a href="https://economist.kg/transport/2025/04/18/pierieval-kalmak-ashuu-v-narynskoi-oblasti-otkroiut-v-kontsie-aprielia/" target="_blank" rel="noopener">Economist.kg</a><span>The main pass, 18 April 2025</span></li><li><a href="https://nomadsland.travel/en/before-you-go/kyrgyzstan/places-to-stay/yurt/yurt-camp-song-kul-travel" target="_blank" rel="noopener">Nomad's Land</a><span>The winter camp</span></li><li><a href="https://werent.kg/blog/song-kul-by-car" target="_blank" rel="noopener">WeRent</a><span>Driving, cash and cold nights, 10 August 2026</span></li><li><a href="https://economist.kg/transport/2026/07/27/son-kul-shtrafy-ezda-pastbishcha/" target="_blank" rel="noopener">Economist.kg</a><span>The fines, 27 July 2026</span></li><li><a href="https://en.wikipedia.org/wiki/Song-K%C3%B6l" target="_blank" rel="noopener">Wikipedia</a><span>Height, ice and temperatures</span></li></ul>
+      <h3>What we don't know</h3><ul class="know"><li>When the pass opens in 2027. In 2025 it was 27 April.</li><li>What CBT Kochkor charges now.</li></ul></div></section>
+  </article></section>
+  <div id="map" role="region" aria-label="Map"></div>
+</main>
+<div id="sheet" class="sheet" aria-live="polite"></div>
+<button id="map-toggle" class="map-toggle">Map</button>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin></script>
+<script src="reels.js?v=202612311616"></script>
+<script src="food.js?v=202612311616"></script>
+<script src="watch.js?v=202612311616"></script>
+<script src="placeinfo.js?v=202612311616"></script>
+<script src="example.js?v=202612311616"></script>
+<script src="guide.js?v=202612311616"></script>
+<script src="own.js?v=202612311616"></script>
+<script src="save.js?v=202612311616"></script>
+<script src="trips.js?v=202612311616"></script>
+<script src="pieces.js?v=202612311616"></script>
+<script src="mytrip.js?v=202612311616"></script>
+<script src="unknown.js?v=202612311616"></script>
+<script src="place.js?v=202612311616"></script>
+<script src="app.js?v=202612311616"></script>
+<script src="feed.js?v=202612311616"></script>
+</body>
+</html>

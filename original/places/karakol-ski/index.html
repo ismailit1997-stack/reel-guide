@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Made by make-pages.mjs. Don't change this file, change the facts and run it again -->
+<base href="../../">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Karakol ski resort: when to go, how to get there and what it costs</title>
+<meta name="description" content="A small ski resort in spruce forest above Karakol, with four chairlifts and about 20 km of runs. The top is at 3,040 m, and you can see Issyk-Kul from there. Best months: January and February.">
+<link rel="canonical" href="https://ismailit1997-stack.github.io/reel-guide/original/places/karakol-ski/">
+<meta property="og:title" content="Karakol ski resort: when to go, how to get there and what it costs">
+<meta property="og:description" content="A small ski resort in spruce forest above Karakol, with four chairlifts and about 20 km of runs. The top is at 3,040 m, and you can see Issyk-Kul from there. Best months: January and February.">
+<meta property="og:url" content="https://ismailit1997-stack.github.io/reel-guide/original/places/karakol-ski/">
+<meta property="og:image" content="https://i.ytimg.com/vi/2yY1TNURIS8/oardefault.jpg">
+<meta name="theme-color" content="#0f2f5a">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin>
+<link rel="stylesheet" href="style.css?v=202612311616">
+<link rel="stylesheet" href="feed.css?v=202612311616">
+<link rel="stylesheet" href="place.css?v=202612311616">
+</head>
+<body data-view="place" class="open">
+<header class="top" id="top">
+  <a class="brand-link" href="./" data-view="reels">Kyrgyzstan<span>, reel by reel</span></a>
+  <nav id="tabs" aria-label="Main"><button data-view="reels">Reels</button><button data-view="map">Map</button><button data-view="list">Things to do</button></nav>
+  <div class="top-tools">
+    <button id="paste-open" aria-expanded="false" aria-controls="paste-top">Paste<span>a reel</span></button>
+    <button id="mine" aria-label="My trip"></button>
+    <select id="when-top" aria-label="When are you going?"></select>
+  </div>
+  <form id="paste-top" hidden><label for="link-top">Saw a reel somewhere else?</label><div><input id="link-top" name="link" inputmode="url" autocomplete="off" placeholder="Instagram or YouTube link"><button>Find it</button></div><p>We'll tell you where in Kyrgyzstan it is, if we know it.</p></form>
+</header>
+<div class="trip-row" id="trip-row">
+  <div id="trip" role="group" aria-labelledby="trip-ask">
+    <p id="trip-ask">How many days do you have, and which month?</p>
+    <select id="days-top" aria-label="How many days do you have?"></select>
+    <button id="trip-skip" data-skiptrip>Skip</button>
+    <button id="trip-clear" data-cleartrip aria-label="Clear the days and the month">Clear</button>
+    <p id="trip-said" role="status"></p>
+  </div>
+  <select id="kind-top" aria-label="What do you want to see?"></select>
+  <div class="chips" id="chips" role="group" aria-label="What do you want to see?"></div>
+</div>
+<section id="feed" aria-label="Reels">
+  <div class="feed-body">
+    <div id="feed-back" aria-hidden="true"></div>
+    <div id="reels" tabindex="0" role="region" aria-label="Scroll for the next reel"></div>
+    <div class="rail" id="rail"></div>
+    <div class="next-up" id="next-up" role="group" aria-label="The next reels"></div>
+    <div class="live"><div id="reel-map" role="region" aria-label="Where the reel is"></div><div id="country"></div></div>
+    <div id="reel-info"></div>
+  </div>
+</section>
+<section id="explore" aria-label="Map of the reels">
+  <div class="explore-map"><div id="wide-map" role="region" aria-label="Map"></div><div id="hover" aria-hidden="true"></div><div id="peek"></div></div>
+  <div class="explore-list"><div id="filters"></div><div id="found"></div></div>
+</section>
+<main>
+  <section class="panel" id="panel" aria-live="polite" tabindex="-1"><div class="bar-top"><button class="back" data-back>← Back to the reels</button><label class="when"><span>When?</span><select id="when-home" data-when><option value="0" selected>Any month</option><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select></label></div><article class="spot">
+    <header class="spot-head"><div><h1 tabindex="-1">Karakol ski resort</h1><p>A small ski resort in spruce forest above Karakol, with four chairlifts and about 20 km of runs. The top is at 3,040 m, and you can see Issyk-Kul from there.</p></div>
+      <figure><img src="https://i.ytimg.com/vi/2yY1TNURIS8/oardefault.jpg" alt="The slope and the chairlift at Karakol ski resort on a sunny day" style="object-position:50% 50%" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/2yY1TNURIS8/hqdefault.jpg'"><figcaption>From the reel by <a href="https://www.youtube.com/@Xtravel.Expeditions" target="_blank" rel="noopener">Xtravel</a></figcaption></figure>
+      <dl class="glance"><div><dt>Best months</dt><dd>January and February</dd></div><div><dt>Fewest days from Bishkek</dt><dd>3 days<small>there and back</small></dd></div><div><dt>Cost</dt><dd>1,800 to 2,300 som a day</dd></div><div><dt>How hard</dt><dd>Runs for every level</dd></div></dl></header>
+    <section class="spot-part" id="spot-when"><h2>Can you go?</h2><div>
+    <ol class="bar" aria-hidden="true"><li class="ok"><span>J</span></li><li class="ok"><span>F</span></li><li class="ok"><span>M</span></li><li class=""><span>A</span></li><li class=""><span>M</span></li><li class=""><span>J</span></li><li class=""><span>J</span></li><li class=""><span>A</span></li><li class=""><span>S</span></li><li class=""><span>O</span></li><li class="ok"><span>N</span></li><li class="ok"><span>D</span></li></ol><p class="legend"><span class="ok">Possible</span><span class="shut">Outside the season</span></p>
+    <ul class="year"><li class="ok"><strong>November</strong><span>The resort planned to open on 18 November 2026. One ski site says the lifts started on 30 November. It depends on the snow.</span></li><li class="ok"><strong>December</strong><span>Snow was thin in December 2026. High-season prices run from 26 December to 12 January, with lifts every day.</span></li><li class="ok"><strong>January and February</strong><span>Usually the best snow.</span></li><li class="ok"><strong>March</strong><span>The published season ends on 31 March 2027.</span></li><li class="shut"><strong>April to October</strong><span>No skiing. The resort advertises forest walks and chairlift rides in summer, but gives no hours or prices.</span></li></ul>
+    <h3>Permits</h3><p class="">You don't need a border permit. One ski site says there's a gate on the road up: 200 som a person and 300 som a car, once a day.</p><div class="differ"><h4>Is it open right now? Sources don't agree</h4><ul><li>Open since 30 November 2026. <a href="https://skicentralasia.com/skiing-in-kyrgyzstan/karakol/" target="_blank" rel="noopener">Ski Central Asia, 20 December 2026</a></li><li>Not open yet, and no report from the lifts. <a href="https://www.snowsure.ai/resorts/karakol/snow-report" target="_blank" rel="noopener">SnowSure, 31 December 2026</a></li></ul><p>The resort's own news page hasn't changed since 2025. Call +996 772 53 40 81 before you travel.</p></div></div></section>
+    <section class="spot-part" id="spot-ways"><h2>Getting there from Bishkek</h2><div><p class="lead">Karakol is 5 to 7 hours away by road. Count a day to get there, a day on the slopes and a day back.</p><ul class="ways"><li><div><strong>Bishkek to Karakol</strong><p>Go to Karakol first, by minibus, shared taxi or private car. See the Karakol page.</p></div><dl><div><dt>Time</dt><dd>5 to 7 hours</dd></div><div><dt>Cost</dt><dd>About 500 to 600 som <small>by minibus, 2026</small></dd></div></dl></li><li><div><strong>Ski shuttle from Karakol</strong><p>Arashan Transfer leaves at 08:45 from the Kantis ski rental and comes back at 16:30. It goes when at least three seats are booked.</p></div><dl><div><dt>Cost</dt><dd>1,500 som <small>there and back, no date on their page</small></dd></div></dl></li><li><div><strong>Taxi from Karakol</strong><p>Agree on the pick-up time for the way back.</p></div><dl><div><dt>Time</dt><dd>About 20 minutes</dd></div><div><dt>Cost</dt><dd>About 3,000 som <small>there and back, December 2026</small></dd></div></dl></li></ul></div></section>
+    <section class="spot-part" id="spot-who"><h2>Who can take you</h2><div><div class="own yes"><h3>You can go on your own</h3><p>Take a taxi or the shuttle from Karakol. You can rent skis at the resort. Bring your passport for that.</p></div>
+    <h3>Companies and local offices we know</h3><ul class="takers"><li><div><strong>Karakol Ski Resort</strong><p>The resort itself. Call before you go, because opening depends on the snow.</p><p class="cost">Day pass 1,800 som Tuesday to Thursday, 2,000 som Friday to Monday, 2,300 som from 26 December to 12 January <small>winter 2026/27</small></p></div><a href="https://karakol-ski.kg/price" target="_blank" rel="noopener">Open their page</a></li><li><div><strong>Arashan Transfer</strong><p>The shuttle from town, and ski weekends from Bishkek.</p><p class="cost">Shuttle 1,500 som, weekend from 16,500 som <small>no date on their page</small></p></div><a href="https://arashantransfer.com/karakol-ski/" target="_blank" rel="noopener">Open their page</a></li><li><div><strong>Nomad Transfer</strong><p>Private car from Karakol. The driver waits.</p><p class="cost">$75 for the car, there and back <small>October 2026</small></p></div><a href="https://nomad-transfer.com/guides/karakol-ski-resort" target="_blank" rel="noopener">Open their page</a></li><li><div><strong>Destination Karakol</strong><p>Three-day winter weekend in Karakol. No price on the page.</p></div><a href="https://destinationkarakol.com/tours/winter-tours/" target="_blank" rel="noopener">Open their page</a></li><li><div><strong>Ala-Too Resort</strong><p>A new resort in Jyrgalan, opened on 1 December 2026. More runs, but no lake view.</p><p class="cost">Day pass 2,500 som in December <small>seen December 2026</small></p></div><a href="https://alatooresort.kg/en/" target="_blank" rel="noopener">Open their page</a></li><li><div><strong>The Nomads Travel</strong><p>The company behind the winter tour reel. Six days, with a full day at this resort. Next dates: 23 to 28 January and 20 to 25 February 2027.</p><p class="cost">$900 each, 6 days <small>seen December 2026</small></p></div><a href="https://www.instagram.com/thenomads.travel/" target="_blank" rel="noopener">Open Instagram</a></li><li><div><strong>Xtravel</strong><b class="posted">Posted a reel from here</b><p>Posted one of the reels below. We didn't find a page with this trip and its price.</p></div><a href="https://www.youtube.com/@Xtravel.Expeditions" target="_blank" rel="noopener">See the channel</a></li><li><div><strong>Asia Nomad</strong><b class="posted">Posted a reel from here</b><p>Posted one of the reels below. We didn't find a page with this trip and its price.</p></div><a href="https://www.youtube.com/@asianomadkg" target="_blank" rel="noopener">See the channel</a></li></ul>
+    <p class="small-note">Nobody pays to be on this list. We haven't travelled with these companies, so check the price and what's included before you pay.</p></div></section>
+    <section class="spot-part" id="spot-reels"><h2>3 reels from here</h2><div><p class="lead">Tap one to play it here. The videos stay on YouTube, on the channels of the people who made them.</p><ul class="spot-reels"><li data-spotreel="2yY1TNURIS8"><div class="spot-film"><button data-spotplay="2yY1TNURIS8" aria-label="Play A sunny ski day in Karakol, by Xtravel"><img src="https://i.ytimg.com/vi/2yY1TNURIS8/oardefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/2yY1TNURIS8/hqdefault.jpg'"><i aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></i></button></div>
+    <strong>A sunny ski day in Karakol</strong><span>Filmed by <a href="https://www.youtube.com/@Xtravel.Expeditions" target="_blank" rel="noopener">Xtravel</a></span><small>1,294 views</small></li><li data-spotreel="p8sFCT7m_ys"><div class="spot-film"><button data-spotplay="p8sFCT7m_ys" aria-label="Play The chairlift above the forest, by Asia Nomad"><img src="https://i.ytimg.com/vi/p8sFCT7m_ys/oardefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/p8sFCT7m_ys/hqdefault.jpg'"><i aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></i></button></div>
+    <strong>The chairlift above the forest</strong><span>Filmed by <a href="https://www.youtube.com/@asianomadkg" target="_blank" rel="noopener">Asia Nomad</a></span><small>1,156 views</small></li><li data-spotreel="7mCFaSX7uiM"><div class="spot-film"><button data-spotplay="7mCFaSX7uiM" aria-label="Play What was new at the Karakol ski resort, by Влад Притуляк"><img src="https://i.ytimg.com/vi/7mCFaSX7uiM/oardefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/7mCFaSX7uiM/hqdefault.jpg'"><i aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></i></button></div>
+    <strong>What was new at the Karakol ski resort</strong><span>Filmed by <a href="https://www.youtube.com/@VladislavPritulyak" target="_blank" rel="noopener">Влад Притуляк</a></span></li></ul><button class="go second" data-spotall="karakol-ski">Scroll through them in the reels</button></div></section>
+    <section class="spot-part" id="spot-do"><h2>What you can do here</h2><div><ul class="rows"><li><button class="row" data-exp="karakol-skiing"><i class="thumb" aria-hidden="true" style="background-size:1500px auto;background-position:-826px -338px"></i><span class="row-text"><strong>Ski above the lake</strong><span>Karakol ski</span><em class="">Nov to Mar</em></span></button></li></ul></div></section>
+    <section class="spot-part" id="spot-know"><h2>Good to know</h2><div><ul class="know"><li>A children's day pass (under 12) is 1,400 som. Everybody also pays 300 som for the card, and you don't get that back.</li><li>Night skiing is 18:30 to 22:00 and costs 1,300 to 1,500 som.</li><li>Ski rental is 900 som a day for older skis and 1,500 som for new ones.</li><li>Ask about Mondays. The price list has a Monday ticket, but one ski site says the lifts are closed that day.</li><li>Outside the marked runs nobody checks for avalanches. Only go there with the right gear and people who know how to use it.</li><li>A double room at the resort starts at 5,000 som, or 8,000 som in the high season.</li></ul></div></section>
+    <section class="spot-part" id="spot-near"><h2>On the map</h2><div><div class="spot-map" id="spot-map" role="region" aria-label="Map with Karakol ski resort and places nearby"></div><p class="map-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=42.4084,78.4662" target="_blank" rel="noopener">Open in Google Maps</a><button class="link" data-spotmap="karakol-ski">See it on our big map</button></p>
+      <h3>Places nearby</h3><ul class="near"><li><a href="places/karakol/" data-spot="karakol"><strong>Karakol</strong><span>About 10 km in a straight line</span></a></li><li><a href="places/ala-kul/" data-spot="ala-kul"><strong>Ala-Kul lake</strong><span>About 10 km in a straight line</span></a></li><li><a href="places/arashan/" data-spot="arashan"><strong>Altyn-Arashan</strong><span>About 15 km in a straight line</span></a></li><li><a href="places/jeti-oguz/" data-spot="jeti-oguz"><strong>Jeti-Oguz</strong><span>About 20 km in a straight line</span></a></li></ul>
+      <details class="rest all-places"><summary>All 17 places</summary><ul><li><a href="places/bishkek/" data-spot="bishkek">Bishkek</a></li><li><a href="places/ala-archa/" data-spot="ala-archa">Ala-Archa</a></li><li><a href="places/burana/" data-spot="burana">Burana Tower</a></li><li><a href="places/issyk-kul/" data-spot="issyk-kul">Issyk-Kul</a></li><li><a href="places/karakol/" data-spot="karakol">Karakol</a></li><li>Karakol ski resort</li><li><a href="places/ala-kul/" data-spot="ala-kul">Ala-Kul lake</a></li><li><a href="places/arashan/" data-spot="arashan">Altyn-Arashan</a></li><li><a href="places/jeti-oguz/" data-spot="jeti-oguz">Jeti-Oguz</a></li><li><a href="places/skazka/" data-spot="skazka">Fairytale Canyon</a></li><li><a href="places/ak-say/" data-spot="ak-say">Ak-Say canyons</a></li><li><a href="places/bokonbayevo/" data-spot="bokonbayevo">Bokonbayevo</a></li><li><a href="places/song-kul/" data-spot="song-kul">Song-Kul</a></li><li><a href="places/kel-suu/" data-spot="kel-suu">Kel-Suu</a></li><li><a href="places/tash-rabat/" data-spot="tash-rabat">Tash-Rabat</a></li><li><a href="places/arslanbob/" data-spot="arslanbob">Arslanbob</a></li><li><a href="places/osh/" data-spot="osh">Sulaiman-Too, Osh</a></li></ul></details>
+      </div></section>
+    <section class="spot-part" id="spot-next"><h2>Keep it for later</h2><div><p class="lead">Save this place, and see which months work for everything on your list.</p><div class="save-box"><button class="save" data-save aria-pressed="false">Save to my trip</button><span class="small" role="status"></span></div><button class="go second" data-copy="page">Copy the link to this page</button><p class="small" id="copy-said" role="status"></p></div></section>
+    <section class="spot-part" id="spot-from"><h2>Where this comes from</h2><div><p>We read these pages on 31 December 2026. Prices change, so take them as a guide.</p><ul class="sources"><li><a href="https://karakol-ski.kg/price" target="_blank" rel="noopener">Karakol Ski Resort</a><span>Prices and dates, winter 2026/27</span></li><li><a href="https://karakol-ski.kg/winter/" target="_blank" rel="noopener">Karakol Ski Resort</a><span>Lifts, runs and height</span></li><li><a href="https://24.kg/a/1038895" target="_blank" rel="noopener">24.kg</a><span>The same prices, 23 December 2026</span></li><li><a href="https://skicentralasia.com/skiing-in-kyrgyzstan/karakol/" target="_blank" rel="noopener">Ski Central Asia</a><span>Opening day, gate fee and taxi, 20 December 2026</span></li><li><a href="https://kgnomad.com/practical/skiing-kyrgyzstan/" target="_blank" rel="noopener">KG Nomad</a><span>Best months for snow, 12 November 2026</span></li><li><a href="https://arashantransfer.com/karakol-ski/" target="_blank" rel="noopener">Arashan Transfer</a><span>The shuttle</span></li></ul>
+      <h3>What we don't know</h3><ul class="know"><li>If the lifts run today. We found no word from the resort itself.</li><li>The lift's hours and price in summer.</li></ul></div></section>
+  </article></section>
+  <div id="map" role="region" aria-label="Map"></div>
+</main>
+<div id="sheet" class="sheet" aria-live="polite"></div>
+<button id="map-toggle" class="map-toggle">Map</button>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin></script>
+<script src="reels.js?v=202612311616"></script>
+<script src="food.js?v=202612311616"></script>
+<script src="watch.js?v=202612311616"></script>
+<script src="placeinfo.js?v=202612311616"></script>
+<script src="example.js?v=202612311616"></script>
+<script src="guide.js?v=202612311616"></script>
+<script src="own.js?v=202612311616"></script>
+<script src="save.js?v=202612311616"></script>
+<script src="trips.js?v=202612311616"></script>
+<script src="pieces.js?v=202612311616"></script>
+<script src="mytrip.js?v=202612311616"></script>
+<script src="unknown.js?v=202612311616"></script>
+<script src="place.js?v=202612311616"></script>
+<script src="app.js?v=202612311616"></script>
+<script src="feed.js?v=202612311616"></script>
+</body>
+</html>
