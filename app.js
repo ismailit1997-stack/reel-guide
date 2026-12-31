@@ -3,7 +3,7 @@ const LONG = ["January","February","March","April","May","June","July","August",
 const MATCH = { named: "Named in the reel", self: "Posted the reel", found: "Not from the reel, found separately", none: "No guide needed" };
 const CLOSE = { same: "The same trip", similar: "A similar trip" };
 const CREDIT = '<a href="https://s2maps.eu" target="_blank" rel="noopener">Sentinel-2 cloudless by EOX</a>, Copernicus data 2016 & 2017';
-const state = { view: "reels", month: 0, days: 0, tag: "", text: "", exp: null, answer: null, pick: null, reel: null, pasted: null, unknown: null, error: "", link: "", reelsOn: false, version: 0, moment: null, example: false, food: null, opening: null, place: null, from: null, more: [] };
+const state = { view: "home", month: 0, days: 0, tag: "", text: "", exp: null, answer: null, pick: null, reel: null, pasted: null, unknown: null, error: "", link: "", reelsOn: false, version: 0, moment: null, example: false, food: null, opening: null, place: null, from: null, more: [] };
 // The shared page (see index.html there) uses a saved map picture and links to Instagram, because its host blocks both.
 const SHARED = "shared" in document.documentElement.dataset;
 // Addresses. A page is #name after the address of the site. Only a place has a real address of its own, places/<id>/, because Google
@@ -74,11 +74,11 @@ function readLink(text) {
     return { id: host === "tiktok.com" ? undefined : u.searchParams.get("v") || u.pathname.match(/^\/(?:shorts\/|embed\/)?([\w-]{11})$/)?.[1], url: u.origin + u.pathname + (u.searchParams.get("v") ? "?v=" + encodeURIComponent(u.searchParams.get("v")) : ""), from: host === "tiktok.com" ? "TikTok" : "YouTube" };
   return null;
 }
+const linkError = link => !link ? "That isn't a link to a reel or video. In Instagram, tap Share, then Copy link, and paste it here." : link.share ? "This is a short share link, and it hides which reel it is. Open it in your browser, then copy the address from there." : "";
 function findReel(text) {
   const link = readLink(text.trim());
   Object.assign(state, { error: "", unknown: null, pasted: null, link: text.trim() });
-  if (!link) state.error = "That isn't a link to a reel or video. In Instagram, tap Share, then Copy link, and paste it here.";
-  else if (link.share) state.error = "This is a short share link, and it hides which reel it is. Open it in your browser, then copy the address from there.";
+  if (linkError(link)) state.error = linkError(link);
   else {
     const hits = EXPERIENCES.filter(x => x.reels.includes(link.id));
     const food = FOOD.find(f => f.video.id === link.id);
@@ -198,7 +198,12 @@ function paintMap() {
 const whenBox = () => `<label class="when"><span>When?</span><select id="when-${state.exp ? "trip" : "home"}" data-when>${["Any month", ...LONG].map((n, i) => `<option value="${i}"${i === state.month ? " selected" : ""}>${n}</option>`).join("")}</select></label>`;
 
 /* Panel */
-const row = x => `<li><button class="row" data-exp="${x.id}">${thumb(placeOf(x))}<span class="row-text"><strong>${esc(x.title)}</strong><span>${esc(placeOf(x).name)}</span><em class="${state.month && inSeason(x) ? "now" : ""}">${span(x.months)}</em></span></button></li>`;
+// A picture from its own reel, or else from a reel of the same place, a different one for each thing to do there (dYL… only shows a face). Without a reel it's the place from above
+function rowPic(x) {
+  const l = WHERE[x.place] ? WATCH.filter(r => r.place === x.place && !r.wide && r.id !== "dYLxrQlq3A4") : [], r = WATCH.find(r => x.reels.includes(r.id)) || l[at(x.place).findIndex(y => y.id === x.id) % (l.length || 1)];
+  return r ? `<i class="thumb eat" aria-hidden="true">${shotOf(r)}</i>` : thumb(placeOf(x));
+}
+const row = x => `<li><button class="row" data-exp="${x.id}">${rowPic(x)}<span class="row-text"><strong>${esc(x.title)}</strong><span>${esc(placeOf(x).name)}</span><em class="${state.month && inSeason(x) ? "now" : ""}">${span(x.months)}</em></span></button></li>`;
 // Different kinds of things first, so the short list shows what there is. In a chosen month, its best things come first
 function varied(rows) {
   const seen = new Set(), first = rows.filter(x => !seen.has(x.tags[0]) && seen.add(x.tags[0]));
@@ -209,8 +214,8 @@ function listItems() {
   const looking = !!state.tag || !!state.text, short = (key, list, n, draw, what) => { const all = looking || state.more.includes(key) || list.length <= n + 1; return `<ul>${(all ? list : list.slice(0, n)).map(draw).join("")}</ul>${all ? "" : `<button class="more-list" data-more="${key}">Show all ${list.length} ${what}</button>`}`; };
   const rows = EXPERIENCES.filter(wanted), now = varied(rows.filter(inSeason)), later = rows.filter(x => !inSeason(x)), eat = FOOD.filter(wantedFood), guided = tripList();
   if (!rows.length && !eat.length && !guided) return `<p class="empty">Nothing matches that yet. Try “horse” or “noodles”, or <button class="link" data-clear>show everything</button>.</p>`;
-  return `${guided}${now.length ? `<h2>${state.month ? "Good in " + month() : "Things to do"}</h2>${short("do", now, 4, row, "things to do")}` : rows.length ? `<p class="empty">None of these work in ${month()}. Pick another month.</p>` : ""}
-    ${eat.length ? `<h2>${EAT}</h2>${short("eat", eat, 2, foodRow, "places to eat")}` : ""}
+  return `${guided}${now.length ? `${state.month ? `<h2>Good in ${month()}</h2>` : ""}${short("do", now, phone.matches ? 4 : 6, row, "things to do")}` : rows.length ? `<p class="empty">None of these work in ${month()}. Pick another month.</p>` : ""}
+    ${eat.length ? `<h2>${EAT}</h2>${short("eat", eat, phone.matches ? 2 : 3, foodRow, "places to eat")}` : ""}
     ${later.length ? `<details class="rest later"${looking || !now.length ? " open" : ""}><summary>Not in ${month()} (${later.length})</summary><ul>${later.map(row).join("")}</ul></details>` : ""}`;
 }
 function pasteResult() {
@@ -226,13 +231,12 @@ function requests() {
   return `<section class="requests"><h2>Reels you asked about</h2><ul>${list.map((r, i) => `<li><button class="link" data-ask="${esc(r.url)}">${esc([...(r.seen || []), r.note].filter(Boolean).join(", ") || r.from + (r.from === "Instagram" ? " reel" : " video"))}</button><button class="link" data-remove="${i}" aria-label="Remove ${esc(r.note || "reel " + (i + 1))}">Remove</button></li>`).join("")}</ul></section>`;
 }
 function homeView() {
-  return `<div class="hero"><header><h1>Paste the reel you saw</h1><p>See where in Kyrgyzstan it is, when to go and who can take you.</p></header>
-    <form class="paste" id="paste"><input id="link" aria-label="Link to the reel" inputmode="url" autocomplete="off" placeholder="Instagram or YouTube link" value="${esc(state.link)}"><button>Find it</button></form>
-    <p class="try">No link ready? Try <button class="link" data-try="DdWEtTnDlYy">a horse ride</button> or <button class="link" data-try="DeugwbvRIMO">a whole trip</button>.</p></div>
-    ${pasteResult()}${tripLink()}
-    <div class="browse"><label class="search"><span>Or search</span><input id="q" type="search" placeholder="Horse, noodles" value="${esc(state.text)}"></label>${whenBox()}</div>
+  const form = `<form class="paste" id="paste"><input id="link" aria-label="Link to the reel" inputmode="url" autocomplete="off" placeholder="Instagram or YouTube link" value="${esc(state.link)}"><button>Find it</button></form>`, stuck = state.error || state.pasted;
+  return `<header class="list-head"><h1>Things to do</h1><p>What you can do in Kyrgyzstan, when it works and who can take you.</p></header>
+    ${stuck ? `<div class="stuck">${state.error ? form : ""}${pasteResult()}</div>` : ""}${tripLink()}
+    <div class="browse"><label class="search"><span>Search</span><input id="q" type="search" placeholder="Horse, noodles" value="${esc(state.text)}"></label>${whenBox()}</div>
     <div class="tags">${tags.map(t => `<button data-tag="${t}" aria-pressed="${state.tag === t}">${t}</button>`).join("")}</div>
-    <div id="list">${listItems()}</div>${requests()}
+    <div id="list">${listItems()}</div>${stuck ? "" : `<section class="ask-more"><h2>Saw it in a reel?</h2><p>Paste the link and we'll look it up.</p>${form}</section>`}${requests()}
     <p class="foot">Do you take people on trips? <button class="link" data-extab="form">Add your own trip</button></p>
     <p class="foot">Early demo. Details checked 30 December 2026. The companies and creators shown haven't been contacted. Satellite pictures: ${CREDIT}.</p>`;
 }
@@ -379,13 +383,13 @@ function paint() {
   const x = current(), f = theFood(), panel = $("#panel"), top = panel.scrollTop;
   const open = !!x || !!state.answer || state.example || !!state.food || !!state.unknown || !!state.mine || !!state.place;
   document.body.classList.toggle("open", open); showMap(false); stopFilm(); closeSpot(); ex.sec = 0;
-  document.title = state.place ? spotTitle(state.place) : x ? `${x.title}, ${placeOf(x).name}` : state.answer ? ANSWERS[state.answer].title : state.example ? ex.tab === "form" ? "Add your trip" : `${custom() ? MINE.title || "Your trip" : "Ride to Kok-Jaiyk"}${MINE.who ? ` with ${MINE.who}` : ""}` : f ? `${f.name}, ${TOWNS[f.place]}` : state.unknown ? "A reel we don't know yet" : state.mine ? "My trip" : "Kyrgyzstan, reel by reel";
+  document.title = state.place ? spotTitle(state.place) : x ? `${x.title}, ${placeOf(x).name}` : state.answer ? ANSWERS[state.answer].title : state.example ? ex.tab === "form" ? "Add your trip" : `${custom() ? MINE.title || "Your trip" : "Ride to Kok-Jaiyk"}${MINE.who ? ` with ${MINE.who}` : ""}` : f ? `${f.name}, ${TOWNS[f.place]}` : state.unknown ? "A reel we don't know yet" : state.mine ? "My trip" : { places: "Places in Kyrgyzstan", map: "Map of the reels, Kyrgyzstan", list: "Things to do in Kyrgyzstan" }[state.view] || "Kyrgyzstan, reel by reel";
   panel.innerHTML = state.place ? spotView(state.place) : x ? expView(x) : state.answer ? answerView(state.answer) : state.example ? (ex.tab === "form" ? exampleForm() : guidePage()) : f ? foodView(f) : state.opening ? `<div class="bar-top"><button class="back" data-back>${backName()}</button></div><p class="empty">Opening the trip.</p>` : state.unknown ? newView(state.unknown) : state.mine ? planView() : homeView();
   panel.scrollTop = top;
   showView(state.place ? "place" : open || state.opening ? "page" : state.view); if (state.place) mountSpot(state.place);
   paintMap(); mountMinis(); loadReel(); if (onRoad() || f) showSecond(); growMix();
 }
-function setHash(name) { showPaste(false); if (pageName() !== name) try { history.pushState(null, "", address(name)); } catch { /* the page still works without it */ } }
+function setHash(name) { if (pageName() !== name) try { history.pushState(null, "", address(name)); } catch { /* the page still works without it */ } }
 function openExp(id, reel) {
   const x = EXPERIENCES.find(y => y.id === id); if (!x) return;
   state.from = ANSWERS[state.answer]?.kind === "mix" ? state.answer : null; // so the visitor can go back to the whole trip
@@ -423,7 +427,7 @@ function goHome() {
 function openHash() {
   const h = pageName(), a = h.replace(/^reel-/, ""), w = h.startsWith("watch-") && WATCH.find(r => r.id === h.slice(6));
   if (w) return state.view = "reels", feed.want = w.id, feed.moved = true, goHome(), true;
-  if (h === "map" || h === "things") return state.view = h === "map" ? "map" : "list", goHome(), true;
+  const view = { map: "map", things: "list", places: "places", reels: "reels" }[h]; if (view) return state.view = view, goHome(), true;
   if (h === "my-trip" || h.startsWith("plan-")) return openPlan(h), true;
   if (h.startsWith("new-")) return openNew(h);
   if (h.startsWith("place-") && spotOn(h.slice(6))) { // an old link with #place-... gets the real address, without an extra step back
@@ -433,7 +437,7 @@ function openHash() {
   if (h === "example-ride") openExp("jeti-oguz-ride", VIDEO.id); else if (h === "add-trip") openExample(); else if (h === "my-page") openGuide("own"); else if (h === "example-guide") openGuide("sample", SAMPLE_PAGE); else if (h.startsWith("trip-")) openTrip(h.slice(5)); else if (h.startsWith("guide-")) openGuide("link", fromLink(h.slice(6)), h); else if (FOOD.some(f => f.id === h)) openFood(h); else if (h !== a && ANSWERS[a]) openAnswer(a); else if (EXPERIENCES.some(x => x.id === h.split(".")[0])) { const [id, v] = h.split("."); openExp(id, EXPERIENCES.find(x => x.id === id).versions?.find(o => o.icon === v)?.reels[0]); } else return false;
   return true;
 }
-addEventListener("popstate", () => { if (!openHash()) { state.view = "reels"; goHome(); } }); // no name in the address is the front page
+addEventListener("popstate", () => { front.back = true; if (!openHash()) { state.view = "home"; goHome(); } front.back = false; }); // no name in the address is the front page
 
 $("#panel").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return; const d = b.dataset;

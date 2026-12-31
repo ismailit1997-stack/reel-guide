@@ -13,29 +13,27 @@
 <meta property="og:description" content="Pale clay canyons and dry riverbeds near the south shore of Issyk-Kul, about 16 km from Bokonbayevo. There's no gate and no single path, so you just walk in. Best months: Late May to September.">
 <meta property="og:url" content="https://ismailit1997-stack.github.io/reel-guide/places/ak-say/">
 <meta property="og:image" content="https://i.ytimg.com/vi/CqS7yzfffdY/oar3.jpg">
-<meta name="theme-color" content="#0f2f5a">
+<meta name="theme-color" content="#0f1113">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin>
-<link rel="stylesheet" href="style.css?v=202612311616">
-<link rel="stylesheet" href="feed.css?v=202612311616">
-<link rel="stylesheet" href="place.css?v=202612311616">
+<link rel="stylesheet" href="style.css?v=202612311815">
+<link rel="stylesheet" href="feed.css?v=202612311815">
+<link rel="stylesheet" href="place.css?v=202612311815">
+<link rel="stylesheet" href="look.css?v=202612311815">
 </head>
 <body data-view="place" class="open">
 <header class="top" id="top">
-  <a class="brand-link" href="./" data-view="reels">Kyrgyzstan<span>, reel by reel</span></a>
-  <nav id="tabs" aria-label="Main"><button data-view="reels">Reels</button><button data-view="map">Map</button><button data-view="list">Things to do</button></nav>
-  <div class="top-tools">
-    <button id="paste-open" aria-expanded="false" aria-controls="paste-top">Paste<span>a reel</span></button>
-    <button id="mine" aria-label="My trip"></button>
-    <select id="when-top" aria-label="When are you going?"></select>
-  </div>
-  <form id="paste-top" hidden><label for="link-top">Saw a reel somewhere else?</label><div><input id="link-top" name="link" inputmode="url" autocomplete="off" placeholder="Instagram or YouTube link"><button>Find it</button></div><p>We'll tell you where in Kyrgyzstan it is, if we know it.</p></form>
+  <a class="logo" href="./" data-view="home" aria-label="Kyrgyzstan, to the front page">Kg</a>
+  <nav id="tabs" aria-label="Main"><a href="./" data-view="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="#reels" data-view="reels"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span>Reels</span></a><a href="#map" data-view="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5zM9 4v13.5M15 6.5V20"/></svg><span>Map</span></a><a href="#places" data-view="places"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l6.5-13 4 7.5 2-3.5L21 20zM7.5 11l2 1.6 2-1.6"/></svg><span>Places</span></a><a href="#things" data-view="list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Things to do</span></a></nav>
+  <button class="loud" data-loud><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="off" d="M17 9.5l5 5M22 9.5l-5 5"/></svg><span>Turn sound on</span></button>
+  <button id="mine" aria-label="My trip"></button>
 </header>
 <div class="trip-row" id="trip-row">
   <div id="trip" role="group" aria-labelledby="trip-ask">
     <p id="trip-ask">How many days do you have, and which month?</p>
     <select id="days-top" aria-label="How many days do you have?"></select>
+    <select id="when-top" aria-label="When are you going?"></select>
     <button id="trip-skip" data-skiptrip>Skip</button>
     <button id="trip-clear" data-cleartrip aria-label="Clear the days and the month">Clear</button>
     <p id="trip-said" role="status"></p>
@@ -43,6 +41,7 @@
   <select id="kind-top" aria-label="What do you want to see?"></select>
   <div class="chips" id="chips" role="group" aria-label="What do you want to see?"></div>
 </div>
+<div id="front"></div>
 <section id="feed" aria-label="Reels">
   <div class="feed-body">
     <div id="feed-back" aria-hidden="true"></div>
@@ -58,10 +57,10 @@
   <div class="explore-list"><div id="filters"></div><div id="found"></div></div>
 </section>
 <main>
-  <section class="panel" id="panel" aria-live="polite" tabindex="-1"><div class="bar-top"><button class="back" data-back>← Back to the reels</button><label class="when"><span>When?</span><select id="when-home" data-when><option value="0" selected>Any month</option><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select></label></div><article class="spot">
-    <header class="spot-head"><div><h1 tabindex="-1"><span class="whole">Ak-Say</span> canyons</h1><p>Pale clay canyons and dry riverbeds near the south shore of Issyk-Kul, about 16 km from Bokonbayevo. There's no gate and no single path, so you just walk in.</p></div>
-      <figure><img src="https://i.ytimg.com/vi/CqS7yzfffdY/oar3.jpg" alt="The ridges of the Ak-Say canyons from above" style="object-position:50% 50%" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/CqS7yzfffdY/hqdefault.jpg'"><figcaption>From the reel by <a href="https://www.youtube.com/@valentino999mj8" target="_blank" rel="noopener">Valentino999mj</a></figcaption></figure>
-      <dl class="glance"><div><dt>Best months</dt><dd>Late May to September</dd></div><div><dt>Fewest days from Bishkek</dt><dd>2 days<small>there and back</small></dd></div><div><dt>Cost</dt><dd>We found no ticket price. A yurt bed is from 2,400 som.</dd></div><div><dt>How hard</dt><dd>Easy walks, rough road in</dd></div></dl></header>
+  <section class="panel" id="panel" aria-live="polite" tabindex="-1"><div class="bar-top"><button class="back" data-back>← Back to the front page</button><label class="when"><span>When?</span><select id="when-home" data-when><option value="0" selected>Any month</option><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select></label></div><section class="band" style="--c:#9b4a20"><div class="band-pic"><div class="full soft"><img src="https://i.ytimg.com/vi/CqS7yzfffdY/oardefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/CqS7yzfffdY/hqdefault.jpg'"></div><div class="clip" data-clip="CqS7yzfffdY"><img src="https://i.ytimg.com/vi/CqS7yzfffdY/oardefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/CqS7yzfffdY/hqdefault.jpg'"></div></div>
+    <div class="band-text"><h1 tabindex="-1"><span class="whole">Ak-Say</span> canyons</h1><p>Pale clay canyons and dry riverbeds near the south shore of Issyk-Kul, about 16 km from Bokonbayevo. There's no gate and no single path, so you just walk in.</p><ul class="band-facts"><li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Late May to September</li><li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3.5 2"/></svg>2 days from Bishkek and back</li></ul>
+      <div class="now-on"><div><a class="now-title" href="#watch-CqS7yzfffdY" data-watch="CqS7yzfffdY">Ak-Say canyons from above</a><button class="loud" data-loud><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="off" d="M17 9.5l5 5M22 9.5l-5 5"/></svg><span>Turn sound on</span></button></div><div class="band-reels"><button data-swap="CqS7yzfffdY" aria-pressed="true" aria-label="Play: Ak-Say canyons from above"><img src="https://i.ytimg.com/vi/CqS7yzfffdY/oardefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/CqS7yzfffdY/hqdefault.jpg'"></button><button data-swap="dYLxrQlq3A4" aria-pressed="false" aria-label="Play: On foot in the Ak-Say canyons"><img src="https://i.ytimg.com/vi/dYLxrQlq3A4/oar2.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/dYLxrQlq3A4/hqdefault.jpg'"></button></div></div></div></section><article class="spot">
+    <dl class="glance"><div><dt>Best months</dt><dd>Late May to September</dd></div><div><dt>Fewest days from Bishkek</dt><dd>2 days<small>there and back</small></dd></div><div><dt>Cost</dt><dd>We found no ticket price. A yurt bed is from 2,400 som.</dd></div><div><dt>How hard</dt><dd>Easy walks, rough road in</dd></div></dl>
     <section class="spot-part" id="spot-when"><h2>Can you go?</h2><div>
     <ol class="bar" aria-hidden="true"><li class=""><span>J</span></li><li class=""><span>F</span></li><li class=""><span>M</span></li><li class="ok"><span>A</span></li><li class="ok"><span>M</span></li><li class="ok"><span>J</span></li><li class="ok"><span>J</span></li><li class="ok"><span>A</span></li><li class="ok"><span>S</span></li><li class="ok"><span>O</span></li><li class=""><span>N</span></li><li class=""><span>D</span></li></ol><p class="legend"><span class="ok">Possible</span><span class="shut">Outside the season</span></p>
     <ul class="year"><li class="shut"><strong>November to March</strong><span>Snow makes the road hard. The yurt camp is closed from 31 October to 24 March.</span></li><li class="ok"><strong>April and May</strong><span>One tour company likes spring best. Another writer says to wait until late May.</span></li><li class="ok"><strong>June to September</strong><span>20 to 30°C, sometimes hotter. Bring a lot of water.</span></li><li class="ok"><strong>October</strong><span>Cooler. The camp stays open until the 30th.</span></li></ul>
@@ -73,7 +72,7 @@
     <section class="spot-part" id="spot-reels"><h2>2 reels from here</h2><div><p class="lead">Tap one to play it here. The videos stay on YouTube, on the channels of the people who made them.</p><ul class="spot-reels"><li data-spotreel="CqS7yzfffdY"><div class="spot-film"><button data-spotplay="CqS7yzfffdY" aria-label="Play Ak-Say canyons from above, by Valentino999mj"><img src="https://i.ytimg.com/vi/CqS7yzfffdY/oardefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/CqS7yzfffdY/hqdefault.jpg'"><i aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></i></button></div>
     <strong>Ak-Say canyons from above</strong><span>Filmed by <a href="https://www.youtube.com/@valentino999mj8" target="_blank" rel="noopener">Valentino999mj</a></span><small>117 views</small></li><li data-spotreel="dYLxrQlq3A4"><div class="spot-film"><button data-spotplay="dYLxrQlq3A4" aria-label="Play On foot in the Ak-Say canyons, by Musti&amp;Sara"><img src="https://i.ytimg.com/vi/dYLxrQlq3A4/oar2.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/dYLxrQlq3A4/hqdefault.jpg'"><i aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></i></button></div>
     <strong>On foot in the Ak-Say canyons</strong><span>Filmed by <a href="https://www.youtube.com/@MustiSara" target="_blank" rel="noopener">Musti&amp;Sara</a></span></li></ul><button class="go second" data-spotall="ak-say">Scroll through them in the reels</button></div></section>
-    <section class="spot-part" id="spot-do"><h2>What you can do here</h2><div><ul class="rows"><li><button class="row" data-exp="ak-say-horse"><i class="thumb" aria-hidden="true" style="background-size:1500px auto;background-position:-504px -395px"></i><span class="row-text"><strong>Ride a horse through the canyon</strong><span>Ak-Say canyons</span><em class="">Apr to Oct</em></span></button></li><li><button class="row" data-exp="yurt-stay"><i class="thumb" aria-hidden="true" style="background-size:1500px auto;background-position:-504px -395px"></i><span class="row-text"><strong>Sleep in a yurt by the lake</strong><span>Ak-Say canyons</span><em class="">Apr to Oct</em></span></button></li></ul></div></section>
+    <section class="spot-part" id="spot-do"><h2>What you can do here</h2><div><ul class="rows"><li><button class="row" data-exp="ak-say-horse"><i class="thumb eat" aria-hidden="true"><img src="https://i.ytimg.com/vi/CqS7yzfffdY/oardefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/CqS7yzfffdY/hqdefault.jpg'"></i><span class="row-text"><strong>Ride a horse through the canyon</strong><span>Ak-Say canyons</span><em class="">Apr to Oct</em></span></button></li><li><button class="row" data-exp="yurt-stay"><i class="thumb eat" aria-hidden="true"><img src="https://i.ytimg.com/vi/CqS7yzfffdY/oardefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/CqS7yzfffdY/hqdefault.jpg'"></i><span class="row-text"><strong>Sleep in a yurt by the lake</strong><span>Ak-Say canyons</span><em class="">Apr to Oct</em></span></button></li></ul></div></section>
     <section class="spot-part" id="spot-know"><h2>Good to know</h2><div><ul class="know"><li>Stay out of the riverbeds when it rains. Water comes down fast.</li><li>Save the spot on an offline map. The camp says to use 2GIS.</li><li>Some Yandex drivers refuse the last road.</li><li>There are no shops. Bring water and food.</li><li>The short walk to the viewpoint is about 2 km and takes 45 to 90 minutes.</li></ul><div class="differ"><h4>Is it free? Sources don't agree</h4><ul><li>Yes, says the family in a reel we have. <a href="https://www.instagram.com/reel/Dbe7V0go4JV/" target="_blank" rel="noopener">ourtravels_withkids on Instagram</a></li><li>Nobody has confirmed one price, so ask about local charges. <a href="https://central-asia.live/en/places/ak-say-canyons" target="_blank" rel="noopener">Central Asia Live</a></li></ul><p>Have some small notes with you.</p></div></div></section>
     <section class="spot-part" id="spot-near"><h2>On the map</h2><div><div class="spot-map" id="spot-map" role="region" aria-label="Map with Ak-Say canyons and places nearby"></div><p class="map-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=42.1994,76.873" target="_blank" rel="noopener">Open in Google Maps</a><button class="link" data-spotmap="ak-say">See it on our big map</button></p>
       <h3>Places nearby</h3><ul class="near"><li><a href="places/bokonbayevo/" data-spot="bokonbayevo"><strong>Bokonbayevo</strong><span>About 15 km in a straight line</span></a></li><li><a href="places/skazka/" data-spot="skazka"><strong>Fairytale Canyon</strong><span>About 40 km in a straight line</span></a></li><li><a href="places/issyk-kul/" data-spot="issyk-kul"><strong>Issyk-Kul</strong><span>About 40 km in a straight line</span></a></li></ul>
@@ -88,20 +87,22 @@
 <div id="sheet" class="sheet" aria-live="polite"></div>
 <button id="map-toggle" class="map-toggle">Map</button>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin></script>
-<script src="reels.js?v=202612311616"></script>
-<script src="food.js?v=202612311616"></script>
-<script src="watch.js?v=202612311616"></script>
-<script src="placeinfo.js?v=202612311616"></script>
-<script src="example.js?v=202612311616"></script>
-<script src="guide.js?v=202612311616"></script>
-<script src="own.js?v=202612311616"></script>
-<script src="save.js?v=202612311616"></script>
-<script src="trips.js?v=202612311616"></script>
-<script src="pieces.js?v=202612311616"></script>
-<script src="mytrip.js?v=202612311616"></script>
-<script src="unknown.js?v=202612311616"></script>
-<script src="place.js?v=202612311616"></script>
-<script src="app.js?v=202612311616"></script>
-<script src="feed.js?v=202612311616"></script>
+<script src="photos.js?v=202612311815"></script>
+<script src="reels.js?v=202612311815"></script>
+<script src="food.js?v=202612311815"></script>
+<script src="watch.js?v=202612311815"></script>
+<script src="placeinfo.js?v=202612311815"></script>
+<script src="example.js?v=202612311815"></script>
+<script src="guide.js?v=202612311815"></script>
+<script src="own.js?v=202612311815"></script>
+<script src="save.js?v=202612311815"></script>
+<script src="trips.js?v=202612311815"></script>
+<script src="pieces.js?v=202612311815"></script>
+<script src="mytrip.js?v=202612311815"></script>
+<script src="unknown.js?v=202612311815"></script>
+<script src="place.js?v=202612311815"></script>
+<script src="app.js?v=202612311815"></script>
+<script src="home.js?v=202612311815"></script>
+<script src="feed.js?v=202612311815"></script>
 </body>
 </html>

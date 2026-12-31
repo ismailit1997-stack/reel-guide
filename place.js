@@ -51,12 +51,10 @@ function spotWho(id) {
 const spotCard = r => `<li data-spotreel="${r.id}"><div class="spot-film"><button data-spotplay="${r.id}" aria-label="Play ${esc(r.title)}, by ${esc(r.by)}"><img src="${poster(r)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${r.id}/hqdefault.jpg'"><i aria-hidden="true">${icon("play")}</i></button></div>
     <strong>${esc(r.title)}</strong><span>Filmed by ${out(channel(r), esc(r.by))}</span>${r.views || r.sure ? `<small>${[r.sure === "looks" && "The place is our best guess", r.views && seen(r.views)].filter(Boolean).join("<br>")}</small>` : ""}</li>`;
 function spotView(id) {
-  const w = WHERE[id], p = INFO[id], reels = spotReels(id), pic = p.pic, from = WATCH.find(r => r.id === pic.id), eat = eatAt(id), things = EXPERIENCES.filter(x => x.place === id || x.id === w.exp);
+  const w = WHERE[id], p = INFO[id], reels = spotReels(id), eat = eatAt(id), things = EXPERIENCES.filter(x => x.place === id || x.id === w.exp);
   const part = (name, title, html) => `<section class="spot-part" id="spot-${name}"><h2>${title}</h2><div>${html}</div></section>`;
-  return `<div class="bar-top">${backButton()}${whenBox()}</div><article class="spot">
-    <header class="spot-head"><div><h1 tabindex="-1">${whole(w.name)}</h1><p>${esc(p.what)}</p></div>
-      <figure><img src="https://i.ytimg.com/vi/${pic.id}/${pic.frame}.jpg" alt="${esc(pic.alt)}" style="object-position:50% ${pic.y}%" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${pic.id}/hqdefault.jpg'"><figcaption>From the reel by ${out(channel(from), esc(from.by))}</figcaption></figure>
-      <dl class="glance"><div><dt>Best months</dt><dd>${esc(p.glance.best)}</dd></div><div><dt>Fewest days from Bishkek</dt><dd>${w.days ? count(w.days, "day") : "We don't know"}${id === "bishkek" ? "" : `<small>there and back</small>`}</dd></div><div><dt>Cost</dt><dd>${esc(p.glance.cost)}</dd></div><div><dt>How hard</dt><dd>${esc(p.glance.hard)}</dd></div></dl></header>
+  return `<div class="bar-top">${backButton()}${whenBox()}</div>${band(id, { top: true, first: id === "bishkek" ? BAZAAR : "" })}<article class="spot">
+    <dl class="glance"><div><dt>Best months</dt><dd>${esc(p.glance.best)}</dd></div><div><dt>Fewest days from Bishkek</dt><dd>${w.days ? count(w.days, "day") : "We don't know"}${id === "bishkek" ? "" : `<small>there and back</small>`}</dd></div><div><dt>Cost</dt><dd>${esc(p.glance.cost)}</dd></div><div><dt>How hard</dt><dd>${esc(p.glance.hard)}</dd></div></dl>
     ${part("when", "Can you go?", spotWhen(id))}
     ${part("ways", id === "bishkek" ? "Getting there and around" : "Getting there from Bishkek", `${id === "bishkek" ? "" : `<p class="lead">${esc(w.stay)}</p>`}${spotWays(p)}`)}
     ${part("who", "Who can take you", spotWho(id))}
@@ -69,7 +67,7 @@ function spotView(id) {
       ${eat.length ? `<h3>Where to eat</h3><ul class="rows">${eat.map(foodRow).join("")}</ul>` : ""}`)}
     ${part("next", "Keep it for later", `<p class="lead">Save this place, and see which months work for everything on your list.</p>${saveBox()}<button class="go second" data-copy="page">Copy the link to this page</button><p class="small" id="copy-said" role="status"></p>`)}
     ${part("from", "Where this comes from", `<p>We read these pages on ${esc(p.checked)}. Prices change, so take them as a guide.</p><ul class="sources">${p.sources.map(s => `<li>${out(s.link, esc(s.by))}<span>${esc(s.for)}</span></li>`).join("")}</ul>
-      <h3>What we don't know</h3><ul class="know">${p.unknown.map(k => `<li>${esc(k)}</li>`).join("")}</ul>`)}
+      ${PHOTOS[id] ? credit([id]) : ""}<h3>What we don't know</h3><ul class="know">${p.unknown.map(k => `<li>${esc(k)}</li>`).join("")}</ul>`)}
   </article>`;
 }
 
@@ -80,7 +78,7 @@ function openSpot(id) {
   if (!spotOn(id)) return;
   if (document.body.dataset.view === "map") rememberMap();
   Object.assign(state, { exp: null, answer: null, pick: null, moment: null, reel: null, pasted: null, unknown: null, error: "", link: "", example: false, food: null, from: null, asked: null, mine: null, opening: null, place: id });
-  setHash("place-" + id); paint(); if (readyMade) { readyMade = false; return; } $("#panel").scrollTop = 0; if (phone.matches) scrollTo(0, 0); $(".spot-head h1").focus({ preventScroll: true });
+  setHash("place-" + id); paint(); if (readyMade) { readyMade = false; return; } $("#panel").scrollTop = 0; if (phone.matches) scrollTo(0, 0); $(".band h1").focus({ preventScroll: true });
 }
 function closeSpot() { stopSpot(); spot.map?.remove(); spot.map = null; }
 function stopSpot() {
@@ -89,7 +87,7 @@ function stopSpot() {
   if (li && r) li.outerHTML = spotCard(r);
 }
 async function playSpot(id) { // the video plays where its picture was. The one before it goes back to being a picture
-  stopSpot(); const r = WATCH.find(r => r.id === id), box = $(`[data-spotreel="${id}"] .spot-film`); if (!r || !box) return; spot.playing = id;
+  stopSpot(); const r = WATCH.find(r => r.id === id), box = $(`[data-spotreel="${id}"] .spot-film`); if (!r || !box) return; spot.playing = id; stopClip();
   const sorry = () => { if (spot.playing === id) box.innerHTML = `<p>This reel doesn't play here. ${out(`https://www.youtube.com/shorts/${id}`, "Watch it on YouTube")}</p>`; };
   box.innerHTML = "<div></div>"; box.classList.add("on");
   try { await youtube(); } catch { return sorry(); }

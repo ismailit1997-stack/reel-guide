@@ -120,7 +120,7 @@ function closeFeed() { clearInterval(feed.timer); clearTimeout(feed.load); feed.
 const playing = yes => { feed.paused = !yes; drawRail(); };
 const drawRail = () => { const had = document.activeElement?.closest("#rail button")?.getAttributeNames().find(n => n.startsWith("data-")); $("#rail").innerHTML = rail(); if (had) $(`#rail [${had}]`)?.focus({ preventScroll: true }); };
 function stand(now) { // the visitor stopped on a reel: everything beside it changes at once, the video a moment later
-  const r = reelNow(); feed.sec = r.start || 0; feed.beat = -1; feed.paused = false; feed.place = r.place;
+  const r = reelNow(); tint(r.place); feed.sec = r.start || 0; feed.beat = -1; feed.paused = false; feed.place = r.place;
   $("#tube").classList.remove("on");
   document.querySelectorAll("[data-slide]").forEach((s, i) => s.classList.toggle("here", i === feed.i));
   const back = $("#feed-back"), old = back.lastElementChild, img = Object.assign(new Image(), { alt: "", src: poster(r) }); back.append(img); setTimeout(() => old?.remove(), 700);
@@ -336,14 +336,14 @@ function groups() {
   return out;
 }
 const variedReels = reels => { const by = new Map(); reels.forEach(r => by.set(r.by, [...(by.get(r.by) || []), r])); return [...[...by.values()].map(l => l[0]), ...[...by.values()].flatMap(l => l.slice(1))]; }; // a different creator each time, then the rest
-const nameOf = g => g.w.name.replace("Sulaiman-Too, ", "") + (g.ids.length > 1 ? phone.matches ? ` +${g.ids.length - 1}` : ` and ${g.ids.length - 1} nearby` : "");
+const nameOf = g => g.w.name.replace("Sulaiman-Too, ", "") + (g.ids.length > 1 ? ` and ${g.ids.length - 1} nearby` : "");
 function drawBubbles() {
   if (!wideMap || document.body.dataset.view !== "map") return; bubbles.clearLayers();
   const plainOnes = picked() || state.days || state.month ? [] : OTHERS;
   groups().forEach(g => {
     const top = variedReels(g.reels), chosen = pick.place && pick.place.split("+").some(k => g.ids.includes(k));
     const m = L.marker(g.w, { alt: nameOf(g), riseOnHover: true, zIndexOffset: 100 + g.reels.length, icon: L.divIcon({ className: `bubble${pick.place && !chosen ? " dim" : ""}`, iconSize: [48, 48], html: `<img src="${poster(top[0])}" alt="" onerror="this.remove()"><b>${g.reels.length}</b>` }) }).addTo(bubbles);
-    m.bindTooltip(esc(nameOf(g)), { permanent: true, direction: g.w.up ? "top" : "bottom", offset: [0, g.w.up ? -26 : 22], className: "pin-label bubble-name" });
+    m.bindTooltip(esc(nameOf(g).replace(/ and (\d+) nearby$/, " +$1")), { permanent: true, direction: g.w.up ? "top" : "bottom", offset: [0, g.w.up ? -26 : 22], className: "pin-label bubble-name" });
     if (!phone.matches) { m.on("mouseover", () => hover(g, m)); m.on("mouseout", () => { $("#hover").innerHTML = ""; }); }
     m.on("click", () => { $("#hover").innerHTML = ""; openPeek(g.ids, top, nameOf(g)); });
   });
@@ -395,7 +395,7 @@ $("#explore").addEventListener("change", e => {
   const f = e.target.dataset.f; if (!f) return; pick[f] = f === "views" ? +e.target.value : f === "most" ? !!e.target.value : e.target.value;
   closePeek(); drawExplore(); if (f === "place" || f === "by") fitWide(); $(`[data-f="${f}"]`)?.focus({ preventScroll: true });
 });
-addEventListener("keydown", e => { if (e.key === "Escape") { if (peek.ids) closePeek(); showPaste(false); } });
+addEventListener("keydown", e => { if (e.key === "Escape") { if (peek.ids) closePeek(); } });
 
 /* The bar at the top, and moving between the three views */
 // The days and the month. Kept for this visit, so a reload doesn't lose them
@@ -407,37 +407,35 @@ const roomy = matchMedia("(min-width:1360px)"); roomy.addEventListener("change",
 function paintTrip() {
   const n = state.days || state.month ? watchList().length : 0, row = $("#trip-row");
   $("#days-top").innerHTML = option(0, state.days ? "Any number of days" : roomy.matches && document.body.dataset.view === "reels" ? "How long?" : "How many days?", !state.days) + `<optgroup label="Full days, without your flights">${DAYS.slice(1).map((d, i) => option(i + 1, d, i + 1 === state.days)).join("")}</optgroup>`;
-  $("#when-top").innerHTML = [state.month ? "Any month" : "Which month?", ...LONG].map((m, i) => option(i, m, i === state.month)).join("");
+  $("#when-top").innerHTML = [state.month ? "Any month" : roomy.matches && document.body.dataset.view === "reels" ? "When?" : "Which month?", ...LONG].map((m, i) => option(i, m, i === state.month)).join("");
   $("#days-top").classList.toggle("set", !!state.days); $("#when-top").classList.toggle("set", !!state.month);
   row.classList.toggle("asking", ask.on()); $("#trip-clear").hidden = !state.days && !state.month;
   $("#trip-said").textContent = state.days || state.month ? `${count(n, "reel")} ${n === 1 ? "fits" : "fit"}` : "";
   tripStore.set({ days: state.days, month: state.month, gone: ask.gone });
 }
 function paintTop() {
-  document.querySelectorAll("#tabs [data-view]").forEach(b => b.setAttribute("aria-current", document.body.dataset.view === b.dataset.view ? "page" : "false"));
-  // One month select: beside the days for the reels and the map, in the top bar on the other pages
-  if (["reels", "map"].includes(document.body.dataset.view)) { if ($("#when-top").parentElement.id !== "trip") $("#days-top").after($("#when-top")); } else if ($("#when-top").parentElement.id === "trip") $(".top-tools").append($("#when-top"));
+  const now = state.place ? "places" : state.mine ? "mine" : document.body.dataset.view === "page" ? "list" : document.body.dataset.view;
+  document.querySelectorAll("#tabs [data-view], #mine").forEach(b => b.setAttribute("aria-current", now === (b.dataset.view || "mine") ? "page" : "false"));
   paintTrip();
   const n = store.get().length; $("#mine").innerHTML = `${icon("save")}<span>My trip</span>${n ? `<b>${n}</b>` : ""}`;
 }
 let shown = "";
 function showView(view) { // called from paint()
-  const before = shown; shown = view; document.body.dataset.view = view;
+  const before = shown; shown = view; document.body.dataset.view = view; if (view !== "reels") tint(state.place || current()?.place || theFood()?.place || "");
   if (view !== "reels") closeFeed(); if (view !== "map") closePeek();
   paintTop();
   if (view === "reels") { openFeed(feed.want); feed.want = null; if (before !== view) { liveMap?.invalidateSize({ pan: false }); feed.where = ""; feed.beat = -1; if (reelNow()) beatNow(); } }
   if (view === "map" && !(before !== view && restoreMap())) { if (before !== view) fitWide(); drawExplore(); }
-  if (["page", "list"].includes(view) && ["reels", "map", "place", ""].includes(before)) map?.invalidateSize({ pan: false });
+  if (["page", "list"].includes(view) && ["home", "places", "reels", "map", "place", ""].includes(before)) map?.invalidateSize({ pan: false });
+  if (before !== view) drawFront(view, before); resetClips();
 }
-const HASH = { reels: () => feed.moved && reelNow() ? "watch-" + reelNow().id : "", map: () => "map", list: () => "things" };
-const backName = () => ({ reels: "← Back to the reels", map: "← Back to the map", list: "← All things to do" }[state.view]);
-function goView(view) { state.view = view; showPaste(false); setHash(HASH[view]()); goHome(); }
+const HASH = { home: () => "", places: () => "places", reels: () => feed.moved && reelNow() ? "watch-" + reelNow().id : "reels", map: () => "map", list: () => "things" };
+const backName = () => ({ home: "← Back to the front page", places: "← All places", reels: "← Back to the reels", map: "← Back to the map", list: "← All things to do" }[state.view]);
+function goView(view) { state.view = view; setHash(HASH[view]()); goHome(); }
 function openWatch(id) { state.view = "reels"; feed.want = id; feed.moved = true; setHash("watch-" + id); goHome(); }
-function showPaste(on) { $("#paste-top").hidden = !on; $("#paste-open").setAttribute("aria-expanded", on); if (on) { const i = $("#paste-top input"); i.value = ""; i.focus(); } }
-$("#top").addEventListener("click", e => { const b = e.target.closest("button, a"); if (!b) return; if (b.dataset.view) { e.preventDefault(); goView(b.dataset.view); } if (b.id === "paste-open") showPaste($("#paste-top").hidden); if (b.id === "mine") { showPaste(false); openPlan(); } });
+$("#top").addEventListener("click", e => { const b = e.target.closest("button, a"); if (!b || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; if (b.dataset.view) { e.preventDefault(); goView(b.dataset.view); } if (b.id === "mine") openPlan(); });
 $("#when-top").onchange = e => setTrip({ month: +e.target.value });
 $("#days-top").onchange = e => setTrip({ days: +e.target.value });
-$("#paste-top").addEventListener("submit", e => { e.preventDefault(); const v = e.target.elements.link.value; showPaste(false); findReel(v); });
 
 const KEEP = ["version", "month", "days", "tag", "text", "exp", "answer", "pick", "reel", "pasted", "link", "food", "view"];
 window.claude?.hot?.snapshot(() => Object.fromEntries(KEEP.map(k => [k, state[k]])));
