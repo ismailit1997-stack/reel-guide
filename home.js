@@ -48,9 +48,9 @@ const line = n => `<svg class="line" viewBox="0 0 24 24" aria-hidden="true"><pat
 function band(id, { photo = id, first = "", top = false } = {}) {
   const w = WHERE[id], p = INFO[id], reels = upright(id), r = reels.find(r => r.id === first) || reels[0], h = top ? "h1" : "h2", pic = PHOTOS[photo];
   const img = pic && `<img src="${pic.src(1920)}" alt="${esc(w.name)}"${top ? "" : ` loading="lazy"`}>`, shown = [r, ...reels.filter(q => q !== r)].slice(0, 3);
-  return `<section class="band" style="--c:${hue(id)}"><div class="band-pic">${img ? top ? `<div class="full">${img}</div>` : `<a class="full" ${spotTo(id)} tabindex="-1" aria-hidden="true">${img}</a>` : `<div class="full soft">${shotOf(r)}</div>`}${clip(r)}</div>
-    <div class="band-text"><${h}${top ? ` tabindex="-1"` : ""}>${whole(w.name)}</${h}><p>${esc(p.what)}</p><ul class="band-facts"><li>${line("sun")}${esc(p.glance.best.replace(/\.$/, ""))}</li>${w.days ? `<li>${line("clock")}${daysAway(id)}</li>` : ""}</ul>${top ? "" : `<a class="go" ${spotTo(id)}>See how to go</a>`}
-      <div class="now-on"><div><a class="now-title" href="#watch-${r.id}" data-watch="${r.id}">${esc(r.title)}</a>${loudButton()}</div>${shown.length > 1 ? `<div class="band-reels">${shown.map(q => `<button data-swap="${q.id}" aria-pressed="${q === r}" aria-label="Play: ${esc(q.title)}">${shotOf(q)}</button>`).join("")}</div>` : ""}</div></div></section>`;
+  return `<section class="band" data-band="${id}" style="--c:${hue(id)}"><div class="band-pic">${img ? top ? `<div class="full">${img}</div>` : `<a class="full" ${spotTo(id)} tabindex="-1" aria-hidden="true">${img}</a>` : `<div class="full soft">${shotOf(r)}</div>`}${clip(r)}</div>
+    <div class="band-text"><${h}${top ? ` tabindex="-1"` : ""}>${whole(w.name)}</${h}><p>${esc(p.what)}</p>${seasons.buttons(id)}<ul class="band-facts"><li>${line("sun")}${esc(p.glance.best.replace(/\.$/, ""))}</li>${w.days ? `<li>${line("clock")}${daysAway(id)}</li>` : ""}</ul>${top ? "" : `<a class="go" ${spotTo(id)}>See how to go</a>`}
+      <div class="now-on"><p class="reel-says" aria-live="polite"></p><div><a class="now-title" href="#watch-${r.id}" data-watch="${r.id}">${esc(r.title)}</a>${loudButton()}</div><div class="band-reels">${shown.length > 1 ? shown.map(q => `<button data-swap="${q.id}" aria-pressed="${q === r}" aria-label="Play: ${esc(q.title)}">${shotOf(q)}</button>`).join("") : ""}</div></div></div></section>`;
 }
 
 /* The two pages */
@@ -59,20 +59,22 @@ const BAZAAR = "lyjUdYnMTm8"; // the reel that goes with the photo of Bishkek
 const placeCard = id => `<li><a ${spotTo(id)}><span class="pic">${shotOf(upright(id)[0])}</span><strong>${esc(WHERE[id].name)}</strong><span>${esc(INFO[id].glance.best)}</span><span>${daysAway(id)}</span></a></li>`;
 const strip = tag => { const l = variedReels(WATCH.filter(r => r.tags.includes(tag) && !r.wide)); return `<ul class="strip">${l.map(r => `<li>${clip(r, true)}<a href="#watch-${r.id}" data-watch="${r.id}"><strong>${esc(r.title)}</strong><span>${esc(whereOf(r).none ? "Place unknown" : whereOf(r).name + guess(r))}</span></a></li>`).join("")}</ul>`; };
 const stripPart = (title, tag) => `<section class="part"><header><h2>${title}</h2>${loudButton()}<button class="see-all" data-alltag="${tag}">See all</button></header>${strip(tag)}</section>`;
+const homeThings = () => varied(EXPERIENCES.filter(inSeason)).slice(0, 6).map(row).join("");
 function frontView() {
   const side = id => { const r = WATCH.find(r => r.id === id); return `<figure>${clip(r, true)}<figcaption><a href="#watch-${id}" data-watch="${id}">${esc(r.title)}</a><span>${esc(whereOf(r).name + guess(r))}</span></figcaption></figure>`; };
   return `<section class="first"><img src="${PHOTOS["song-kul"].src(1920)}" alt=""><div class="duo">${side("yF3OU8UeqRs")}
       <div class="ask-reel"><h1>Saw it in a reel?</h1><p>Paste the link. We'll tell you where in Kyrgyzstan it is, when to go and what it costs.</p>
         <form id="paste-home" novalidate><div><input name="link" inputmode="url" autocomplete="off" aria-label="Link to the reel you saw" placeholder="${phone.matches ? "Paste the link here" : "Paste the Instagram or YouTube link"}"><button>Find it</button></div><p class="paste-said" role="alert"></p></form>
         <p>No link at hand? <button class="link" data-example>Try an example</button></p>${loudButton()}</div>${side("tPjvXc6OlQo")}</div></section>
+    ${seasons.goingPart()}
     <section class="part now-part">${newsBox("home")}</section>
     ${band("ala-kul")}${band("skazka")}${band("song-kul", { photo: "song-kul-2" })}${band("jeti-oguz")}${band("bishkek", { first: BAZAAR })}
     <p class="more-places"><a class="go second" href="#places" data-go="places">See all ${Object.keys(INFO).filter(spotOn).length} places</a></p>
     ${stripPart("Snow and frozen lakes", "Snow")}${stripPart("On horseback", "Horses")}${stripPart("What people eat", "Food")}
     <section class="part"><header><h2>On the map</h2><a class="see-all" href="#map" data-go="map">Open the map</a></header><div id="front-map" role="region" aria-label="Map of the places"></div></section>
     <section class="drive-teaser"><div><h2>Driving yourself?</h2><p>Pick where you start and where you're going. See videos of what's on the way, and keep the stops you like.</p></div><a class="go" href="#drive" data-go="drive">Plan the drive</a></section>
-    <section class="part"><header><h2>Things to do</h2><a class="see-all" href="#things" data-go="list">See all</a></header><ul class="cards">${varied(EXPERIENCES.filter(inSeason)).slice(0, 6).map(row).join("")}</ul></section>
-    <footer class="part">${credit(["song-kul", "ala-kul", "skazka", "song-kul-2", "jeti-oguz", "bishkek"])}<p class="credit">Early demo. The companies and creators shown haven't been contacted. Satellite pictures: ${CREDIT}.</p></footer>`;
+    <section class="part"><header><h2>Things to do</h2><a class="see-all" href="#things" data-go="list">See all</a></header><ul class="cards" id="home-things">${homeThings()}</ul></section>
+    <footer class="part">${credit([...BIG, "song-kul-2"])}<p class="credit">Early demo. The companies and creators shown haven't been contacted. Satellite pictures: ${CREDIT}.</p></footer>`;
 }
 function placesView() {
   const rest = Object.keys(INFO).filter(id => spotOn(id) && !BIG.includes(id));
@@ -85,7 +87,7 @@ function drawFront(view, before) { // called from showView()
   if (FRONT.includes(before)) front.y[before] = front.last || 0;
   front.map?.remove(); front.map = null;
   $("#front").innerHTML = view === "home" ? frontView() : view === "places" ? placesView() : view === "news" ? newsBox("page") : view === "drive" ? driveView() : "";
-  if (view === "home") frontMap(); driveMap();
+  if (view === "home") { seasons.drawGoing(); frontMap(); } driveMap();
   const y = front.back ? front.y[view] || 0 : 0; front.back = false; if (FRONT.includes(view)) setTimeout(() => scrollTo(0, y));
 }
 addEventListener("scroll", () => { if (FRONT.includes(document.body.dataset.view)) front.last = scrollY; }, { passive: true });

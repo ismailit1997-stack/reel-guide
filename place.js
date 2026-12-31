@@ -6,7 +6,13 @@ const spotAbout = id => `${INFO[id].what} Best months: ${INFO[id].glance.best.re
 const spotParts = id => [id, ...Object.keys(WHERE).filter(k => WHERE[k].part === id)];
 const spotReels = id => variedReels(WATCH.filter(r => spotParts(id).includes(r.place)));
 const spotMonths = id => INFO[id].months || WHERE[id].months || EXPERIENCES.find(x => x.id === WHERE[id].exp).months;
-const spotBest = id => INFO[id].best || WHERE[id].best || EXPERIENCES.find(x => x.id === WHERE[id].exp)?.best || [];
+function spotBest(id) {
+  const list = INFO[id].best || WHERE[id].best || EXPERIENCES.find(x => x.id === WHERE[id].exp)?.best; if (list?.length) return list;
+  // No list: the months are read from the text about the best time, such as "July to mid-September"
+  const n = `(${LONG.join("|")})`, found = new Set();
+  for (const [, a, b] of INFO[id].glance.best.matchAll(new RegExp(`${n}(?: to (?:mid-|early |late )?${n})?`, "g"))) for (let i = LONG.indexOf(a); i <= LONG.indexOf(b || a); i++) found.add(i + 1);
+  return [...found].filter(m => spotMonths(id).includes(m));
+}
 const spotLink = id => `${LIVE}places/${id}/`;
 const spotPath = id => WEB ? `places/${id}/` : `#place-${id}`;
 const spotTo = id => `href="${spotPath(id)}" data-spot="${id}"`; // a real link, so it can be opened in a new tab and Google can follow it
@@ -100,6 +106,7 @@ async function playSpot(id) { // the video plays where its picture was. The one 
     events: { onReady: e => { const f = e.target.getIframe(); f.title = `${r.title}, from YouTube`; f.focus({ preventScroll: true }); e.target.playVideo(); }, onAutoplayBlocked: e => { e.target.mute(); e.target.playVideo(); }, onError: sorry } });
 }
 function mountSpot(id) {
+  if (state.month) seasons.show($("#panel .band"), state.month);
   const el = $("#spot-map"); if (!el || !window.L) return el?.remove();
   const w = WHERE[id], m = spot.map = L.map(el, { zoomControl: !phone.matches, attributionControl: false, zoomSnap: .25, maxZoom: 16, dragging: !phone.matches, touchZoom: !phone.matches, scrollWheelZoom: false, doubleClickZoom: !phone.matches });
   L.control.attribution({ prefix: false }).addTo(m); layer(w.city ? "city" : "land").addTo(m); el.classList.toggle("streets", !!w.city);

@@ -1,5 +1,5 @@
 // What each place looks like at different times of the year: pictures, texts and the season of every reel.
-// Made on 31 December 2026. Used by directions/g.html. watch.js and placeinfo.js stay as they are.
+// Made on 31 December 2026. Used by months.js (the main page) and directions/g.html. watch.js and placeinfo.js stay as they are.
 //
 // sure: how we know the month or season
 //   "month"  = the date the photo was taken, or the creator names the month
