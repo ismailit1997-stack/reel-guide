@@ -40,7 +40,8 @@ const noneText = () => state.days || state.month ? `We have no reels for ${tripN
 function takeTry(b) { const [days, m] = b.dataset.try.split(",").map(Number); if ("drop" in b.dataset) clearPick(); setTrip({ days, month: m }); }
 const groupName = ids => { const [a, ...more] = ids.split("+"); return WHERE[a].name + (more.length ? " and nearby" : ""); };
 
-const ICON = { sound: "M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11", mute: "M4 9v6h4l5 4V5L8 9zM17 9.5l5 5M22 9.5l-5 5", pause: "M8 5v14M16 5v14", play: "M7 4.5v15l12-7.5z", save: "M6 4h12v16l-6-4.5L6 20z", share: "M12 15V4M8 7.5 12 3.5l4 4M5 12v8h14v-8", up: "M5 15l7-7 7 7", down: "M5 9l7 7 7-7", close: "M6 6l12 12M18 6L6 18" };
+const ICON = { sound: "M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11", mute: "M4 9v6h4l5 4V5L8 9zM17 9.5l5 5M22 9.5l-5 5", pause: "M8 5v14M16 5v14", play: "M7 4.5v15l12-7.5z", save: "M6 4h12v16l-6-4.5L6 20z", share: "M12 15V4M8 7.5 12 3.5l4 4M5 12v8h14v-8", up: "M5 15l7-7 7 7", down: "M5 9l7 7 7-7", close: "M6 6l12 12M18 6L6 18",
+  who: "M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4.5 20.5c.6-4 3.600-6 7.500-6s6.900 2 7.500 6", when: "M5 6h14v14H5zM5 10.500h14M9 3.500V7M15 3.500V7", way: "M6 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 19h7a3.500 3.500 0 0 0 0-7H9a3.500 3.500 0 0 1 0-7h7", cost: "M4 12V4h8l8.500 8.500-8 8zM8.200 8.200h.01" };
 const icon = n => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[n]}"/></svg>`;
 
 /* A YouTube player in a box. Only one is ever playing on the page */
@@ -85,10 +86,10 @@ function kindRow() {
   const c = CHIPS.find(c => c && chipOn(c)) || "", more = cuts(), n = state.days || state.month || picked() ? ` (${feed.list.length})` : "", name = c => c === "near" ? "Near Bishkek" : c || "Everything";
   return (more.length ? `<option value="now" selected>${esc([...more, c && name(c)].filter(Boolean).join(", "))}${n}</option>` : "") + CHIPS.map(x => `<option value="${x}"${!more.length && x === c ? " selected" : ""}>${!x && !c && n && !more.length ? "All" : name(x)}${!more.length && x === c ? n : ""}</option>`).join("") + `<option value="more">More filters</option>`;
 }
-// On a phone the choices above the reels are gone. Somebody who chose a month, a place or a kind somewhere else sees it on the map, and can take it away there
-function paintOnly() {
-  const l = [pick.near && "Near Bishkek", ...cuts(), CHIPS.includes(pick.tag) && pick.tag, tripName()].filter(Boolean), b = $("#only-now"); b.hidden = !l.length;
-  b.innerHTML = `<span>${esc(l.join(", "))}</span>${icon("close")}`; b.setAttribute("aria-label", `Only ${l.join(", ")}. Show all the reels instead`);
+// On a phone the choices above the reels are gone. Somebody who chose a month, a place or a kind somewhere else sees it beside the video, and can take it away there
+function onlyView() {
+  const l = [pick.near && "Near Bishkek", ...cuts(), CHIPS.includes(pick.tag) && pick.tag, tripName()].filter(Boolean); if (!l.length) return "";
+  return `<button class="only-now" data-clearpick aria-label="Only ${esc(l.join(", "))}. Show all the reels instead"><span>${esc(l.join(", "))}</span>${icon("close")}</button>`;
 }
 function cutPick(k) { pick[k] = k === "views" ? 0 : ""; }
 function takeChip(c) { const on = chipOn(c); if (!c) return clearPick(); pick.near = c === "near" && !on; pick.tag = c !== "near" && !on ? c : ""; }
@@ -117,7 +118,7 @@ function openFeed(id) { // (re)builds the list. id: the reel to stand on, if it'
   // A reel somebody opened by a link, "My trip" or the back button is always shown. If it doesn't fit the days or the month, it goes in front and says so
   if (id && !feed.list.some(r => r.id === id)) { clearPick(); feed.list = watchList(); const r = WATCH.find(r => r.id === id); if (!feed.list.includes(r)) feed.list = [r, ...feed.list]; }
   feed.own = feed.list.length; feed.i = Math.max(0, feed.list.findIndex(r => r.id === keep)); closeFeed();
-  $("#chips").innerHTML = chipRow(); paintTrip(); paintOnly();
+  $("#chips").innerHTML = chipRow(); paintTrip();
   $("#kind-top").innerHTML = kindRow(); $("#kind-top").classList.toggle("set", !!picked());
   Object.entries(liveDots).forEach(([place, m]) => WATCH.some(r => r.place === place && fitsTrip(r)) ? m.addTo(liveMap) : m.remove());
   box.classList.toggle("none", !feed.list.length);
@@ -206,7 +207,7 @@ const START_TOWNS = ["bishkek", "karakol"]; // a trip to the mountains starts he
 const aboutPlace = (r, id) => START_TOWNS.includes(id) ? r.place : id;
 function textFor(r, at, way) { // the text beside the reel is about this place
   if (at !== feed.place) { feed.place = at; Object.entries(placeView(r, at)).forEach(([k, html]) => { $("#place-" + k).innerHTML = html; }); }
-  const name = $("#place-name"); name.textContent = way ? `On the way to ${WHERE[at].name}` : WHERE[at].name; if (name.dataset.spot) { name.dataset.spot = at; name.href = spotPath(at); }
+  const name = $("#place-name"); name.textContent = way ? `On the way to ${WHERE[at].name}` : WHERE[at].name; if (name.dataset.spot) { name.dataset.spot = at; name.href = spotPath(at); } $("#side-name").textContent = name.textContent;
 }
 function beatNow() {
   const r = reelNow(), k = Math.max(0, r.beats.findLastIndex(b => b.sec <= feed.sec + .1)), b = r.beats[k], end = r.end || r.len;
@@ -267,37 +268,50 @@ function takesYou(r, at) {
   const open = x && !f ? x.options.filter(o => o.price && optionOpen(x, o)).slice(0, 2) : [];
   const more = f || open.length ? null : placeTakers(r, at), alone = more && !x && r.tags[0] !== "Food" && !more.cold ? more.own : null, name = more && esc(WHERE[more.id].name);
   const rows = [...(r.made === "company" ? [{ who: r.by, price: r.offer || "Posted this reel", link: channel(r) }] : []), ...open.map(({ who, price, link }) => ({ who, price, link })), ...(more?.list || [])]; // their text is about the reel on their own page
-  return `${rows.length || alone || more?.cold ? `<h3>Who can take you</h3>` : ""}${alone ? `<p class="alone"><strong>${alone.ok ? "You can go on your own." : "It's not easy on your own."}</strong> ${esc(alone.text)}</p>` : ""}${rows.length ? `<ul class="offers">${rows.map(o => `<li><span><strong>${esc(o.who)}</strong>${[o.text, o.price].filter(Boolean).map(t => `<small>${esc(t)}</small>`).join("")}</span><a href="${esc(o.link)}" ${o.link.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>${o.link.startsWith("tel:") ? "Call" : o.link.includes("youtube.com") ? "Channel" : "Open"}</a></li>`).join("")}</ul>` : ""}${more?.list.length ? `<p class="small-note">These companies go to ${name}, but maybe not on exactly this trip. Ask before you pay.</p>` : ""}${more?.cold ? `<p class="small-note">${more.list.length ? "Few companies go" : `We don't know ${rows.length ? "another" : "a"} company that goes`} there at this time of year.</p>` : ""}
-    ${f ? `<button class="go" data-food="${f.id}">Where to eat it</button>` : x ? `<button class="go" data-exp="${x.id}"${r.version ? ` data-from="${r.id}"` : ""}>How to do this yourself</button>` : more ? `<a class="go" ${spotTo(more.id)}>Everything about ${name}</a>` : ""}${w.link ? `<a class="go${x || f || more ? " second" : ""}" href="${w.link}" target="_blank" rel="noopener">${w.linkText}</a>` : ""}`;
+  const text = `${rows.length || alone || more?.cold ? `<h3>${icon("who")}Who can take you</h3>` : ""}${alone ? `<p class="alone"><strong>${alone.ok ? "You can go on your own." : "It's not easy on your own."}</strong> ${esc(alone.text)}</p>` : ""}${rows.length ? `<ul class="offers">${rows.map(o => `<li><span><strong>${esc(o.who)}</strong>${[o.text && `<small>${esc(o.text)}</small>`, o.price && `<small class="price">${esc(o.price)}</small>`].filter(Boolean).join("")}</span><a href="${esc(o.link)}" ${o.link.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>${o.link.startsWith("tel:") ? "Call" : o.link.includes("youtube.com") ? "Channel" : "Open"}</a></li>`).join("")}</ul>` : ""}${more?.list.length ? `<p class="small-note">These companies go to ${name}, but maybe not on exactly this trip. Ask before you pay.</p>` : ""}${more?.cold ? `<p class="small-note">${more.list.length ? "Few companies go" : `We don't know ${rows.length ? "another" : "a"} company that goes`} there at this time of year.</p>` : ""}
+    ${f ? `<button class="go" data-food="${f.id}">Where to eat it</button>` : x ? `<button class="go" data-exp="${x.id}"${r.version ? ` data-from="${r.id}"` : ""}>How to do this yourself</button>` : more ? `<a class="go" ${spotTo(more.id)}>Everything about ${name}</a>` : ""}${w.link ? `<a class="go${x || f || more ? " second" : ""}" href="${w.link}" target="_blank" rel="noopener">${w.linkText}</a>` : ""}`.trim();
+  return text && `<section class="sec sec-who">${text}</section>`;
 }
-// On a phone this stands right under the video: when, how long and what it costs, and the way to somebody who can take you. What YouTube doesn't tell
+// Only on a phone. Beside the video: the place, when to go and what it costs (sideView). Under it: the way from Bishkek on a map of the country, and who can take you (topView).
+// What YouTube doesn't tell. Every kind of information has one colour, here and in the text below: green for when, turquoise for the way, orange for the cost, yellow for who
 // Each price is the one from the place's own facts (WHERE and INFO), so change both when it changes
 const COSTS = { bishkek: ["Walking around", "Free"], "ala-archa": ["Park ticket", "250 som"], burana: ["Ticket", "About 220 som"], karakol: ["Minibus there", "About 500 som"], "karakol-ski": ["Day pass", "From 1,800 som"], "ala-kul": ["With a guide", "About $298"],
   arashan: ["Seat, both ways", "3,750 som"], "jeti-oguz": ["Bus from Karakol", "About 100 som"], skazka: ["Ticket", "About 50 som"], bokonbayevo: ["Eagle show", "From 4,500 som"], "issyk-kul": ["City beach", "Free"], "song-kul": ["Night in a yurt", "About $25"], "kel-suu": ["3-day tour", "From $195"],
   "tash-rabat": ["Ticket", "150 som"], arslanbob: ["Night and meals", "From $15"], osh: ["Ticket", "Up to 150 som"], "osh-city": ["Flight there", "From 4,100 som"], uzgen: ["Ride from Osh", "From 80 som"], "jalal-abad": ["Seat there", "About 1,500 som"], naryn: ["Minibus there", "600 som"], talas: ["Seat there", "From 1,000 som"] };
-function topView(r, at, ms, best, who) {
-  const w = WHERE[at], here = at === r.place, n = here ? daysOf(r) : w.days, f = here && FOOD.find(f => f.id === r.food), rows = (who.match(/<li>/g) || []).length;
-  const facts = [["Best time", best.join() === "4,5,9,10" ? "Spring, autumn" : span(best.length ? best : ms)], n && [at === "bishkek" ? "You need" : "From Bishkek", n >= 7 ? "A week" : count(n, "day")], COSTS[at]].filter(Boolean);
-  return `<dl class="glance-now">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>${f ? `<button class="see-who" data-food="${f.id}">Where to eat it</button>` : `<button class="see-who" data-toinfo="${rows ? "who" : "facts"}">${rows ? `See who can take you <b>${rows}</b>` : "See how to get there"}</button>`}`;
+const shape = l => `M${l.map(([lat, lon]) => project({ lat, lon }).map(n => n.toFixed(1)).join(" ")).join("L")}Z`;
+function wayMap(at) { // the whole country, with the place and Bishkek
+  const w = WHERE[at], [bx, by] = project(WHERE.bishkek), [x, y] = w.none ? [0, 0] : project(w), far = !w.none && Math.hypot(x - bx, y - by) > 7, low = y > 46, side = x < 28 ? "start" : x > 84 ? "end" : "middle", left = !(far && x < bx && y < 22);
+  const say = (x, y, t, a, c = "") => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${a}"${c}>${esc(t)}</text>`;
+  return `<svg viewBox="-3 -2 119 62" aria-hidden="true"><path class="land" d="${shape(OUTLINE)}"/>${Object.values(LAKES).map(l => `<path class="lake" d="${shape(l)}"/>`).join("")}${far ? `<path class="route" pathLength="100" d="M${bx} ${by}Q${(x + bx) / 2} ${(y + by) / 2 - Math.hypot(x - bx, y - by) * .2} ${x} ${y}"/><circle class="from" cx="${bx}" cy="${by}" r="1.9"/>${say(bx + (left ? -3.5 : 3.5), by + 2, "Bishkek", left ? "end" : "start")}` : ""}${w.none ? "" : `<circle class="ring" cx="${x}" cy="${y}" r="5"/><circle class="to" cx="${x}" cy="${y}" r="2.9"/>${say(side === "middle" ? x : side === "end" ? Math.min(x + 6, 114) : Math.max(x - 6, 0), low ? y - 6.5 : y + 10.5, w.name.split(",")[0].replace(/ \(.*/, ""), side, ` class="name"`)}`}</svg>`;
+}
+function topView(r, at, who) {
+  const w = WHERE[at], n = at === r.place ? daysOf(r) : w.days, f = at === r.place && FOOD.find(f => f.id === r.food), rows = (who.match(/<li>/g) || []).length, home = at === "bishkek";
+  const [label, big, small] = w.none ? ["On the map", "Not known", "We don't know where this is"] : [home ? "The capital" : "From Bishkek", n >= 7 ? "A week" : n ? count(n, "day") : "On the map", n ? home ? "is enough" : "there and back" : ""];
+  return `<button class="way" data-openhere><span class="way-text"><span class="way-label">${icon("way")}${label}</span><strong>${big}</strong><span>${small}</span><em>Open the map</em></span>${wayMap(at)}</button>${w.none ? "" : f ? `<button class="see-who" data-food="${f.id}">Where to eat it</button>` : `<button class="see-who" data-toinfo="${rows ? "who" : "facts"}">${rows ? `See who can take you <b>${rows}</b>` : "See how to get there"}</button>`}`;
+}
+function sideView(r, at, ms, best) {
+  const w = WHERE[at], [, small, big] = COSTS[at]?.[1].match(/^(From|About|Up to)? ?(.*)$/) || [], when = best.length ? best : ms;
+  return `${onlyView()}<p class="side-place">${spotOn(at) ? `<a id="side-name" ${spotTo(at)}>${esc(w.name)}</a>` : `<span id="side-name">${esc(w.name)}</span>`}${at === r.place && r.sure === "looks" ? "<small>Our best guess</small>" : ""}</p>${reelNews(at)}<h1 class="side-title">${esc(r.title)}</h1>
+    ${w.none ? "" : `<dl class="side-facts"><div class="sec-when"><dt>${icon("when")}Best time</dt><dd>${best.join() === "4,5,9,10" ? "Spring, autumn" : span(when)}</dd><dd class="ticks" aria-hidden="true">${MONTHS.map((_, i) => `<i class="${best.includes(i + 1) || !best.length && ms.includes(i + 1) ? "best" : ms.includes(i + 1) ? "ok" : ""}"></i>`).join("")}</dd></div>${big ? `<div class="sec-cost"><dt>${icon("cost")}${COSTS[at][0]}</dt><dd>${small ? `<small>${small}</small> ` : ""}<span>${big}</span></dd></div>` : ""}</dl>`}`;
 }
 function placeView(r, at) { // three parts: can I go (when), who can take me (who), how to get there and what it costs (facts)
   const w = WHERE[at], here = at === r.place, x = here ? expOf(r) : EXPERIENCES.find(x => x.id === w.exp);
-  if (w.none) return { when: "<p>We only put a reel on the map when we know where it was filmed, or have a good guess.</p>", who: "", facts: "", top: "" };
+  if (w.none) return { when: "<p>We only put a reel on the map when we know where it was filmed, or have a good guess.</p>", who: "", facts: "", top: topView(r, at, ""), side: sideView(r, at, [], []) };
   const ms = here ? monthsOf(r) : w.months || x.months, best = here ? bestOf(r) : w.best || x?.best || [], when = here && r.winter ? "This is only possible in winter, when the ice is thick enough." : w.when || x.when, cost = w.cost || x?.price;
-  const who = takesYou(r, at).trim();
-  return { who, top: topView(r, at, ms, best, who), when: `${daysView(here ? r : null, w)}
-    <h3>When to go</h3>${state.month ? `<p class="status ${ms.includes(state.month) ? "now" : "shut"}">${ms.includes(state.month) ? "Works" : "Not"} in ${month()}</p>` : ""}${bars(ms, best)}<p>${esc(when)}</p>
-    ${w.tip ? `<p class="heads">${esc(w.tip)}</p>` : ""}`,
-    facts: `<dl class="info-facts"><dt>Getting there</dt><dd>${esc(w.go)}</dd>${cost ? `<dt>What it costs</dt><dd>${esc(cost)}</dd>` : ""}</dl>` };
+  const who = takesYou(r, at);
+  return { who, top: topView(r, at, who), side: sideView(r, at, ms, best), when: `${daysView(here ? r : null, w)}
+    <section class="sec sec-when"><h3>${icon("when")}When to go</h3>${state.month ? `<p class="status ${ms.includes(state.month) ? "now" : "shut"}">${ms.includes(state.month) ? "Works" : "Not"} in ${month()}</p>` : ""}${bars(ms, best)}<p>${esc(when)}</p>
+    ${w.tip ? `<p class="heads">${esc(w.tip)}</p>` : ""}</section>`,
+    facts: `<dl class="info-facts"><div class="sec sec-way"><dt>${icon("way")}Getting there</dt><dd>${esc(w.go)}</dd></div>${cost ? `<div class="sec sec-cost"><dt>${icon("cost")}What it costs</dt><dd>${esc(cost)}</dd></div>` : ""}</dl>` };
 }
 function daysView(r, w) { // how many days the place takes from Bishkek
   const n = r?.days || w.days; if (!n) return "";
-  return `<h3>How many days</h3>${state.days ? `<p class="status ${n <= state.days ? "now" : "shut"}">${n <= state.days ? `Fits in ${DAYS[state.days]}` : `Too long for ${DAYS[state.days]}`}</p>` : ""}<p><strong>At least ${count(n, "day")}${w === WHERE.bishkek ? "" : ", there and back from Bishkek"}.</strong> ${esc(r?.stay || w.stay)}</p>`;
+  return `<section class="sec sec-way"><h3>${icon("way")}How many days</h3>${state.days ? `<p class="status ${n <= state.days ? "now" : "shut"}">${n <= state.days ? `Fits in ${DAYS[state.days]}` : `Too long for ${DAYS[state.days]}`}</p>` : ""}<p><strong>At least ${count(n, "day")}${w === WHERE.bishkek ? "" : ", there and back from Bishkek"}.</strong> ${esc(r?.stay || w.stay)}</p></section>`;
 }
 function infoView(r) {
   const end = r.end || r.len, from = r.start || 0, p = placeView(r, r.place);
   return `<div class="info-main"><p class="info-place">${spotOn(r.place) ? `<a id="place-name" ${spotTo(r.place)}>${esc(whereOf(r).name)}</a>` : `<span id="place-name">${esc(whereOf(r).name)}</span>`}${r.sure === "looks" ? ` <b class="sure looks">Our best guess</b>` : r.sure === "no" ? ` <b class="sure no">We don't know where</b>` : ""}</p>${reelNews(r.place)}
-    <h1>${esc(r.title)}</h1><div id="place-top">${p.top}</div>
+    <h1>${esc(r.title)}</h1><div id="place-side">${p.side}</div><div id="place-top">${p.top}</div>
     <div id="now"><div class="beats" role="group" aria-label="Parts of this reel">${r.beats.map((b, i) => `<button data-beat="${i}" aria-label="${clock(b.sec - from)} ${esc(b.name)}" title="${esc(b.name)}" style="flex-grow:${((r.beats[i + 1]?.sec ?? end) - b.sec).toFixed(1)}"></button>`).join("")}</div><p id="now-said"></p></div>
     <p class="info-about">${esc(r.about)}${r.sure === "looks" ? ` The reel doesn't say where it was filmed. Many eagle hunters who welcome visitors live around here.` : ""}</p>
     ${fewView(watchList().length)}<div id="place-when">${p.when}</div></div>
@@ -330,6 +344,7 @@ const feedClick = e => {
   if ("keep" in d) { keepReel("watch-" + reelNow().id); return drawRail(); }
   if ("share" in d) return shareReel(b);
   if ("toreel" in d) return toReel();
+  if ("openhere" in d) return openHere();
   if ("toinfo" in d) { const box = $(".feed-body"); return box.scrollTo({ top: box.scrollTop + $("#place-" + d.toinfo).getBoundingClientRect().top - 72, behavior: calm.matches ? "instant" : "smooth" }); }
   if ("prev" in d) return goReel(feed.i - 1);
   if ("next" in d) return goReel(feed.i + 1);
@@ -349,16 +364,15 @@ addEventListener("keydown", e => {
   info.addEventListener("touchstart", e => { from = [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
   info.addEventListener("touchend", e => { if (!from) return; const x = e.changedTouches[0].clientX - from[0], y = e.changedTouches[0].clientY - from[1]; from = null; if (Math.abs(x) > 60 && Math.abs(x) > 2 * Math.abs(y)) goReel(feed.i + (x < 0 ? 1 : -1)); }, { passive: true }); }
 
-// On a phone the map stands beside the video: swipe it for the next reel too, or tap it to see the place on the big map
-{ let from = 0; const box = $(".live");
-  box.addEventListener("touchstart", e => { from = e.touches[0].clientY; }, { passive: true });
-  box.addEventListener("touchend", e => { const y = e.changedTouches[0].clientY - from; if (phone.matches && Math.abs(y) > 40) goReel(feed.i + (y < 0 ? 1 : -1)); }, { passive: true });
-  box.addEventListener("click", e => {
-    if (e.target.closest("#only-now")) { feed.moved = true; clearPick(); clearTrip(); return paint(); }
-    if (!phone.matches || e.target.closest("a, button")) return;
-    const id = feed.place, w = WHERE[id]; goView("map"); if (w.none || !wideMap) return;
-    wideMap.setView([w.lat, w.lon], w.city ? 12 : 10, { animate: false }); openPeek([id], variedReels(WATCH.filter(r => r.place === id)), w.name);
-  }); }
+// On a phone: swipe what stands beside the video for the next reel too, and tap a map to see the place on the big one
+function openHere() {
+  const id = feed.place, w = WHERE[id]; goView("map"); if (w.none || !wideMap) return;
+  wideMap.setView([w.lat, w.lon], w.city ? 12 : 10, { animate: false }); openPeek([id], variedReels(WATCH.filter(r => r.place === id)), w.name);
+}
+$(".live").addEventListener("click", e => { if (phone.matches && !e.target.closest("a, button")) openHere(); });
+{ let from = null; const box = $("#feed"), beside = e => phone.matches && e.target.closest("#place-side, #rail");
+  box.addEventListener("touchstart", e => { from = beside(e) ? e.touches[0].clientY : null; }, { passive: true });
+  box.addEventListener("touchend", e => { if (from === null) return; const y = e.changedTouches[0].clientY - from; from = null; if (Math.abs(y) > 40) goReel(feed.i + (y < 0 ? 1 : -1)); }, { passive: true }); }
 
 /* The map of all reels */
 const wideMap = window.L && L.map("wide-map", { zoomControl: false, attributionControl: false, zoomSnap: .25, maxZoom: 15 }).setView([41.8, 75], 6);

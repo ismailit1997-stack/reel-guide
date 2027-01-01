@@ -12,7 +12,7 @@ body:not([data-view=reels], [data-view=map]) .trip-row, body[data-view=map] #chi
 
 /* Reels */
 #feed { flex:1; min-height:0; display:grid; grid-template-rows:minmax(0,1fr); --tall:calc(100dvh - 60px - 24px); }
-#to-reel, #only-now, #place-top { display:none; } .chips { flex:none; display:flex; gap:8px; }
+#to-reel, #place-side, #place-top, .sec :is(h3, dt) svg { display:none; } .chips { flex:none; display:flex; gap:8px; }
 .chips button, .chips2 button { flex:none; min-height:44px; padding:0 16px; border-radius:99px; background:var(--ice); white-space:nowrap; } .chips button:hover, .chips2 button:hover { background:var(--ice2); } :is(.chips, .chips2) [aria-pressed=true] { background:var(--accent) !important; color:#fff; } .chips .cut { background:var(--ink) !important; color:#fff; } .chips .cut b { margin-left:4px; font-weight:600; } .chips .more-filters { background:none; color:var(--link); text-decoration:underline; }
 .feed-body { position:relative; min-height:0; display:grid; grid-template-columns:minmax(0,1fr) calc(var(--tall) * 9 / 16) 92px minmax(0,1fr) clamp(380px, 33vw, 500px); grid-template-rows:clamp(180px, 30vh, 270px) minmax(0,1fr); }
 #feed-back { grid-column:1/5; grid-row:1/3; position:relative; overflow:hidden; background:var(--deep); } #feed-back img { position:absolute; inset:-60px; width:calc(100% + 120px); height:calc(100% + 120px); object-fit:cover; filter:blur(38px) brightness(.62) saturate(1.25); animation:appear .6s; } @keyframes appear { from { opacity:0; } }
