@@ -4,19 +4,244 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Song-Kul, place by place</title>
+<title>Song-Kul, place by place: 67 places in Kyrgyzstan on a map</title>
+<meta name="description" content="Song-Kul, Kyrgyzstan: 67 places. Yurt camps, passes, lookouts, rock drawings and old stone circles around the lake, each with its own point on the map. The yurts go up again every summer, so a camp can move a little or be missing.">
+<link rel="canonical" href="https://ismailit1997-stack.github.io/reel-guide/places-song-kul.html">
+<meta property="og:title" content="Song-Kul, place by place: 67 places in Kyrgyzstan on a map">
+<meta property="og:description" content="Song-Kul, Kyrgyzstan: 67 places. Yurt camps, passes, lookouts, rock drawings and old stone circles around the lake, each with its own point on the map. The yurts go up again every summer, so a camp can move a little or be missing.">
+<meta property="og:url" content="https://ismailit1997-stack.github.io/reel-guide/places-song-kul.html">
 <!-- The list is in places-song-kul.js, the page itself in places-list.js and places-list.css. The Song-Kul place page links to it (spotView in place.js) -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin>
-<link rel="stylesheet" href="places-list.css?v=202701010426">
+<link rel="stylesheet" href="places-list.css?v=202701011553">
 </head>
 <body>
+<!-- Made by make-pages.mjs, up to the first script. Change the list or places-list.js and run it again -->
+<header class="menu">
+  <a class="logo" href="./" aria-label="Kyrgyzstan, to the front page">Kg</a>
+  <nav id="tabs" aria-label="Main"><a href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="./#reels"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span>Reels</span></a><a href="./#map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5zM9 4v13.5M15 6.5V20"/></svg><span>Map</span></a><a href="./#places" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l6.5-13 4 7.5 2-3.5L21 20zM7.5 11l2 1.6 2-1.6"/></svg><span>Places</span></a><a href="./#drive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3L4 21M16 3l4 18M12 4v3M12 10.5v3M12 17v3"/></svg><span>Drive</span></a><a href="./#things"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Things to do</span></a><a href="./#news"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2h-1M7.5 9h6M7.5 12.5h6M7.5 16h3.5"/></svg><span>News</span></a></nav>
+  <a id="mine" href="./#my-trip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4.5L6 20z"/></svg><span>My trip</span></a>
+</header>
+<main>
+  <div class="side">
+    <a class="back" href="places/song-kul/">Back to Song-Kul</a>
+    <h1>Song-Kul, place by place</h1>
+    <p class="lead">Yurt camps, passes, lookouts, rock drawings and old stone circles around the lake, each with its own point on the map. The yurts go up again every summer, so a camp can move a little or be missing.</p>
+    <div class="pick"><input id="find" type="search" placeholder="Search in English, Russian or Kyrgyz" aria-label="Search"><select id="kind" aria-label="Kind of place"><option value="">All kinds</option><option value="nature">The lake, lookouts and hills (11)</option><option value="landmark">Old places, passes and roads (20)</option><option value="stay">Yurt camps and guesthouses (34)</option><option value="beach">Beaches and piers (2)</option></select></div>
+    <label class="only" style="display:none"><input type="checkbox" id="seen"> Only the ones in our reels</label>
+    <p id="count" role="status">67 places</p>
+    <ul id="list"><li class="place" id="p-lake"><button aria-expanded="false" data-id="lake"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Song-Kul%2C_Kyrgyzstan_%2843670021735%29.jpg/500px-Song-Kul%2C_Kyrgyzstan_%2843670021735%29.jpg" alt="" loading="lazy"><span><strong>Song-Kul lake</strong><em>Сон-Куль · Соң-Көл</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Song-Kul%2C_Kyrgyzstan_%2843670021735%29.jpg/500px-Song-Kul%2C_Kyrgyzstan_%2843670021735%29.jpg" alt="Song-Kul lake" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Song-Kul%2C_Kyrgyzstan_%2843670021735%29.jpg" target="_blank" rel="noopener">Ninara</a>, CC BY 2.0</small>
+  <p>A wide lake behind green and yellow hills, with mountains all along the other side.</p><p>At 3,016 m. There's no phone signal and very little electricity here. <a href="https://central-asia.guide/kyrgyzstan/destinations-kg/naryn/song-kul/" target="_blank" rel="noopener">Read at central-asia.guide</a></p><p><b>Also written</b> Son-Kul, Song-Kol, Son-Kol, Song-Köl</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.84139,75.17322" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kalmak-ashuu"><button aria-expanded="false" data-id="kalmak-ashuu"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Pass_Kalmak-Ashuu%2C_Kyrgyzstan_-_panoramio.jpg/500px-Pass_Kalmak-Ashuu%2C_Kyrgyzstan_-_panoramio.jpg" alt="" loading="lazy"><span><strong>Kalmak-Ashuu pass</strong><em>перевал Калмак-Ашуу</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Pass_Kalmak-Ashuu%2C_Kyrgyzstan_-_panoramio.jpg/500px-Pass_Kalmak-Ashuu%2C_Kyrgyzstan_-_panoramio.jpg" alt="Kalmak-Ashuu pass" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Pass_Kalmak-Ashuu%2C_Kyrgyzstan_-_panoramio.jpg" target="_blank" rel="noopener">ThomasG</a>, CC BY-SA 3.0</small>
+  <p>A gravel road between green hills, with a blue sign with two mountains on it.</p><p>The main road from Kochkor goes over this pass, at 3,446 m. It's closed from October to April. <a href="https://economist.kg/transport/2025/04/18/pierieval-kalmak-ashuu-v-narynskoi-oblasti-otkroiut-v-kontsie-aprielia/" target="_blank" rel="noopener">Read at economist.kg</a></p><p><b>Also written</b> Pass, Road from Kochkor</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.9143,75.42118" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tash-tulga"><button aria-expanded="false" data-id="tash-tulga"><span class="shot">No photo yet</span><span><strong>Tash-Tulga stone circles</strong><em>Таш-Тулга, камни Манаса</em></span></button><div class="more" hidden>
+  <p>Nine circles in a line, each of eight big stones. They're about 2,000 to 3,000 years old. <a href="https://baibol.kg/tourism-in-kyrgyzstan/sights/archaeological-monument-of-tash-tulga" target="_blank" rel="noopener">Read at baibol.kg</a></p><p><b>Also written</b> Stones of Manas, Hearth of Manas, Stone rings</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.76232,75.24817" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kumbez"><button aria-expanded="false" data-id="kumbez"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Kumbez_of_the_Olzhobolot_uulu_Andash_Baatyr%2C_Zhaman-Echki_jailoo%2C_Kyrgyzstan_02.jpg/500px-Kumbez_of_the_Olzhobolot_uulu_Andash_Baatyr%2C_Zhaman-Echki_jailoo%2C_Kyrgyzstan_02.jpg" alt="" loading="lazy"><span><strong>Tomb of Andash</strong><em>Кумбез Андаш баатыра</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Kumbez_of_the_Olzhobolot_uulu_Andash_Baatyr%2C_Zhaman-Echki_jailoo%2C_Kyrgyzstan_02.jpg/500px-Kumbez_of_the_Olzhobolot_uulu_Andash_Baatyr%2C_Zhaman-Echki_jailoo%2C_Kyrgyzstan_02.jpg" alt="Tomb of Andash" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Kumbez_of_the_Olzhobolot_uulu_Andash_Baatyr%2C_Zhaman-Echki_jailoo%2C_Kyrgyzstan_02.jpg" target="_blank" rel="noopener">Vilya Shoni</a>, CC BY-SA 4.0</small>
+  <p>A square tomb of flat stones with an arch and an iron gate, alone on the grass.</p><p>For a hero of a battle against the Kazakhs in 1847. <a href="https://www.lonelyplanet.com/points-of-interest/andash-kumbez/1580107" target="_blank" rel="noopener">Read at lonelyplanet.com</a></p><p><b>Also written</b> Andash Kumbez, Mausoleum, Kumbez</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.90462,75.18449" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-parrots"><button aria-expanded="false" data-id="parrots"><span class="shot">No photo yet</span><span><strong>Terskey-Torpok pass, the 33 parrots</strong><em>перевал Терскей-Торпок, 33 попугая</em></span></button><div class="more" hidden>
+  <p>A steep gravel road with 33 turns, on the way to Naryn. It's much harder after rain. <a href="https://eurasia.travel/ru/kyrgyzstan/naryn/33-parrots-pass/" target="_blank" rel="noopener">Read at eurasia.travel</a></p><p><b>Also written</b> 33 parrots, 38 parrots, Teskey-Torpok, Road from Naryn, Hairpin turns</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.73312,75.42895" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-waterfall"><button aria-expanded="false" data-id="waterfall"><span class="shot">No photo yet</span><span><strong>Kazhyr-Ty waterfall</strong><em>водопад Кажыр-Ты, Большой брат</em></span></button><div class="more" hidden>
+  <p>10 to 15 minutes on foot along the river, from the bottom of the 33 turns. <a href="https://central-asia.guide/kyrgyzstan/destinations-kg/naryn/song-kul/" target="_blank" rel="noopener">Read at central-asia.guide</a></p><p><b>Also written</b> Big Brother, Waterfall</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.73613,75.4471" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-petro-north"><button aria-expanded="false" data-id="petro-north"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Song-Kul%2C_Kyrgyzstan_%2843861377524%29.jpg/500px-Song-Kul%2C_Kyrgyzstan_%2843861377524%29.jpg" alt="" loading="lazy"><span><strong>Rock drawings above the north-east shore</strong><em></em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Song-Kul%2C_Kyrgyzstan_%2843861377524%29.jpg/500px-Song-Kul%2C_Kyrgyzstan_%2843861377524%29.jpg" alt="Rock drawings above the north-east shore" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Song-Kul%2C_Kyrgyzstan_%2843861377524%29.jpg" target="_blank" rel="noopener">Ninara</a>, CC BY 2.0</small>
+  <p>Goats with big curved horns, scratched into dark rock.</p><p><b>Also written</b> Petroglyphs</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.89524,75.29153" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-cbt-kochkor"><button aria-expanded="false" data-id="cbt-kochkor"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Song_K%C3%B6l_lake%2C_Kyrgizstan_%2829455568833%29.jpg/500px-Song_K%C3%B6l_lake%2C_Kyrgizstan_%2829455568833%29.jpg" alt="" loading="lazy"><span><strong>CBT Kochkor yurt camp</strong><em></em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Song_K%C3%B6l_lake%2C_Kyrgizstan_%2829455568833%29.jpg/500px-Song_K%C3%B6l_lake%2C_Kyrgizstan_%2829455568833%29.jpg" alt="CBT Kochkor yurt camp" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Song_K%C3%B6l_lake%2C_Kyrgizstan_%2829455568833%29.jpg" target="_blank" rel="noopener">Thomas Depenbusch</a>, CC BY 2.0</small>
+  <p>A brown yurt with a small solar panel, next to a blue wash stand.</p><p>You book a bed at the CBT office in Kochkor. <a href="https://visitkyrgyzstan.org/where-to-stay-song-kul/" target="_blank" rel="noopener">Read at visitkyrgyzstan.org</a></p><p><b>Also written</b> Yurts, CBT</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.86033,75.26693" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ak-sai"><button aria-expanded="false" data-id="ak-sai"><span class="shot">No photo yet</span><span><strong>Ak-Sai yurt camp</strong><em></em></span></button><div class="more" hidden>
+  <p>About 40 yurts with beds and charging points. $35 to $80 a night in 2026, more than a family yurt. <a href="https://visitkyrgyzstan.org/where-to-stay-song-kul/" target="_blank" rel="noopener">Read at visitkyrgyzstan.org</a></p><p><b>Also written</b> Yurts</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.77455,75.15645" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-novinomad"><button aria-expanded="false" data-id="novinomad"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/NoviNomad_yurt_camp%2C_near_Son-Kol_lake%2C_Kyrgyzstan_-_panoramio.jpg/500px-NoviNomad_yurt_camp%2C_near_Son-Kol_lake%2C_Kyrgyzstan_-_panoramio.jpg" alt="" loading="lazy"><span><strong>NoviNomad yurt camp</strong><em></em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/NoviNomad_yurt_camp%2C_near_Son-Kol_lake%2C_Kyrgyzstan_-_panoramio.jpg/500px-NoviNomad_yurt_camp%2C_near_Son-Kol_lake%2C_Kyrgyzstan_-_panoramio.jpg" alt="NoviNomad yurt camp" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:NoviNomad_yurt_camp%2C_near_Son-Kol_lake%2C_Kyrgyzstan_-_panoramio.jpg" target="_blank" rel="noopener">ThomasG</a>, CC BY-SA 3.0</small>
+  <p>A circle of brown yurts in a wide green valley, with a stream winding past.</p><p><b>Also written</b> Yurts, Jaman-Echki</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.92365,75.19854" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tuz-ashuu"><button aria-expanded="false" data-id="tuz-ashuu"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Horse_on_the_Tuz-Ashuu_pass.jpg/500px-Horse_on_the_Tuz-Ashuu_pass.jpg" alt="" loading="lazy"><span><strong>Tuz-Ashuu pass</strong><em>перевал Туз-Ашуу</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Horse_on_the_Tuz-Ashuu_pass.jpg/500px-Horse_on_the_Tuz-Ashuu_pass.jpg" alt="Tuz-Ashuu pass" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Horse_on_the_Tuz-Ashuu_pass.jpg" target="_blank" rel="noopener">Kondephy</a>, CC BY-SA 4.0</small>
+  <p>A brown horse with a saddle on a bare hill, with mountains far behind.</p><p>Another way over the hills from Kyzart, and lower than Jalgyz-Karagai. <a href="https://visitkyrgyzstan.org/bishkek-to-song-kul/" target="_blank" rel="noopener">Read at visitkyrgyzstan.org</a></p><p><b>Also written</b> Pass, Horse trek</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.96021,75.11328" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-moldo-ashuu"><button aria-expanded="false" data-id="moldo-ashuu"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Moldo_ashuu.jpg/500px-Moldo_ashuu.jpg" alt="" loading="lazy"><span><strong>Moldo-Ashuu pass</strong><em>перевал Молдо-Ашуу</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Moldo_ashuu.jpg/500px-Moldo_ashuu.jpg" alt="Moldo-Ashuu pass" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Moldo_ashuu.jpg" target="_blank" rel="noopener">Firespeaker</a>, CC BY-SA 3.0</small>
+  <p>Dark slopes with trees, and a wide dry valley far below.</p><p>The road from the south. Few tourists take it. <a href="https://caravanistan.com/kyrgyzstan/center/song-kol/" target="_blank" rel="noopener">Read at caravanistan.com</a></p><p><b>Also written</b> Pass, Road from the south</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.66863,75.03657" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kyzart"><button aria-expanded="false" data-id="kyzart"><span class="shot">No photo yet</span><span><strong>Kyzart village</strong><em>Кызарт</em></span></button><div class="more" hidden>
+  <p>The usual start for the lake on a horse or on foot. It takes about two days. <a href="https://caravanistan.com/kyrgyzstan/center/song-kol/" target="_blank" rel="noopener">Read at caravanistan.com</a></p><p><b>Also written</b> Horse trek, Start of the trek</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.97759,74.94923" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-jalgyz"><button aria-expanded="false" data-id="jalgyz"><span class="shot">No photo yet</span><span><strong>Jalgyz-Karagai pass</strong><em>перевал Джалгыз-Карагай</em></span></button><div class="more" hidden>
+  <p>At 3,326 m, on the horse and walking route from Kyzart. <a href="https://visitkyrgyzstan.org/bishkek-to-song-kul/" target="_blank" rel="noopener">Read at visitkyrgyzstan.org</a></p><p><b>Also written</b> Pass, Horse trek</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.96481,75.17115" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ford-ak-tash"><button aria-expanded="false" data-id="ford-ak-tash"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Ford_over_river_Ak-Tash%2C_Son-Kul%2C_Kyrgyzstan_-_panoramio.jpg/500px-Ford_over_river_Ak-Tash%2C_Son-Kul%2C_Kyrgyzstan_-_panoramio.jpg" alt="" loading="lazy"><span><strong>River crossing, Ak-Tash</strong><em>брод через Ак-Таш</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Ford_over_river_Ak-Tash%2C_Son-Kul%2C_Kyrgyzstan_-_panoramio.jpg/500px-Ford_over_river_Ak-Tash%2C_Son-Kul%2C_Kyrgyzstan_-_panoramio.jpg" alt="River crossing, Ak-Tash" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Ford_over_river_Ak-Tash%2C_Son-Kul%2C_Kyrgyzstan_-_panoramio.jpg" target="_blank" rel="noopener">ThomasG</a>, CC BY-SA 3.0</small>
+  <p>A shallow river across a gravel road, with a grey car at the edge.</p><p><b>Also written</b> Ford, River</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.87944,75.33993" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-petro-south"><button aria-expanded="false" data-id="petro-south"><span class="shot">No photo yet</span><span><strong>Rock drawings by the south shore</strong><em>Петроглифы</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Petroglyphs</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.76046,75.1458" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-beach"><button aria-expanded="false" data-id="beach"><span class="shot">No photo yet</span><span><strong>Beach on the north shore</strong><em>Пляж</em></span></button><div class="more" hidden>
+  <p>The water is cold. August is the best month to swim. <a href="https://central-asia.guide/kyrgyzstan/destinations-kg/naryn/song-kul/" target="_blank" rel="noopener">Read at central-asia.guide</a></p><p><b>Also written</b> Swimming</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.89202,75.20224" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-view-north"><button aria-expanded="false" data-id="view-north"><span class="shot">No photo yet</span><span><strong>Lookout above the north shore</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Viewpoint, Best view of the lake</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.93246,75.14651" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-petro-south-2"><button aria-expanded="false" data-id="petro-south-2"><span class="shot">No photo yet</span><span><strong>More rock drawings by the south shore</strong><em>Петроглифы</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Petroglyphs</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.75805,75.14831" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-petro-south-3"><button aria-expanded="false" data-id="petro-south-3"><span class="shot">No photo yet</span><span><strong>Rock drawings in the hills south of the lake</strong><em>Петроглифы</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Petroglyphs</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.751,75.12543" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kara-keche"><button aria-expanded="false" data-id="kara-keche"><span class="shot">No photo yet</span><span><strong>Kara-Keche pass</strong><em>перевал Кара-Кече</em></span></button><div class="more" hidden>
+  <p>The road from the west goes over this pass, at 3,384 m, says the map. <a href="https://www.openstreetmap.org/node/332261573" target="_blank" rel="noopener">Read at openstreetmap.org</a></p><p><b>Also written</b> Pass, Road from the west</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.74213,74.84804" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-view-parrots"><button aria-expanded="false" data-id="view-parrots"><span class="shot">No photo yet</span><span><strong>Lookout over the 33 turns</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Viewpoint, 33 parrots</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.73423,75.4286" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-view-kochkor"><button aria-expanded="false" data-id="view-kochkor"><span class="shot">No photo yet</span><span><strong>Lookout on the road up from Kochkor</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Viewpoint, Great valley views</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.94711,75.41864" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-toilet-pass"><button aria-expanded="false" data-id="toilet-pass"><span class="shot">No photo yet</span><span><strong>Toilet at the Kalmak-Ashuu pass</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> WC</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.91393,75.42106" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bridge-kochkor"><button aria-expanded="false" data-id="bridge-kochkor"><span class="shot">No photo yet</span><span><strong>Small bridge before the pass</strong><em>Мостик перед перевалом</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Bridge</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.95597,75.43944" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-view-moldo"><button aria-expanded="false" data-id="view-moldo"><span class="shot">No photo yet</span><span><strong>Lookout south of the Moldo-Ashuu pass</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Viewpoint</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.65805,75.03097" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bridge-lake"><button aria-expanded="false" data-id="bridge-lake"><span class="shot">No photo yet</span><span><strong>Bridge over the Song-Kul river</strong><em>Мост реки Сон-Куль</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Bridge</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.76237,75.37444" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-uzbek-ashuu"><button aria-expanded="false" data-id="uzbek-ashuu"><span class="shot">No photo yet</span><span><strong>Uzbek-Ashuu pass</strong><em>перевал Узбек-Ашуу</em></span></button><div class="more" hidden>
+  <p>Hard on foot. Most people do it on a horse. <a href="https://caravanistan.com/kyrgyzstan/center/song-kol/" target="_blank" rel="noopener">Read at caravanistan.com</a></p><p><b>Also written</b> Pass, Horse trek</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.92771,75.01985" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kir-jol"><button aria-expanded="false" data-id="kir-jol"><span class="shot">No photo yet</span><span><strong>Kir-Jol pass</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Pass, Horse trek</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.95726,75.06808" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tents-kilemche"><button aria-expanded="false" data-id="tents-kilemche"><span class="shot">No photo yet</span><span><strong>Tent place before the Jalgyz-Karagai pass</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Camping, Kilemche</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.98213,75.15312" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-view-kilemche"><button aria-expanded="false" data-id="view-kilemche"><span class="shot">No photo yet</span><span><strong>Lookout on the way from Kyzart</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Viewpoint, Kilemche</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.97551,75.11164" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-jusup"><button aria-expanded="false" data-id="jusup"><span class="shot">No photo yet</span><span><strong>Jusup guesthouse, Kyzart</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Hostel, Horse trek</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.96717,74.91654" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-alym-ata"><button aria-expanded="false" data-id="alym-ata"><span class="shot">No photo yet</span><span><strong>Alym-Ata guesthouse, Kyzart</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.97588,74.94701" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-asylbek"><button aria-expanded="false" data-id="asylbek"><span class="shot">No photo yet</span><span><strong>Asylbek guesthouse, near Kyzart</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.97114,74.93208" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-view-jaman"><button aria-expanded="false" data-id="view-jaman"><span class="shot">No photo yet</span><span><strong>Lookout near the NoviNomad camp</strong><em></em></span></button><div class="more" hidden>
+  <p>At 3,172 m, says the map. <a href="https://www.openstreetmap.org/node/6012790286" target="_blank" rel="noopener">Read at openstreetmap.org</a></p><p><b>Also written</b> Viewpoint, Panorama</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.91626,75.20065" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-view-east"><button aria-expanded="false" data-id="view-east"><span class="shot">No photo yet</span><span><strong>Lookout in the hills north of the lake</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Viewpoint, Panorama</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.9234,75.22197" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-view-west"><button aria-expanded="false" data-id="view-west"><span class="shot">No photo yet</span><span><strong>Lookout above the west shore</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Viewpoint</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.91384,75.04504" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-beach-west"><button aria-expanded="false" data-id="beach-west"><span class="shot">No photo yet</span><span><strong>Beach on the west shore</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Swimming</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.91085,75.04907" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-connewitz"><button aria-expanded="false" data-id="connewitz"><span class="shot">No photo yet</span><span><strong>Peak Connewitz</strong><em></em></span></button><div class="more" hidden>
+  <p>A hill of 3,160 m behind the camps on the south shore, says the map. <a href="https://www.openstreetmap.org/node/5141080323" target="_blank" rel="noopener">Read at openstreetmap.org</a></p><p><b>Also written</b> Hill, Viewpoint</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.75726,75.14324" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-main-camp"><button aria-expanded="false" data-id="main-camp"><span class="shot">No photo yet</span><span><strong>Main yurt camp, north-east shore</strong><em></em></span></button><div class="more" hidden>
+  <p>A good place to look for a ride back to Kochkor, says the map. <a href="https://www.openstreetmap.org/node/6732430487" target="_blank" rel="noopener">Read at openstreetmap.org</a></p><p><b>Also written</b> Yurts</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.86253,75.26231" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-mirbek"><button aria-expanded="false" data-id="mirbek"><span class="shot">No photo yet</span><span><strong>Mirbek yurt camp</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Yurts</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.8622,75.25874" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-shepherds-life"><button aria-expanded="false" data-id="shepherds-life"><span class="shot">No photo yet</span><span><strong>Shepherd's Life yurt camp, north-east shore</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Yurts</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.85961,75.27126" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-murat"><button aria-expanded="false" data-id="murat"><span class="shot">No photo yet</span><span><strong>Murat and Anara's yurt camp</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Yurts</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.85952,75.27326" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-aibek"><button aria-expanded="false" data-id="aibek"><span class="shot">No photo yet</span><span><strong>Aibek yurt camp</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Yurts</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.85938,75.27655" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ishen"><button aria-expanded="false" data-id="ishen"><span class="shot">No photo yet</span><span><strong>Ishen and Roza's yurt camp</strong><em>Юрточный лагерь Ишен и Роза</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Yurts</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.8577,75.28249" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-osmon"><button aria-expanded="false" data-id="osmon"><span class="shot">No photo yet</span><span><strong>Osmon and Almira's yurt camp</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Yurts</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.85532,75.28558" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-aruuke"><button aria-expanded="false" data-id="aruuke"><span class="shot">No photo yet</span><span><strong>Aruuke eco yurts</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Yurts</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.869,75.25028" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-rima"><button aria-expanded="false" data-id="rima"><span class="shot">No photo yet</span><span><strong>Rima yurt camp</strong><em>Юрточный лагерь Рима</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Yurts</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.87753,75.24113" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-well-ne"><button aria-expanded="false" data-id="well-ne"><span class="shot">No photo yet</span><span><strong>Water well, north-east shore</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Water</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.8595,75.26341" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-rima-2"><button aria-expanded="false" data-id="rima-2"><span class="shot">No photo yet</span><span><strong>Rima yurt camp, further west</strong><em>Юрточный лагерь Рима</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Yurts</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.8885,75.21697" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-muras"><button aria-expanded="false" data-id="muras"><span class="shot">No photo yet</span><span><strong>Muras yurt camp</strong><em>Мурас</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Yurts, Ethno camp</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.91182,75.19241" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-muras-2"><button aria-expanded="false" data-id="muras-2"><span class="shot">No photo yet</span><span><strong>Muras yurt camp by the lake</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Yurts</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.89065,75.21377" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ordo"><button aria-expanded="false" data-id="ordo"><span class="shot">No photo yet</span><span><strong>Song Kol Ordo yurt camp</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Yurts, Tilek</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.89775,75.19606" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tilek"><button aria-expanded="false" data-id="tilek"><span class="shot">No photo yet</span><span><strong>Tilek yurt camp</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Yurts</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.89374,75.2014" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-shepherds-north"><button aria-expanded="false" data-id="shepherds-north"><span class="shot">No photo yet</span><span><strong>Shepherd's Life yurt camp, north shore</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Yurts</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.91852,75.13676" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-janil"><button aria-expanded="false" data-id="janil"><span class="shot">No photo yet</span><span><strong>Janil's family yurt</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Yurts, Homestay</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.93267,75.11404" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-cbt-west"><button aria-expanded="false" data-id="cbt-west"><span class="shot">No photo yet</span><span><strong>CBT yurt, west shore</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Yurts</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.87211,75.01249" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ulush"><button aria-expanded="false" data-id="ulush"><span class="shot">No photo yet</span><span><strong>Ulush yurts</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Yurts</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.77441,75.20444" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-nomad-dreams"><button aria-expanded="false" data-id="nomad-dreams"><span class="shot">No photo yet</span><span><strong>Nomad Dreams yurt camp</strong><em>Номад Дримс</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Yurts</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.77375,75.15011" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kambar-ata"><button aria-expanded="false" data-id="kambar-ata"><span class="shot">No photo yet</span><span><strong>Kambar Ata yurt camp</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Yurts</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.77237,75.06936" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-silk-road"><button aria-expanded="false" data-id="silk-road"><span class="shot">No photo yet</span><span><strong>Silk Road yurt camp</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Yurts</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.76979,75.07549" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-million-stars"><button aria-expanded="false" data-id="million-stars"><span class="shot">No photo yet</span><span><strong>One Million Stars yurt camp</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Yurts</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.76748,75.14276" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-erlan"><button aria-expanded="false" data-id="erlan"><span class="shot">No photo yet</span><span><strong>Erlan yurt camp</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Yurts</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.765,75.13748" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-sary-bulun"><button aria-expanded="false" data-id="sary-bulun"><span class="shot">No photo yet</span><span><strong>Sary-Bulun yurt camp</strong><em>Юрточный лагерь «Сары-Булун»</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Yurts, Sauna</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.75852,75.12613" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-west-east"><button aria-expanded="false" data-id="west-east"><span class="shot">No photo yet</span><span><strong>West East Travel yurts</strong><em>Гостевые юрты</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Yurts</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.76509,75.25629" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kairat"><button aria-expanded="false" data-id="kairat"><span class="shot">No photo yet</span><span><strong>Kairat's yurts, Shepherd's Life</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Yurts</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.80162,75.39371" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-sary-bel"><button aria-expanded="false" data-id="sary-bel"><span class="shot">No photo yet</span><span><strong>Sary-Bel yurt camp</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Yurts</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.70198,75.50669" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li></ul>
+    <p class="foot">Points and names: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, under the Open Database License. Photos: Wikimedia Commons, with the name of each photographer under the photo.</p>
+  </div>
+  <div id="map" role="region" aria-label="Map of the places"></div>
+</main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin></script>
 <script>const YEAR = [1,2,3,4,5,6,7,8,9,10,11,12];</script>
-<script src="watch.js?v=202701010426"></script>
-<script src="places-song-kul.js?v=202701010426"></script>
+<script src="watch.js?v=202701011553"></script>
+<script src="places-song-kul.js?v=202701011553"></script>
 <script>const CITY = { id: "song-kul", name: "Song-Kul", at: innerWidth < 800 ? [41.84, 75.2] : [41.84, 75.22], zoom: innerWidth < 800 ? 10 : 11, near: 120, lead: "Yurt camps, passes, lookouts, rock drawings and old stone circles around the lake, each with its own point on the map. The yurts go up again every summer, so a camp can move a little or be missing.", kinds: { stay: "Yurt camps and guesthouses", nature: "The lake, lookouts and hills", landmark: "Old places, passes and roads" } }, PLACES = SONG_KUL;</script>
-<script src="places-list.js?v=202701010426"></script>
+<script src="places-list.js?v=202701011553"></script>
 </body>
 </html>

@@ -4,19 +4,676 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Issyk-Kul, place by place</title>
+<title>Issyk-Kul, place by place: 211 places in Kyrgyzstan on a map</title>
+<meta name="description" content="Issyk-Kul, Kyrgyzstan: 211 places. Canyons, waterfalls, hot springs, beaches, statues, old ruins and places to eat around the lake, each with its own point on the map. Karakol has a list of its own.">
+<link rel="canonical" href="https://ismailit1997-stack.github.io/reel-guide/places-issyk-kul.html">
+<meta property="og:title" content="Issyk-Kul, place by place: 211 places in Kyrgyzstan on a map">
+<meta property="og:description" content="Issyk-Kul, Kyrgyzstan: 211 places. Canyons, waterfalls, hot springs, beaches, statues, old ruins and places to eat around the lake, each with its own point on the map. Karakol has a list of its own.">
+<meta property="og:url" content="https://ismailit1997-stack.github.io/reel-guide/places-issyk-kul.html">
 <!-- The list is in places-issyk-kul.js, the page itself in places-list.js and places-list.css. The Issyk-Kul place page links to it (spotView in place.js) -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin>
-<link rel="stylesheet" href="places-list.css?v=202701010426">
+<link rel="stylesheet" href="places-list.css?v=202701011553">
 </head>
 <body>
+<!-- Made by make-pages.mjs, up to the first script. Change the list or places-list.js and run it again -->
+<header class="menu">
+  <a class="logo" href="./" aria-label="Kyrgyzstan, to the front page">Kg</a>
+  <nav id="tabs" aria-label="Main"><a href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="./#reels"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span>Reels</span></a><a href="./#map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5zM9 4v13.5M15 6.5V20"/></svg><span>Map</span></a><a href="./#places" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l6.5-13 4 7.5 2-3.5L21 20zM7.5 11l2 1.6 2-1.6"/></svg><span>Places</span></a><a href="./#drive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3L4 21M16 3l4 18M12 4v3M12 10.5v3M12 17v3"/></svg><span>Drive</span></a><a href="./#things"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Things to do</span></a><a href="./#news"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2h-1M7.5 9h6M7.5 12.5h6M7.5 16h3.5"/></svg><span>News</span></a></nav>
+  <a id="mine" href="./#my-trip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4.5L6 20z"/></svg><span>My trip</span></a>
+</header>
+<main>
+  <div class="side">
+    <a class="back" href="places/issyk-kul/">Back to Issyk-Kul</a>
+    <h1>Issyk-Kul, place by place</h1>
+    <p class="lead">Canyons, waterfalls, hot springs, beaches, statues, old ruins and places to eat around the lake, each with its own point on the map. Karakol has a list of its own.<span id="orange"> The orange ones are in our reels.</span></p>
+    <div class="pick"><input id="find" type="search" placeholder="Search in English, Russian or Kyrgyz" aria-label="Search"><select id="kind" aria-label="Kind of place"><option value="">All kinds</option><option value="landmark">Other things to spot (29)</option><option value="museum">Museums (5)</option><option value="art">Murals and mosaics (9)</option><option value="statue">Statues (29)</option><option value="memorial">Memorials (9)</option><option value="building">Buildings (9)</option><option value="faith">Mosques and churches (7)</option><option value="park">Parks (4)</option><option value="market">Bazaars (7)</option><option value="beach">Beaches and piers (8)</option><option value="spring">Hot springs (9)</option><option value="nature">Canyons, waterfalls and rocks (23)</option><option value="ruin">Old ruins (8)</option><option value="food">Food (55)</option></select></div>
+    <label class="only"><input type="checkbox" id="seen"> Only the ones in our reels</label>
+    <p id="count" role="status">211 places</p>
+    <ul id="list"><li class="place" id="p-rukh-ordo"><button aria-expanded="false" data-id="rukh-ordo"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/%D0%9A%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%22%D0%A0%D1%83%D1%85-%D0%9E%D1%80%D0%B4%D0%BE%22_-_panoramio_%2817%29.jpg/500px-%D0%9A%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%22%D0%A0%D1%83%D1%85-%D0%9E%D1%80%D0%B4%D0%BE%22_-_panoramio_%2817%29.jpg" alt="" loading="lazy"><span><strong>Rukh Ordo</strong><em>Рух Ордо · «Рух Ордо» Ч. Айтматов атындагы маданий борбору</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/%D0%9A%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%22%D0%A0%D1%83%D1%85-%D0%9E%D1%80%D0%B4%D0%BE%22_-_panoramio_%2817%29.jpg/500px-%D0%9A%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%22%D0%A0%D1%83%D1%85-%D0%9E%D1%80%D0%B4%D0%BE%22_-_panoramio_%2817%29.jpg" alt="Rukh Ordo" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%22%D0%A0%D1%83%D1%85-%D0%9E%D1%80%D0%B4%D0%BE%22_-_panoramio_%2817%29.jpg" target="_blank" rel="noopener">Sergey Sukhinin</a>, CC BY-SA 3.0</small>
+  <p>An open pavilion with a big picture of a man, and a round stone fountain in front.</p><p>A park by the lake with five white chapels, one each for Islam, Orthodox and Catholic Christianity, Buddhism and Judaism. The ticket went down to 350 som in June 2024, and we haven't found a newer price. <a href="https://www.trend.az/casia/4209673.html" target="_blank" rel="noopener">Read at trend.az</a>, <a href="https://24.kg/obschestvo/297061_vhod_vnbsptsentr_laquoruh_ordoraquo_vnbspcholpon-ate_podeshevel_nanbsp150_somov/amp/" target="_blank" rel="noopener">Read at 24.kg</a></p><p><b>Also written</b> Ruh Ordo, Aitmatov cultural centre</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.64784,77.09562" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-petroglyphs"><button aria-expanded="false" data-id="petroglyphs"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Petroglyph_Museum_of_Cholpon-Ata_11.jpg/500px-Petroglyph_Museum_of_Cholpon-Ata_11.jpg" alt="" loading="lazy"><span><strong>Rock drawings, open-air museum</strong><em>Музей петроглифов</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Petroglyph_Museum_of_Cholpon-Ata_11.jpg/500px-Petroglyph_Museum_of_Cholpon-Ata_11.jpg" alt="Rock drawings, open-air museum" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Petroglyph_Museum_of_Cholpon-Ata_11.jpg" target="_blank" rel="noopener">Bgag</a>, CC0</small>
+  <p>Dark stones in a dry field. One has a goat with long horns scratched into it.</p><p>42 hectares of old drawings, stone circles and graves. The oldest drawings are from the 2nd millennium BC. <a href="https://advantour.com/kyrgyzstan/cholpon-ata-petroglyphs.htm" target="_blank" rel="noopener">Read at advantour.com</a></p><p><b>Also written</b> Petroglyphs, Petroglyph museum</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.66072,77.05703" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-petroglyph-hunt"><button aria-expanded="false" data-id="petroglyph-hunt"><span class="shot">No photo yet</span><span><strong>Stone with a hunting scene</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.6583,77.05563" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-petroglyph-goat"><button aria-expanded="false" data-id="petroglyph-goat"><span class="shot">No photo yet</span><span><strong>Stone with a goat and hunting with snow leopards</strong><em>Козёл и охота с приручёнными барсами</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.6581,77.05717" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bul-bul"><button aria-expanded="false" data-id="bul-bul"><span class="shot">No photo yet</span><span><strong>Two old stone figures</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Bul Bul</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.6622,77.05565" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-issyk-kul-museum"><button aria-expanded="false" data-id="issyk-kul-museum"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/20240413_123835_CholponAta-Museum_301dpi.jpg/500px-20240413_123835_CholponAta-Museum_301dpi.jpg" alt="" loading="lazy"><span><strong>Issyk-Kul history museum</strong><em>Краеведческий музей Иссык-Куля</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/20240413_123835_CholponAta-Museum_301dpi.jpg/500px-20240413_123835_CholponAta-Museum_301dpi.jpg" alt="Issyk-Kul history museum" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:20240413_123835_CholponAta-Museum_301dpi.jpg" target="_blank" rel="noopener">Zenwort</a>, CC BY-SA 4.0</small>
+  <p>A long, low museum building.</p><p>Has very old bronze cauldrons that were found in the lake. One travel page says it's closed for repairs, but not since when, so ask first. <a href="https://www.advantour.com/kyrgyzstan/museums/cholpon-ata-museum.htm" target="_blank" rel="noopener">Read at advantour.com</a></p><p><b>Also written</b> Local history museum</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.65046,77.0876" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-morning-star"><button aria-expanded="false" data-id="morning-star"><span class="shot">No photo yet</span><span><strong>Cholpon-Ata fountain with swallows</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Morning star</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.64825,77.08359" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kyrgyz-girl"><button aria-expanded="false" data-id="kyrgyz-girl"><span class="shot">No photo yet</span><span><strong>Kyrgyz girl</strong><em>Скульптура киргизской девушки</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.64811,77.084" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-dragon-slide"><button aria-expanded="false" data-id="dragon-slide"><span class="shot">No photo yet</span><span><strong>Dragon slide</strong><em>Горка-дракон</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.64506,77.10005" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-athlete"><button aria-expanded="false" data-id="athlete"><span class="shot">No photo yet</span><span><strong>Athlete</strong><em>Атлет</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.6468,77.10169" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-auezov"><button aria-expanded="false" data-id="auezov"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/%D0%9C%D2%B1%D1%85%D1%82%D0%B0%D1%80_%D3%98%D1%83%D0%B5%D0%B7%D0%BE%D0%B2._%D0%91%D1%8E%D1%81%D1%82._%D0%90%D0%B2%D1%82%D0%BE%D1%80%D1%8B_%E2%80%94_%D0%A2%D0%B0%D0%BC%D0%B8%D0%BB%D0%B0_%D0%9C%D0%B0%D0%BC%D0%B0%D1%82%D0%BE%D0%B2%D0%B0._%D0%A7%D0%BE%D0%BB%D0%BF%D0%BE%D0%BD-%D0%90%D1%82%D0%B0%2C_%D3%98%D1%83%D0%B5%D0%B7%D0%BE%D0%B2_%D0%BC%D2%B1%D1%80%D0%B0%D0%B6%D0%B0%D0%B9%D1%8B.jpg/500px-%D0%9C%D2%B1%D1%85%D1%82%D0%B0%D1%80_%D3%98%D1%83%D0%B5%D0%B7%D0%BE%D0%B2._%D0%91%D1%8E%D1%81%D1%82._%D0%90%D0%B2%D1%82%D0%BE%D1%80%D1%8B_%E2%80%94_%D0%A2%D0%B0%D0%BC%D0%B8%D0%BB%D0%B0_%D0%9C%D0%B0%D0%BC%D0%B0%D1%82%D0%BE%D0%B2%D0%B0._%D0%A7%D0%BE%D0%BB%D0%BF%D0%BE%D0%BD-%D0%90%D1%82%D0%B0%2C_%D3%98%D1%83%D0%B5%D0%B7%D0%BE%D0%B2_%D0%BC%D2%B1%D1%80%D0%B0%D0%B6%D0%B0%D0%B9%D1%8B.jpg" alt="" loading="lazy"><span><strong>Mukhtar Auezov</strong><em>Мухтар Ауэзов</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/%D0%9C%D2%B1%D1%85%D1%82%D0%B0%D1%80_%D3%98%D1%83%D0%B5%D0%B7%D0%BE%D0%B2._%D0%91%D1%8E%D1%81%D1%82._%D0%90%D0%B2%D1%82%D0%BE%D1%80%D1%8B_%E2%80%94_%D0%A2%D0%B0%D0%BC%D0%B8%D0%BB%D0%B0_%D0%9C%D0%B0%D0%BC%D0%B0%D1%82%D0%BE%D0%B2%D0%B0._%D0%A7%D0%BE%D0%BB%D0%BF%D0%BE%D0%BD-%D0%90%D1%82%D0%B0%2C_%D3%98%D1%83%D0%B5%D0%B7%D0%BE%D0%B2_%D0%BC%D2%B1%D1%80%D0%B0%D0%B6%D0%B0%D0%B9%D1%8B.jpg/500px-%D0%9C%D2%B1%D1%85%D1%82%D0%B0%D1%80_%D3%98%D1%83%D0%B5%D0%B7%D0%BE%D0%B2._%D0%91%D1%8E%D1%81%D1%82._%D0%90%D0%B2%D1%82%D0%BE%D1%80%D1%8B_%E2%80%94_%D0%A2%D0%B0%D0%BC%D0%B8%D0%BB%D0%B0_%D0%9C%D0%B0%D0%BC%D0%B0%D1%82%D0%BE%D0%B2%D0%B0._%D0%A7%D0%BE%D0%BB%D0%BF%D0%BE%D0%BD-%D0%90%D1%82%D0%B0%2C_%D3%98%D1%83%D0%B5%D0%B7%D0%BE%D0%B2_%D0%BC%D2%B1%D1%80%D0%B0%D0%B6%D0%B0%D0%B9%D1%8B.jpg" alt="Mukhtar Auezov" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:%D0%9C%D2%B1%D1%85%D1%82%D0%B0%D1%80_%D3%98%D1%83%D0%B5%D0%B7%D0%BE%D0%B2._%D0%91%D1%8E%D1%81%D1%82._%D0%90%D0%B2%D1%82%D0%BE%D1%80%D1%8B_%E2%80%94_%D0%A2%D0%B0%D0%BC%D0%B8%D0%BB%D0%B0_%D0%9C%D0%B0%D0%BC%D0%B0%D1%82%D0%BE%D0%B2%D0%B0._%D0%A7%D0%BE%D0%BB%D0%BF%D0%BE%D0%BD-%D0%90%D1%82%D0%B0%2C_%D3%98%D1%83%D0%B5%D0%B7%D0%BE%D0%B2_%D0%BC%D2%B1%D1%80%D0%B0%D0%B6%D0%B0%D0%B9%D1%8B.jpg" target="_blank" rel="noopener">Bekbal</a>, CC BY-SA 3.0</small>
+  <p>A bust on a red stone base.</p><p><b>Also written</b> Kazakh writer</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.64831,77.10033" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-cholpon-arch"><button aria-expanded="false" data-id="cholpon-arch"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Issyk-Kul_Monument_Aug_2006.JPG/500px-Issyk-Kul_Monument_Aug_2006.JPG" alt="" loading="lazy"><span><strong>Cholpon-Ata monument with two towers</strong><em>Кумбоз Чолпон-Ата</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Issyk-Kul_Monument_Aug_2006.JPG/500px-Issyk-Kul_Monument_Aug_2006.JPG" alt="Cholpon-Ata monument with two towers" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Issyk-Kul_Monument_Aug_2006.JPG" target="_blank" rel="noopener">Nikolay Yushnikov</a>, Public domain</small>
+  <p>A tall grey arch with two small towers with domes on top, and flowers in front.</p><p><b>Also written</b> Kumboz</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.63925,77.05568" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-cholpon-sign-west"><button aria-expanded="false" data-id="cholpon-sign-west"><span class="shot">No photo yet</span><span><strong>Cholpon-Ata town sign, west</strong><em>Стелла Чолпон-Ата</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.63903,77.04717" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-cholpon-sign-east"><button aria-expanded="false" data-id="cholpon-sign-east"><span class="shot">No photo yet</span><span><strong>Cholpon-Ata town sign, east</strong><em>Стелла Чолпон-Ата</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.65094,77.14872" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-cholpon-ww2"><button aria-expanded="false" data-id="cholpon-ww2"><span class="shot">No photo yet</span><span><strong>Second World War memorial</strong><em>Солдатам ВОВ</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.65088,77.09078" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-abdrakhmanov"><button aria-expanded="false" data-id="abdrakhmanov"><span class="shot">No photo yet</span><span><strong>Yusup Abdrakhmanov</strong><em>Ю. Абдрахманову</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.64251,77.06576" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-osmonov"><button aria-expanded="false" data-id="osmonov"><span class="shot">No photo yet</span><span><strong>Alykul Osmonov</strong><em>Алыкул Осмонов эстелиги</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Poet</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.6413,77.06865" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-cholpon-afghan"><button aria-expanded="false" data-id="cholpon-afghan"><span class="shot">No photo yet</span><span><strong>Afghan war memorial</strong><em>Афганской войне</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.6485,77.0509" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-aitmatov-horse"><button aria-expanded="false" data-id="aitmatov-horse"><span class="shot">No photo yet</span><span><strong>Chinghiz Aitmatov with a horse</strong><em>Чингиз Айтматов с конем</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Writer</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.65031,77.12705" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-hippodrome"><button aria-expanded="false" data-id="hippodrome"><span class="shot">No photo yet</span><span><strong>Hippodrome</strong><em>Ипподром</em></span></button><div class="more" hidden>
+  <p>The World Nomad Games ended here in September 2026. <a href="https://www.euronews.com/2026/09/07/nomad-games-draw-to-an-end-in-kyrgyzstan-after-a-week-of-celebrating-nomadic-culture" target="_blank" rel="noopener">Read at euronews.com</a></p><p><b>Also written</b> Horse games, World Nomad Games</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.64806,77.12769" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-cholpon-church"><button aria-expanded="false" data-id="cholpon-church"><span class="shot">No photo yet</span><span><strong>Orthodox church, Cholpon-Ata</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.65164,77.07956" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-cholpon-park"><button aria-expanded="false" data-id="cholpon-park"><span class="shot">No photo yet</span><span><strong>Park by the lake</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.64175,77.08717" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-zaton"><button aria-expanded="false" data-id="zaton"><span class="shot">No photo yet</span><span><strong>Zaton rides</strong><em>Затон</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Theme park</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.64032,77.08679" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-yacht-club"><button aria-expanded="false" data-id="yacht-club"><span class="shot">No photo yet</span><span><strong>Boat trips, Cruise yacht club</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Boat, Marina</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.63795,77.07698" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-cholpon-bus"><button aria-expanded="false" data-id="cholpon-bus"><span class="shot">No photo yet</span><span><strong>Bus station, Cholpon-Ata</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Marshrutka</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.64695,77.08093" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-cholpon-market"><button aria-expanded="false" data-id="cholpon-market"><span class="shot">No photo yet</span><span><strong>Market, Cholpon-Ata</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.64309,77.06374" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-goluboy"><button aria-expanded="false" data-id="goluboy"><span class="shot">No photo yet</span><span><strong>Goluboy Issyk-Kul beach</strong><em>Голубой Иссык-Куль</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.64313,77.10299" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-termal"><button aria-expanded="false" data-id="termal"><span class="shot">No photo yet</span><span><strong>Termal hot pool</strong><em>Термал</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.63432,77.08336" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ak-bermet"><button aria-expanded="false" data-id="ak-bermet"><span class="shot">No photo yet</span><span><strong>Ak-Bermet hot pool</strong><em>Ак-Бермет</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.6294,77.04358" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-cholpon-gorge"><button aria-expanded="false" data-id="cholpon-gorge"><span class="shot">No photo yet</span><span><strong>Cholpon-Ata gorge</strong><em>Чолпон-Атинское ущелье</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.70281,77.03008" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-cholpon-gorge-view"><button aria-expanded="false" data-id="cholpon-gorge-view"><span class="shot">No photo yet</span><span><strong>Lookout over the Cholpon-Ata gorge</strong><em>Вид на ущелье</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.69762,77.03444" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kichi-ortok"><button aria-expanded="false" data-id="kichi-ortok"><span class="shot">No photo yet</span><span><strong>Kichi-Ortok waterfall</strong><em>Кичи-Орток</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.70601,77.02571" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-birds-nest"><button aria-expanded="false" data-id="birds-nest"><span class="shot">No photo yet</span><span><strong>Bird's Nest cave</strong><em>Птичье гнездо</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.67729,77.03713" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-totem"><button aria-expanded="false" data-id="totem"><span class="shot">No photo yet</span><span><strong>Wooden totem</strong><em>Тотем</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.66698,77.02789" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-salam"><button aria-expanded="false" data-id="salam"><span class="shot">No photo yet</span><span><strong>Salam beach, Bosteri</strong><em>Салам</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.641,77.17679" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bosteri-wheel"><button aria-expanded="false" data-id="bosteri-wheel"><span class="shot">No photo yet</span><span><strong>Big wheel, Bosteri</strong><em></em></span></button><div class="more" hidden>
+  <p>Stopped by the authorities in July 2025 until it has been checked. We haven't found news that it runs again. <a href="https://kaktus.media/doc/528603_zapretili_eksplyataciu_kolesa_obozreniia_v_bosteri.html" target="_blank" rel="noopener">Read at kaktus.media</a></p><p><b>Also written</b> Ferris wheel</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.64816,77.19247" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bosteri-view"><button aria-expanded="false" data-id="bosteri-view"><span class="shot">No photo yet</span><span><strong>Lookout over Bosteri</strong><em>Вид на Бостери с моренного холма</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.67099,77.18781" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-firebird"><button aria-expanded="false" data-id="firebird"><span class="shot">No photo yet</span><span><strong>Firebird</strong><em>Жар-птица</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.64095,77.21998" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-walnut-yurt"><button aria-expanded="false" data-id="walnut-yurt"><span class="shot">No photo yet</span><span><strong>Yurt made of walnut</strong><em>Юрта из ореха</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.64144,77.22043" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-dordoy-nomad"><button aria-expanded="false" data-id="dordoy-nomad"><span class="shot">No photo yet</span><span><strong>Dordoy Nomad open-air theatre</strong><em>Дордой Номад</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.65904,77.24589" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bosteri-waterfall"><button aria-expanded="false" data-id="bosteri-waterfall"><span class="shot">No photo yet</span><span><strong>Bosteri waterfall</strong><em>Водопад села Бостери</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.76197,77.20693" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tamchy-airport"><button aria-expanded="false" data-id="tamchy-airport"><span class="shot">No photo yet</span><span><strong>Issyk-Kul airport, Tamchy</strong><em>Аэропорт Иссык-Куль · Ысык-Көл эл аралык аэропорту</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Tamchy airport</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.58557,76.70145" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tamchy-ww2"><button aria-expanded="false" data-id="tamchy-ww2"><span class="shot">No photo yet</span><span><strong>Second World War memorial, Tamchy</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.56462,76.66014" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tamchy-beach"><button aria-expanded="false" data-id="tamchy-beach"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/E8175-Tamchy-beach.jpg/500px-E8175-Tamchy-beach.jpg" alt="" loading="lazy"><span><strong>Beach in Tamchy</strong><em></em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/E8175-Tamchy-beach.jpg/500px-E8175-Tamchy-beach.jpg" alt="Beach in Tamchy" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:E8175-Tamchy-beach.jpg" target="_blank" rel="noopener">Vmenkov</a>, CC BY-SA 4.0</small>
+  <p>A long, quiet sand beach.</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.56168,76.66238" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-nomad-centre"><button aria-expanded="false" data-id="nomad-centre"><span class="shot">No photo yet</span><span><strong>Nomad museum, Kurmanjan Datka centre</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Nomadic civilisation</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.59955,76.88566" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-nomad-face"><button aria-expanded="false" data-id="nomad-face"><span class="shot">No photo yet</span><span><strong>Face of a nomad</strong><em>Личина кочевника</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.59994,76.8849" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ornok-petroglyph"><button aria-expanded="false" data-id="ornok-petroglyph"><span class="shot">No photo yet</span><span><strong>Stone with rock drawings, Ornok</strong><em>Петроглиф</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.63226,76.8688" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-karven"><button aria-expanded="false" data-id="karven"><span class="shot">No photo yet</span><span><strong>Karven beach</strong><em>Пляж Карвена · Карвен 4 сезон отелинин пляжы</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.59875,76.93753" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-raduga"><button aria-expanded="false" data-id="raduga"><span class="shot">No photo yet</span><span><strong>Raduga beach</strong><em>Пляж Радуги</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.59944,76.94492" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-raduga-pier"><button aria-expanded="false" data-id="raduga-pier"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Issyk-Kul_Lake_%282017%29_01.jpg/500px-Issyk-Kul_Lake_%282017%29_01.jpg" alt="" loading="lazy"><span><strong>Long pier by the Raduga resort</strong><em></em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Issyk-Kul_Lake_%282017%29_01.jpg/500px-Issyk-Kul_Lake_%282017%29_01.jpg" alt="Long pier by the Raduga resort" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Issyk-Kul_Lake_%282017%29_01.jpg" target="_blank" rel="noopener">Kober</a>, CC BY-SA 4.0</small>
+  <p>A wooden pier with white rails, going far out into the lake.</p><p><b>Also written</b> Pier</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.59904,76.94729" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-grigorievka-gorge"><button aria-expanded="false" data-id="grigorievka-gorge"><span class="shot">No photo yet</span><span><strong>Grigorievka gorge</strong><em>Григорьевское ущелье · Чоң Ак-Суу</em></span></button><div class="more" hidden>
+  <p>About 30 km from Cholpon-Ata, with three small lakes. <a href="https://eurasia.travel/kyrgyzstan/nature/gorges-canyons/semyonovka-and-grigorevka-gorges/" target="_blank" rel="noopener">Read at eurasia.travel</a></p><p><b>Also written</b> Chong Ak-Suu, Three lakes</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.77795,77.46675" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-grigorievka-yurt-view"><button aria-expanded="false" data-id="grigorievka-yurt-view"><span class="shot">No photo yet</span><span><strong>Lookout in the Grigorievka gorge, by the yurts</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.83243,77.45964" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-grigorievka-meadow-view"><button aria-expanded="false" data-id="grigorievka-meadow-view"><span class="shot">No photo yet</span><span><strong>Lookout from a meadow in the Grigorievka gorge</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.83472,77.4555" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-grigorievka-market"><button aria-expanded="false" data-id="grigorievka-market"><span class="shot">No photo yet</span><span><strong>Village market, Grigorievka</strong><em>Деревенский рынок</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.71915,77.48162" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-grigorievka-park"><button aria-expanded="false" data-id="grigorievka-park"><span class="shot">No photo yet</span><span><strong>Victory park, Grigorievka</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.71783,77.48512" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kichi-ak-suu"><button aria-expanded="false" data-id="kichi-ak-suu"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Kichi_Ak_Suu_Sanctuary%2C_Issyk_Kul_Region%2C_Kyrgyzstan_01.jpg/500px-Kichi_Ak_Suu_Sanctuary%2C_Issyk_Kul_Region%2C_Kyrgyzstan_01.jpg" alt="" loading="lazy"><span><strong>Kichi Ak-Suu forest, in the Semyonovka gorge</strong><em></em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Kichi_Ak_Suu_Sanctuary%2C_Issyk_Kul_Region%2C_Kyrgyzstan_01.jpg/500px-Kichi_Ak_Suu_Sanctuary%2C_Issyk_Kul_Region%2C_Kyrgyzstan_01.jpg" alt="Kichi Ak-Suu forest, in the Semyonovka gorge" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Kichi_Ak_Suu_Sanctuary%2C_Issyk_Kul_Region%2C_Kyrgyzstan_01.jpg" target="_blank" rel="noopener">Vilya Shoni</a>, CC BY-SA 4.0</small>
+  <p>Yellow grass, and a wall of dark fir trees behind it.</p><p><b>Also written</b> Semenovka gorge</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.7439,77.5019" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kyrchyn"><button aria-expanded="false" data-id="kyrchyn"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Yurts_at_the_Kyrchyn_gorge_during_World_Nomad_Games_2026.jpg/500px-Yurts_at_the_Kyrchyn_gorge_during_World_Nomad_Games_2026.jpg" alt="" loading="lazy"><span><strong>Kyrchyn pasture</strong><em>Кырчын · Кырчын жайлоосу</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Yurts_at_the_Kyrchyn_gorge_during_World_Nomad_Games_2026.jpg/500px-Yurts_at_the_Kyrchyn_gorge_during_World_Nomad_Games_2026.jpg" alt="Kyrchyn pasture" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Yurts_at_the_Kyrchyn_gorge_during_World_Nomad_Games_2026.jpg" target="_blank" rel="noopener">Adeenn</a>, CC0</small>
+  <p>Many white yurts in a green valley.</p><p>The yurt village of the 2026 World Nomad Games was up here. <a href="https://commons.wikimedia.org/wiki/File:Yurts_at_the_Kyrchyn_gorge_during_World_Nomad_Games_2026.jpg" target="_blank" rel="noopener">Read at commons.wikimedia.org</a></p><p><b>Also written</b> Kyrchyn gorge, Nomad Games</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.82444,77.51209" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-st-heraclius"><button aria-expanded="false" data-id="st-heraclius"><span class="shot">No photo yet</span><span><strong>Grave of a saint, Ananyevo</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.73215,77.65791" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-quake-1970"><button aria-expanded="false" data-id="quake-1970"><span class="shot">No photo yet</span><span><strong>Memorial of the 1970 earthquake</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.80733,77.6289" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bottle-cap-house"><button aria-expanded="false" data-id="bottle-cap-house"><span class="shot">No photo yet</span><span><strong>House covered in bottle caps</strong><em>Дом из крышек</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.73206,77.89284" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-akyn"><button aria-expanded="false" data-id="akyn"><span class="shot">No photo yet</span><span><strong>Singer with an instrument</strong><em>Акын, играющий на инструментах</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.73555,77.84818" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-deer"><button aria-expanded="false" data-id="deer"><span class="shot">No photo yet</span><span><strong>Deer and her fawn</strong><em>Олень и оленёнок</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.7356,77.84851" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-chudo-voda"><button aria-expanded="false" data-id="chudo-voda"><span class="shot">No photo yet</span><span><strong>Chudo-Voda hot spring</strong><em>Чудо-Вода</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.72659,77.83171" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-dolphin"><button aria-expanded="false" data-id="dolphin"><span class="shot">No photo yet</span><span><strong>Dolphin hot spring</strong><em>Горячий источник Дельфин</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.72582,77.82954" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tyup-sign"><button aria-expanded="false" data-id="tyup-sign"><span class="shot">No photo yet</span><span><strong>Tyup district sign</strong><em>Стелла Тюпский район</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.73523,77.9713" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tyup-church"><button aria-expanded="false" data-id="tyup-church"><span class="shot">No photo yet</span><span><strong>Orthodox church, Tyup</strong><em>Храм в честь Казанской иконы Божией Матери</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.72853,78.35862" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tyup-bazaar"><button aria-expanded="false" data-id="tyup-bazaar"><span class="shot">No photo yet</span><span><strong>Bazaar, Tyup</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.72866,78.35519" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-svetly-mys"><button aria-expanded="false" data-id="svetly-mys"><span class="shot">No photo yet</span><span><strong>Svetly Mys, the old monastery</strong><em>Светлый Мыс · Ак-Булун</em></span></button><div class="more" hidden>
+  <p>A Russian monastery from 1881 and 1882. Most of it was destroyed in 1916, and only a few buildings are left. <a href="https://www.centralasia-travel.com/en/countries/kirgistan/sights/ak-bulun" target="_blank" rel="noopener">Read at centralasia-travel.com</a></p><p><b>Also written</b> Ak-Bulun, Holy Trinity monastery</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.7457,78.21944" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kurmenty-town"><button aria-expanded="false" data-id="kurmenty-town"><span class="shot">No photo yet</span><span><strong>Remains of an old town, Kurmenty</strong><em>Городище Курменту</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.76505,78.2352" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kurmenty-caves"><button aria-expanded="false" data-id="kurmenty-caves"><span class="shot">No photo yet</span><span><strong>Kurmenty caves</strong><em></em></span></button><div class="more" hidden>
+  <p>About thirty small rooms in the ground. Some people think it was an Armenian monastery. It's on private land, so ask first. <a href="https://eurasia.travel/the-kurmentin-cave-complex-the-brothers-of-armenia-monastery/" target="_blank" rel="noopener">Read at eurasia.travel</a></p><p><b>Also written</b> Armenian monastery</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.76613,78.2479" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-altybasarova"><button aria-expanded="false" data-id="altybasarova"><span class="shot">No photo yet</span><span><strong>Toktogon Altybasarova</strong><em>Памятник Токтогон Алтыбасаровой</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.76454,78.22778" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-lenin-kurmenty"><button aria-expanded="false" data-id="lenin-kurmenty"><span class="shot">No photo yet</span><span><strong>Lenin, Kurmenty</strong><em>В. И. Ленин</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.76837,78.2275" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ak-suu-church"><button aria-expanded="false" data-id="ak-suu-church"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/%D0%90%D0%BA-%D0%A1%D1%83%D1%83%D0%B9%D1%81%D0%BA%D0%B0%D1%8F_%D0%BF%D1%80%D0%B0%D0%B2%D0%BE%D1%81%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%86%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C.jpg/500px-%D0%90%D0%BA-%D0%A1%D1%83%D1%83%D0%B9%D1%81%D0%BA%D0%B0%D1%8F_%D0%BF%D1%80%D0%B0%D0%B2%D0%BE%D1%81%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%86%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C.jpg" alt="" loading="lazy"><span><strong>Wooden church, Ak-Suu</strong><em></em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/%D0%90%D0%BA-%D0%A1%D1%83%D1%83%D0%B9%D1%81%D0%BA%D0%B0%D1%8F_%D0%BF%D1%80%D0%B0%D0%B2%D0%BE%D1%81%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%86%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C.jpg/500px-%D0%90%D0%BA-%D0%A1%D1%83%D1%83%D0%B9%D1%81%D0%BA%D0%B0%D1%8F_%D0%BF%D1%80%D0%B0%D0%B2%D0%BE%D1%81%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%86%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C.jpg" alt="Wooden church, Ak-Suu" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:%D0%90%D0%BA-%D0%A1%D1%83%D1%83%D0%B9%D1%81%D0%BA%D0%B0%D1%8F_%D0%BF%D1%80%D0%B0%D0%B2%D0%BE%D1%81%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%86%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C.jpg" target="_blank" rel="noopener">Степанова Е.</a>, CC0</small>
+  <p>A wooden church with small domes.</p><p><b>Also written</b> Teplokluchenka</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49901,78.52307" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-lenin-ak-suu"><button aria-expanded="false" data-id="lenin-ak-suu"><span class="shot">No photo yet</span><span><strong>Lenin, Ak-Suu</strong><em>В. И. Ленин</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.50271,78.52453" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kydyr-ake"><button aria-expanded="false" data-id="kydyr-ake"><span class="shot">No photo yet</span><span><strong>Kydyr Ake</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.4997,78.52281" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-manas-ak-suu"><button aria-expanded="false" data-id="manas-ak-suu"><span class="shot">No photo yet</span><span><strong>Manas, Ak-Suu</strong><em>Манас</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49929,78.48997" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-eagle-ak-suu"><button aria-expanded="false" data-id="eagle-ak-suu"><span class="shot">No photo yet</span><span><strong>Eagle, Ak-Suu</strong><em>Бүркүт</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49975,78.48891" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-manaschy-park"><button aria-expanded="false" data-id="manaschy-park"><span class="shot">No photo yet</span><span><strong>Park of the Manas storytellers</strong><em>Манасчылар парк</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49966,78.48787" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-old-mill"><button aria-expanded="false" data-id="old-mill"><span class="shot">No photo yet</span><span><strong>Old mill, Ak-Suu</strong><em>Старая мельница</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49383,78.52895" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ak-suu-kench"><button aria-expanded="false" data-id="ak-suu-kench"><span class="shot">No photo yet</span><span><strong>Ak-Suu Kench hot pools</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.46207,78.5398" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-balykchy-station"><button aria-expanded="false" data-id="balykchy-station"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Balykchy_railway_station.jpg/500px-Balykchy_railway_station.jpg" alt="" loading="lazy"><span><strong>Train station, Balykchy</strong><em>Рыбачье</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Balykchy_railway_station.jpg/500px-Balykchy_railway_station.jpg" alt="Train station, Balykchy" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Balykchy_railway_station.jpg" target="_blank" rel="noopener">Alecu-russo</a>, CC BY-SA 3.0</small>
+  <p>A green train by the platform.</p><p><b>Also written</b> Rybachye</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.445,76.16099" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-balykchy-beach-station"><button aria-expanded="false" data-id="balykchy-beach-station"><span class="shot">No photo yet</span><span><strong>Train stop by the beach, Balykchy</strong><em>Рыбачье-Пляж</em></span></button><div class="more" hidden>
+  <p>The summer train from Bishkek ran every day from 26 June to 13 September 2026. <a href="https://kaktus.media/doc/546358_napominaem_s_5_iunia_vnov_kyrsiryet_poezd_do_issyk_kylia._ceny_i_raspisanie.html" target="_blank" rel="noopener">Read at kaktus.media</a></p><p><b>Also written</b> Summer train</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.46104,76.22453" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-balykchy-bus"><button aria-expanded="false" data-id="balykchy-bus"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/26_June_2012_%D0%91%D0%B0%D0%BB%D1%8B%D0%BA%D1%87%D1%8B%2C_bus_terminal_-_panoramio.jpg/500px-26_June_2012_%D0%91%D0%B0%D0%BB%D1%8B%D0%BA%D1%87%D1%8B%2C_bus_terminal_-_panoramio.jpg" alt="" loading="lazy"><span><strong>Bus station, Balykchy</strong><em>Автовокзал</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/26_June_2012_%D0%91%D0%B0%D0%BB%D1%8B%D0%BA%D1%87%D1%8B%2C_bus_terminal_-_panoramio.jpg/500px-26_June_2012_%D0%91%D0%B0%D0%BB%D1%8B%D0%BA%D1%87%D1%8B%2C_bus_terminal_-_panoramio.jpg" alt="Bus station, Balykchy" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:26_June_2012_%D0%91%D0%B0%D0%BB%D1%8B%D0%BA%D1%87%D1%8B%2C_bus_terminal_-_panoramio.jpg" target="_blank" rel="noopener">Askarbek</a>, CC BY-SA 3.0</small>
+  <p>A long pale building with columns.</p><p><b>Also written</b> Marshrutka</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.4519,76.16646" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-semenov"><button aria-expanded="false" data-id="semenov"><span class="shot">No photo yet</span><span><strong>Semenov-Tian-Shansky, the old place</strong><em>Памятник Семёнову-Тян-Шанскому</em></span></button><div class="more" hidden>
+  <p>Taken down in 2025. It opened again on 24 June 2026 in the Youth Alley, not far from here. We don't have the new point yet. <a href="https://24.kg/obschestvo/379335_vbalyikchi_posle_restavratsii_vnov_otkryili_pamyatnik_semenovu-tyan-shanskomu/amp/" target="_blank" rel="noopener">Read at 24.kg</a>, <a href="https://vfokuse.mail.ru/news/69632112-pamyatnik-semenovu-tyan-shanskomu-vernuli-posle-skandala-v-kirgizii-no-est-nyuans/" target="_blank" rel="noopener">Read at vfokuse.mail.ru</a></p><p><b>Also written</b> Explorer</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.45673,76.14868" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-balykchy-sign"><button aria-expanded="false" data-id="balykchy-sign"><span class="shot">No photo yet</span><span><strong>Balykchy sign</strong><em>Балыкчы</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.45608,76.14387" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-honey-market"><button aria-expanded="false" data-id="honey-market"><span class="shot">No photo yet</span><span><strong>Honey market</strong><em>Ярмарка мёда · Бал</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.45504,76.1547" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-old-bazaar"><button aria-expanded="false" data-id="old-bazaar"><span class="shot">No photo yet</span><span><strong>Old bazaar, Balykchy</strong><em>Старый Базар · Эски базар</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.45559,76.17733" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-new-bazaar"><button aria-expanded="false" data-id="new-bazaar"><span class="shot">No photo yet</span><span><strong>New bazaar, Balykchy</strong><em>Новый Базар · Жаны базар</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.46113,76.18199" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-xenia-church"><button aria-expanded="false" data-id="xenia-church"><span class="shot">No photo yet</span><span><strong>Church of Saint Xenia</strong><em>Блаженной Ксении Петербургской</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.45116,76.17977" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-yrys-mosque"><button aria-expanded="false" data-id="yrys-mosque"><span class="shot">No photo yet</span><span><strong>Yrys mosque</strong><em>Ырыс мечити</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.45595,76.18992" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-balykchy-plane"><button aria-expanded="false" data-id="balykchy-plane"><span class="shot">No photo yet</span><span><strong>Old plane, Balykchy</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.45941,76.22929" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-lenin-balykchy"><button aria-expanded="false" data-id="lenin-balykchy"><span class="shot">No photo yet</span><span><strong>Lenin, Balykchy</strong><em>Ленин</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.45332,76.18931" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-karalaev-balykchy"><button aria-expanded="false" data-id="karalaev-balykchy"><span class="shot">No photo yet</span><span><strong>Sayakbay Karalaev, Balykchy</strong><em>Манасчы Саякбай Каралаевдин эстелиги</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Manas storyteller</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.45518,76.18766" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-balykchy-afghan"><button aria-expanded="false" data-id="balykchy-afghan"><span class="shot">No photo yet</span><span><strong>Memorial for soldiers and veterans, Balykchy</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.4596,76.17484" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-balykchy-ww2"><button aria-expanded="false" data-id="balykchy-ww2"><span class="shot">No photo yet</span><span><strong>Second World War memorial, Balykchy</strong><em>Памятник ВОВ</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.45938,76.20641" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-balykchy-beach"><button aria-expanded="false" data-id="balykchy-beach"><span class="shot">No photo yet</span><span><strong>City beach, Balykchy</strong><em>Городской пляж</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.45173,76.1988" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-old-airport"><button aria-expanded="false" data-id="old-airport"><span class="shot">No photo yet</span><span><strong>Old airport, Balykchy</strong><em>Заброшенный аэропорт Балыкчы</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Abandoned airport</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.43078,76.12277" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-turtle-island"><button aria-expanded="false" data-id="turtle-island"><span class="shot">No photo yet</span><span><strong>Turtle Head island</strong><em>Остров Черепашья голова</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.37092,76.26545" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-karl-marx"><button aria-expanded="false" data-id="karl-marx"><span class="shot">No photo yet</span><span><strong>Karl Marx</strong><em>Карл Маркс</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.26404,76.55925" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bar-bulak"><button aria-expanded="false" data-id="bar-bulak"><span class="shot">No photo yet</span><span><strong>Bar-Bulak spring</strong><em>Бар-Булак</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.26437,76.60956" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-salt-lake"><button aria-expanded="false" data-id="salt-lake"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/At_salt_lake_at_Kyzyl_Tuu%2C_60_km_to_the_east_of_Bokonbayevo.jpg/500px-At_salt_lake_at_Kyzyl_Tuu%2C_60_km_to_the_east_of_Bokonbayevo.jpg" alt="" loading="lazy"><span><strong>Salt lake</strong><em>Мёртвое озеро · Кара-Көл</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/At_salt_lake_at_Kyzyl_Tuu%2C_60_km_to_the_east_of_Bokonbayevo.jpg/500px-At_salt_lake_at_Kyzyl_Tuu%2C_60_km_to_the_east_of_Bokonbayevo.jpg" alt="Salt lake" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:At_salt_lake_at_Kyzyl_Tuu%2C_60_km_to_the_east_of_Bokonbayevo.jpg" target="_blank" rel="noopener">Stoni111121</a>, CC BY-SA 4.0</small>
+  <p>A blue lake with a white edge of salt.</p><p>So salty that you float. The map says 150 som per person at the gate. <a href="https://too.kg/en/salt-lake-tuz-kol/" target="_blank" rel="noopener">Read at too.kg</a>, <a href="https://www.openstreetmap.org/node/6553954286" target="_blank" rel="noopener">Read at openstreetmap.org</a></p><p><b>Also written</b> Kara-Köl, Tuz-Köl, Dead lake</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.25304,76.74798" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-salt-lake-yurts"><button aria-expanded="false" data-id="salt-lake-yurts"><span class="shot">No photo yet</span><span><strong>Yurt camp by the salt lake</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.25131,76.75423" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ak-say-petroglyphs"><button aria-expanded="false" data-id="ak-say-petroglyphs"><span class="shot">No photo yet</span><span><strong>Rock drawings, Ak-Say</strong><em>Ак-Сайские петроглифы</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.15812,76.76783" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ak-say-canyon"><button aria-expanded="false" data-id="ak-say-canyon"><span class="shot">No photo yet</span><span><strong>Ak-Say canyon</strong><em>Каньоны Ак-Сай</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.19272,76.84518" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-feel-nomad"><button aria-expanded="false" data-id="feel-nomad"><span class="shot">No photo yet</span><span><strong>Feel Nomad yurt camp</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.19939,76.87299" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-khan-dobo"><button aria-expanded="false" data-id="khan-dobo"><span class="shot">No photo yet</span><span><strong>Khan-Dobo, remains of an old town</strong><em>Кан-Дөбө шаар калдыгы</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.06703,76.97502" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-balbal"><button aria-expanded="false" data-id="balbal"><span class="shot">No photo yet</span><span><strong>Old stone figure</strong><em>Балбал</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Balbal</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.06462,76.99087" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bokonbayevo-stones"><button aria-expanded="false" data-id="bokonbayevo-stones"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Bokonbayevo%2C_Kyrgyzstan_-_panoramio_%281%29.jpg/500px-Bokonbayevo%2C_Kyrgyzstan_-_panoramio_%281%29.jpg" alt="" loading="lazy"><span><strong>Tall stone figures, Bokonbayevo</strong><em></em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Bokonbayevo%2C_Kyrgyzstan_-_panoramio_%281%29.jpg/500px-Bokonbayevo%2C_Kyrgyzstan_-_panoramio_%281%29.jpg" alt="Tall stone figures, Bokonbayevo" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Bokonbayevo%2C_Kyrgyzstan_-_panoramio_%281%29.jpg" target="_blank" rel="noopener">Hansjoerg Eberle</a>, CC BY 3.0</small>
+  <p>Tall, rough stones with faces, standing in a park.</p><p><b>Also written</b> Balbal</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.11409,76.99381" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-lenin-bokonbayevo"><button aria-expanded="false" data-id="lenin-bokonbayevo"><span class="shot">No photo yet</span><span><strong>Lenin, Bokonbayevo</strong><em>Бюст Ленина</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.11386,76.99391" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bokonbayevo-park"><button aria-expanded="false" data-id="bokonbayevo-park"><span class="shot">No photo yet</span><span><strong>Bökönbay park</strong><em>Бөкөнбай сейил-багы</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.11426,76.99837" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-south-shore-info"><button aria-expanded="false" data-id="south-shore-info"><span class="shot">No photo yet</span><span><strong>South Shore tourist information</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.11402,76.99347" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-cbt-bokonbayevo"><button aria-expanded="false" data-id="cbt-bokonbayevo"><span class="shot">No photo yet</span><span><strong>CBT Bokonbayevo</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Guides and guesthouses</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.11758,76.9955" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-eagle-hunter"><button aria-expanded="false" data-id="eagle-hunter"><span class="shot">No photo yet</span><span><strong>Eagle hunter</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.13372,76.9791" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-manjyly-ata"><button aria-expanded="false" data-id="manjyly-ata"><span class="shot">No photo yet</span><span><strong>Manjyly-Ata, holy springs</strong><em>Манжылы-Ата</em></span></button><div class="more" hidden>
+  <p>A holy place with many springs, named after a Sufi teacher from the end of the 17th century. <a href="https://nomadsland.travel/en/before-you-go/kyrgyzstan/sights/manjyly-ata-valley" target="_blank" rel="noopener">Read at nomadsland.travel</a></p><p><b>Also written</b> Manzhyly-Ata</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.14754,77.08542" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-shatyly"><button aria-expanded="false" data-id="shatyly"><span class="shot">No photo yet</span><span><strong>Shatyly lookout</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.09996,77.12724" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-mars-canyon"><button aria-expanded="false" data-id="mars-canyon"><span class="shot">No photo yet</span><span><strong>Lookout over the red &quot;Mars&quot; hills</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Mars canyon</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.14045,77.14207" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-lenin-hill"><button aria-expanded="false" data-id="lenin-hill"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/%D0%9A%D0%B0%D0%B4%D0%B6%D0%B8-%D0%A1%D0%B0%D0%B9%2C_%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD_%D0%BD%D0%B0_%D0%B3%D0%BE%D1%80%D0%B5.jpg/500px-%D0%9A%D0%B0%D0%B4%D0%B6%D0%B8-%D0%A1%D0%B0%D0%B9%2C_%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD_%D0%BD%D0%B0_%D0%B3%D0%BE%D1%80%D0%B5.jpg" alt="" loading="lazy"><span><strong>Lenin on the hill, Kaji-Say</strong><em>В. И. Ленин</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/%D0%9A%D0%B0%D0%B4%D0%B6%D0%B8-%D0%A1%D0%B0%D0%B9%2C_%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD_%D0%BD%D0%B0_%D0%B3%D0%BE%D1%80%D0%B5.jpg/500px-%D0%9A%D0%B0%D0%B4%D0%B6%D0%B8-%D0%A1%D0%B0%D0%B9%2C_%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD_%D0%BD%D0%B0_%D0%B3%D0%BE%D1%80%D0%B5.jpg" alt="Lenin on the hill, Kaji-Say" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D0%B4%D0%B6%D0%B8-%D0%A1%D0%B0%D0%B9%2C_%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD_%D0%BD%D0%B0_%D0%B3%D0%BE%D1%80%D0%B5.jpg" target="_blank" rel="noopener">Nikolai Bulykin</a>, CC BY-SA 4.0</small>
+  <p>A big metal picture of Lenin on a bare hill.</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.14765,77.17462" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-lenin-kaji-say"><button aria-expanded="false" data-id="lenin-kaji-say"><span class="shot">No photo yet</span><span><strong>Lenin, in the village of Kaji-Say</strong><em>Памятник В. И. Ленину</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.13494,77.18358" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-shygaev"><button aria-expanded="false" data-id="shygaev"><span class="shot">No photo yet</span><span><strong>Shygaev art museum, Kaji-Say</strong><em>Музей современного искусства им. Ю. Шыгаева</em></span></button><div class="more" hidden>
+  <p>One man's museum of modern art, in a big white building with columns. The door can be locked, so call first. <a href="https://kyrgyzstan-tourism.com/blog/the-shugaev-museum-of-modern-art-in-kadji-sai-issyk-kul" target="_blank" rel="noopener">Read at kyrgyzstan-tourism.com</a></p><p><b>Also written</b> Shugaev</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.1425,77.18097" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kaji-say-pools"><button aria-expanded="false" data-id="kaji-say-pools"><span class="shot">No photo yet</span><span><strong>Hot pools, Kaji-Say</strong><em>Горячие источники</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.1649,77.17166" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-karalaev-south"><button aria-expanded="false" data-id="karalaev-south"><span class="shot">No photo yet</span><span><strong>Sayakbay Karalaev, by the south road</strong><em>Саякбай Каралаев</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Manas storyteller</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.16934,77.23361" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-aalam-ordo"><button aria-expanded="false" data-id="aalam-ordo"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Abandoned_memorial_site_near_Tosor%2C_Kyrgyzstan_-_panoramio_%281%29.jpg/500px-Abandoned_memorial_site_near_Tosor%2C_Kyrgyzstan_-_panoramio_%281%29.jpg" alt="" loading="lazy"><span><strong>Aalam Ordo</strong><em></em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Abandoned_memorial_site_near_Tosor%2C_Kyrgyzstan_-_panoramio_%281%29.jpg/500px-Abandoned_memorial_site_near_Tosor%2C_Kyrgyzstan_-_panoramio_%281%29.jpg" alt="Aalam Ordo" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Abandoned_memorial_site_near_Tosor%2C_Kyrgyzstan_-_panoramio_%281%29.jpg" target="_blank" rel="noopener">ThomasG</a>, CC BY-SA 3.0</small>
+  <p>A long painted wall in a dry field.</p><p>Meant to be a place for science and culture, but it was never finished. The painted wall is 1,500 metres long. <a href="https://www.nomadsland.travel/en/before-you-go/kyrgyzstan/culture/aalam-ordo" target="_blank" rel="noopener">Read at nomadsland.travel</a></p><p><b>Also written</b> Abandoned spiritual centre</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.17347,77.22577" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kara-kul"><button aria-expanded="false" data-id="kara-kul"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/%D0%98%D1%81%D1%81%D1%8B%D0%BA-%D0%9A%D1%83%D0%BB%D1%8C%D1%81%D0%BA%D0%B0%D1%8F_%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C%2C_%D0%BE%D0%B7%D0%B5%D1%80%D0%BE_%D0%9A%D0%B0%D1%80%D0%B0-%D0%9A%D1%91%D0%BB%D1%8C_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83.jpg/500px-%D0%98%D1%81%D1%81%D1%8B%D0%BA-%D0%9A%D1%83%D0%BB%D1%8C%D1%81%D0%BA%D0%B0%D1%8F_%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C%2C_%D0%BE%D0%B7%D0%B5%D1%80%D0%BE_%D0%9A%D0%B0%D1%80%D0%B0-%D0%9A%D1%91%D0%BB%D1%8C_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83.jpg" alt="" loading="lazy"><span><strong>Kara-Köl lake, near Fairytale Canyon</strong><em>Кара-Кёль · Кара-Көл</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/%D0%98%D1%81%D1%81%D1%8B%D0%BA-%D0%9A%D1%83%D0%BB%D1%8C%D1%81%D0%BA%D0%B0%D1%8F_%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C%2C_%D0%BE%D0%B7%D0%B5%D1%80%D0%BE_%D0%9A%D0%B0%D1%80%D0%B0-%D0%9A%D1%91%D0%BB%D1%8C_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83.jpg/500px-%D0%98%D1%81%D1%81%D1%8B%D0%BA-%D0%9A%D1%83%D0%BB%D1%8C%D1%81%D0%BA%D0%B0%D1%8F_%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C%2C_%D0%BE%D0%B7%D0%B5%D1%80%D0%BE_%D0%9A%D0%B0%D1%80%D0%B0-%D0%9A%D1%91%D0%BB%D1%8C_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83.jpg" alt="Kara-Köl lake, near Fairytale Canyon" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:%D0%98%D1%81%D1%81%D1%8B%D0%BA-%D0%9A%D1%83%D0%BB%D1%8C%D1%81%D0%BA%D0%B0%D1%8F_%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C%2C_%D0%BE%D0%B7%D0%B5%D1%80%D0%BE_%D0%9A%D0%B0%D1%80%D0%B0-%D0%9A%D1%91%D0%BB%D1%8C_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83.jpg" target="_blank" rel="noopener">Nikolai Bulykin</a>, CC BY-SA 4.0</small>
+  <p>A small dark green lake between grey, dry hills, seen from the air.</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.17607,77.3325" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-skazka"><button aria-expanded="false" data-id="skazka"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Fairy_Tale_Canyon_%2822-06-2026%29_%28113%29.jpg/500px-Fairy_Tale_Canyon_%2822-06-2026%29_%28113%29.jpg" alt="" loading="lazy"><span><strong>Fairytale Canyon</strong><em>Каньон Сказка · Жомок капчыгайы</em><span class="seen">In 3 reels</span></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Fairy_Tale_Canyon_%2822-06-2026%29_%28113%29.jpg/500px-Fairy_Tale_Canyon_%2822-06-2026%29_%28113%29.jpg" alt="Fairytale Canyon" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Fairy_Tale_Canyon_%2822-06-2026%29_%28113%29.jpg" target="_blank" rel="noopener">Incall</a>, CC BY-SA 4.0</small>
+  <p>Red and yellow hills with sharp edges.</p><p>A small ticket, about 50 som. No toilets and no food, so bring water. <a href="https://inbetweentravels.com/visiting-fairytale-canyon-in-kyrgyzstan-a-travel-guide/" target="_blank" rel="noopener">Read at inbetweentravels.com</a></p><p><b>Also written</b> Skazka</p>
+  <p><b>In our reels</b></p><ul><li><a href="./#watch-WujcNSDI4Rc">Red walls at Fairytale Canyon, from second 0</a></li><li><a href="./#watch-p8HKGayE_IA">Fairytale Canyon in daylight, from second 0</a></li><li><a href="./#watch-IdnGzuoqCRw">It isn't Mars, from second 0</a></li></ul>
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.15664,77.35412" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tosor-plane"><button aria-expanded="false" data-id="tosor-plane"><span class="shot">No photo yet</span><span><strong>Old An-2 plane, Tosor</strong><em>Ан-2</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.17835,77.39949" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tosor-caravanserai"><button aria-expanded="false" data-id="tosor-caravanserai"><span class="shot">No photo yet</span><span><strong>Remains of an old inn for traders, Tosor</strong><em>Развалины караван-сарая</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Caravanserai</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.16822,77.43449" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tamga-mig"><button aria-expanded="false" data-id="tamga-mig"><span class="shot">No photo yet</span><span><strong>MiG-21 plane, Tamga</strong><em>МиГ-21</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.15762,77.5302" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tamga-beach"><button aria-expanded="false" data-id="tamga-beach"><span class="shot">No photo yet</span><span><strong>Beach in Tamga</strong><em>Лечебный пляж</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.15983,77.51649" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tamga-tash"><button aria-expanded="false" data-id="tamga-tash"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Tamga_Tash_cropped.jpg/500px-Tamga_Tash_cropped.jpg" alt="" loading="lazy"><span><strong>Tamga-Tash, stone with old writing</strong><em>Тамга-Таш 1</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Tamga_Tash_cropped.jpg/500px-Tamga_Tash_cropped.jpg" alt="Tamga-Tash, stone with old writing" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Tamga_Tash_cropped.jpg" target="_blank" rel="noopener">Ondřej Žváček</a>, CC BY 2.5</small>
+  <p>A big round stone with letters cut into it, and ribbons tied to the bush next to it.</p><p>Three stones with old Buddhist writing, in the mountains south of Tamga. This is the first one. <a href="https://nomadsland.travel/en/before-you-go/kyrgyzstan/sacred/stones-tamga-tash" target="_blank" rel="noopener">Read at nomadsland.travel</a></p><p><b>Also written</b> Tibetan writing</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.11317,77.52173" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tamga-tash-2"><button aria-expanded="false" data-id="tamga-tash-2"><span class="shot">No photo yet</span><span><strong>Tamga-Tash, second stone</strong><em>Тамга-Таш 2</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.10713,77.51885" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tamga-tash-3"><button aria-expanded="false" data-id="tamga-tash-3"><span class="shot">No photo yet</span><span><strong>Tamga-Tash, third stone</strong><em>Тамга-Таш 3</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.09692,77.53343" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-gagarin-bust"><button aria-expanded="false" data-id="gagarin-bust"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Barskoon._Gagarin._On_the_way_to_Waterfall.jpg/500px-Barskoon._Gagarin._On_the_way_to_Waterfall.jpg" alt="" loading="lazy"><span><strong>Yuri Gagarin, bust</strong><em>Ю. А. Гагарин</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Barskoon._Gagarin._On_the_way_to_Waterfall.jpg/500px-Barskoon._Gagarin._On_the_way_to_Waterfall.jpg" alt="Yuri Gagarin, bust" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Barskoon._Gagarin._On_the_way_to_Waterfall.jpg" target="_blank" rel="noopener">Nastasya Liliya</a>, CC BY-SA 4.0</small>
+  <p>A head with a space helmet on a pillar.</p><p>He rested by the lake after his trip to space. <a href="https://kyrgyzstan-tourism.com/blog/the-barskoon-waterfalls/" target="_blank" rel="noopener">Read at kyrgyzstan-tourism.com</a></p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.01038,77.61321" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-gagarin-stone"><button aria-expanded="false" data-id="gagarin-stone"><span class="shot">No photo yet</span><span><strong>Yuri Gagarin, face in a big stone</strong><em>Ю. А. Гагарин</em></span></button><div class="more" hidden>
+  <p>On the other side of the road from the bust. <a href="https://kyrgyzstan-tourism.com/blog/the-barskoon-waterfalls/" target="_blank" rel="noopener">Read at kyrgyzstan-tourism.com</a></p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.00961,77.61475" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-truck"><button aria-expanded="false" data-id="truck"><span class="shot">No photo yet</span><span><strong>Old truck on a stand, Barskoon</strong><em>Памятник КамАЗу</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> KamAZ</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.02001,77.61088" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-barskoon-waterfall"><button aria-expanded="false" data-id="barskoon-waterfall"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Barsko%C3%B6n_Waterfall.jpg/500px-Barsko%C3%B6n_Waterfall.jpg" alt="" loading="lazy"><span><strong>Barskoon waterfall</strong><em>Водопад Барскоон</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Barsko%C3%B6n_Waterfall.jpg/500px-Barsko%C3%B6n_Waterfall.jpg" alt="Barskoon waterfall" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Barsko%C3%B6n_Waterfall.jpg" target="_blank" rel="noopener">Ondřej Žváček</a>, CC BY 2.5</small>
+  <p>A white waterfall between grey rocks.</p><p>24 metres high. <a href="https://www.advantour.com/kyrgyzstan/gorges/barskoon-tamga.htm" target="_blank" rel="noopener">Read at advantour.com</a></p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.99873,77.60275" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-snow-leopard-tears"><button aria-expanded="false" data-id="snow-leopard-tears"><span class="shot">No photo yet</span><span><strong>Tears of the Snow Leopard waterfall</strong><em>Слёзы барса</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.00606,77.60919" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-manas-bowl"><button aria-expanded="false" data-id="manas-bowl"><span class="shot">No photo yet</span><span><strong>Bowl of Manas waterfall</strong><em>Чаша Манаса</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.00997,77.60809" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-barskoon-view"><button aria-expanded="false" data-id="barskoon-view"><span class="shot">No photo yet</span><span><strong>Lookout over the valley and the waterfall</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.00255,77.60407" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-juuku-rocks"><button aria-expanded="false" data-id="juuku-rocks"><span class="shot">No photo yet</span><span><strong>Red rocks, Juuku</strong><em>Красные скалы</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Jyuku, Juuku canyon</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.21197,77.96445" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-juuku-view"><button aria-expanded="false" data-id="juuku-view"><span class="shot">No photo yet</span><span><strong>Lookout to the red rocks, Juuku</strong><em>Вид на красные скалы</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.18323,77.95159" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-juuku-spring"><button aria-expanded="false" data-id="juuku-spring"><span class="shot">No photo yet</span><span><strong>Hot spring, Juuku</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.18183,78.00731" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-juuku-waterfall"><button aria-expanded="false" data-id="juuku-waterfall"><span class="shot">No photo yet</span><span><strong>Waterfall, Juuku</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.17123,78.02221" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-lighthouse"><button aria-expanded="false" data-id="lighthouse"><span class="shot">No photo yet</span><span><strong>Remains of a lighthouse</strong><em>Маяк (руины)</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.40782,77.80034" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-jyluu-jaz"><button aria-expanded="false" data-id="jyluu-jaz"><span class="shot">No photo yet</span><span><strong>Jyluu-Jaz hot spring</strong><em>Жылуу жаз</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.40429,77.88309" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-jeti-oguz-info"><button aria-expanded="false" data-id="jeti-oguz-info"><span class="shot">No photo yet</span><span><strong>Jeti-Oguz tourist information, Kyzyl-Suu</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.34442,78.00924" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kyzyl-suu-bazaar"><button aria-expanded="false" data-id="kyzyl-suu-bazaar"><span class="shot">No photo yet</span><span><strong>Bazaar, Kyzyl-Suu</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.34078,78.00021" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-orgochor-museum"><button aria-expanded="false" data-id="orgochor-museum"><span class="shot">No photo yet</span><span><strong>History museum, Orgochor</strong><em>Тарых-санжыра музейи</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.36857,78.04839" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-seven-bulls"><button aria-expanded="false" data-id="seven-bulls"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/The_Seven_Bulls_-_panoramio.jpg/500px-The_Seven_Bulls_-_panoramio.jpg" alt="" loading="lazy"><span><strong>Seven Bulls, the red rocks</strong><em>Семь быков · Жети-Өгүз</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/The_Seven_Bulls_-_panoramio.jpg/500px-The_Seven_Bulls_-_panoramio.jpg" alt="Seven Bulls, the red rocks" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:The_Seven_Bulls_-_panoramio.jpg" target="_blank" rel="noopener">Raki_Man</a>, CC BY 3.0</small>
+  <p>A long row of red rocks above green fields and a few houses.</p><p>Jeti-Oguz means seven bulls. <a href="https://www.advantour.com/kyrgyzstan/gorges/djety-oguz.htm" target="_blank" rel="noopener">Read at advantour.com</a></p><p><b>Also written</b> Jeti-Oguz rocks</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.33904,78.23813" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-broken-heart"><button aria-expanded="false" data-id="broken-heart"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Broken_Heart_-_panoramio.jpg/500px-Broken_Heart_-_panoramio.jpg" alt="" loading="lazy"><span><strong>Broken Heart, seen from the road</strong><em>Разбитое сердце</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Broken_Heart_-_panoramio.jpg/500px-Broken_Heart_-_panoramio.jpg" alt="Broken Heart, seen from the road" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Broken_Heart_-_panoramio.jpg" target="_blank" rel="noopener">Raki_Man</a>, CC BY 3.0</small>
+  <p>A red rock split in the middle, with fir trees around it and snowy mountains behind.</p><p>The story is about a woman whose two suitors killed each other over her. <a href="https://www.advantour.com/kyrgyzstan/gorges/djety-oguz.htm" target="_blank" rel="noopener">Read at advantour.com</a></p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.34199,78.23175" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-jeti-oguz-view"><button aria-expanded="false" data-id="jeti-oguz-view"><span class="shot">No photo yet</span><span><strong>Lookout over Jeti-Oguz</strong><em>Красивый вид</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.34783,78.24784" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-mataev"><button aria-expanded="false" data-id="mataev"><span class="shot">No photo yet</span><span><strong>Mataev canyon</strong><em>Каньон Матаевых</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.35401,78.2648" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-jeti-oguz-mosque"><button aria-expanded="false" data-id="jeti-oguz-mosque"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Mosque_in_Jeti-%C3%96g%C3%BCz.jpg/500px-Mosque_in_Jeti-%C3%96g%C3%BCz.jpg" alt="" loading="lazy"><span><strong>Mosque, Jeti-Oguz</strong><em></em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Mosque_in_Jeti-%C3%96g%C3%BCz.jpg/500px-Mosque_in_Jeti-%C3%96g%C3%BCz.jpg" alt="Mosque, Jeti-Oguz" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Mosque_in_Jeti-%C3%96g%C3%BCz.jpg" target="_blank" rel="noopener">Bgag</a>, CC0</small>
+  <p>A small white mosque with a green dome and one tower.</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.33337,78.23876" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-jeti-oguz-resort"><button aria-expanded="false" data-id="jeti-oguz-resort"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Jeti_Oguz_rock_formation_and_resort.jpg/500px-Jeti_Oguz_rock_formation_and_resort.jpg" alt="" loading="lazy"><span><strong>Jeti-Oguz sanatorium</strong><em>Курорт Джети-Огуз</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Jeti_Oguz_rock_formation_and_resort.jpg/500px-Jeti_Oguz_rock_formation_and_resort.jpg" alt="Jeti-Oguz sanatorium" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Jeti_Oguz_rock_formation_and_resort.jpg" target="_blank" rel="noopener">Firespeaker</a>, CC BY-SA 3.0</small>
+  <p>Low buildings under the red rocks.</p><p>Built in 1932. It was being rebuilt in 2026, and we haven't found news that it's open again. <a href="https://www.advantour.com/kyrgyzstan/gorges/djety-oguz.htm" target="_blank" rel="noopener">Read at advantour.com</a>, <a href="https://www.akchabar.kg/en/news/v-dzheti-oguzskom-rajone-planiruyut-stroitelstvo-novoj-bolniczy" target="_blank" rel="noopener">Read at akchabar.kg</a></p><p><b>Also written</b> Resort, Hot pools</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.32993,78.2389" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-maiden-braids"><button aria-expanded="false" data-id="maiden-braids"><span class="shot">No photo yet</span><span><strong>Maiden's Braids waterfall</strong><em>Девичьи косы · Кыздын өрүмдөрү</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Kok-Jaiyk</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.2997,78.25226" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-cosmonaut-houses"><button aria-expanded="false" data-id="cosmonaut-houses"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/%D0%94%D0%B6%D0%B5%D1%82%D0%B8-%D0%9E%D0%B3%D1%83%D0%B7%2C_%D0%B4%D0%BE%D0%BC%D0%B8%D0%BA%D0%B8_%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D0%BD%D0%B0%D0%B2%D1%82%D0%BE%D0%B2_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83.jpg/500px-%D0%94%D0%B6%D0%B5%D1%82%D0%B8-%D0%9E%D0%B3%D1%83%D0%B7%2C_%D0%B4%D0%BE%D0%BC%D0%B8%D0%BA%D0%B8_%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D0%BD%D0%B0%D0%B2%D1%82%D0%BE%D0%B2_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83.jpg" alt="" loading="lazy"><span><strong>Cosmonaut houses</strong><em>Дом космонавтов · Космонавттар үйү</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/%D0%94%D0%B6%D0%B5%D1%82%D0%B8-%D0%9E%D0%B3%D1%83%D0%B7%2C_%D0%B4%D0%BE%D0%BC%D0%B8%D0%BA%D0%B8_%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D0%BD%D0%B0%D0%B2%D1%82%D0%BE%D0%B2_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83.jpg/500px-%D0%94%D0%B6%D0%B5%D1%82%D0%B8-%D0%9E%D0%B3%D1%83%D0%B7%2C_%D0%B4%D0%BE%D0%BC%D0%B8%D0%BA%D0%B8_%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D0%BD%D0%B0%D0%B2%D1%82%D0%BE%D0%B2_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83.jpg" alt="Cosmonaut houses" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:%D0%94%D0%B6%D0%B5%D1%82%D0%B8-%D0%9E%D0%B3%D1%83%D0%B7%2C_%D0%B4%D0%BE%D0%BC%D0%B8%D0%BA%D0%B8_%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D0%BD%D0%B0%D0%B2%D1%82%D0%BE%D0%B2_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83.jpg" target="_blank" rel="noopener">Nikolai Bulykin</a>, CC BY-SA 4.0</small>
+  <p>Small houses on a green slope, seen from the air.</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.29196,78.25863" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kochevnik"><button aria-expanded="false" data-id="kochevnik"><span class="shot">No photo yet</span><span><strong>Kochevnik yurt camp</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.29312,78.25898" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-rybny-dvor"><button aria-expanded="false" data-id="rybny-dvor"><span class="shot">No photo yet</span><span><strong>Rybny Dvor, fish, Bulan-Sogottu</strong><em>Рыбный двор</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.67564,77.28407" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-imperia-ryby"><button aria-expanded="false" data-id="imperia-ryby"><span class="shot">No photo yet</span><span><strong>Imperia Ryby, fish, Bulan-Sogottu</strong><em>Империя Рыбы</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.67076,77.2921" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-u-rybaka"><button aria-expanded="false" data-id="u-rybaka"><span class="shot">No photo yet</span><span><strong>U Rybaka, Cholpon-Ata</strong><em>у Рыбака</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.65136,77.09668" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-green-pub"><button aria-expanded="false" data-id="green-pub"><span class="shot">No photo yet</span><span><strong>Green Pub, Cholpon-Ata</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.65162,77.09861" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-barashek"><button aria-expanded="false" data-id="barashek"><span class="shot">No photo yet</span><span><strong>Barashek, Cholpon-Ata</strong><em>Барашек</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.65062,77.08824" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-eden"><button aria-expanded="false" data-id="eden"><span class="shot">No photo yet</span><span><strong>Eden, Cholpon-Ata</strong><em>Кафе Эдем</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.65137,77.09567" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-robinson"><button aria-expanded="false" data-id="robinson"><span class="shot">No photo yet</span><span><strong>Robinson Coffee, Cholpon-Ata</strong><em>Робинзон кофе</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.64755,77.08296" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-granat"><button aria-expanded="false" data-id="granat"><span class="shot">No photo yet</span><span><strong>Granat, Cholpon-Ata</strong><em>Гранат Кафе</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.64809,77.08285" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-afganets"><button aria-expanded="false" data-id="afganets"><span class="shot">No photo yet</span><span><strong>Afganets, Cholpon-Ata</strong><em>Афганец</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.65145,77.10059" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ojak-cholpon"><button aria-expanded="false" data-id="ojak-cholpon"><span class="shot">No photo yet</span><span><strong>Ojak Kebap, Cholpon-Ata</strong><em>Ожак Кебап</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.65207,77.09193" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-mubarak"><button aria-expanded="false" data-id="mubarak"><span class="shot">No photo yet</span><span><strong>Mubarak, Cholpon-Ata</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.65177,77.09758" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-lagman-kana"><button aria-expanded="false" data-id="lagman-kana"><span class="shot">No photo yet</span><span><strong>Lagman-Kana, noodles, Cholpon-Ata</strong><em>Лагманкана</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.65222,77.09175" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-imperia-pizza"><button aria-expanded="false" data-id="imperia-pizza"><span class="shot">No photo yet</span><span><strong>Imperia Pizza, Cholpon-Ata</strong><em>Империя пицца</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.65135,77.09639" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-big-mag"><button aria-expanded="false" data-id="big-mag"><span class="shot">No photo yet</span><span><strong>Big Mag Burger, Cholpon-Ata</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.65013,77.0866" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-muslima"><button aria-expanded="false" data-id="muslima"><span class="shot">No photo yet</span><span><strong>Muslima, Uzbek food, Cholpon-Ata</strong><em>узбекская кухня 'Муслима''</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.64505,77.08557" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-coffee-da-eda"><button aria-expanded="false" data-id="coffee-da-eda"><span class="shot">No photo yet</span><span><strong>Coffee da Eda, Cholpon-Ata</strong><em>Coffee da Еда (халал)</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.64996,77.08627" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-sayora"><button aria-expanded="false" data-id="sayora"><span class="shot">No photo yet</span><span><strong>Sayora, Cholpon-Ata</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.64532,77.08551" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-jeti-kazan"><button aria-expanded="false" data-id="jeti-kazan"><span class="shot">No photo yet</span><span><strong>Jeti Kazan, Baktuu-Dolonotu</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.65129,77.11649" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-baku"><button aria-expanded="false" data-id="baku"><span class="shot">No photo yet</span><span><strong>Baku, Baktuu-Dolonotu</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.65132,77.12078" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-daamduu"><button aria-expanded="false" data-id="daamduu"><span class="shot">No photo yet</span><span><strong>Daamduu, Bosteri</strong><em>Даамдуу</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.65654,77.18759" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-derevyashka"><button aria-expanded="false" data-id="derevyashka"><span class="shot">No photo yet</span><span><strong>Derevyashka, Bosteri</strong><em>Деревяшка</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.64597,77.18366" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-smak"><button aria-expanded="false" data-id="smak"><span class="shot">No photo yet</span><span><strong>SMAK, Kara-Oy</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.61059,77.01206" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-v-beach"><button aria-expanded="false" data-id="v-beach"><span class="shot">No photo yet</span><span><strong>V Beach, Sary-Oy</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.60017,76.94652" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kimchi"><button aria-expanded="false" data-id="kimchi"><span class="shot">No photo yet</span><span><strong>The Kimchi, Sary-Oy</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.59955,76.94244" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-pomodoro"><button aria-expanded="false" data-id="pomodoro"><span class="shot">No photo yet</span><span><strong>Pomodoro, Chok-Tal</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.58209,76.73444" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-u-oli"><button aria-expanded="false" data-id="u-oli"><span class="shot">No photo yet</span><span><strong>Home cooking at Olya's, Tamchy</strong><em>Cafe домашняя кухня у Оли</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.56471,76.66523" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-aikol"><button aria-expanded="false" data-id="aikol"><span class="shot">No photo yet</span><span><strong>Aikol, Balykchy</strong><em>Айкол</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.45977,76.20573" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-muras-balykchy"><button aria-expanded="false" data-id="muras-balykchy"><span class="shot">No photo yet</span><span><strong>Muras, Balykchy</strong><em>Мурас</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.46154,76.21233" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-shafran"><button aria-expanded="false" data-id="shafran"><span class="shot">No photo yet</span><span><strong>Shafran, Balykchy</strong><em>Шафран</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.46648,76.22568" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kaskad"><button aria-expanded="false" data-id="kaskad"><span class="shot">No photo yet</span><span><strong>Kaskad teahouse, Grigorievka</strong><em>Чайкана Kaskad</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.71868,77.48723" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-altyn-kazyk"><button aria-expanded="false" data-id="altyn-kazyk"><span class="shot">No photo yet</span><span><strong>Altyn Kazyk, Semyonovka</strong><em>Алтын Казык</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.72301,77.55935" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ala-balyk"><button aria-expanded="false" data-id="ala-balyk"><span class="shot">No photo yet</span><span><strong>Ala Balyk, Oryuktu</strong><em>Ала Балык</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.75535,77.85557" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kojoyar"><button aria-expanded="false" data-id="kojoyar"><span class="shot">No photo yet</span><span><strong>Altyn Bulak, Kyrchyn</strong><em>Алтын булак</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.77807,77.52738" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-zarina"><button aria-expanded="false" data-id="zarina"><span class="shot">No photo yet</span><span><strong>Zarina, at the salt lake</strong><em>&quot;Зарина&quot;</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.2562,76.74992" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-aisuluu"><button aria-expanded="false" data-id="aisuluu"><span class="shot">No photo yet</span><span><strong>Aisuluu, Bokonbayevo</strong><em>Кафе Айсулуу</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.11459,76.99623" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-aida"><button aria-expanded="false" data-id="aida"><span class="shot">No photo yet</span><span><strong>Aida, Bokonbayevo</strong><em>Кафе &quot;Аида&quot;</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.11431,76.99624" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-almaz-bokon"><button aria-expanded="false" data-id="almaz-bokon"><span class="shot">No photo yet</span><span><strong>Almaz, Bokonbayevo</strong><em>Кафе &quot;Алмаз&quot;</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.12444,76.992" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kolomto"><button aria-expanded="false" data-id="kolomto"><span class="shot">No photo yet</span><span><strong>Kolomto, Bokonbayevo</strong><em>Коломто</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.11924,77.00244" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-dostor"><button aria-expanded="false" data-id="dostor"><span class="shot">No photo yet</span><span><strong>Dostor, Bokonbayevo</strong><em>Достор</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.11704,76.99828" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-altai-ton"><button aria-expanded="false" data-id="altai-ton"><span class="shot">No photo yet</span><span><strong>Altai, Ton</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.15988,77.05357" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-mandarin"><button aria-expanded="false" data-id="mandarin"><span class="shot">No photo yet</span><span><strong>Mandarin, Kaji-Say</strong><em>Мандарин</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.16514,77.16628" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ak-kuu"><button aria-expanded="false" data-id="ak-kuu"><span class="shot">No photo yet</span><span><strong>Ak-Kuu, Kaji-Say</strong><em>Ак-куу</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.16496,77.16712" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tyubeteika"><button aria-expanded="false" data-id="tyubeteika"><span class="shot">No photo yet</span><span><strong>Tyubeteika, Kaji-Say</strong><em>Тюбетейка</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.15645,77.13109" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-chatyr"><button aria-expanded="false" data-id="chatyr"><span class="shot">No photo yet</span><span><strong>Chatyr, Tosor</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.17058,77.43972" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-altynay"><button aria-expanded="false" data-id="altynay"><span class="shot">No photo yet</span><span><strong>Altynay, Tamga</strong><em>Алтынай</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.15794,77.51992" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-nur-tamga"><button aria-expanded="false" data-id="nur-tamga"><span class="shot">No photo yet</span><span><strong>Nur, Tamga</strong><em>Нур</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.14733,77.54713" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-asan-ata"><button aria-expanded="false" data-id="asan-ata"><span class="shot">No photo yet</span><span><strong>Asan-Ata, Barskoon</strong><em>АсАн АтА</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.15668,77.59935" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-barskoon-yurt"><button aria-expanded="false" data-id="barskoon-yurt"><span class="shot">No photo yet</span><span><strong>Yurt restaurant, Barskoon gorge</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.00934,77.61398" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ak-keme"><button aria-expanded="false" data-id="ak-keme"><span class="shot">No photo yet</span><span><strong>Ak-Keme, Kichi-Jargylchak</strong><em>Ак-Кеме</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.23438,77.7187" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-azamat"><button aria-expanded="false" data-id="azamat"><span class="shot">No photo yet</span><span><strong>Azamat, Kyzyl-Suu</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.34429,78.00882" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-manty-house"><button aria-expanded="false" data-id="manty-house"><span class="shot">No photo yet</span><span><strong>Manty House, dumplings, Kyzyl-Suu</strong><em>Манты House</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.34343,78.00721" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-coffee-peak"><button aria-expanded="false" data-id="coffee-peak"><span class="shot">No photo yet</span><span><strong>Coffee Peak, Jeti-Oguz</strong><em></em><span class="seen">In 1 reel</span></span></button><div class="more" hidden>
+  <p>A wooden terrace with yellow benches, right across from the red rocks.</p><p><b>Also written</b> Lookout by the red rocks</p>
+  <p><b>In our reels</b></p><ul><li><a href="./#watch-RGxz8YK1lvI">The red rocks of Jeti-Oguz in the snow, from second 0</a></li></ul>
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.33667,78.23853" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-aidai"><button aria-expanded="false" data-id="aidai"><span class="shot">No photo yet</span><span><strong>Aidai, Jeti-Oguz</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.33192,78.23962" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-jatakana"><button aria-expanded="false" data-id="jatakana"><span class="shot">No photo yet</span><span><strong>Jatakana, Jeti-Oguz gorge</strong><em>Жатакана</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.30391,78.26407" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-edelweiss"><button aria-expanded="false" data-id="edelweiss"><span class="shot">No photo yet</span><span><strong>Edelweiss, Ak-Suu</strong><em>Эделвейс</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.50172,78.5205" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li></ul>
+    <p class="foot">Points and names: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, under the Open Database License. Photos: Wikimedia Commons, with the name of each photographer under the photo.</p>
+  </div>
+  <div id="map" role="region" aria-label="Map of the places"></div>
+</main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin></script>
 <script>const YEAR = [1,2,3,4,5,6,7,8,9,10,11,12];</script>
-<script src="watch.js?v=202701010426"></script>
-<script src="places-issyk-kul.js?v=202701010426"></script>
+<script src="watch.js?v=202701011553"></script>
+<script src="places-issyk-kul.js?v=202701011553"></script>
 <script>const CITY = { id: "issyk-kul", name: "Issyk-Kul", at: [42.42, 77.35], zoom: innerWidth < 800 ? 8 : 9, near: 40, lead: "Canyons, waterfalls, hot springs, beaches, statues, old ruins and places to eat around the lake, each with its own point on the map. Karakol has a list of its own." }, PLACES = ISSYKKUL;</script>
-<script src="places-list.js?v=202701010426"></script>
+<script src="places-list.js?v=202701011553"></script>
 </body>
 </html>

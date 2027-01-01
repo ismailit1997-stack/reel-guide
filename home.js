@@ -78,12 +78,13 @@ function placesView() {
     <section class="part"><header><h2>More places</h2></header><ul class="cards places">${rest.map(placeCard).join("")}</ul></section><footer class="part">${credit(BIG)}</footer>`;
 }
 const FRONT = ["home", "places", "news", "drive"]; // the views drawn in #front
-const front = { y: {}, back: false };
+const front = { y: {}, back: false, ready: !!document.querySelector("#front .first") }; // ready: index.html already had the front page in it (make-pages.mjs), so somebody can be reading it before the rest has loaded
 function drawFront(view, before) { // called from showView()
   if (FRONT.includes(before)) front.y[before] = front.last || 0;
+  const ready = front.ready && view === "home", typed = ready && $("#front [name=link]").value; front.ready = false;
   $("#front").innerHTML = view === "home" ? frontView() : view === "places" ? placesView() : view === "news" ? newsBox("page") : view === "drive" ? driveView() : "";
-  if (view === "home") seasons.drawGoing(); driveMap();
-  const y = front.back ? front.y[view] || 0 : 0; front.back = false; if (FRONT.includes(view)) setTimeout(() => scrollTo(0, y));
+  if (view === "home") seasons.drawGoing(); if (typed) $("#front [name=link]").value = typed; driveMap();
+  const y = front.back ? front.y[view] || 0 : 0; front.back = false; if (FRONT.includes(view) && !ready) setTimeout(() => scrollTo(0, y));
 }
 addEventListener("scroll", () => { if (FRONT.includes(document.body.dataset.view)) front.last = scrollY; }, { passive: true });
 const tint = id => document.body.style.setProperty("--accent", hue(id));

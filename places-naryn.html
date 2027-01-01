@@ -4,19 +4,370 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Naryn, place by place</title>
+<title>Naryn, place by place: 109 places in Kyrgyzstan on a map</title>
+<meta name="description" content="Naryn, Kyrgyzstan: 109 places. Mosques, statues, parks, markets and places to eat and sleep in the town, and what's around it: Salkyn-Tor park, Eki-Naryn, the deer and the road from Bishkek. Each one has its own point on the map.">
+<link rel="canonical" href="https://ismailit1997-stack.github.io/reel-guide/places-naryn.html">
+<meta property="og:title" content="Naryn, place by place: 109 places in Kyrgyzstan on a map">
+<meta property="og:description" content="Naryn, Kyrgyzstan: 109 places. Mosques, statues, parks, markets and places to eat and sleep in the town, and what's around it: Salkyn-Tor park, Eki-Naryn, the deer and the road from Bishkek. Each one has its own point on the map.">
+<meta property="og:url" content="https://ismailit1997-stack.github.io/reel-guide/places-naryn.html">
 <!-- The list is in places-naryn.js, the page itself in places-list.js and places-list.css. The Naryn place page links to it (spotView in place.js) -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin>
-<link rel="stylesheet" href="places-list.css?v=202701010426">
+<link rel="stylesheet" href="places-list.css?v=202701011553">
 </head>
 <body>
+<!-- Made by make-pages.mjs, up to the first script. Change the list or places-list.js and run it again -->
+<header class="menu">
+  <a class="logo" href="./" aria-label="Kyrgyzstan, to the front page">Kg</a>
+  <nav id="tabs" aria-label="Main"><a href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="./#reels"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span>Reels</span></a><a href="./#map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5zM9 4v13.5M15 6.5V20"/></svg><span>Map</span></a><a href="./#places" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l6.5-13 4 7.5 2-3.5L21 20zM7.5 11l2 1.6 2-1.6"/></svg><span>Places</span></a><a href="./#drive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3L4 21M16 3l4 18M12 4v3M12 10.5v3M12 17v3"/></svg><span>Drive</span></a><a href="./#things"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Things to do</span></a><a href="./#news"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2h-1M7.5 9h6M7.5 12.5h6M7.5 16h3.5"/></svg><span>News</span></a></nav>
+  <a id="mine" href="./#my-trip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4.5L6 20z"/></svg><span>My trip</span></a>
+</header>
+<main>
+  <div class="side">
+    <a class="back" href="places/naryn/">Back to Naryn</a>
+    <h1>Naryn, place by place</h1>
+    <p class="lead">Mosques, statues, parks, markets and places to eat and sleep in the town, and what's around it: Salkyn-Tor park, Eki-Naryn, the deer and the road from Bishkek. Each one has its own point on the map.<span id="orange"> The orange ones are in our reels.</span></p>
+    <div class="pick"><input id="find" type="search" placeholder="Search in English, Russian or Kyrgyz" aria-label="Search"><select id="kind" aria-label="Kind of place"><option value="">All kinds</option><option value="faith">Mosques and churches (5)</option><option value="nature">Views, passes, rivers and lakes (20)</option><option value="market">Bazaars (3)</option><option value="landmark">In town and on the road (22)</option><option value="museum">Museums (1)</option><option value="park">Parks (9)</option><option value="building">Buildings (7)</option><option value="memorial">Memorials (5)</option><option value="statue">Statues (3)</option><option value="ruin">Old graves and rock drawings (2)</option><option value="food">Food (11)</option><option value="stay">Places to sleep (18)</option><option value="spring">Springs (3)</option></select></div>
+    <label class="only"><input type="checkbox" id="seen"> Only the ones in our reels</label>
+    <p id="count" role="status">109 places</p>
+    <ul id="list"><li class="place" id="p-mosque"><button aria-expanded="false" data-id="mosque"><span class="shot">No photo yet</span><span><strong>Naryn central mosque</strong><em>Центральная мечеть Нарына · Азирети Али мечити</em><span class="seen">In 1 reel</span></span></button><div class="more" hidden>
+  <p>White walls, a gold dome, and front walls and a tower covered in blue tiles. A wide stone stairway goes up to the door.</p><p>The sign over the door says Azireti Ali mosque. <a href="https://www.youtube.com/watch?v=ktNSfq2-Wp0" target="_blank" rel="noopener">Read at youtube.com</a></p><p><b>Also written</b> Azireti Ali mosque</p>
+  <p><b>In our reels</b></p><ul><li><a href="./#watch-ktNSfq2-Wp0">The blue mosque in Naryn, from second 0</a></li></ul>
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42536,75.96961" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-two-rivers"><button aria-expanded="false" data-id="two-rivers"><span class="shot">No photo yet</span><span><strong>Eki-Naryn, where the two rivers meet</strong><em>Эки-Нарын</em><span class="seen">In 1 reel</span></span></button><div class="more" hidden>
+  <p>Two blue rivers join between red and yellow slopes, with sharp red rocks at the edge.</p><p>The name means two Naryns. An old fortress above the water has half fallen into the river, and you reach it only from the north side. <a href="https://central-asia.guide/?p=5746" target="_blank" rel="noopener">Read at central-asia.guide</a></p><p><b>Also written</b> Confluence, Big Naryn and Small Naryn, Kichi-Naryn</p>
+  <p><b>In our reels</b></p><ul><li><a href="./#watch-lTzQVzjLKFU">Where two rivers meet, Eki-Naryn, from second 0</a></li></ul>
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.4955,76.4221" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-market"><button aria-expanded="false" data-id="market"><span class="shot">No photo yet</span><span><strong>Naryn city market</strong><em>Городской рынок</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Naryn bazaar, Bazaar</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.43043,75.99188" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-salkyn"><button aria-expanded="false" data-id="salkyn"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/%D0%93%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BF%D1%80%D0%B8%D1%80%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9_%D0%BF%D0%B0%D1%80%D0%BA_%D0%A1%D0%B0%D0%BB%D0%BA%D1%8B%D0%BD-%D0%A2%D3%A9%D1%80.jpg/500px-%D0%93%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BF%D1%80%D0%B8%D1%80%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9_%D0%BF%D0%B0%D1%80%D0%BA_%D0%A1%D0%B0%D0%BB%D0%BA%D1%8B%D0%BD-%D0%A2%D3%A9%D1%80.jpg" alt="" loading="lazy"><span><strong>Salkyn-Tor park</strong><em>Салкын-Тор · Салкын-Төр</em><span class="seen">In 1 reel</span></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/%D0%93%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BF%D1%80%D0%B8%D1%80%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9_%D0%BF%D0%B0%D1%80%D0%BA_%D0%A1%D0%B0%D0%BB%D0%BA%D1%8B%D0%BD-%D0%A2%D3%A9%D1%80.jpg/500px-%D0%93%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BF%D1%80%D0%B8%D1%80%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9_%D0%BF%D0%B0%D1%80%D0%BA_%D0%A1%D0%B0%D0%BB%D0%BA%D1%8B%D0%BD-%D0%A2%D3%A9%D1%80.jpg" alt="Salkyn-Tor park" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:%D0%93%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BF%D1%80%D0%B8%D1%80%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9_%D0%BF%D0%B0%D1%80%D0%BA_%D0%A1%D0%B0%D0%BB%D0%BA%D1%8B%D0%BD-%D0%A2%D3%A9%D1%80.jpg" target="_blank" rel="noopener">Nurmanbetova Aida</a>, CC BY-SA 4.0</small>
+  <p>Green slopes, bushes and dark spruce trees under grey rocks, with a fast cold river and a footbridge.</p><p>A gorge 18 to 20 km east of Naryn. People from town come here to picnic, and there are simple cabins and yurts. <a href="https://central-asia.guide/?p=2189" target="_blank" rel="noopener">Read at central-asia.guide</a></p><p><b>Also written</b> Salkyn Tor, Salkin-Tor, National park</p>
+  <p><b>In our reels</b></p><ul><li><a href="./#watch-9xDTewQvy2I">A summer day in Salkyn-Tor, from second 0</a></li></ul>
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.43228,76.183" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-deer"><button aria-expanded="false" data-id="deer"><span class="shot">No photo yet</span><span><strong>Deer nursery</strong><em>Мараловедческий питомник · Марал асыл тукум питомниги</em><span class="seen">In 1 reel</span></span></button><div class="more" hidden>
+  <p>Tame deer on a yellow field under a mountain. They come close to people.</p><p>A fenced place of 82 hectares since July 2026, in the Naryn nature reserve. <a href="https://economist.kg/novosti/2026/07/15/naryn-pitomnik-blagorodnye-oleni-82-ga/" target="_blank" rel="noopener">Read at economist.kg</a></p><p><b>Also written</b> Maral deer, Bugu-Maral, Naryn nature reserve</p>
+  <p><b>In our reels</b></p><ul><li><a href="./#watch-Tqg_l8TZxXU">Tame deer near Tash-Bashat, from second 0</a></li></ul>
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.4411,76.48946" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bus"><button aria-expanded="false" data-id="bus"><span class="shot">No photo yet</span><span><strong>Naryn bus station</strong><em>Автовокзал</em><span class="seen">In 1 reel</span></span></button><div class="more" hidden>
+  <p>A long building with a glass front, and mountains behind.</p><p>Opened again in October 2025 after a full repair. It's heated and has new waiting rooms. <a href="https://24.kg/obschestvo/348229_vnaryine_posle_rekonstruktsii_otkryit_obnovlennyiy_avtovokzal/" target="_blank" rel="noopener">Read at 24.kg</a></p><p><b>Also written</b> Avtovokzal, Avtobeket, Minibus, Marshrutka</p>
+  <p><b>In our reels</b></p><ul><li><a href="./#watch-L-HH6nm2VDM">A walk through Naryn in the snow, from second 13</a></li></ul>
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42513,76.01194" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-museum"><button aria-expanded="false" data-id="museum"><span class="shot">No photo yet</span><span><strong>Naryn history museum</strong><em>Историко-этнографический музей</em></span></button><div class="more" hidden>
+  <p>About 3,000 things: old finds, tools and clothes. One page says it's open every day from 9:00 to 18:00, another says only on weekdays. <a href="https://nomadsland.travel/en/before-you-go/kyrgyzstan/museum/kaken-mambetaliev-historical-and-ethnographic-museum" target="_blank" rel="noopener">Read at nomadsland.travel</a></p><p><b>Also written</b> Kaken Mambetalieva museum, Historical and Ethnographic Museum</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.4255,76.02141" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-alma"><button aria-expanded="false" data-id="alma"><span class="shot">No photo yet</span><span><strong>Apple park (Alma-Bak)</strong><em>Яблоневый сад · Алма-Бак</em><span class="seen">In 1 reel</span></span></button><div class="more" hidden>
+  <p>A gate with red letters on an arch, old trees and benches. In winter there was a cow inside.</p><p><b>Also written</b> Alma Bak, Apple orchard</p>
+  <p><b>In our reels</b></p><ul><li><a href="./#watch-L-HH6nm2VDM">A walk through Naryn in the snow, from second 45</a></li></ul>
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42639,75.94861" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-theatre"><button aria-expanded="false" data-id="theatre"><span class="shot">No photo yet</span><span><strong>Naryn drama theatre</strong><em>Нарынский областной музыкально-драматический театр</em><span class="seen">In 1 reel</span></span></button><div class="more" hidden>
+  <p>A low building with a wide stone square in front.</p><p><b>Also written</b> Music and drama theatre</p>
+  <p><b>In our reels</b></p><ul><li><a href="./#watch-L-HH6nm2VDM">A walk through Naryn in the snow, from second 41</a></li></ul>
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42874,75.99315" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-lenina"><button aria-expanded="false" data-id="lenina"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Naryn_Main_Street_-_panoramio.jpg/500px-Naryn_Main_Street_-_panoramio.jpg" alt="" loading="lazy"><span><strong>Lenina street</strong><em>улица Ленина</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Naryn_Main_Street_-_panoramio.jpg/500px-Naryn_Main_Street_-_panoramio.jpg" alt="Lenina street" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Naryn_Main_Street_-_panoramio.jpg" target="_blank" rel="noopener">Raki_Man</a>, CC BY 3.0</small>
+  <p>Light green Soviet flats and rows of trees in the evening sun.</p><p><b>Also written</b> Main street</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42677,75.98517" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-dolon"><button aria-expanded="false" data-id="dolon"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Dolon_pass.jpg/500px-Dolon_pass.jpg" alt="" loading="lazy"><span><strong>Dolon pass</strong><em>перевал Долон · Долон ашуусу</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Dolon_pass.jpg/500px-Dolon_pass.jpg" alt="Dolon pass" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Dolon_pass.jpg" target="_blank" rel="noopener">Nurdjen</a>, Public domain</small>
+  <p>Green hills and a wide road going down. The photo is from 2008.</p><p>At 3,038 m. In winter there can be snow and ice, and sometimes it closes for a while. <a href="https://weproject.media/articles/detail/iz-bishkeka-v-naryn-zimoy-kak-dobratsya-chto-posmotret-i-gde-ostanovitsya/" target="_blank" rel="noopener">Read at weproject.media</a></p><p><b>Also written</b> Road from Bishkek</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.84022,75.74156" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-cbt"><button aria-expanded="false" data-id="cbt"><span class="shot">No photo yet</span><span><strong>CBT Naryn, tourist office</strong><em></em></span></button><div class="more" hidden>
+  <p>At Lenina street 8. They have tours, beds and border permits. <a href="https://www.cbt-naryn.com/contact.html" target="_blank" rel="noopener">Read at cbt-naryn.com</a></p><p><b>Also written</b> Community Based Tourism, Tourist information</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.4245,76.01523" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-eki-naryn"><button aria-expanded="false" data-id="eki-naryn"><span class="shot">No photo yet</span><span><strong>Eki-Naryn village</strong><em>Эки-Нарын</em></span></button><div class="more" hidden>
+  <p>About 44 km from Naryn, at 2,250 m. The bridge on the way fell down in August 2025. A new metal one opened that September. <a href="https://24.kg/english/343949__New_bridge_on_NarynOruktam_road_commissioned" target="_blank" rel="noopener">Read at 24.kg</a></p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.51726,76.43735" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-uca"><button aria-expanded="false" data-id="uca"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Aerial_Photo_of_the_UCA_campus.jpg/500px-Aerial_Photo_of_the_UCA_campus.jpg" alt="" loading="lazy"><span><strong>University of Central Asia</strong><em>Университет Центральной Азии</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Aerial_Photo_of_the_UCA_campus.jpg/500px-Aerial_Photo_of_the_UCA_campus.jpg" alt="University of Central Asia" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Aerial_Photo_of_the_UCA_campus.jpg" target="_blank" rel="noopener">Emil.akhmatbekov</a>, CC BY-SA 4.0</small>
+  <p>Yellow buildings between the river and high red cliffs.</p><p><b>Also written</b> UCA campus</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.43019,75.9028" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kol-tor"><button aria-expanded="false" data-id="kol-tor"><span class="shot">No photo yet</span><span><strong>Kol-Tor lake</strong><em>Көл Төр</em></span></button><div class="more" hidden>
+  <p>A blue-green lake, 3 hours by car from Naryn. From the yurts it's about 2 hours there and back on foot or on a horse. CBT Naryn sells it as a trip of 2 days. <a href="https://www.cbt-naryn.com/twinlakes.html" target="_blank" rel="noopener">Read at cbt-naryn.com</a></p><p><b>Also written</b> Köl-Tör, Kel-Tor</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.3638,76.62772" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kaken"><button aria-expanded="false" data-id="kaken"><span class="shot">No photo yet</span><span><strong>Kaken Mambetalieva memorial</strong><em>Какен Мамбеталиеванын эстелиги</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Bust</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42546,76.02153" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-cattle"><button aria-expanded="false" data-id="cattle"><span class="shot">No photo yet</span><span><strong>Animal market</strong><em>Скотный рынок</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Livestock market, Cattle market</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.424,75.96141" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bus-west"><button aria-expanded="false" data-id="bus-west"><span class="shot">No photo yet</span><span><strong>Western bus stop</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Bus station</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.43086,75.94483" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kubat"><button aria-expanded="false" data-id="kubat"><span class="shot">No photo yet</span><span><strong>Kubat Tours</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Travel agency</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.4242,76.01641" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-crafts"><button aria-expanded="false" data-id="crafts"><span class="shot">No photo yet</span><span><strong>Craft centre in the old art gallery</strong><em>Галерея искусств · Искусство галереясы</em></span></button><div class="more" hidden>
+  <p>Opened in May 2026 in the former gallery in the centre. There's a show, and a shop with felt rugs. The map still says art gallery, so ask if it's this building. <a href="https://24.kg/obschestvo/374041_naryin_ojivlyaet_traditsii_byivshuyu_galereyu_prevratili_vtsentr_remesel/" target="_blank" rel="noopener">Read at 24.kg</a></p><p><b>Also written</b> Art gallery, Felt rugs, Souvenirs</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42805,75.99674" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-youth"><button aria-expanded="false" data-id="youth"><span class="shot">No photo yet</span><span><strong>Youth Palace</strong><em>Дворец молодежи · Жаштар двореци</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Jashtar palace</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.4303,75.9951" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-library"><button aria-expanded="false" data-id="library"><span class="shot">No photo yet</span><span><strong>Regional library</strong><em>Областная библиотека</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42754,76.00395" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-spce"><button aria-expanded="false" data-id="spce"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/UCA_SPCE_Naryn.jpg/500px-UCA_SPCE_Naryn.jpg" alt="" loading="lazy"><span><strong>School of the University of Central Asia, in town</strong><em></em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/UCA_SPCE_Naryn.jpg/500px-UCA_SPCE_Naryn.jpg" alt="School of the University of Central Asia, in town" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:UCA_SPCE_Naryn.jpg" target="_blank" rel="noopener">Mikhail Romanyuk</a>, CC BY-SA 4.0</small>
+  <p>A pink and red building with a glass entrance.</p><p><b>Also written</b> UCA SPCE</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42747,75.99611" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-nsu"><button aria-expanded="false" data-id="nsu"><span class="shot">No photo yet</span><span><strong>Naryn State University</strong><em>Нарынский государственный университет им. С.Нааматова · С. Нааматов атындагы Нарын мамлекеттик университети</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> NSU</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42739,75.93754" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-komfort"><button aria-expanded="false" data-id="komfort"><span class="shot">No photo yet</span><span><strong>Mega Komfort shopping centre</strong><em>Мега Комфорт</em><span class="seen">In 1 reel</span></span></button><div class="more" hidden>
+  <p>A brown and white building with shop names in a row over the doors.</p><p><b>Also written</b> Shopping mall</p>
+  <p><b>In our reels</b></p><ul><li><a href="./#watch-L-HH6nm2VDM">A walk through Naryn in the snow, from second 48</a></li></ul>
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.43012,75.98998" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-stadium"><button aria-expanded="false" data-id="stadium"><span class="shot">No photo yet</span><span><strong>Ala-Too stadium</strong><em>Ала-Тоо</em><span class="seen">In 1 reel</span></span></button><div class="more" hidden>
+  <p>A gate under an arch with the name in big letters, and bare brown hills behind.</p><p><b>Also written</b> Sports</p>
+  <p><b>In our reels</b></p><ul><li><a href="./#watch-L-HH6nm2VDM">A walk through Naryn in the snow, from second 8</a></li></ul>
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.43095,75.99345" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ice"><button aria-expanded="false" data-id="ice"><span class="shot">No photo yet</span><span><strong>Ice rink</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Skating</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.43138,75.99563" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-banya"><button aria-expanded="false" data-id="banya"><span class="shot">No photo yet</span><span><strong>Public bath</strong><em>Муниципальная баня</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Banya, Sauna</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42524,75.96487" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-flag-stele"><button aria-expanded="false" data-id="flag-stele"><span class="shot">No photo yet</span><span><strong>Stele on the main square</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42866,75.99772" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-lenin"><button aria-expanded="false" data-id="lenin"><span class="shot">No photo yet</span><span><strong>Lenin</strong><em>В. И. Ленину</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.43012,75.99492" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tailak"><button aria-expanded="false" data-id="tailak"><span class="shot">No photo yet</span><span><strong>Tailak Baatyr</strong><em>Тайлак баатыр</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Tailak Batyr</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42735,75.94912" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-usubaliev"><button aria-expanded="false" data-id="usubaliev"><span class="shot">No photo yet</span><span><strong>Turdakun Usubaliev</strong><em>Турдакун Усубалиев</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42803,75.99774" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-jumakeeva"><button aria-expanded="false" data-id="jumakeeva"><span class="shot">No photo yet</span><span><strong>Tamara Jumakeeva memorial</strong><em>Тамара Джумакеева</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42826,75.99376" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-arstanbek"><button aria-expanded="false" data-id="arstanbek"><span class="shot">No photo yet</span><span><strong>Arstanbek Buylash uulu memorial</strong><em>Арстанбек Буйлаш уулу</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42369,75.9683" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-memorial-2"><button aria-expanded="false" data-id="memorial-2"><span class="shot">No photo yet</span><span><strong>Memorial by the Youth Palace</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.43044,75.99591" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-arch"><button aria-expanded="false" data-id="arch"><span class="shot">No photo yet</span><span><strong>Naryn Arch</strong><em>Арка Нарына</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Sculpture, Way into Naryn</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.46219,75.97423" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tank"><button aria-expanded="false" data-id="tank"><span class="shot">No photo yet</span><span><strong>Tank in Victory Park</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.43052,76.02173" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-graves"><button aria-expanded="false" data-id="graves"><span class="shot">No photo yet</span><span><strong>Old graves by Lenina street</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42583,75.98452" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-central"><button aria-expanded="false" data-id="central"><span class="shot">No photo yet</span><span><strong>Central park</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42802,75.99761" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-smart"><button aria-expanded="false" data-id="smart"><span class="shot">No photo yet</span><span><strong>Smart Park</strong><em>Смарт парк</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Aga Khan park</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42811,75.98872" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-victory"><button aria-expanded="false" data-id="victory"><span class="shot">No photo yet</span><span><strong>Victory Park</strong><em>Парк Победы</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.43034,76.02157" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-victory-2"><button aria-expanded="false" data-id="victory-2"><span class="shot">No photo yet</span><span><strong>Second Victory Park</strong><em>Парк Победы ВОВ</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42699,75.98522" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-akypov"><button aria-expanded="false" data-id="akypov"><span class="shot">No photo yet</span><span><strong>Akypov park</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42799,75.99441" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tuleberdiev"><button aria-expanded="false" data-id="tuleberdiev"><span class="shot">No photo yet</span><span><strong>Tuleberdiev park</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42361,76.01707" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-japaraliev"><button aria-expanded="false" data-id="japaraliev"><span class="shot">No photo yet</span><span><strong>Japaraliev park</strong><em>Парк имени Жапаралиева Бакыта</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42601,76.03995" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-botanic"><button aria-expanded="false" data-id="botanic"><span class="shot">No photo yet</span><span><strong>Botanical garden</strong><em>Ботанический сад</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42878,75.92612" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bridge-1"><button aria-expanded="false" data-id="bridge-1"><span class="shot">No photo yet</span><span><strong>Footbridge over the Naryn, north of the centre</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Naryn river</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42918,76.01032" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bridge-2"><button aria-expanded="false" data-id="bridge-2"><span class="shot">No photo yet</span><span><strong>Footbridge near the museum</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Naryn river</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42409,76.01984" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-view-bridge-1"><button aria-expanded="false" data-id="view-bridge-1"><span class="shot">No photo yet</span><span><strong>River view by a bridge</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Viewpoint, Naryn river</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.43053,75.97419" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-view-bridge-2"><button aria-expanded="false" data-id="view-bridge-2"><span class="shot">No photo yet</span><span><strong>River view by a bridge, closer to town</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Viewpoint, Naryn river</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42939,75.97945" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ikhlas"><button aria-expanded="false" data-id="ikhlas"><span class="shot">No photo yet</span><span><strong>Ikhlas mosque</strong><em>Мечеть Ихлас · Ихлас мечити</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.43026,75.98555" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-abu-bakr"><button aria-expanded="false" data-id="abu-bakr"><span class="shot">No photo yet</span><span><strong>Abu Bakr mosque</strong><em>Мечеть Аббу Бакас · Аббу Бакас мечити</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42637,75.99867" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bilal"><button aria-expanded="false" data-id="bilal"><span class="shot">No photo yet</span><span><strong>Bilal mosque</strong><em>Мечеть Билал</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42367,76.01625" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-aisha"><button aria-expanded="false" data-id="aisha"><span class="shot">No photo yet</span><span><strong>Aisha mosque</strong><em>Мечеть &quot;Айша&quot; · &quot;Айша&quot; мечити</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42385,75.95694" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-maarek"><button aria-expanded="false" data-id="maarek"><span class="shot">No photo yet</span><span><strong>Maarek</strong><em>Маарек ресто-чайхана</em></span></button><div class="more" hidden>
+  <p>A teahouse with Kyrgyz food, at Lenina street 98/1. <a href="https://weproject.media/articles/detail/iz-bishkeka-v-naryn-zimoy-kak-dobratsya-chto-posmotret-i-gde-ostanovitsya/" target="_blank" rel="noopener">Read at weproject.media</a></p><p><b>Also written</b> Teahouse, Restaurant</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42813,75.98934" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-khan-food"><button aria-expanded="false" data-id="khan-food"><span class="shot">No photo yet</span><span><strong>Khan Tengri restaurant</strong><em>Хан-Тенгриp</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42232,76.02575" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-nomad"><button aria-expanded="false" data-id="nomad"><span class="shot">No photo yet</span><span><strong>Nomad café</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Cafe</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42843,75.99957" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-anarkul"><button aria-expanded="false" data-id="anarkul"><span class="shot">No photo yet</span><span><strong>Anarkul Apa</strong><em>Анаркул Апа</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42949,75.99821" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kultur"><button aria-expanded="false" data-id="kultur"><span class="shot">No photo yet</span><span><strong>Kultur-Café</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Cafe</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42949,75.99636" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-jeti"><button aria-expanded="false" data-id="jeti"><span class="shot">No photo yet</span><span><strong>Jeti Kazyna</strong><em>Жети Казына</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42639,76.00294" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-almaz"><button aria-expanded="false" data-id="almaz"><span class="shot">No photo yet</span><span><strong>Almaz</strong><em>Алмаз</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42818,76.00483" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bamboo"><button aria-expanded="false" data-id="bamboo"><span class="shot">No photo yet</span><span><strong>Bamboo</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42876,76.00086" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-aska"><button aria-expanded="false" data-id="aska"><span class="shot">No photo yet</span><span><strong>ASKA coffee</strong><em>Кофейня и кафе АСКА</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Cafe</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42418,76.02137" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ajybek"><button aria-expanded="false" data-id="ajybek"><span class="shot">No photo yet</span><span><strong>Ajybek</strong><em>Ажыбек</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42593,76.04" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tandyr"><button aria-expanded="false" data-id="tandyr"><span class="shot">No photo yet</span><span><strong>Tandyr bakery</strong><em>Тандыр</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Bread</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42919,76.00473" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-khan"><button aria-expanded="false" data-id="khan"><span class="shot">No photo yet</span><span><strong>Khan Tengri hotel</strong><em>Хан-Тенгри</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Grand Khan Tengri</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42268,76.02658" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ala-too"><button aria-expanded="false" data-id="ala-too"><span class="shot">No photo yet</span><span><strong>Ala-Too hotel</strong><em>Ала-Тоо</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42889,76.00262" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-celestial"><button aria-expanded="false" data-id="celestial"><span class="shot">No photo yet</span><span><strong>Celestial Mountains guest house</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42888,76.02148" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-jamal"><button aria-expanded="false" data-id="jamal"><span class="shot">No photo yet</span><span><strong>Jamal guesthouse</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Guest house</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42846,76.00736" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-dadow"><button aria-expanded="false" data-id="dadow"><span class="shot">No photo yet</span><span><strong>DADOW Cozy House</strong><em>DADOW Уютный Дом</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42938,75.99941" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-naryn-gh"><button aria-expanded="false" data-id="naryn-gh"><span class="shot">No photo yet</span><span><strong>Naryn Guest House</strong><em>Нарын гостевой дом</em></span></button><div class="more" hidden>
+  <p>A family place. They help guests plan trips around the town. <a href="https://weproject.media/articles/detail/iz-bishkeka-v-naryn-zimoy-kak-dobratsya-chto-posmotret-i-gde-ostanovitsya/" target="_blank" rel="noopener">Read at weproject.media</a></p><p><b>Also written</b> Guest house</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42648,75.99408" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-nur"><button aria-expanded="false" data-id="nur"><span class="shot">No photo yet</span><span><strong>NUR guest house</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42868,76.0209" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-datka"><button aria-expanded="false" data-id="datka"><span class="shot">No photo yet</span><span><strong>Datka guest house</strong><em>Датка</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42845,76.00414" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-uruyat"><button aria-expanded="false" data-id="uruyat"><span class="shot">No photo yet</span><span><strong>Uruyat guest house</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42539,76.02001" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-baktygul"><button aria-expanded="false" data-id="baktygul"><span class="shot">No photo yet</span><span><strong>Baktygul homestay</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Guest house</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42577,76.02268" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bai"><button aria-expanded="false" data-id="bai"><span class="shot">No photo yet</span><span><strong>Bai Hotel</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42752,75.99271" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kezgin"><button aria-expanded="false" data-id="kezgin"><span class="shot">No photo yet</span><span><strong>Kezgin guest house</strong><em></em></span></button><div class="more" hidden>
+  <p>A family place, open since 2022. <a href="https://weproject.media/articles/detail/iz-bishkeka-v-naryn-zimoy-kak-dobratsya-chto-posmotret-i-gde-ostanovitsya/" target="_blank" rel="noopener">Read at weproject.media</a></p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.4269,76.04167" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-yurts"><button aria-expanded="false" data-id="yurts"><span class="shot">No photo yet</span><span><strong>Yurts in town</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Yurt camp</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.42885,76.02128" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ak-terek"><button aria-expanded="false" data-id="ak-terek"><span class="shot">No photo yet</span><span><strong>Ak-Terek pass</strong><em>Ак-Терек</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.39956,76.16808" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-fall"><button aria-expanded="false" data-id="fall"><span class="shot">No photo yet</span><span><strong>Waterfall near Dobolu</strong><em></em></span></button><div class="more" hidden>
+  <p>It doesn't have water all year, says the map. <a href="https://www.openstreetmap.org/node/8114192480" target="_blank" rel="noopener">Read at openstreetmap.org</a></p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.41065,76.25891" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-airport"><button aria-expanded="false" data-id="airport"><span class="shot">No photo yet</span><span><strong>Naryn airport</strong><em>Аэропорт Нарын</em></span></button><div class="more" hidden>
+  <p>One flight a week from Bishkek, on Saturdays, about 45 minutes and 2,100 som one way in December 2026. <a href="https://weproject.media/articles/detail/iz-bishkeka-v-naryn-zimoy-kak-dobratsya-chto-posmotret-i-gde-ostanovitsya/" target="_blank" rel="noopener">Read at weproject.media</a></p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.44121,76.12958" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-dobolu"><button aria-expanded="false" data-id="dobolu"><span class="shot">No photo yet</span><span><strong>Dobolu village</strong><em>Дебелу · Дөбөлүү</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Döbölüü</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.44913,76.23945" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tash-bashat"><button aria-expanded="false" data-id="tash-bashat"><span class="shot">No photo yet</span><span><strong>Tash-Bashat village</strong><em>Таш-Башат</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.46716,76.39723" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-forest"><button aria-expanded="false" data-id="forest"><span class="shot">No photo yet</span><span><strong>Forest in the shape of a swastika</strong><em></em></span></button><div class="more" hidden>
+  <p>The trees were planted by people, but nobody knows for sure who planned the shape or why. <a href="https://www.atlasobscura.com/places/ekinaryn-forest-swastika" target="_blank" rel="noopener">Read at atlasobscura.com</a></p><p><b>Also written</b> Swastika Forest</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.4475,76.39133" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-forest-view"><button aria-expanded="false" data-id="forest-view"><span class="shot">No photo yet</span><span><strong>Where you can see that forest</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Viewpoint</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.452,76.39274" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tb-view"><button aria-expanded="false" data-id="tb-view"><span class="shot">No photo yet</span><span><strong>Lookout above Tash-Bashat</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Viewpoint</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.46601,76.38751" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tb-camp"><button aria-expanded="false" data-id="tb-camp"><span class="shot">No photo yet</span><span><strong>Tent place on the way to the deer</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Camping</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.45981,76.45312" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-en-view"><button aria-expanded="false" data-id="en-view"><span class="shot">No photo yet</span><span><strong>Lookout over the two rivers</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Viewpoint</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.49344,76.4224" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-en-view-2"><button aria-expanded="false" data-id="en-view-2"><span class="shot">No photo yet</span><span><strong>Lookout by the bends in the road</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Viewpoint</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.4967,76.42447" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-en-gh"><button aria-expanded="false" data-id="en-gh"><span class="shot">No photo yet</span><span><strong>Guest house in Eki-Naryn</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.51752,76.43513" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kichi-camp"><button aria-expanded="false" data-id="kichi-camp"><span class="shot">No photo yet</span><span><strong>Yurt camp in the Kichi-Naryn gorge</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Small Naryn</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.58696,76.44308" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tunuk"><button aria-expanded="false" data-id="tunuk"><span class="shot">No photo yet</span><span><strong>Tunuk Kench yurt camp</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.58586,76.44718" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kichi-spring"><button aria-expanded="false" data-id="kichi-spring"><span class="shot">No photo yet</span><span><strong>Spring in the Kichi-Naryn gorge</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.58805,76.44483" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kichi-spring-2"><button aria-expanded="false" data-id="kichi-spring-2"><span class="shot">No photo yet</span><span><strong>Second spring in the Kichi-Naryn gorge</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.61533,76.44295" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-oruk-tam"><button aria-expanded="false" data-id="oruk-tam"><span class="shot">No photo yet</span><span><strong>Oruk-Tam</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.66917,76.59231" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-view-2950"><button aria-expanded="false" data-id="view-2950"><span class="shot">No photo yet</span><span><strong>Lookout at 2,950 m</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Viewpoint</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.66024,76.68312" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kyzyl-bel"><button aria-expanded="false" data-id="kyzyl-bel"><span class="shot">No photo yet</span><span><strong>Kyzyl-Bel pass</strong><em>Кызыл-Бел</em></span></button><div class="more" hidden>
+  <p>At 2,484 m, on the road to At-Bashy and Tash-Rabat, says the map. <a href="https://www.openstreetmap.org/node/1828604290" target="_blank" rel="noopener">Read at openstreetmap.org</a></p><p><b>Also written</b> Road to At-Bashy</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.37952,75.98278" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kb-view"><button aria-expanded="false" data-id="kb-view"><span class="shot">No photo yet</span><span><strong>Lookout near the Kyzyl-Bel pass</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Viewpoint</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.37576,75.98896" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-sary-adyr"><button aria-expanded="false" data-id="sary-adyr"><span class="shot">No photo yet</span><span><strong>Sary-Adyr lookout</strong><em>Сары-Адыр</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Viewpoint</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.37249,75.93254" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-char"><button aria-expanded="false" data-id="char"><span class="shot">No photo yet</span><span><strong>Char hotel</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.34136,76.07349" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-fall-south"><button aria-expanded="false" data-id="fall-south"><span class="shot">No photo yet</span><span><strong>Waterfall south of Naryn</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.35439,76.02731" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-red-cliffs"><button aria-expanded="false" data-id="red-cliffs"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Looking_towards_Naryn_-_panoramio.jpg/500px-Looking_towards_Naryn_-_panoramio.jpg" alt="" loading="lazy"><span><strong>Red cliffs west of town</strong><em></em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Looking_towards_Naryn_-_panoramio.jpg/500px-Looking_towards_Naryn_-_panoramio.jpg" alt="Red cliffs west of town" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Looking_towards_Naryn_-_panoramio.jpg" target="_blank" rel="noopener">steflas</a>, CC BY-SA 3.0</small>
+  <p>A row of red cliffs along the river, with green fields in front.</p><p><b>Also written</b> Naryn river</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.43653,75.86339" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ala-myshyk"><button aria-expanded="false" data-id="ala-myshyk"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/%D0%A5%D1%80%D0%B5%D0%B1%D0%B5%D1%82_%D0%90%D0%BB%D0%B0%D0%BC%D1%8B%D1%88%D0%B8%D0%BA%2C_%D1%80%D0%B5%D0%BA%D0%B0_%D0%9D%D0%B0%D1%80%D1%8B%D0%BD_%D0%B8_%D0%B3%D0%BE%D1%80%D0%BE%D0%B4_%D0%9D%D0%B0%D1%80%D1%8B%D0%BD.jpg/500px-%D0%A5%D1%80%D0%B5%D0%B1%D0%B5%D1%82_%D0%90%D0%BB%D0%B0%D0%BC%D1%8B%D1%88%D0%B8%D0%BA%2C_%D1%80%D0%B5%D0%BA%D0%B0_%D0%9D%D0%B0%D1%80%D1%8B%D0%BD_%D0%B8_%D0%B3%D0%BE%D1%80%D0%BE%D0%B4_%D0%9D%D0%B0%D1%80%D1%8B%D0%BD.jpg" alt="" loading="lazy"><span><strong>Ala-Myshyk mountains</strong><em>Хребет Аламышик · Ала-Мышык</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/%D0%A5%D1%80%D0%B5%D0%B1%D0%B5%D1%82_%D0%90%D0%BB%D0%B0%D0%BC%D1%8B%D1%88%D0%B8%D0%BA%2C_%D1%80%D0%B5%D0%BA%D0%B0_%D0%9D%D0%B0%D1%80%D1%8B%D0%BD_%D0%B8_%D0%B3%D0%BE%D1%80%D0%BE%D0%B4_%D0%9D%D0%B0%D1%80%D1%8B%D0%BD.jpg/500px-%D0%A5%D1%80%D0%B5%D0%B1%D0%B5%D1%82_%D0%90%D0%BB%D0%B0%D0%BC%D1%8B%D1%88%D0%B8%D0%BA%2C_%D1%80%D0%B5%D0%BA%D0%B0_%D0%9D%D0%B0%D1%80%D1%8B%D0%BD_%D0%B8_%D0%B3%D0%BE%D1%80%D0%BE%D0%B4_%D0%9D%D0%B0%D1%80%D1%8B%D0%BD.jpg" alt="Ala-Myshyk mountains" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:%D0%A5%D1%80%D0%B5%D0%B1%D0%B5%D1%82_%D0%90%D0%BB%D0%B0%D0%BC%D1%8B%D1%88%D0%B8%D0%BA%2C_%D1%80%D0%B5%D0%BA%D0%B0_%D0%9D%D0%B0%D1%80%D1%8B%D0%BD_%D0%B8_%D0%B3%D0%BE%D1%80%D0%BE%D0%B4_%D0%9D%D0%B0%D1%80%D1%8B%D0%BD.jpg" target="_blank" rel="noopener">Coopypasted</a>, CC BY-SA 4.0</small>
+  <p>A long rocky ridge south of the river, seen from a plane.</p><p><b>Also written</b> Alamyshyk</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.41473,75.86727" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-road-market"><button aria-expanded="false" data-id="road-market"><span class="shot">No photo yet</span><span><strong>Market by the road</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Kymyz, Kurut</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.72311,75.72" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ottuk"><button aria-expanded="false" data-id="ottuk"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Ottuk_%28Naryn_district%29_skyline.jpg/500px-Ottuk_%28Naryn_district%29_skyline.jpg" alt="" loading="lazy"><span><strong>Ottuk village</strong><em>Оттук</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Ottuk_%28Naryn_district%29_skyline.jpg/500px-Ottuk_%28Naryn_district%29_skyline.jpg" alt="Ottuk village" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Ottuk_%28Naryn_district%29_skyline.jpg" target="_blank" rel="noopener">Kmaksat</a>, CC BY-SA 4.0</small>
+  <p>A sign with the name, and brown hills in autumn.</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.63082,75.84675" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-winter-field"><button aria-expanded="false" data-id="winter-field"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/%D0%9D%D0%B0%D1%80%D1%8B%D0%BD_%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D1%83%D0%BD%D0%B4%D0%B0%D0%B3%D1%8B_%D0%BA%D1%8B%D1%88.jpg/500px-%D0%9D%D0%B0%D1%80%D1%8B%D0%BD_%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D1%83%D0%BD%D0%B4%D0%B0%D0%B3%D1%8B_%D0%BA%D1%8B%D1%88.jpg" alt="" loading="lazy"><span><strong>Snowy field near Ottuk</strong><em></em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/%D0%9D%D0%B0%D1%80%D1%8B%D0%BD_%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D1%83%D0%BD%D0%B4%D0%B0%D0%B3%D1%8B_%D0%BA%D1%8B%D1%88.jpg/500px-%D0%9D%D0%B0%D1%80%D1%8B%D0%BD_%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D1%83%D0%BD%D0%B4%D0%B0%D0%B3%D1%8B_%D0%BA%D1%8B%D1%88.jpg" alt="Snowy field near Ottuk" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:%D0%9D%D0%B0%D1%80%D1%8B%D0%BD_%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D1%83%D0%BD%D0%B4%D0%B0%D0%B3%D1%8B_%D0%BA%D1%8B%D1%88.jpg" target="_blank" rel="noopener">Artelow</a>, CC0</small>
+  <p>A flat white field with a line of bare poplars.</p><p><b>Also written</b> Winter</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.63971,75.83578" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-petroglyphs"><button aria-expanded="false" data-id="petroglyphs"><span class="shot">No photo yet</span><span><strong>Rock drawings by the road</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Petroglyphs</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.57641,75.87081" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-horse-games"><button aria-expanded="false" data-id="horse-games"><span class="shot">No photo yet</span><span><strong>Horse games field</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Kok-boru, Hippodrome</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.51862,75.96695" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tosh-bulak"><button aria-expanded="false" data-id="tosh-bulak"><span class="shot">No photo yet</span><span><strong>Tosh-Bulak spring</strong><em>родник Тош булак</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.50848,75.86323" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li></ul>
+    <p class="foot">Points and names: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, under the Open Database License. Photos: Wikimedia Commons, with the name of each photographer under the photo.</p>
+  </div>
+  <div id="map" role="region" aria-label="Map of the places"></div>
+</main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin></script>
 <script>const YEAR = [1,2,3,4,5,6,7,8,9,10,11,12];</script>
-<script src="watch.js?v=202701010426"></script>
-<script src="places-naryn.js?v=202701010426"></script>
+<script src="watch.js?v=202701011553"></script>
+<script src="places-naryn.js?v=202701011553"></script>
 <script>const CITY = { id: "naryn", name: "Naryn", at: innerWidth < 800 ? [41.43, 75.98] : [41.43, 75.99], zoom: 13, near: 60, lead: "Mosques, statues, parks, markets and places to eat and sleep in the town, and what's around it: Salkyn-Tor park, Eki-Naryn, the deer and the road from Bishkek. Each one has its own point on the map.", kinds: { nature: "Views, passes, rivers and lakes", landmark: "In town and on the road", ruin: "Old graves and rock drawings", spring: "Springs" } }, PLACES = NARYN;</script>
-<script src="places-list.js?v=202701010426"></script>
+<script src="places-list.js?v=202701011553"></script>
 </body>
 </html>

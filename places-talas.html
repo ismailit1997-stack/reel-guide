@@ -4,19 +4,337 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Talas, place by place</title>
+<title>Talas, place by place: 98 places in Kyrgyzstan on a map</title>
+<meta name="description" content="Talas, Kyrgyzstan: 98 places. Manas Ordo, statues, parks, markets and places to eat and sleep in the town, and what's around it: Besh-Tash, the Kirov dam and Sheker. Each one has its own point on the map.">
+<link rel="canonical" href="https://ismailit1997-stack.github.io/reel-guide/places-talas.html">
+<meta property="og:title" content="Talas, place by place: 98 places in Kyrgyzstan on a map">
+<meta property="og:description" content="Talas, Kyrgyzstan: 98 places. Manas Ordo, statues, parks, markets and places to eat and sleep in the town, and what's around it: Besh-Tash, the Kirov dam and Sheker. Each one has its own point on the map.">
+<meta property="og:url" content="https://ismailit1997-stack.github.io/reel-guide/places-talas.html">
 <!-- The list is in places-talas.js, the page itself in places-list.js and places-list.css. The Talas place page links to it (spotView in place.js) -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin>
-<link rel="stylesheet" href="places-list.css?v=202701010426">
+<link rel="stylesheet" href="places-list.css?v=202701011553">
 </head>
 <body>
+<!-- Made by make-pages.mjs, up to the first script. Change the list or places-list.js and run it again -->
+<header class="menu">
+  <a class="logo" href="./" aria-label="Kyrgyzstan, to the front page">Kg</a>
+  <nav id="tabs" aria-label="Main"><a href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="./#reels"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span>Reels</span></a><a href="./#map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5zM9 4v13.5M15 6.5V20"/></svg><span>Map</span></a><a href="./#places" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l6.5-13 4 7.5 2-3.5L21 20zM7.5 11l2 1.6 2-1.6"/></svg><span>Places</span></a><a href="./#drive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3L4 21M16 3l4 18M12 4v3M12 10.5v3M12 17v3"/></svg><span>Drive</span></a><a href="./#things"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Things to do</span></a><a href="./#news"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2h-1M7.5 9h6M7.5 12.5h6M7.5 16h3.5"/></svg><span>News</span></a></nav>
+  <a id="mine" href="./#my-trip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4.5L6 20z"/></svg><span>My trip</span></a>
+</header>
+<main>
+  <div class="side">
+    <a class="back" href="places/talas/">Back to Talas</a>
+    <h1>Talas, place by place</h1>
+    <p class="lead">Manas Ordo, statues, parks, markets and places to eat and sleep in the town, and what's around it: Besh-Tash, the Kirov dam and Sheker. Each one has its own point on the map.<span id="orange"> The orange ones are in our reels.</span></p>
+    <div class="pick"><input id="find" type="search" placeholder="Search in English, Russian or Kyrgyz" aria-label="Search"><select id="kind" aria-label="Kind of place"><option value="">All kinds</option><option value="ruin">The mausoleum and old ruins (2)</option><option value="landmark">In town and on the road (20)</option><option value="museum">Museums (9)</option><option value="nature">Lakes, passes and views (13)</option><option value="statue">Statues (5)</option><option value="market">Bazaars (2)</option><option value="park">Parks (2)</option><option value="building">Buildings (5)</option><option value="memorial">Memorials (5)</option><option value="faith">Mosques and churches (6)</option><option value="food">Food (18)</option><option value="stay">Places to sleep (11)</option></select></div>
+    <label class="only"><input type="checkbox" id="seen"> Only the ones in our reels</label>
+    <p id="count" role="status">98 places</p>
+    <ul id="list"><li class="place" id="p-kumbez"><button aria-expanded="false" data-id="kumbez"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Manas_Mausoleum_2024.jpg/500px-Manas_Mausoleum_2024.jpg" alt="" loading="lazy"><span><strong>Manas mausoleum</strong><em>Мавзолей Манаса · Манас күмбөзү</em><span class="seen">In 1 reel</span></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Manas_Mausoleum_2024.jpg/500px-Manas_Mausoleum_2024.jpg" alt="Manas mausoleum" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Manas_Mausoleum_2024.jpg" target="_blank" rel="noopener">Mheidegger</a>, CC BY 4.0</small>
+  <p>A small brick building with a pointed roof and patterns cut into the front.</p><p>From about 1334. The writing on the front says it's for Kenizek-Khatun, the daughter of an emir. The legend says Manas lies here, and that his wife wrote another name to fool his enemies. <a href="https://central-asia.guide/?p=1766" target="_blank" rel="noopener">Read at central-asia.guide</a></p><p><b>Also written</b> Gumbez, Kumbez, Tomb of Manas</p>
+  <p><b>In our reels</b></p><ul><li><a href="./#watch-pA2VC1y_CDM">Manas Ordo before the rebuild, from second 5</a></li></ul>
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.52502,72.38222" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ordo"><button aria-expanded="false" data-id="ordo"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Manas_Ordo_near_Talas.jpg/500px-Manas_Ordo_near_Talas.jpg" alt="" loading="lazy"><span><strong>Manas Ordo</strong><em>Манас Ордо</em><span class="seen">In 1 reel</span></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Manas_Ordo_near_Talas.jpg/500px-Manas_Ordo_near_Talas.jpg" alt="Manas Ordo" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Manas_Ordo_near_Talas.jpg" target="_blank" rel="noopener">Ceever</a>, CC BY-SA 4.0</small>
+  <p>Before the rebuild: a park with straight paths, a round garden and bare hills behind.</p><p>A big park about the hero of the Kyrgyz epic. It opened again on 11 September 2026 after a rebuild, with a hall for 300 people, a gallery and new paths. <a href="https://economist.kg/vlast/2026/09/11/zhaparov-manas-ordo-100-sotsobektov/" target="_blank" rel="noopener">Read at economist.kg</a></p><p><b>Also written</b> Manas complex, Manas park</p>
+  <p><b>In our reels</b></p><ul><li><a href="./#watch-2LcazzlpF_g">Manas Ordo after the rebuild, from second 10</a></li></ul>
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.52575,72.38116" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-manas-museum"><button aria-expanded="false" data-id="manas-museum"><span class="shot">No photo yet</span><span><strong>Museum of the Manas epic</strong><em>Музей эпоса «Манас» · «Манас» эпосунун музейи</em><span class="seen">In 2 reels</span></span></button><div class="more" hidden>
+  <p>A big white stone building since the rebuild. Inside, in spring 2025: a painted scene with figures and old weapons.</p><p>The museum was made bigger in the rebuild of 2026. <a href="https://economist.kg/vlast/2026/09/11/zhaparov-manas-ordo-100-sotsobektov/" target="_blank" rel="noopener">Read at economist.kg</a></p><p><b>Also written</b> Manas museum</p>
+  <p><b>In our reels</b></p><ul><li><a href="./#watch-2LcazzlpF_g">Manas Ordo after the rebuild, from second 0</a></li><li><a href="./#watch-pA2VC1y_CDM">Manas Ordo before the rebuild, from second 0</a></li></ul>
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.52681,72.38176" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-karool"><button aria-expanded="false" data-id="karool"><span class="shot">No photo yet</span><span><strong>Karool-Choku hill</strong><em>Кароол-чоку</em><span class="seen">In 1 reel</span></span></button><div class="more" hidden>
+  <p>A bare hill with a path to the top. You see the whole valley from there.</p><p>The road up was rebuilt in 2026, with granite and railings. <a href="https://economist.kg/vlast/2026/09/11/zhaparov-manas-ordo-100-sotsobektov/" target="_blank" rel="noopener">Read at economist.kg</a></p><p><b>Also written</b> Viewpoint, Lookout</p>
+  <p><b>In our reels</b></p><ul><li><a href="./#watch-pA2VC1y_CDM">Manas Ordo before the rebuild, from second 9</a></li></ul>
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.52604,72.38366" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-manas"><button aria-expanded="false" data-id="manas"><span class="shot">No photo yet</span><span><strong>Manas and his forty men</strong><em>Манас великодушный · Айкөл Манас</em></span></button><div class="more" hidden>
+  <p>Manas on a horse on a tall pillar, in the middle of a round garden with statues around him. Seen before the rebuild.</p><p><b>Also written</b> Manas statue, Forty warriors</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.52701,72.37915" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-besh-tash"><button aria-expanded="false" data-id="besh-tash"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/%D0%9E%D0%B7%D0%B5%D1%80%D0%BE_%D0%91%D0%B5%D1%88%D1%82%D0%B0%D1%88.jpg/500px-%D0%9E%D0%B7%D0%B5%D1%80%D0%BE_%D0%91%D0%B5%D1%88%D1%82%D0%B0%D1%88.jpg" alt="" loading="lazy"><span><strong>Besh-Tash lake</strong><em>Озеро Беш-Таш · Беш-Таш көлү</em><span class="seen">In 1 reel</span></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/%D0%9E%D0%B7%D0%B5%D1%80%D0%BE_%D0%91%D0%B5%D1%88%D1%82%D0%B0%D1%88.jpg/500px-%D0%9E%D0%B7%D0%B5%D1%80%D0%BE_%D0%91%D0%B5%D1%88%D1%82%D0%B0%D1%88.jpg" alt="Besh-Tash lake" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:%D0%9E%D0%B7%D0%B5%D1%80%D0%BE_%D0%91%D0%B5%D1%88%D1%82%D0%B0%D1%88.jpg" target="_blank" rel="noopener">Coopypasted</a>, CC BY-SA 4.0</small>
+  <p>A big blue lake between brown and green slopes, with a smaller one below it and a stream running out.</p><p>About 3,000 m high and 47 km south of Talas. It's a 15-minute walk from the end of the road. <a href="https://too.kg/ozero-besh-tash/" target="_blank" rel="noopener">Read at too.kg</a></p><p><b>Also written</b> Besh Tash, Beshtash</p>
+  <p><b>In our reels</b></p><ul><li><a href="./#watch-pc_I7ehZ2AA">The Besh-Tash lakes from the air, from second 0</a></li></ul>
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.20646,72.49574" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-dam"><button aria-expanded="false" data-id="dam"><span class="shot">No photo yet</span><span><strong>Kirov dam</strong><em>Плотина Кировского водохранилища</em><span class="seen">In 1 reel</span></span></button><div class="more" hidden>
+  <p>A grey concrete wall between bare hills, with a huge head of Lenin in it. Reliefs with people on the wall by the road.</p><p>Built from 1965 to 1975, 84 m high. The head of Lenin is part of the dam. <a href="https://en.wikipedia.org/wiki/Kirov_Reservoir" target="_blank" rel="noopener">Read at en.wikipedia.org</a></p><p><b>Also written</b> Lenin head, Kirov reservoir dam</p>
+  <p><b>In our reels</b></p><ul><li><a href="./#watch-3DdP_-g7t10">The dam with the head of Lenin, from second 0</a></li></ul>
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.66463,71.59941" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bazaar"><button aria-expanded="false" data-id="bazaar"><span class="shot">No photo yet</span><span><strong>Central bazaar</strong><em>Центральный базар · Борбордук базар</em></span></button><div class="more" hidden>
+  <p>Mornings are the busiest. The stalls thin out in the afternoon. <a href="https://www.takeyourbackpack.com/backpacking-in-kyrgyzstan/visit-talas/" target="_blank" rel="noopener">Read at takeyourbackpack.com</a></p><p><b>Also written</b> Talas market</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.51618,72.24486" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-sheker"><button aria-expanded="false" data-id="sheker"><span class="shot">No photo yet</span><span><strong>Aitmatov Aalamy, the new museum in Sheker</strong><em>Айтматов Ааламы</em><span class="seen">In 1 reel</span></span></button><div class="more" hidden>
+  <p>A long white building at the end of a stone square, white yurts and a statue of the writer.</p><p>Opened on 12 September 2026 in the village where the writer Chyngyz Aitmatov was born. The point is the village, not the building. <a href="https://economist.kg/society/2026/09/12/sheker-aytmatov-aalamy-foto/" target="_blank" rel="noopener">Read at economist.kg</a></p><p><b>Also written</b> Aitmatov museum, Aitmatov Aalamy</p>
+  <p><b>In our reels</b></p><ul><li><a href="./#watch-QCCTYaf2-QE">The new Aitmatov museum in Sheker, from second 0</a></li></ul>
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.55041,71.15729" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-herzen"><button aria-expanded="false" data-id="herzen"><span class="shot">No photo yet</span><span><strong>Herzen art museum in Ak-Döbö</strong><em>Музей Теодора Герцена</em></span></button><div class="more" hidden>
+  <p>Paintings by Theodor Herzen and other Soviet artists, on two floors. It's shut and somebody opens it when you ask. The point is the village, not the house. <a href="https://bethmichiel.blogspot.com/2015/12/kyrgyzstan-herzen-museum-forgotten-art.html" target="_blank" rel="noopener">Read at bethmichiel.blogspot.com</a></p><p><b>Also written</b> Orlovka, Theodor Herzen, Ak-Dobo</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.54617,71.95071" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-heroes"><button aria-expanded="false" data-id="heroes"><span class="shot">No photo yet</span><span><strong>Heroes Park</strong><em>Парк героев · Баатырлар паркы</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Baatyrlar park</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.52373,72.24813" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-theatre"><button aria-expanded="false" data-id="theatre"><span class="shot">No photo yet</span><span><strong>Talas drama theatre</strong><em>Музыкально-драматический театр им. К. Медетбекова · К. Медетбеков атындагы музыкалык драма театры</em></span></button><div class="more" hidden>
+  <p>The GoBus coach to Bishkek left from here at 22:30 when it started in June 2025. <a href="https://24.kg/obschestvo/333023" target="_blank" rel="noopener">Read at 24.kg</a></p><p><b>Also written</b> Medetbekov theatre</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.52523,72.25162" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-reservoir"><button aria-expanded="false" data-id="reservoir"><span class="shot">No photo yet</span><span><strong>Kirov reservoir</strong><em>Кировское водохранилище · Киров суу сактагычы</em><span class="seen">In 1 reel</span></span></button><div class="more" hidden>
+  <p>Green-blue water between dry hills.</p><p>The ruins of an old town, Sheldy, are under the water. You can see them in autumn when the water is low, but that is rare. <a href="https://central-asia.guide/kyrgyzstan/destinations-kg/talas/kirov-reservoir" target="_blank" rel="noopener">Read at central-asia.guide</a></p><p><b>Also written</b> Lake</p>
+  <p><b>In our reels</b></p><ul><li><a href="./#watch-3DdP_-g7t10">The dam with the head of Lenin, from second 26</a></li></ul>
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.63498,71.63147" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kara-buura"><button aria-expanded="false" data-id="kara-buura"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/%D0%92%D0%B8%D0%B4_%D1%81_%D0%BF%D0%B5%D1%80%D0%B5%D0%B2%D0%B0%D0%BB%D0%B0_%D0%9A%D0%B0%D1%80%D0%B0-%D0%91%D1%83%D1%83%D1%80%D0%B0_%D0%B2_%D1%81%D1%82%D0%BE%D1%80%D0%BE%D0%BD%D1%83_%D0%A2%D0%B0%D0%BB%D0%B0%D1%81%D1%81%D0%BA%D0%BE%D0%B9_%D0%B4%D0%BE%D0%BB%D0%B8%D0%BD%D1%8B.jpg/500px-%D0%92%D0%B8%D0%B4_%D1%81_%D0%BF%D0%B5%D1%80%D0%B5%D0%B2%D0%B0%D0%BB%D0%B0_%D0%9A%D0%B0%D1%80%D0%B0-%D0%91%D1%83%D1%83%D1%80%D0%B0_%D0%B2_%D1%81%D1%82%D0%BE%D1%80%D0%BE%D0%BD%D1%83_%D0%A2%D0%B0%D0%BB%D0%B0%D1%81%D1%81%D0%BA%D0%BE%D0%B9_%D0%B4%D0%BE%D0%BB%D0%B8%D0%BD%D1%8B.jpg" alt="" loading="lazy"><span><strong>Kara-Buura pass</strong><em>перевал Кара-Буура · Кара-Буура ашуусу</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/%D0%92%D0%B8%D0%B4_%D1%81_%D0%BF%D0%B5%D1%80%D0%B5%D0%B2%D0%B0%D0%BB%D0%B0_%D0%9A%D0%B0%D1%80%D0%B0-%D0%91%D1%83%D1%83%D1%80%D0%B0_%D0%B2_%D1%81%D1%82%D0%BE%D1%80%D0%BE%D0%BD%D1%83_%D0%A2%D0%B0%D0%BB%D0%B0%D1%81%D1%81%D0%BA%D0%BE%D0%B9_%D0%B4%D0%BE%D0%BB%D0%B8%D0%BD%D1%8B.jpg/500px-%D0%92%D0%B8%D0%B4_%D1%81_%D0%BF%D0%B5%D1%80%D0%B5%D0%B2%D0%B0%D0%BB%D0%B0_%D0%9A%D0%B0%D1%80%D0%B0-%D0%91%D1%83%D1%83%D1%80%D0%B0_%D0%B2_%D1%81%D1%82%D0%BE%D1%80%D0%BE%D0%BD%D1%83_%D0%A2%D0%B0%D0%BB%D0%B0%D1%81%D1%81%D0%BA%D0%BE%D0%B9_%D0%B4%D0%BE%D0%BB%D0%B8%D0%BD%D1%8B.jpg" alt="Kara-Buura pass" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:%D0%92%D0%B8%D0%B4_%D1%81_%D0%BF%D0%B5%D1%80%D0%B5%D0%B2%D0%B0%D0%BB%D0%B0_%D0%9A%D0%B0%D1%80%D0%B0-%D0%91%D1%83%D1%83%D1%80%D0%B0_%D0%B2_%D1%81%D1%82%D0%BE%D1%80%D0%BE%D0%BD%D1%83_%D0%A2%D0%B0%D0%BB%D0%B0%D1%81%D1%81%D0%BA%D0%BE%D0%B9_%D0%B4%D0%BE%D0%BB%D0%B8%D0%BD%D1%8B.jpg" target="_blank" rel="noopener">Coopypasted</a>, CC BY-SA 4.0</small>
+  <p>Many bends on a brown slope, with some snow.</p><p>At 3,302 m, on a dirt road to the Chatkal valley. It's usually open from June to September or October. <a href="https://en.wikipedia.org/wiki/Kara-Buura_Pass" target="_blank" rel="noopener">Read at en.wikipedia.org</a></p><p><b>Also written</b> Road to Chatkal</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.20278,71.58011" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-cbt"><button aria-expanded="false" data-id="cbt"><span class="shot">No photo yet</span><span><strong>CBT Talas, tourist office</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Community Based Tourism, Tourist information</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.50863,72.26402" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bus"><button aria-expanded="false" data-id="bus"><span class="shot">No photo yet</span><span><strong>Talas bus station</strong><em>Автовокзал Талас · Талас автобекети</em></span></button><div class="more" hidden>
+  <p>For the villages around and for Bishkek, says the map. <a href="https://www.openstreetmap.org/node/5904129507" target="_blank" rel="noopener">Read at openstreetmap.org</a></p><p><b>Also written</b> Avtobeket, Minibus, Marshrutka</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.51493,72.24566" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-peaks"><button aria-expanded="false" data-id="peaks"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Aytmatov_and_Manas_Peaks_at_Sunset.jpg/500px-Aytmatov_and_Manas_Peaks_at_Sunset.jpg" alt="" loading="lazy"><span><strong>The mountains above the Talas valley</strong><em></em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Aytmatov_and_Manas_Peaks_at_Sunset.jpg/500px-Aytmatov_and_Manas_Peaks_at_Sunset.jpg" alt="The mountains above the Talas valley" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Aytmatov_and_Manas_Peaks_at_Sunset.jpg" target="_blank" rel="noopener">Aktan Sovetbekov</a>, CC BY-SA 4.0</small>
+  <p>Rocky peaks with snow in the evening sun.</p><p><b>Also written</b> Manas peak, Aitmatov peak</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.2831,72.3142" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ethno"><button aria-expanded="false" data-id="ethno"><span class="shot">No photo yet</span><span><strong>Ethnographic museum at Manas Ordo</strong><em>Этнографический музей · Этнографиялык музей</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.52722,72.38147" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tuloo"><button aria-expanded="false" data-id="tuloo"><span class="shot">No photo yet</span><span><strong>Place for offerings at Manas Ordo</strong><em>Түлөөкана</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Tulookana</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.52333,72.38373" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ordo-info"><button aria-expanded="false" data-id="ordo-info"><span class="shot">No photo yet</span><span><strong>Sign on the way to Manas Ordo</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Information</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.51771,72.36256" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-berkut"><button aria-expanded="false" data-id="berkut"><span class="shot">No photo yet</span><span><strong>Eagle by the road to Manas Ordo</strong><em>Беркут · Бүркүт</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Berkut, Sculpture</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.50999,72.36115" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-aitmatov-alley"><button aria-expanded="false" data-id="aitmatov-alley"><span class="shot">No photo yet</span><span><strong>Chyngyz Aitmatov alley</strong><em>Аллея Чынгыза Айтматова</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.52296,72.25105" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-fountain"><button aria-expanded="false" data-id="fountain"><span class="shot">No photo yet</span><span><strong>Fountain on the south side of the centre</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Fountain</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.51341,72.2493" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-aitmatov"><button aria-expanded="false" data-id="aitmatov"><span class="shot">No photo yet</span><span><strong>Chyngyz Aitmatov memorial</strong><em>Памятник Чынгызу Айтматову · Чынгыз Айтматов</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Writer</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.52056,72.25056" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-berdike"><button aria-expanded="false" data-id="berdike"><span class="shot">No photo yet</span><span><strong>Berdike Beren memorial</strong><em>Бердике Берен · Бердике - улуттун баатыры</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Berdike</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.52171,72.2492" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bmp"><button aria-expanded="false" data-id="bmp"><span class="shot">No photo yet</span><span><strong>Army vehicle on a stand</strong><em>БМП</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Tank, BMP</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.52535,72.24679" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-artwork"><button aria-expanded="false" data-id="artwork"><span class="shot">No photo yet</span><span><strong>Artwork near the town hall</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Sculpture</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.52257,72.25053" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-library"><button aria-expanded="false" data-id="library"><span class="shot">No photo yet</span><span><strong>Regional library</strong><em>Аман Токтогулов атындагы Талас облустук китепканасы</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.52555,72.25162" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-cinema"><button aria-expanded="false" data-id="cinema"><span class="shot">No photo yet</span><span><strong>Kyrk-Choro cinema</strong><em>Кинотеатр Кырк-Чоро · Кырк-Чоро</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Kyrk Choro</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.52095,72.24947" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-uni"><button aria-expanded="false" data-id="uni"><span class="shot">No photo yet</span><span><strong>Talas State University</strong><em>Таласский государственный университет</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.52233,72.25158" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-music"><button aria-expanded="false" data-id="music"><span class="shot">No photo yet</span><span><strong>Ogonbaev music school</strong><em>Музыкальная школа имени А. Огонбаева</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.52233,72.24694" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-church"><button aria-expanded="false" data-id="church"><span class="shot">No photo yet</span><span><strong>Orthodox church</strong><em>Православная церковь</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.52497,72.24791" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-mosque-old"><button aria-expanded="false" data-id="mosque-old"><span class="shot">No photo yet</span><span><strong>Mosque by Heroes Park</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Mosque</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.52399,72.24663" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-mosque-west"><button aria-expanded="false" data-id="mosque-west"><span class="shot">No photo yet</span><span><strong>Mosque in the west of town</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Mosque</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.52509,72.22818" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-catholic"><button aria-expanded="false" data-id="catholic"><span class="shot">No photo yet</span><span><strong>Catholic church</strong><em>Католическая церковь</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.52355,72.23752" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-lutheran"><button aria-expanded="false" data-id="lutheran"><span class="shot">No photo yet</span><span><strong>Lutheran church</strong><em>Лютеранская церковь</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.52638,72.23452" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-baptist"><button aria-expanded="false" data-id="baptist"><span class="shot">No photo yet</span><span><strong>Zhibek-Zholu church</strong><em>Жибек-жолу</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Christian church</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.52316,72.25966" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-komsomol"><button aria-expanded="false" data-id="komsomol"><span class="shot">No photo yet</span><span><strong>Komsomol lake</strong><em>Комсомольское озеро · Комсомол көлү</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.52732,72.24884" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-stadium"><button aria-expanded="false" data-id="stadium"><span class="shot">No photo yet</span><span><strong>Eshim Kutmanaliev stadium</strong><em>Стадион имени Эшима Кутманалиева · Эшим Кутманалиев атындагы стадион</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Sports</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.53058,72.2492" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-arena"><button aria-expanded="false" data-id="arena"><span class="shot">No photo yet</span><span><strong>Talas Arena</strong><em>Талас Арена</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Stadium</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.5246,72.21263" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-gazprom"><button aria-expanded="false" data-id="gazprom"><span class="shot">No photo yet</span><span><strong>Gazprom sports centre</strong><em>ФОК Газпром</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Sports hall</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.52395,72.21394" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-pool"><button aria-expanded="false" data-id="pool"><span class="shot">No photo yet</span><span><strong>Alymbek-Ata swimming pool</strong><em>Алымбек-Ата</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Pool</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.51753,72.26196" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-banya"><button aria-expanded="false" data-id="banya"><span class="shot">No photo yet</span><span><strong>Zhyrgal public bath</strong><em>Жыргал</em></span></button><div class="more" hidden>
+  <p>Open 8:00 to 21:00, says the map. <a href="https://www.openstreetmap.org/node/4715951545" target="_blank" rel="noopener">Read at openstreetmap.org</a></p><p><b>Also written</b> Banya, Jyrgal</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.52745,72.24578" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-banya-2"><button aria-expanded="false" data-id="banya-2"><span class="shot">No photo yet</span><span><strong>Dostuk public bath</strong><em>Достук</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Banya, Sauna</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.52457,72.22887" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-taxis"><button aria-expanded="false" data-id="taxis"><span class="shot">No photo yet</span><span><strong>Shared taxis to Bishkek and Toktogul</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Taxi</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.51604,72.24981" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bus-west"><button aria-expanded="false" data-id="bus-west"><span class="shot">No photo yet</span><span><strong>Western bus station</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Bus station</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.5318,72.21042" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-chokoev"><button aria-expanded="false" data-id="chokoev"><span class="shot">No photo yet</span><span><strong>Chokoev castle</strong><em>Чокоев</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Castle</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.55246,72.19504" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bekturgan"><button aria-expanded="false" data-id="bekturgan"><span class="shot">No photo yet</span><span><strong>Bekturgan</strong><em>Бектурган</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.52559,72.24743" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-talas-r"><button aria-expanded="false" data-id="talas-r"><span class="shot">No photo yet</span><span><strong>Talas restaurant</strong><em>Талас</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.52659,72.23789" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-han-ordo"><button aria-expanded="false" data-id="han-ordo"><span class="shot">No photo yet</span><span><strong>Khan-Ordo</strong><em>Хан-ордо</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.52724,72.24742" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-khan-saray"><button aria-expanded="false" data-id="khan-saray"><span class="shot">No photo yet</span><span><strong>Khan-Saray</strong><em>Хан-сарай</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.51489,72.25033" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kanykei"><button aria-expanded="false" data-id="kanykei"><span class="shot">No photo yet</span><span><strong>Kanykei teahouse</strong><em>Чайхана Каныкей</em></span></button><div class="more" hidden>
+  <p>Open 9:00 to 2:00 at night, says the map. <a href="https://www.openstreetmap.org/node/7803053085" target="_blank" rel="noopener">Read at openstreetmap.org</a></p><p><b>Also written</b> Chaikhana</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.51846,72.24199" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bakyt"><button aria-expanded="false" data-id="bakyt"><span class="shot">No photo yet</span><span><strong>Bakyt teahouse</strong><em>чайхана Бакыт</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Chaikhana</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.5215,72.24341" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-baibol"><button aria-expanded="false" data-id="baibol"><span class="shot">No photo yet</span><span><strong>Baibol</strong><em>Байбол</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.51606,72.25563" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-koktom"><button aria-expanded="false" data-id="koktom"><span class="shot">No photo yet</span><span><strong>Koktom</strong><em>Коктом</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.52115,72.24817" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-khoshan"><button aria-expanded="false" data-id="khoshan"><span class="shot">No photo yet</span><span><strong>Khoshan</strong><em>Хошан</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Dumplings</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.51468,72.24936" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tashmanbet"><button aria-expanded="false" data-id="tashmanbet"><span class="shot">No photo yet</span><span><strong>Tashmanbet-Ata</strong><em>Ташманбет-Ата</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Cafe</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.52512,72.24725" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bereke"><button aria-expanded="false" data-id="bereke"><span class="shot">No photo yet</span><span><strong>Bereke</strong><em>Береке</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Cafe</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.52741,72.23582" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-mishka"><button aria-expanded="false" data-id="mishka"><span class="shot">No photo yet</span><span><strong>Mishka</strong><em>Мишка</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Cafe</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.52747,72.23311" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-cholpon"><button aria-expanded="false" data-id="cholpon"><span class="shot">No photo yet</span><span><strong>Cholpon</strong><em>Чолпон</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Cafe</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.52762,72.23042" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ala-too"><button aria-expanded="false" data-id="ala-too"><span class="shot">No photo yet</span><span><strong>Ala-Too café</strong><em>Ала-Тоо</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Cafe</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.51764,72.24734" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-elita"><button aria-expanded="false" data-id="elita"><span class="shot">No photo yet</span><span><strong>Elita</strong><em>Элита</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Cafe</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.5171,72.24767" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-shumkar"><button aria-expanded="false" data-id="shumkar"><span class="shot">No photo yet</span><span><strong>Shumkar-Uya</strong><em>Шумкар-уя</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Cafe</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.51681,72.24922" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tandyr"><button aria-expanded="false" data-id="tandyr"><span class="shot">No photo yet</span><span><strong>Tandyr bakery</strong><em>Тандыр</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Bread</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.52739,72.23593" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tandyr-2"><button aria-expanded="false" data-id="tandyr-2"><span class="shot">No photo yet</span><span><strong>Tandyr bakery, south</strong><em>Тандыр</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Bread</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.52036,72.25294" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kerben"><button aria-expanded="false" data-id="kerben"><span class="shot">No photo yet</span><span><strong>Kerben Palace hotel</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.52798,72.2124" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-talant"><button aria-expanded="false" data-id="talant"><span class="shot">No photo yet</span><span><strong>Talant hotel</strong><em>Талант</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.52286,72.24219" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-erlan"><button aria-expanded="false" data-id="erlan"><span class="shot">No photo yet</span><span><strong>Erlan hotel</strong><em>Ерлан</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.52054,72.24708" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-talas-h"><button aria-expanded="false" data-id="talas-h"><span class="shot">No photo yet</span><span><strong>Talas hotel</strong><em>Талас</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.5198,72.25101" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-cbt-1"><button aria-expanded="false" data-id="cbt-1"><span class="shot">No photo yet</span><span><strong>CBT guest house, east</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Homestay</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.51896,72.26036" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-cbt-2"><button aria-expanded="false" data-id="cbt-2"><span class="shot">No photo yet</span><span><strong>CBT guest house, south-east</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Homestay</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.51287,72.2688" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-cbt-3"><button aria-expanded="false" data-id="cbt-3"><span class="shot">No photo yet</span><span><strong>CBT guest house, west</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Homestay</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.51502,72.23645" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-five-stones"><button aria-expanded="false" data-id="five-stones"><span class="shot">No photo yet</span><span><strong>Five Stones</strong><em>Беш-Таш</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Besh-Tash stones</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.21247,72.42043" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kumys"><button aria-expanded="false" data-id="kumys"><span class="shot">No photo yet</span><span><strong>Kymyz clinic</strong><em>Кумысолечебница</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Kumis, Horse milk</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.31978,72.31508" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bt-yurts"><button aria-expanded="false" data-id="bt-yurts"><span class="shot">No photo yet</span><span><strong>Yurt camp in the Besh-Tash gorge</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.28696,72.35292" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bt-hut"><button aria-expanded="false" data-id="bt-hut"><span class="shot">No photo yet</span><span><strong>Mountain hut in the Besh-Tash gorge</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.36601,72.28189" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-terek"><button aria-expanded="false" data-id="terek"><span class="shot">No photo yet</span><span><strong>Terek pass</strong><em>Терек</em></span></button><div class="more" hidden>
+  <p>At 3,376 m, says the map. <a href="https://www.openstreetmap.org/node/2838991940" target="_blank" rel="noopener">Read at openstreetmap.org</a></p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.20102,72.36334" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bt-pass"><button aria-expanded="false" data-id="bt-pass"><span class="shot">No photo yet</span><span><strong>Besh-Tash pass</strong><em>Бешташ</em></span></button><div class="more" hidden>
+  <p>At 3,573 m, says the map. <a href="https://www.openstreetmap.org/node/5578960399" target="_blank" rel="noopener">Read at openstreetmap.org</a></p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.16201,72.45892" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tuyuktor"><button aria-expanded="false" data-id="tuyuktor"><span class="shot">No photo yet</span><span><strong>Tuyuktor lake</strong><em>Туюктор</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.17737,72.48857" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-itagar"><button aria-expanded="false" data-id="itagar"><span class="shot">No photo yet</span><span><strong>Itagar waterfall</strong><em>Итагар</em></span></button><div class="more" hidden>
+  <p>About 20 m high, and it doesn't have water all the time, says the map. <a href="https://www.openstreetmap.org/node/13065611117" target="_blank" rel="noopener">Read at openstreetmap.org</a></p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.19952,72.77448" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tuleberdiev"><button aria-expanded="false" data-id="tuleberdiev"><span class="shot">No photo yet</span><span><strong>Cholponbai Tuleberdiev</strong><em>Чолпонбай Тулебердиев</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.62275,71.51997" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tuleberdiev-m"><button aria-expanded="false" data-id="tuleberdiev-m"><span class="shot">No photo yet</span><span><strong>Cholponbai Tuleberdiev museum</strong><em>Музей им. Ч. Тулебердиева</em></span></button><div class="more" hidden>
+  <p>Monday to Friday, 8:00 to 17:00, says the map. <a href="https://www.openstreetmap.org/way/909343983" target="_blank" rel="noopener">Read at openstreetmap.org</a></p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.62284,71.52012" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ka-aitmatov"><button aria-expanded="false" data-id="ka-aitmatov"><span class="shot">No photo yet</span><span><strong>Aitmatov memorial in Kyzyl-Adyr</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.61276,71.58557" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ka-war"><button aria-expanded="false" data-id="ka-war"><span class="shot">No photo yet</span><span><strong>War memorial in Kyzyl-Adyr</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.61895,71.58733" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ka-market"><button aria-expanded="false" data-id="ka-market"><span class="shot">No photo yet</span><span><strong>Market in Kyzyl-Adyr</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.61594,71.58557" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-sadyr"><button aria-expanded="false" data-id="sadyr"><span class="shot">No photo yet</span><span><strong>Sadyr-Korgon ruins</strong><em>Садыр-Коргон</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Old town</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.64716,71.62117" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-sheker-house"><button aria-expanded="false" data-id="sheker-house"><span class="shot">No photo yet</span><span><strong>Aitmatov house in Sheker</strong><em>Чыңгыз Айтматовдун үйү</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.53608,71.16292" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kb-park"><button aria-expanded="false" data-id="kb-park"><span class="shot">No photo yet</span><span><strong>Kara-Buura nature park</strong><em>Государственный природный парк &quot;Кара-Бура&quot; · Кара-Буура мамлекеттик табият паркы</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> National park</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.38344,71.64796" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-sherkulov"><button aria-expanded="false" data-id="sherkulov"><span class="shot">No photo yet</span><span><strong>Shekerbek Sherkulov</strong><em>Шекербек Шеркулов</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.51586,72.31469" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ogonbaev"><button aria-expanded="false" data-id="ogonbaev"><span class="shot">No photo yet</span><span><strong>Atai Ogonbaev museum</strong><em>Этнографический музей Атая Огонбаева</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Komuz, Music</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49766,72.4274" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ogonbaev-j"><button aria-expanded="false" data-id="ogonbaev-j"><span class="shot">No photo yet</span><span><strong>Jyldybek Ogonbaev</strong><em>Огонбаев Жылдыбек</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.48505,72.50489" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-burgo"><button aria-expanded="false" data-id="burgo"><span class="shot">No photo yet</span><span><strong>Burgo Baatyr on a horse</strong><em>Бурго баатыр</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Burgo Batyr</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.48617,72.57483" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-choibekov"><button aria-expanded="false" data-id="choibekov"><span class="shot">No photo yet</span><span><strong>Choibekov history museum</strong><em>Исторический музей имени Чоибекова Бусурманкула</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.45693,72.71178" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kopuro-m"><button aria-expanded="false" data-id="kopuro-m"><span class="shot">No photo yet</span><span><strong>Museum near Kopuro-Bazar</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.39868,72.9983" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kopuro-horses"><button aria-expanded="false" data-id="kopuro-horses"><span class="shot">No photo yet</span><span><strong>Horse riding near Kopuro-Bazar</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Horses</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.40308,72.99359" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-camp-east"><button aria-expanded="false" data-id="camp-east"><span class="shot">No photo yet</span><span><strong>Place for a tent by the river, east</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Camping</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.45077,72.74711" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-camp-west"><button aria-expanded="false" data-id="camp-west"><span class="shot">No photo yet</span><span><strong>Place for a tent in the river forest, west</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Camping</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.52408,72.08321" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ala-bel"><button aria-expanded="false" data-id="ala-bel"><span class="shot">No photo yet</span><span><strong>Ala-Bel pass</strong><em>Перевал Ала-Бель</em></span></button><div class="more" hidden>
+  <p>At 3,150 m, on the main road to Toktogul and Osh, says the map. <a href="https://www.openstreetmap.org/node/995212928" target="_blank" rel="noopener">Read at openstreetmap.org</a></p><p><b>Also written</b> Road to Osh</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.24526,73.0522" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li></ul>
+    <p class="foot">Points and names: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, under the Open Database License. Photos: Wikimedia Commons, with the name of each photographer under the photo.</p>
+  </div>
+  <div id="map" role="region" aria-label="Map of the places"></div>
+</main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin></script>
 <script>const YEAR = [1,2,3,4,5,6,7,8,9,10,11,12];</script>
-<script src="watch.js?v=202701010426"></script>
-<script src="places-talas.js?v=202701010426"></script>
+<script src="watch.js?v=202701011553"></script>
+<script src="places-talas.js?v=202701011553"></script>
 <script>const CITY = { id: "talas", name: "Talas", at: innerWidth < 800 ? [42.522, 72.3] : [42.522, 72.31], zoom: innerWidth < 800 ? 11 : 12, near: 60, lead: "Manas Ordo, statues, parks, markets and places to eat and sleep in the town, and what's around it: Besh-Tash, the Kirov dam and Sheker. Each one has its own point on the map.", kinds: { nature: "Lakes, passes and views", landmark: "In town and on the road", ruin: "The mausoleum and old ruins" } }, PLACES = TALAS;</script>
-<script src="places-list.js?v=202701010426"></script>
+<script src="places-list.js?v=202701011553"></script>
 </body>
 </html>

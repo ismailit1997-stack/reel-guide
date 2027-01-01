@@ -16,11 +16,11 @@ const seasons = (() => {
   const shortDays = id => WHERE[id].days === 1 ? id === "bishkek" ? "One day is enough" : "Day trip from Bishkek" : `${WHERE[id].days} days from Bishkek`;
   const columns = () => innerWidth > 1240 ? 6 : innerWidth > 799 ? 4 : 2;
   const goingPart = () => `<section class="part going" id="going"><header><h2>When are you going?</h2><label class="when">How many days?<select id="going-days">${["Any"].concat(DAYS.slice(1)).map((d, i) => `<option value="${i}">${d}</option>`).join("")}</select></label></header>
-    <div class="going-months" role="group" aria-label="Which month?">${LONG.map((m, i) => `<button data-goingmonth="${i + 1}"><strong>${m}</strong><span></span></button>`).join("")}</div>
-    <div class="going-row"><p class="going-said" role="status"></p><button class="see-all" data-goingreels hidden></button><button class="see-all" data-goingclear hidden>Clear</button></div>
-    <ul class="cards places">${every().map(id => `<li data-place="${id}"><a ${spotTo(id)}><span class="pic">${usual(id)}</span><strong>${esc(WHERE[id].name)}</strong><span class="fit"></span><span>${shortDays(id)}</span></a></li>`).join("")}</ul>
+    <div class="going-months" role="group" aria-label="Which month?">${LONG.map((m, i) => `<button data-goingmonth="${i + 1}"><strong>${m}</strong><span>${count(every().filter(id => works(id, i + 1, 0)).length, "place")}</span></button>`).join("")}</div>
+    <div class="going-row"><p class="going-said" role="status">Choose a month to see which places you can go to.</p><button class="see-all" data-goingreels hidden></button><button class="see-all" data-goingclear hidden>Clear</button></div>
+    <ul class="cards places">${every().map((id, i) => `<li data-place="${id}"${i > 3 ? " hidden" : ""}><a ${spotTo(id)}><span class="pic">${usual(id)}</span><strong>${esc(WHERE[id].name)}</strong><span class="fit"></span><span>${shortDays(id)}</span></a></li>`).join("")}</ul>
     <p class="going-not"></p>
-    <p class="going-more"><button class="go second" data-goingall></button></p></section>`;
+    <p class="going-more"><button class="go second" data-goingall>See all ${every().length} places</button></p></section>`;
   const usual = id => PHOTOS[id] ? `<img src="${PHOTOS[id].src(500)}" alt="" loading="lazy">` : shotOf(upright(id)[0]);
   function cardPic(card, id, m) { // the picture follows the month too, so January doesn't show a summer meadow
     const box = card.querySelector(".pic"), p = m && picFor(id, m), key = p ? picUrl(p, 500) : ""; if ((box.dataset.is || "") === key) return; box.dataset.is = key;

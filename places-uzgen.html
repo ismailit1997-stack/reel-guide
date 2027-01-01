@@ -4,19 +4,157 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Uzgen, place by place</title>
+<title>Uzgen, place by place: 38 places in Kyrgyzstan on a map</title>
+<meta name="description" content="Uzgen, Kyrgyzstan: 38 places. The old buildings, statues, parks, mosques, markets and places to eat in and around Uzgen, each with its own point on the map.">
+<link rel="canonical" href="https://ismailit1997-stack.github.io/reel-guide/places-uzgen.html">
+<meta property="og:title" content="Uzgen, place by place: 38 places in Kyrgyzstan on a map">
+<meta property="og:description" content="Uzgen, Kyrgyzstan: 38 places. The old buildings, statues, parks, mosques, markets and places to eat in and around Uzgen, each with its own point on the map.">
+<meta property="og:url" content="https://ismailit1997-stack.github.io/reel-guide/places-uzgen.html">
 <!-- The list is in places-uzgen.js, the page itself in places-list.js and places-list.css. The Uzgen place page links to it (spotView in place.js) -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin>
-<link rel="stylesheet" href="places-list.css?v=202701010426">
+<link rel="stylesheet" href="places-list.css?v=202701011553">
 </head>
 <body>
+<!-- Made by make-pages.mjs, up to the first script. Change the list or places-list.js and run it again -->
+<header class="menu">
+  <a class="logo" href="./" aria-label="Kyrgyzstan, to the front page">Kg</a>
+  <nav id="tabs" aria-label="Main"><a href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="./#reels"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span>Reels</span></a><a href="./#map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5zM9 4v13.5M15 6.5V20"/></svg><span>Map</span></a><a href="./#places" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l6.5-13 4 7.5 2-3.5L21 20zM7.5 11l2 1.6 2-1.6"/></svg><span>Places</span></a><a href="./#drive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3L4 21M16 3l4 18M12 4v3M12 10.5v3M12 17v3"/></svg><span>Drive</span></a><a href="./#things"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Things to do</span></a><a href="./#news"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2h-1M7.5 9h6M7.5 12.5h6M7.5 16h3.5"/></svg><span>News</span></a></nav>
+  <a id="mine" href="./#my-trip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4.5L6 20z"/></svg><span>My trip</span></a>
+</header>
+<main>
+  <div class="side">
+    <a class="back" href="places/uzgen/">Back to Uzgen</a>
+    <h1>Uzgen, place by place</h1>
+    <p class="lead">The old buildings, statues, parks, mosques, markets and places to eat in and around Uzgen, each with its own point on the map.<span id="orange"> The orange ones are in our reels.</span></p>
+    <div class="pick"><input id="find" type="search" placeholder="Search in English, Russian or Kyrgyz" aria-label="Search"><select id="kind" aria-label="Kind of place"><option value="">All kinds</option><option value="landmark">Other things to spot (8)</option><option value="museum">Museums (1)</option><option value="statue">Statues (1)</option><option value="memorial">Memorials (2)</option><option value="park">Parks (3)</option><option value="market">Bazaars (5)</option><option value="ruin">Old ruins (1)</option><option value="faith">Mosques and churches (9)</option><option value="food">Food (8)</option></select></div>
+    <label class="only"><input type="checkbox" id="seen"> Only the ones in our reels</label>
+    <p id="count" role="status">38 places</p>
+    <ul id="list"><li class="place" id="p-minaret"><button aria-expanded="false" data-id="minaret"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/From_Osh_to_Uzgen%2C_Kyrgyzstan_%2844410317661%29.jpg/500px-From_Osh_to_Uzgen%2C_Kyrgyzstan_%2844410317661%29.jpg" alt="" loading="lazy"><span><strong>Uzgen minaret</strong><em>Узгенский минарет · Өзгөн мунарасы</em><span class="seen">In 3 reels</span></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/From_Osh_to_Uzgen%2C_Kyrgyzstan_%2844410317661%29.jpg/500px-From_Osh_to_Uzgen%2C_Kyrgyzstan_%2844410317661%29.jpg" alt="Uzgen minaret" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:From_Osh_to_Uzgen%2C_Kyrgyzstan_%2844410317661%29.jpg" target="_blank" rel="noopener">Ninara from Helsinki, Finland</a>, CC BY 2.0</small>
+  <p>A round brick tower with patterns all the way up, and a small room with windows on top.</p><p>27.5 metres high, from the 11th to 12th century. It is on the 50 som note. <a href="https://eurasia.travel/kyrgyzstan/uzgen/minaret/" target="_blank" rel="noopener">Read at eurasia.travel</a></p><p><b>Also written</b> Ozgon munarasy, Tower</p>
+  <p><b>In our reels</b></p><ul><li><a href="./#watch-G47Eu9Hk9O4">Up inside the old tower of Uzgen, from second 0</a></li><li><a href="./#watch-q87E8IcaCK8">A tower, three tombs and a plate of plov, from second 0</a></li><li><a href="./#watch-4wNPlyXPZhM">A first walk through Uzgen, from second 26</a></li></ul>
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.76901,73.29798" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-mausoleums"><button aria-expanded="false" data-id="mausoleums"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Uzgen_Mausoleum_in_Kyrgyzstan.jpg/500px-Uzgen_Mausoleum_in_Kyrgyzstan.jpg" alt="" loading="lazy"><span><strong>The three mausoleums</strong><em>Мавзолеи Караханидов</em><span class="seen">In 1 reel</span></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Uzgen_Mausoleum_in_Kyrgyzstan.jpg/500px-Uzgen_Mausoleum_in_Kyrgyzstan.jpg" alt="The three mausoleums" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Uzgen_Mausoleum_in_Kyrgyzstan.jpg" target="_blank" rel="noopener">Ninaras</a>, CC BY 4.0</small>
+  <p>Three brick doorways in a row, covered in carved patterns and Arabic letters.</p><p>The middle one is the oldest, from the 10th or 11th century. The north one is from 1152 and the south one from 1187. <a href="https://weproject.media/articles/detail/puteshestvuyte-doma-chto-posmotret-v-uzgene-malenkom-gorode-s-bolshoy-istoriey/" target="_blank" rel="noopener">Read at weproject.media</a></p><p><b>Also written</b> Karakhanid tombs</p>
+  <p><b>In our reels</b></p><ul><li><a href="./#watch-q87E8IcaCK8">A tower, three tombs and a plate of plov, from second 13</a></li></ul>
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.76809,73.2992" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-museum"><button aria-expanded="false" data-id="museum"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/From_Osh_to_Uzgen%2C_Kyrgyzstan_%2829472615617%29.jpg/500px-From_Osh_to_Uzgen%2C_Kyrgyzstan_%2829472615617%29.jpg" alt="" loading="lazy"><span><strong>Museum grounds with the minaret and the mausoleums</strong><em>Узгенский археолого-архитектурный музейный комплекс</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/From_Osh_to_Uzgen%2C_Kyrgyzstan_%2829472615617%29.jpg/500px-From_Osh_to_Uzgen%2C_Kyrgyzstan_%2829472615617%29.jpg" alt="Museum grounds with the minaret and the mausoleums" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:From_Osh_to_Uzgen%2C_Kyrgyzstan_%2829472615617%29.jpg" target="_blank" rel="noopener">Ninara from Helsinki, Finland</a>, CC BY 2.0</small>
+  <p>A big park with paths, trees and the minaret in the middle.</p><p>There is a small museum on the grounds. <a href="https://bestofosh.com/tour-to-uzgen/" target="_blank" rel="noopener">Read at bestofosh.com</a></p><p><b>Also written</b> Ticket, Archaeological museum</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.76825,73.299" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-manas-road"><button aria-expanded="false" data-id="manas-road"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Uzgen%2C_Kyrgyzstan_%28%D0%A3%D0%B7%D0%B3%D0%B5%D0%BD%2C_%D0%9A%D1%8B%D1%80%D0%B3%D1%8B%D0%B7%D1%81%D1%82%D0%B0%D0%BD%2C_2025%29.jpg/500px-Uzgen%2C_Kyrgyzstan_%28%D0%A3%D0%B7%D0%B3%D0%B5%D0%BD%2C_%D0%9A%D1%8B%D1%80%D0%B3%D1%8B%D0%B7%D1%81%D1%82%D0%B0%D0%BD%2C_2025%29.jpg" alt="" loading="lazy"><span><strong>Manas monument by the road</strong><em>Памятник Манасу · Манас эстелиги</em><span class="seen">In 1 reel</span></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Uzgen%2C_Kyrgyzstan_%28%D0%A3%D0%B7%D0%B3%D0%B5%D0%BD%2C_%D0%9A%D1%8B%D1%80%D0%B3%D1%8B%D0%B7%D1%81%D1%82%D0%B0%D0%BD%2C_2025%29.jpg/500px-Uzgen%2C_Kyrgyzstan_%28%D0%A3%D0%B7%D0%B3%D0%B5%D0%BD%2C_%D0%9A%D1%8B%D1%80%D0%B3%D1%8B%D0%B7%D1%81%D1%82%D0%B0%D0%BD%2C_2025%29.jpg" alt="Manas monument by the road" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Uzgen%2C_Kyrgyzstan_%28%D0%A3%D0%B7%D0%B3%D0%B5%D0%BD%2C_%D0%9A%D1%8B%D1%80%D0%B3%D1%8B%D0%B7%D1%81%D1%82%D0%B0%D0%BD%2C_2025%29.jpg" target="_blank" rel="noopener">Petar Milošević</a>, CC BY-SA 4.0</small>
+  <p>A statue on a tall base where the roads meet.</p><p><b>Also written</b> Fork, Roundabout</p>
+  <p><b>In our reels</b></p><ul><li><a href="./#watch-gMOaA7Zu8l4">Uzgen from above, from second 11</a></li></ul>
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.76301,73.29076" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-war-memorial"><button aria-expanded="false" data-id="war-memorial"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/From_Osh_to_Uzgen%2C_Kyrgyzstan_%2843501979615%29.jpg/500px-From_Osh_to_Uzgen%2C_Kyrgyzstan_%2843501979615%29.jpg" alt="" loading="lazy"><span><strong>War memorial</strong><em></em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/From_Osh_to_Uzgen%2C_Kyrgyzstan_%2843501979615%29.jpg/500px-From_Osh_to_Uzgen%2C_Kyrgyzstan_%2843501979615%29.jpg" alt="War memorial" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:From_Osh_to_Uzgen%2C_Kyrgyzstan_%2843501979615%29.jpg" target="_blank" rel="noopener">Ninara from Helsinki, Finland</a>, CC BY 2.0</small>
+  <p>A memorial with red flowers in front.</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.76871,73.29684" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-afghan-war"><button aria-expanded="false" data-id="afghan-war"><span class="shot">No photo yet</span><span><strong>Afghan war memorial</strong><em>Памятник воинам-афганцам</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.76923,73.29586" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-red-bridge"><button aria-expanded="false" data-id="red-bridge"><span class="shot">No photo yet</span><span><strong>Red footbridge</strong><em>Красный пешеходный мост</em><span class="seen">In 1 reel</span></span></button><div class="more" hidden>
+  <p>A long red bridge high over the road, with the letters ӨЗГӨН on it.</p><p><b>Also written</b> Ozgon letters</p>
+  <p><b>In our reels</b></p><ul><li><a href="./#watch-gMOaA7Zu8l4">Uzgen from above, from second 24</a></li></ul>
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.76355,73.29076" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bazaar-bridge"><button aria-expanded="false" data-id="bazaar-bridge"><span class="shot">No photo yet</span><span><strong>Footbridge at the bazaar</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.76833,73.2914" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-stadium"><button aria-expanded="false" data-id="stadium"><span class="shot">No photo yet</span><span><strong>Stadium on the cliff</strong><em>Стадион</em><span class="seen">In 1 reel</span></span></button><div class="more" hidden>
+  <p>A football stadium right on the edge above the river.</p><p><b>Also written</b> Red Petroleum Arena, FC Ozgon</p>
+  <p><b>In our reels</b></p><ul><li><a href="./#watch-gMOaA7Zu8l4">Uzgen from above, from second 0</a></li></ul>
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.76423,73.29313" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-river-bridge"><button aria-expanded="false" data-id="river-bridge"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Kirghizistan_2018_-_Uzgen_et_la_rivi%C3%A8re_Kara-Daria.jpg/500px-Kirghizistan_2018_-_Uzgen_et_la_rivi%C3%A8re_Kara-Daria.jpg" alt="" loading="lazy"><span><strong>Bridge over the Kara-Darya</strong><em>Мост через Кара-Дарью</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Kirghizistan_2018_-_Uzgen_et_la_rivi%C3%A8re_Kara-Daria.jpg/500px-Kirghizistan_2018_-_Uzgen_et_la_rivi%C3%A8re_Kara-Daria.jpg" alt="Bridge over the Kara-Darya" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Kirghizistan_2018_-_Uzgen_et_la_rivi%C3%A8re_Kara-Daria.jpg" target="_blank" rel="noopener">JohnNewton8</a>, CC BY-SA 4.0</small>
+  <p>A wide grey river with trees on both sides.</p><p><b>Also written</b> River</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.76066,73.28532" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bus-station"><button aria-expanded="false" data-id="bus-station"><span class="shot">No photo yet</span><span><strong>Bus station</strong><em>Автовокзал</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Minibus, Marshrutka, Shared taxi</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.76974,73.29335" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-central-park"><button aria-expanded="false" data-id="central-park"><span class="shot">No photo yet</span><span><strong>Central park</strong><em>Центральный парк</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.76937,73.29655" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-orto-korgon"><button aria-expanded="false" data-id="orto-korgon"><span class="shot">No photo yet</span><span><strong>Orto-Korgon park</strong><em>Парк Орто-Коргон · Орто-Коргон паркы</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.76405,73.29153" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-park-west"><button aria-expanded="false" data-id="park-west"><span class="shot">No photo yet</span><span><strong>Park above the road</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.76402,73.28888" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bazaar"><button aria-expanded="false" data-id="bazaar"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/From_Osh_to_Uzgen%2C_Kyrgyzstan_%2829472561267%29.jpg/500px-From_Osh_to_Uzgen%2C_Kyrgyzstan_%2829472561267%29.jpg" alt="" loading="lazy"><span><strong>Uzgen bazaar</strong><em>Узгенский рынок</em><span class="seen">In 2 reels</span></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/From_Osh_to_Uzgen%2C_Kyrgyzstan_%2829472561267%29.jpg/500px-From_Osh_to_Uzgen%2C_Kyrgyzstan_%2829472561267%29.jpg" alt="Uzgen bazaar" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:From_Osh_to_Uzgen%2C_Kyrgyzstan_%2829472561267%29.jpg" target="_blank" rel="noopener">Ninara from Helsinki, Finland</a>, CC BY 2.0</small>
+  <p>Stalls with bread, dried fruit and felt hats.</p><p>A new market is being built to replace it. We found no report that it has opened. <a href="https://24.kg/obschestvo/367246_bazar_perenosyat_vuzgene_nachali_stroit_novyiy_ryinok_bereke/" target="_blank" rel="noopener">Read at 24.kg</a></p><p><b>Also written</b> Market, Rice, Devzira</p>
+  <p><b>In our reels</b></p><ul><li><a href="./#watch-4wNPlyXPZhM">A first walk through Uzgen, from second 40</a></li><li><a href="./#watch-S6HRNOrJdyY">Lunchtime at the bazaar in Uzgen, from second 0</a></li></ul>
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.76926,73.29068" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-dordoy"><button aria-expanded="false" data-id="dordoy"><span class="shot">No photo yet</span><span><strong>Dordoy-Uzgen market</strong><em>Дордой-Узген</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.79285,73.32315" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-pazilat"><button aria-expanded="false" data-id="pazilat"><span class="shot">No photo yet</span><span><strong>Pazilat shopping centre</strong><em>Пазилат</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.76859,73.29326" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-dombyta"><button aria-expanded="false" data-id="dombyta"><span class="shot">No photo yet</span><span><strong>Dombyta shopping centre</strong><em>Домбыта</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.76955,73.29278" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-seyil"><button aria-expanded="false" data-id="seyil"><span class="shot">No photo yet</span><span><strong>Seyil shopping centre</strong><em>Сейил</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.76914,73.29289" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-chong-dobo"><button aria-expanded="false" data-id="chong-dobo"><span class="shot">No photo yet</span><span><strong>Chong-Dobo, an old fort</strong><em>Чоң-Дөбө</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Shoro-Bashat, Hill</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.82704,73.2953" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-moldo-ernazar"><button aria-expanded="false" data-id="moldo-ernazar"><span class="shot">No photo yet</span><span><strong>Moldo Ernazar mosque, Shoro-Bashat</strong><em>Молдо Эрназар мечити</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.83669,73.26868" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-raimbay"><button aria-expanded="false" data-id="raimbay"><span class="shot">No photo yet</span><span><strong>Raimbay mosque</strong><em>Раимбай</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.76066,73.31941" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kolmakiya"><button aria-expanded="false" data-id="kolmakiya"><span class="shot">No photo yet</span><span><strong>Kolmakiya mosque</strong><em>Колмакия</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.7639,73.32032" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-saidmuhammad"><button aria-expanded="false" data-id="saidmuhammad"><span class="shot">No photo yet</span><span><strong>Saidmuhammad mosque</strong><em>Саидмухаммад</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.75982,73.32518" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tashlak-mosque"><button aria-expanded="false" data-id="tashlak-mosque"><span class="shot">No photo yet</span><span><strong>Tashlak 2 mosque</strong><em>Ташлак 2</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.75667,73.32428" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-majrumtal"><button aria-expanded="false" data-id="majrumtal"><span class="shot">No photo yet</span><span><strong>Majrumtal mosque</strong><em>Мажрумтал</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.76368,73.31078" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-korakiya"><button aria-expanded="false" data-id="korakiya"><span class="shot">No photo yet</span><span><strong>Korakiya mosque</strong><em>Коракия</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.76431,73.31564" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-mosque-east"><button aria-expanded="false" data-id="mosque-east"><span class="shot">No photo yet</span><span><strong>Mosque in the east</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.7723,73.30599" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-mosque-north"><button aria-expanded="false" data-id="mosque-north"><span class="shot">No photo yet</span><span><strong>Mosque in the north</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.77742,73.28777" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-samsa"><button aria-expanded="false" data-id="samsa"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Uzgen_samsa.jpg/500px-Uzgen_samsa.jpg" alt="" loading="lazy"><span><strong>Samsa baker</strong><em>Самса</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Uzgen_samsa.jpg/500px-Uzgen_samsa.jpg" alt="Samsa baker" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Uzgen_samsa.jpg" target="_blank" rel="noopener">Mirzoulugʻbek</a>, CC0</small>
+  <p>Samsa from a clay oven.</p><p><b>Also written</b> Tandoor</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.77487,73.30657" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-azim-ata"><button aria-expanded="false" data-id="azim-ata"><span class="shot">No photo yet</span><span><strong>Azim-Ata restaurant, by the Manas monument</strong><em>Азим-Ата</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.76268,73.29136" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-faiza"><button aria-expanded="false" data-id="faiza"><span class="shot">No photo yet</span><span><strong>Faiza café</strong><em>Фаиза</em></span></button><div class="more" hidden>
+  <p>Open every day from 8:00 to 20:00. <a href="https://www.openstreetmap.org/node/4984013231" target="_blank" rel="noopener">Read at openstreetmap.org</a></p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.76951,73.29424" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tashlak"><button aria-expanded="false" data-id="tashlak"><span class="shot">No photo yet</span><span><strong>Tashlak teahouse</strong><em>Чайхана Ташлак</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Chaikhana</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.76054,73.31991" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kalmakiya"><button aria-expanded="false" data-id="kalmakiya"><span class="shot">No photo yet</span><span><strong>Kalmakiya teahouse</strong><em>Чайхана Калмакия</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Chaikhana</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.76388,73.32138" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-majrumtal-tea"><button aria-expanded="false" data-id="majrumtal-tea"><span class="shot">No photo yet</span><span><strong>Majrumtal teahouse</strong><em>Чайхана Мажрумтал</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Chaikhana</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.76369,73.3111" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-rayon"><button aria-expanded="false" data-id="rayon"><span class="shot">No photo yet</span><span><strong>Rayon café</strong><em>Кафе Райён</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.7599,73.32032" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bakery"><button aria-expanded="false" data-id="bakery"><span class="shot">No photo yet</span><span><strong>Nandary bakery</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Bread</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.77806,73.30535" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kunrat"><button aria-expanded="false" data-id="kunrat"><span class="shot">No photo yet</span><span><strong>Hotel Kunrat</strong><em>Кунрат</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Sleep</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.77075,73.2991" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li></ul>
+    <p class="foot">Points and names: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, under the Open Database License. Photos: Wikimedia Commons, with the name of each photographer under the photo.</p>
+  </div>
+  <div id="map" role="region" aria-label="Map of the places"></div>
+</main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin></script>
 <script>const YEAR = [1,2,3,4,5,6,7,8,9,10,11,12];</script>
-<script src="watch.js?v=202701010426"></script>
-<script src="places-uzgen.js?v=202701010426"></script>
+<script src="watch.js?v=202701011553"></script>
+<script src="places-uzgen.js?v=202701011553"></script>
 <script>const CITY = { id: "uzgen", name: "Uzgen", at: [40.7675, 73.2955], zoom: 15, near: 60, lead: "The old buildings, statues, parks, mosques, markets and places to eat in and around Uzgen, each with its own point on the map." }, PLACES = UZGEN;</script>
-<script src="places-list.js?v=202701010426"></script>
+<script src="places-list.js?v=202701011553"></script>
 </body>
 </html>

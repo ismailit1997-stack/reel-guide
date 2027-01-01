@@ -4,19 +4,409 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Karakol, place by place</title>
+<title>Karakol, place by place: 122 places in Kyrgyzstan on a map</title>
+<meta name="description" content="Karakol, Kyrgyzstan: 122 places. Statues, buildings, parks and places to eat, each with its own point on the map.">
+<link rel="canonical" href="https://ismailit1997-stack.github.io/reel-guide/places-karakol.html">
+<meta property="og:title" content="Karakol, place by place: 122 places in Kyrgyzstan on a map">
+<meta property="og:description" content="Karakol, Kyrgyzstan: 122 places. Statues, buildings, parks and places to eat, each with its own point on the map.">
+<meta property="og:url" content="https://ismailit1997-stack.github.io/reel-guide/places-karakol.html">
 <!-- The list is in places-karakol.js, the page itself in places-list.js and places-list.css. The Karakol place page links to it (spotView in place.js) -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin>
-<link rel="stylesheet" href="places-list.css?v=202701010426">
+<link rel="stylesheet" href="places-list.css?v=202701011553">
 </head>
 <body>
+<!-- Made by make-pages.mjs, up to the first script. Change the list or places-list.js and run it again -->
+<header class="menu">
+  <a class="logo" href="./" aria-label="Kyrgyzstan, to the front page">Kg</a>
+  <nav id="tabs" aria-label="Main"><a href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="./#reels"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span>Reels</span></a><a href="./#map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5zM9 4v13.5M15 6.5V20"/></svg><span>Map</span></a><a href="./#places" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l6.5-13 4 7.5 2-3.5L21 20zM7.5 11l2 1.6 2-1.6"/></svg><span>Places</span></a><a href="./#drive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3L4 21M16 3l4 18M12 4v3M12 10.5v3M12 17v3"/></svg><span>Drive</span></a><a href="./#things"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Things to do</span></a><a href="./#news"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2h-1M7.5 9h6M7.5 12.5h6M7.5 16h3.5"/></svg><span>News</span></a></nav>
+  <a id="mine" href="./#my-trip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4.5L6 20z"/></svg><span>My trip</span></a>
+</header>
+<main>
+  <div class="side">
+    <a class="back" href="places/karakol/">Back to Karakol</a>
+    <h1>Karakol, place by place</h1>
+    <p class="lead">Statues, buildings, parks and places to eat, each with its own point on the map.<span id="orange"> The orange ones are in our reels.</span></p>
+    <div class="pick"><input id="find" type="search" placeholder="Search in English, Russian or Kyrgyz" aria-label="Search"><select id="kind" aria-label="Kind of place"><option value="">All kinds</option><option value="statue">Statues (11)</option><option value="memorial">Memorials (8)</option><option value="landmark">Other things to spot (12)</option><option value="art">Murals and mosaics (5)</option><option value="building">Buildings (18)</option><option value="museum">Museums (2)</option><option value="theatre">Theatres and cinemas (3)</option><option value="faith">Mosques and churches (7)</option><option value="park">Parks (5)</option><option value="market">Bazaars (5)</option><option value="food">Food (46)</option></select></div>
+    <label class="only"><input type="checkbox" id="seen"> Only the ones in our reels</label>
+    <p id="count" role="status">122 places</p>
+    <ul id="list"><li class="place" id="p-tagay-biy"><button aria-expanded="false" data-id="tagay-biy"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Statue_of_Tagay-Biy_in_Karakol.jpg/500px-Statue_of_Tagay-Biy_in_Karakol.jpg" alt="" loading="lazy"><span><strong>Tagay-Biy statue</strong><em>Тагай-Бий</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Statue_of_Tagay-Biy_in_Karakol.jpg/500px-Statue_of_Tagay-Biy_in_Karakol.jpg" alt="Tagay-Biy statue" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Statue_of_Tagay-Biy_in_Karakol.jpg" target="_blank" rel="noopener">Adam Harangozó</a>, CC BY-SA 4.0</small>
+  <p>A man holding up a banner, on a stone plinth between tall spruces.</p><p><b>Also written</b> Tagai Bii, Muhammed Kyrgyz</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49147,78.39444" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-aryk-myrza"><button aria-expanded="false" data-id="aryk-myrza"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Karakol_-_17_%2849358539951%29.jpg/500px-Karakol_-_17_%2849358539951%29.jpg" alt="" loading="lazy"><span><strong>Aryk-Myrza statue</strong><em>Арык Мырза</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Karakol_-_17_%2849358539951%29.jpg/500px-Karakol_-_17_%2849358539951%29.jpg" alt="Aryk-Myrza statue" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Karakol_-_17_%2849358539951%29.jpg" target="_blank" rel="noopener">Bruno Rijsman</a>, CC BY 2.0</small>
+  <p>A man with a hat and a long coat, standing next to his horse.</p><p>Unveiled in September 2018. He is remembered as a forefather of the people around here. <a href="https://tury.ru/sight/kyrgyzstan/karakol/pamyatnik_aryk_myrza" target="_blank" rel="noopener">Read at tury.ru</a></p><p><b>Also written</b> Aryk Myrza, Man with a horse</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49215,78.39811" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-abdrakhmanov"><button aria-expanded="false" data-id="abdrakhmanov"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Yusup_Abdrakhmanov.jpg/500px-Yusup_Abdrakhmanov.jpg" alt="" loading="lazy"><span><strong>Jusup Abdrakhmanov statue</strong><em>Юсуп Абдрахманов · Жусуп Абдрахманов</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Yusup_Abdrakhmanov.jpg/500px-Yusup_Abdrakhmanov.jpg" alt="Jusup Abdrakhmanov statue" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Yusup_Abdrakhmanov.jpg" target="_blank" rel="noopener">Paul Munhoven</a>, CC BY-SA 3.0</small>
+  <p>A standing man on a red plinth, at the top of wide red steps.</p><p><b>Also written</b> Yusup Abdrakhmanov, Zhusup Abdrakhmanov</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49192,78.39722" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-karasaev-tynystanov"><button aria-expanded="false" data-id="karasaev-tynystanov"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Karakol_-_28_%2849358249883%29.jpg/500px-Karakol_-_28_%2849358249883%29.jpg" alt="" loading="lazy"><span><strong>Karasaev and Tynystanov statue</strong><em>Памятник Хусейна Карасаева и Касыма Тыныстанова</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Karakol_-_28_%2849358249883%29.jpg/500px-Karakol_-_28_%2849358249883%29.jpg" alt="Karasaev and Tynystanov statue" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Karakol_-_28_%2849358249883%29.jpg" target="_blank" rel="noopener">Bruno Rijsman</a>, CC BY 2.0</small>
+  <p>Two men on one grey plinth, with flower beds in front.</p><p><b>Also written</b> Kusein Karasaev, Kasym Tynystanov</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49127,78.39925" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-lenin"><button aria-expanded="false" data-id="lenin"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Karakol_-_25_%2849358510931%29.jpg/500px-Karakol_-_25_%2849358510931%29.jpg" alt="" loading="lazy"><span><strong>Lenin statue</strong><em>Ленин эстелиги</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Karakol_-_25_%2849358510931%29.jpg/500px-Karakol_-_25_%2849358510931%29.jpg" alt="Lenin statue" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Karakol_-_25_%2849358510931%29.jpg" target="_blank" rel="noopener">Bruno Rijsman</a>, CC BY 2.0</small>
+  <p>A gold-coloured Lenin with one arm raised.</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49172,78.4004" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-pushkin"><button aria-expanded="false" data-id="pushkin"><span class="shot">No photo yet</span><span><strong>Pushkin statue</strong><em>Пушкин</em></span></button><div class="more" hidden>
+  <p>Unveiled in December 2015, with help from the Russian embassy. <a href="https://kaktus.media/doc/329723_posolstvo_rossii_otkrylo_v_karakole_pamiatnik_pyshkiny.html" target="_blank" rel="noopener">Read at kaktus.media</a></p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.48628,78.39227" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-przhevalsky"><button aria-expanded="false" data-id="przhevalsky"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Przhevalsky_Monument.jpg/500px-Przhevalsky_Monument.jpg" alt="" loading="lazy"><span><strong>Przhevalsky monument</strong><em>Памятник Николаю Пржевальскому</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Przhevalsky_Monument.jpg/500px-Przhevalsky_Monument.jpg" alt="Przhevalsky monument" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Przhevalsky_Monument.jpg" target="_blank" rel="noopener">Ondřej Žváček</a>, CC BY 2.5</small>
+  <p>An eagle with spread wings on top of a big pile of rock. There are steps cut into the front.</p><p>Unveiled in 1894 by the grave of the explorer Nikolai Przhevalsky, north of the town. <a href="https://autotravel.ru/town.php/5561" target="_blank" rel="noopener">Read at autotravel.ru</a></p><p><b>Also written</b> Prjevalsky, Eagle monument</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.57377,78.31825" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-karasaev-pristan"><button aria-expanded="false" data-id="karasaev-pristan"><span class="shot">No photo yet</span><span><strong>Karasaev statue, by the lake road</strong><em>Кусеину Карасаеву</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.57235,78.31919" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-jantoshev"><button aria-expanded="false" data-id="jantoshev"><span class="shot">No photo yet</span><span><strong>Kasymaly Jantoshev bust</strong><em>Касымалы Жантошев · Касымалы Жантөшев</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Zhantoshev</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.48995,78.39815" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-akhunbaev"><button aria-expanded="false" data-id="akhunbaev"><span class="shot">No photo yet</span><span><strong>Isa Akhunbaev bust</strong><em>Академик Иса Ахунбаев</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49306,78.39487" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ybyrai-tuman"><button aria-expanded="false" data-id="ybyrai-tuman"><span class="shot">No photo yet</span><span><strong>Ybyrai Tuman bust</strong><em>Ыбырай Туман</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Ybray Tumanov</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49279,78.39912" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-founding"><button aria-expanded="false" data-id="founding"><span class="shot">No photo yet</span><span><strong>Founding stone of Karakol</strong><em>Памятник основания города Каракол</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49171,78.3987" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-border-guards"><button aria-expanded="false" data-id="border-guards"><span class="shot">No photo yet</span><span><strong>Border guards memorial</strong><em>Мемориал Пограничникам</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.48668,78.39089" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-afghan-memorial"><button aria-expanded="false" data-id="afghan-memorial"><span class="shot">No photo yet</span><span><strong>Afghanistan memorial</strong><em>Афганским Солдатам · Ооган согушуна арналган эстелик</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.4864,78.39134" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-batken-memorial"><button aria-expanded="false" data-id="batken-memorial"><span class="shot">No photo yet</span><span><strong>Batken memorial</strong><em>Мемориал Баткен</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.48687,78.39091" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-missing-ww2"><button aria-expanded="false" data-id="missing-ww2"><span class="shot">No photo yet</span><span><strong>Memorial to those missing in the Second World War</strong><em>Ата мекендик согушта жок болгон үчүн</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.484,78.40713" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-almasy"><button aria-expanded="false" data-id="almasy"><span class="shot">No photo yet</span><span><strong>György Almásy plaque</strong><em>Дёрдь Алмаши</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Dyord Almashi</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.48986,78.39426" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-koenkozov"><button aria-expanded="false" data-id="koenkozov"><span class="shot">No photo yet</span><span><strong>Ashyrbay Koenkozov plaque</strong><em>Ашырбай Коенкозов</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.48951,78.39938" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-park-stone"><button aria-expanded="false" data-id="park-stone"><span class="shot">No photo yet</span><span><strong>Stone for the 135-year park</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.50094,78.40784" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-i-love-karakol"><button aria-expanded="false" data-id="i-love-karakol"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Karakol_-_16_%2849358745347%29.jpg/500px-Karakol_-_16_%2849358745347%29.jpg" alt="" loading="lazy"><span><strong>I love Karakol sign</strong><em></em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Karakol_-_16_%2849358745347%29.jpg/500px-Karakol_-_16_%2849358745347%29.jpg" alt="I love Karakol sign" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Karakol_-_16_%2849358745347%29.jpg" target="_blank" rel="noopener">Bruno Rijsman</a>, CC BY 2.0</small>
+  <p>Big red and white letters, with two white swans that make a heart.</p><p><b>Also written</b> I ❤ Karakol, Swans</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49293,78.39605" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-karakol-150"><button aria-expanded="false" data-id="karakol-150"><span class="shot">No photo yet</span><span><strong>Karakol 150 sign</strong><em>Каракол 150</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49266,78.3955" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-stele"><button aria-expanded="false" data-id="stele"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Karakol_sign.jpg/500px-Karakol_sign.jpg" alt="" loading="lazy"><span><strong>Karakol town sign, west side</strong><em>Каракол</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Karakol_sign.jpg/500px-Karakol_sign.jpg" alt="Karakol town sign, west side" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Karakol_sign.jpg" target="_blank" rel="noopener">Firespeaker</a>, CC BY-SA 4.0</small>
+  <p>A tall column with КАРАКОЛ down the side.</p><p><b>Also written</b> Karakol stele</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.48266,78.36432" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-city-fountain"><button aria-expanded="false" data-id="city-fountain"><span class="shot">No photo yet</span><span><strong>Fountain in the central park</strong><em>Городской фонтан</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49157,78.39852" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-merchant-street"><button aria-expanded="false" data-id="merchant-street"><span class="shot">No photo yet</span><span><strong>Street of old merchant houses</strong><em>Улица старых домов русских купцов</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.48884,78.39206" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-stadium"><button aria-expanded="false" data-id="stadium"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D1%81%D1%82%D0%B0%D0%B4%D0%B8%D0%BE%D0%BD_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83.jpg/500px-%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D1%81%D1%82%D0%B0%D0%B4%D0%B8%D0%BE%D0%BD_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83.jpg" alt="" loading="lazy"><span><strong>Stadium</strong><em>Стадион</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D1%81%D1%82%D0%B0%D0%B4%D0%B8%D0%BE%D0%BD_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83.jpg/500px-%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D1%81%D1%82%D0%B0%D0%B4%D0%B8%D0%BE%D0%BD_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83.jpg" alt="Stadium" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D1%81%D1%82%D0%B0%D0%B4%D0%B8%D0%BE%D0%BD_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83.jpg" target="_blank" rel="noopener">Nikolai Bulykin</a>, CC BY-SA 4.0</small>
+  <p>A green field with a red running track around it.</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.48243,78.39173" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-hippodrome"><button aria-expanded="false" data-id="hippodrome"><span class="shot">No photo yet</span><span><strong>Horse racing track</strong><em>Ипподром</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Hippodrome</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.46756,78.40414" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-zoo"><button aria-expanded="false" data-id="zoo"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Entrance_of_Bugu-Ene_Zoo%2C_Karakol.jpg/500px-Entrance_of_Bugu-Ene_Zoo%2C_Karakol.jpg" alt="" loading="lazy"><span><strong>Karakol zoo</strong><em>Зоопарк Каракол</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Entrance_of_Bugu-Ene_Zoo%2C_Karakol.jpg/500px-Entrance_of_Bugu-Ene_Zoo%2C_Karakol.jpg" alt="Karakol zoo" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Entrance_of_Bugu-Ene_Zoo%2C_Karakol.jpg" target="_blank" rel="noopener">Adam Harangozó</a>, CC BY-SA 4.0</small>
+  <p>A concrete gate with a green sign above it.</p><p><b>Also written</b> Bugu-Ene Zoo</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.48232,78.38842" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-airport"><button aria-expanded="false" data-id="airport"><span class="shot">No photo yet</span><span><strong>Karakol airport</strong><em>Каракол Аэропорт · Кара-Кол Аэропорту</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.50261,78.41001" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bus-issyk-kul"><button aria-expanded="false" data-id="bus-issyk-kul"><span class="shot">No photo yet</span><span><strong>Issyk-Kul bus station</strong><em>Автовокзал Иссык-Куль · Ысык-Көл автовокзалы</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.50462,78.39328" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bus-south"><button aria-expanded="false" data-id="bus-south"><span class="shot">No photo yet</span><span><strong>South bus station</strong><em>Южный автовокзал</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.48725,78.38733" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-minibuses"><button aria-expanded="false" data-id="minibuses"><span class="shot">No photo yet</span><span><strong>Minibus station by the Big Bazaar</strong><em>Станция Микроавтобусов \ Маршруток</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Marshrutka station</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49416,78.38481" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-mural-abdrakhmanov"><button aria-expanded="false" data-id="mural-abdrakhmanov"><span class="shot">No photo yet</span><span><strong>Mural, Abdrakhmanov street</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49742,78.3891" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-mural-gebze"><button aria-expanded="false" data-id="mural-gebze"><span class="shot">No photo yet</span><span><strong>Mural, Gebze street</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49902,78.38967" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-mural-gagarin"><button aria-expanded="false" data-id="mural-gagarin"><span class="shot">No photo yet</span><span><strong>Mural, by Gagarin street 28</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49428,78.40089" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-mural-park"><button aria-expanded="false" data-id="mural-park"><span class="shot">No photo yet</span><span><strong>Mural, north of the central park</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49464,78.39972" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-mural-bus"><button aria-expanded="false" data-id="mural-bus"><span class="shot">No photo yet</span><span><strong>Mural, near the Issyk-Kul bus station</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.50361,78.39487" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-lenin-138"><button aria-expanded="false" data-id="lenin-138"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Russian_Empire_era_Building_in_Karakol_4.jpg/500px-Russian_Empire_era_Building_in_Karakol_4.jpg" alt="" loading="lazy"><span><strong>Old girls' school, Lenin street 138</strong><em>Улица Ленина, 138</em><span class="seen">In 1 reel</span></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Russian_Empire_era_Building_in_Karakol_4.jpg/500px-Russian_Empire_era_Building_in_Karakol_4.jpg" alt="Old girls' school, Lenin street 138" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Russian_Empire_era_Building_in_Karakol_4.jpg" target="_blank" rel="noopener">Adam Harangozó</a>, CC BY-SA 4.0</small>
+  <p>Two floors, long rows of windows and a carved balcony over the door. White in older photos, pale yellow in a reel.</p><p>Built in 1911. It was the first school for girls in the town, and is now part of the teacher training college. <a href="http://save-karakol.tilda.ws/karakolsave-lenina138eng" target="_blank" rel="noopener">Read at save-karakol.tilda.ws</a></p><p><b>Also written</b> Merchant house</p>
+  <p><b>In our reels</b></p><ul><li><a href="./#watch-WNCy8SeRyJ4">The Dungan side of Karakol, from second 20</a></li></ul>
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.48698,78.39658" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-blue-windows"><button aria-expanded="false" data-id="blue-windows"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Russian_Empire_era_Building_in_Karakol_6.jpg/500px-Russian_Empire_era_Building_in_Karakol_6.jpg" alt="" loading="lazy"><span><strong>House with blue windows, corner of Jamansariev and Koenkozov</strong><em></em><span class="seen">In 1 reel</span></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Russian_Empire_era_Building_in_Karakol_6.jpg/500px-Russian_Empire_era_Building_in_Karakol_6.jpg" alt="House with blue windows, corner of Jamansariev and Koenkozov" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Russian_Empire_era_Building_in_Karakol_6.jpg" target="_blank" rel="noopener">Adam Harangozó</a>, CC BY-SA 4.0</small>
+  <p>A long low house with carved blue shutters, red inside. White in older photos, yellow in a reel.</p><p><b>Also written</b> Zhamansariev, Dzerzhinsky</p>
+  <p><b>In our reels</b></p><ul><li><a href="./#watch-WNCy8SeRyJ4">The Dungan side of Karakol, from second 13</a></li></ul>
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.48617,78.39565" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-neofit"><button aria-expanded="false" data-id="neofit"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%B3%D0%BE%D1%81%D1%82%D0%B8%D0%BD%D0%B8%D1%86%D0%B0_%D0%9D%D0%B5%D0%BE%D1%84%D0%B8%D1%82_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83.jpg/500px-%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%B3%D0%BE%D1%81%D1%82%D0%B8%D0%BD%D0%B8%D1%86%D0%B0_%D0%9D%D0%B5%D0%BE%D1%84%D0%B8%D1%82_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83.jpg" alt="" loading="lazy"><span><strong>Neofit hotel</strong><em>Гостиница Неофит</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%B3%D0%BE%D1%81%D1%82%D0%B8%D0%BD%D0%B8%D1%86%D0%B0_%D0%9D%D0%B5%D0%BE%D1%84%D0%B8%D1%82_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83.jpg/500px-%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%B3%D0%BE%D1%81%D1%82%D0%B8%D0%BD%D0%B8%D1%86%D0%B0_%D0%9D%D0%B5%D0%BE%D1%84%D0%B8%D1%82_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83.jpg" alt="Neofit hotel" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%B3%D0%BE%D1%81%D1%82%D0%B8%D0%BD%D0%B8%D1%86%D0%B0_%D0%9D%D0%B5%D0%BE%D1%84%D0%B8%D1%82_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83.jpg" target="_blank" rel="noopener">Nikolai Bulykin</a>, CC BY-SA 4.0</small>
+  <p>A low corner house with rows of blue windows.</p><p>Built in 1906 as a merchant's home. <a href="http://save-karakol.tilda.ws/karakolsave-neofitenglishversion" target="_blank" rel="noopener">Read at save-karakol.tilda.ws</a></p><p><b>Also written</b> Jamansariev street 166</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.48959,78.39146" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-gagarin-15"><button aria-expanded="false" data-id="gagarin-15"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%93%D0%B0%D0%B3%D0%B0%D1%80%D0%B8%D0%BD%D0%B0_15.jpg/500px-%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%93%D0%B0%D0%B3%D0%B0%D1%80%D0%B8%D0%BD%D0%B0_15.jpg" alt="" loading="lazy"><span><strong>Teacher training college, Gagarin street 15</strong><em>Каракольский педагогический колледж</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%93%D0%B0%D0%B3%D0%B0%D1%80%D0%B8%D0%BD%D0%B0_15.jpg/500px-%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%93%D0%B0%D0%B3%D0%B0%D1%80%D0%B8%D0%BD%D0%B0_15.jpg" alt="Teacher training college, Gagarin street 15" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%93%D0%B0%D0%B3%D0%B0%D1%80%D0%B8%D0%BD%D0%B0_15.jpg" target="_blank" rel="noopener">Nikolai Bulykin</a>, CC BY-SA 4.0</small>
+  <p>A yellow building with white window frames and two floors.</p><p><b>Also written</b> Pedagogical college</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.4899,78.39414" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-gagarin-10"><button aria-expanded="false" data-id="gagarin-10"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%93%D0%B0%D0%B3%D0%B0%D1%80%D0%B8%D0%BD%D0%B0_10.jpg/500px-%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%93%D0%B0%D0%B3%D0%B0%D1%80%D0%B8%D0%BD%D0%B0_10.jpg" alt="" loading="lazy"><span><strong>Old house, Gagarin street 10</strong><em>Улица Гагарина, 10</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%93%D0%B0%D0%B3%D0%B0%D1%80%D0%B8%D0%BD%D0%B0_10.jpg/500px-%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%93%D0%B0%D0%B3%D0%B0%D1%80%D0%B8%D0%BD%D0%B0_10.jpg" alt="Old house, Gagarin street 10" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%93%D0%B0%D0%B3%D0%B0%D1%80%D0%B8%D0%BD%D0%B0_10.jpg" target="_blank" rel="noopener">Nikolai Bulykin</a>, CC BY-SA 4.0</small>
+  <p>Two floors, blue shutters and a blue porch.</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.4886,78.39304" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-orozov-5"><button aria-expanded="false" data-id="orozov-5"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%9E%D1%80%D0%BE%D0%B7%D0%BE%D0%B2%D0%B0_5_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83_%281%29.jpg/500px-%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%9E%D1%80%D0%BE%D0%B7%D0%BE%D0%B2%D0%B0_5_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83_%281%29.jpg" alt="" loading="lazy"><span><strong>Long brick house, Orozov street 5</strong><em>Улица Орозова, 5</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%9E%D1%80%D0%BE%D0%B7%D0%BE%D0%B2%D0%B0_5_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83_%281%29.jpg/500px-%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%9E%D1%80%D0%BE%D0%B7%D0%BE%D0%B2%D0%B0_5_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83_%281%29.jpg" alt="Long brick house, Orozov street 5" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%9E%D1%80%D0%BE%D0%B7%D0%BE%D0%B2%D0%B0_5_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83_%281%29.jpg" target="_blank" rel="noopener">Nikolai Bulykin</a>, CC BY-SA 4.0</small>
+  <p>One floor of red brick with white window frames and a red roof, across from the museum.</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.48919,78.39119" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-toktogul-251"><button aria-expanded="false" data-id="toktogul-251"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%A2%D0%BE%D0%BA%D1%82%D0%BE%D0%B3%D1%83%D0%BB%D0%B0_251.jpg/500px-%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%A2%D0%BE%D0%BA%D1%82%D0%BE%D0%B3%D1%83%D0%BB%D0%B0_251.jpg" alt="" loading="lazy"><span><strong>Old corner house, Toktogul street 251</strong><em>Улица Токтогула, 251</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%A2%D0%BE%D0%BA%D1%82%D0%BE%D0%B3%D1%83%D0%BB%D0%B0_251.jpg/500px-%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%A2%D0%BE%D0%BA%D1%82%D0%BE%D0%B3%D1%83%D0%BB%D0%B0_251.jpg" alt="Old corner house, Toktogul street 251" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%A2%D0%BE%D0%BA%D1%82%D0%BE%D0%B3%D1%83%D0%BB%D0%B0_251.jpg" target="_blank" rel="noopener">Nikolai Bulykin</a>, CC BY-SA 4.0</small>
+  <p>A low house with a row of blue shutters, at the traffic lights.</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49003,78.3909" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-toktogul-249"><button aria-expanded="false" data-id="toktogul-249"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%A2%D0%BE%D0%BA%D1%82%D0%BE%D0%B3%D1%83%D0%BB%D0%B0_249.jpg/500px-%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%A2%D0%BE%D0%BA%D1%82%D0%BE%D0%B3%D1%83%D0%BB%D0%B0_249.jpg" alt="" loading="lazy"><span><strong>Old corner house, Toktogul street 249</strong><em>Улица Токтогула, 249</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%A2%D0%BE%D0%BA%D1%82%D0%BE%D0%B3%D1%83%D0%BB%D0%B0_249.jpg/500px-%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%A2%D0%BE%D0%BA%D1%82%D0%BE%D0%B3%D1%83%D0%BB%D0%B0_249.jpg" alt="Old corner house, Toktogul street 249" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%A2%D0%BE%D0%BA%D1%82%D0%BE%D0%B3%D1%83%D0%BB%D0%B0_249.jpg" target="_blank" rel="noopener">Nikolai Bulykin</a>, CC BY-SA 4.0</small>
+  <p>A low white house with green shutters, across the street from number 251.</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.48976,78.39053" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-toktogul-108"><button aria-expanded="false" data-id="toktogul-108"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%A2%D0%BE%D0%BA%D1%82%D0%BE%D0%B3%D1%83%D0%BB%D0%B0_108.jpg/500px-%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%A2%D0%BE%D0%BA%D1%82%D0%BE%D0%B3%D1%83%D0%BB%D0%B0_108.jpg" alt="" loading="lazy"><span><strong>Old corner house, Toktogul street 108</strong><em>Улица Токтогула, 108</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%A2%D0%BE%D0%BA%D1%82%D0%BE%D0%B3%D1%83%D0%BB%D0%B0_108.jpg/500px-%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%A2%D0%BE%D0%BA%D1%82%D0%BE%D0%B3%D1%83%D0%BB%D0%B0_108.jpg" alt="Old corner house, Toktogul street 108" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%A2%D0%BE%D0%BA%D1%82%D0%BE%D0%B3%D1%83%D0%BB%D0%B0_108.jpg" target="_blank" rel="noopener">Nikolai Bulykin</a>, CC BY-SA 4.0</small>
+  <p>A low pale house with blue windows and a steep roof.</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.48947,78.39088" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-regional-administration"><button aria-expanded="false" data-id="regional-administration"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Karakol%2C_regional_state_administration_buildig.JPG/500px-Karakol%2C_regional_state_administration_buildig.JPG" alt="" loading="lazy"><span><strong>Regional administration</strong><em>Областная Государственная Администрация</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Karakol%2C_regional_state_administration_buildig.JPG/500px-Karakol%2C_regional_state_administration_buildig.JPG" alt="Regional administration" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Karakol%2C_regional_state_administration_buildig.JPG" target="_blank" rel="noopener">Ua1-136-500</a>, CC BY-SA 4.0</small>
+  <p>A long white office building with spruces in front.</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49154,78.39667" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-university"><button aria-expanded="false" data-id="university"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Karakol_-_26_%2849358713971%29.jpg/500px-Karakol_-_26_%2849358713971%29.jpg" alt="" loading="lazy"><span><strong>Issyk-Kul State University</strong><em>ИГУ им. Касым Тыныстанова</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Karakol_-_26_%2849358713971%29.jpg/500px-Karakol_-_26_%2849358713971%29.jpg" alt="Issyk-Kul State University" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Karakol_-_26_%2849358713971%29.jpg" target="_blank" rel="noopener">Bruno Rijsman</a>, CC BY 2.0</small>
+  <p>A long pale building with tall windows in the middle and wide steps.</p><p><b>Also written</b> Tynystanov University</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49058,78.40018" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-town-hall"><button aria-expanded="false" data-id="town-hall"><span class="shot">No photo yet</span><span><strong>Town hall</strong><em>Мэрия города Каракол · Каракол шаарынын мэриясы</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Mayor's office</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49028,78.39753" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tsum"><button aria-expanded="false" data-id="tsum"><span class="shot">No photo yet</span><span><strong>TsUM department store</strong><em>ЦУМ</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> TSUM</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49238,78.39332" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-library"><button aria-expanded="false" data-id="library"><span class="shot">No photo yet</span><span><strong>Regional library</strong><em>Областная библиотека им. Т. Сыдыкбекова · Ысык-көл облустук Кытыпкана</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.48935,78.39848" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-university-tourism"><button aria-expanded="false" data-id="university-tourism"><span class="shot">No photo yet</span><span><strong>University of Tourism</strong><em>Университет туризма</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49408,78.39553" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-institute-education"><button aria-expanded="false" data-id="institute-education"><span class="shot">No photo yet</span><span><strong>Institute of education, Lenin street</strong><em>Ысык-кульский областной институт образования</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.4872,78.39548" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-info-destination"><button aria-expanded="false" data-id="info-destination"><span class="shot">No photo yet</span><span><strong>Destination Karakol, visitor information</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.4881,78.39522" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-info-cbt"><button aria-expanded="false" data-id="info-cbt"><span class="shot">No photo yet</span><span><strong>CBT Karakol, visitor information</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Community Based Tourism</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49409,78.39336" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-history-museum"><button aria-expanded="false" data-id="history-museum"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%BC%D1%83%D0%B7%D0%B5%D0%B9_%D0%B8%D1%81%D1%82%D0%BE%D1%80%D0%B8%D0%B8_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83_%281%29.jpg/500px-%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%BC%D1%83%D0%B7%D0%B5%D0%B9_%D0%B8%D1%81%D1%82%D0%BE%D1%80%D0%B8%D0%B8_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83_%281%29.jpg" alt="" loading="lazy"><span><strong>Karakol history museum</strong><em>Историко-краеведческий музей Каракола</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%BC%D1%83%D0%B7%D0%B5%D0%B9_%D0%B8%D1%81%D1%82%D0%BE%D1%80%D0%B8%D0%B8_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83_%281%29.jpg/500px-%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%BC%D1%83%D0%B7%D0%B5%D0%B9_%D0%B8%D1%81%D1%82%D0%BE%D1%80%D0%B8%D0%B8_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83_%281%29.jpg" alt="Karakol history museum" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%BC%D1%83%D0%B7%D0%B5%D0%B9_%D0%B8%D1%81%D1%82%D0%BE%D1%80%D0%B8%D0%B8_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83_%281%29.jpg" target="_blank" rel="noopener">Nikolai Bulykin</a>, CC BY-SA 4.0</small>
+  <p>A low white house with blue window frames and a small porch with columns.</p><p>Built in 1887 as a merchant's home, and a museum since 1948. It opened again in August 2026 after repairs. <a href="http://save-karakol.tilda.ws/page1646680.html" target="_blank" rel="noopener">Read at save-karakol.tilda.ws</a>, <a href="https://24.kg/en/article/386232" target="_blank" rel="noopener">Read at 24.kg</a></p><p><b>Also written</b> Local history museum</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.48943,78.39158" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-przhevalsky-museum"><button aria-expanded="false" data-id="przhevalsky-museum"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Przhevalsky_museum.JPG/500px-Przhevalsky_museum.JPG" alt="" loading="lazy"><span><strong>Przhevalsky museum</strong><em>Музей Пржевальского</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Przhevalsky_museum.JPG/500px-Przhevalsky_museum.JPG" alt="Przhevalsky museum" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Przhevalsky_museum.JPG" target="_blank" rel="noopener">Ondřej Žváček</a>, CC BY 2.5</small>
+  <p>A small white building with columns and an eagle on the roof.</p><p><b>Also written</b> Prjevalsky museum</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.57276,78.32063" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-drama-theatre"><button aria-expanded="false" data-id="drama-theatre"><span class="shot">No photo yet</span><span><strong>Drama theatre</strong><em>Музыкальный драматический театр · Музыкалык драма театры</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.48963,78.39853" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-cinema-issyk-kul"><button aria-expanded="false" data-id="cinema-issyk-kul"><span class="shot">No photo yet</span><span><strong>Issyk-Kul cinema</strong><em>Кинотеатр Иссык-Куль · Ысык-көл кинотеатры</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49657,78.39197" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-cinema-mir"><button aria-expanded="false" data-id="cinema-mir"><span class="shot">No photo yet</span><span><strong>Mir cinema</strong><em>Кинотеатр &quot;Мир&quot;</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49091,78.40281" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-dungan-mosque"><button aria-expanded="false" data-id="dungan-mosque"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%B4%D1%83%D0%BD%D0%B3%D0%B0%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%BC%D0%B5%D1%87%D0%B5%D1%82%D1%8C.jpg/500px-%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%B4%D1%83%D0%BD%D0%B3%D0%B0%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%BC%D0%B5%D1%87%D0%B5%D1%82%D1%8C.jpg" alt="" loading="lazy"><span><strong>Dungan mosque</strong><em>Дунганская мечеть им. Ибрахим ажы · Дунган мечит</em><span class="seen">In 1 reel</span></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%B4%D1%83%D0%BD%D0%B3%D0%B0%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%BC%D0%B5%D1%87%D0%B5%D1%82%D1%8C.jpg/500px-%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%B4%D1%83%D0%BD%D0%B3%D0%B0%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%BC%D0%B5%D1%87%D0%B5%D1%82%D1%8C.jpg" alt="Dungan mosque" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%B4%D1%83%D0%BD%D0%B3%D0%B0%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%BC%D0%B5%D1%87%D0%B5%D1%82%D1%8C.jpg" target="_blank" rel="noopener">Nikolai Bulykin</a>, CC BY-SA 4.0</small>
+  <p>A wooden mosque with yellow columns, carved blue edges and a roof that turns up at the corners, like a Chinese temple.</p><p>Finished in 1910. The wood was put together without metal nails. <a href="https://save-karakol.tilda.ws/karakolsave-dunganmosque" target="_blank" rel="noopener">Read at save-karakol.tilda.ws</a></p><p><b>Also written</b> Ibrahim Haji mosque, Chinese mosque</p>
+  <p><b>In our reels</b></p><ul><li><a href="./#watch-WNCy8SeRyJ4">The Dungan side of Karakol, from second 0</a></li></ul>
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49739,78.39074" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-holy-trinity"><button aria-expanded="false" data-id="holy-trinity"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%A2%D1%80%D0%BE%D0%B8%D1%86%D0%BA%D0%B0%D1%8F_%D1%86%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C.jpg/500px-%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%A2%D1%80%D0%BE%D0%B8%D1%86%D0%BA%D0%B0%D1%8F_%D1%86%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C.jpg" alt="" loading="lazy"><span><strong>Holy Trinity church</strong><em>Собор Святой Троицы · Троица Живоначальной чиркөөсү</em><span class="seen">In 1 reel</span></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%A2%D1%80%D0%BE%D0%B8%D1%86%D0%BA%D0%B0%D1%8F_%D1%86%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C.jpg/500px-%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%A2%D1%80%D0%BE%D0%B8%D1%86%D0%BA%D0%B0%D1%8F_%D1%86%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C.jpg" alt="Holy Trinity church" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB%2C_%D0%A2%D1%80%D0%BE%D0%B8%D1%86%D0%BA%D0%B0%D1%8F_%D1%86%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C.jpg" target="_blank" rel="noopener">Nikolai Bulykin</a>, CC BY-SA 4.0</small>
+  <p>A dark wooden church with green roofs and gold domes.</p><p>Consecrated in 1895. <a href="https://visitkarakol.com/karakol_architectural_heritage" target="_blank" rel="noopener">Read at visitkarakol.com</a></p><p><b>Also written</b> Holy Trinity Cathedral, Russian Orthodox church</p>
+  <p><b>In our reels</b></p><ul><li><a href="./#watch-WNCy8SeRyJ4">The Dungan side of Karakol, from second 16</a></li></ul>
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.48912,78.39489" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-mosque-two-towers"><button aria-expanded="false" data-id="mosque-two-towers"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Karakol_-_257_%2849359597843%29.jpg/500px-Karakol_-_257_%2849359597843%29.jpg" alt="" loading="lazy"><span><strong>Mosque with two white minarets</strong><em></em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Karakol_-_257_%2849359597843%29.jpg/500px-Karakol_-_257_%2849359597843%29.jpg" alt="Mosque with two white minarets" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Karakol_-_257_%2849359597843%29.jpg" target="_blank" rel="noopener">Bruno Rijsman</a>, CC BY 2.0</small>
+  <p>A pale mosque with a green dome and two tall white minarets.</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49767,78.40175" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-mosque-toktogul"><button aria-expanded="false" data-id="mosque-toktogul"><span class="shot">No photo yet</span><span><strong>Mosque near Toktogul street</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49059,78.39051" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-mosque-north"><button aria-expanded="false" data-id="mosque-north"><span class="shot">No photo yet</span><span><strong>Mosque in the north of the town</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.50179,78.39426" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-mosque-west"><button aria-expanded="false" data-id="mosque-west"><span class="shot">No photo yet</span><span><strong>Mosque in the west of the town</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.47714,78.37015" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-yrdyk-mosque"><button aria-expanded="false" data-id="yrdyk-mosque"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Mosque_in_Yrdyk_01.jpg/500px-Mosque_in_Yrdyk_01.jpg" alt="" loading="lazy"><span><strong>Mosque in Yrdyk</strong><em></em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Mosque_in_Yrdyk_01.jpg/500px-Mosque_in_Yrdyk_01.jpg" alt="Mosque in Yrdyk" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Mosque_in_Yrdyk_01.jpg" target="_blank" rel="noopener">Bgag</a>, CC0</small>
+  <p>A green roof that turns up at the corners, on red columns.</p><p><b>Also written</b> Yrdyk Dungan mosque</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.46166,78.30047" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-central-park"><button aria-expanded="false" data-id="central-park"><span class="shot">No photo yet</span><span><strong>Central park</strong><em>Центральный сквер имени Омукена Сейлакунова</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Omuken Seilakunov park</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49227,78.39787" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-pushkin-park"><button aria-expanded="false" data-id="pushkin-park"><span class="shot">No photo yet</span><span><strong>Pushkin park</strong><em>парк Пушкина</em></span></button><div class="more" hidden>
+  <p>It opened again in August 2026 after a big renovation. <a href="https://24.kg/en/article/386232" target="_blank" rel="noopener">Read at 24.kg</a></p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.48577,78.39163" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-victory-park"><button aria-expanded="false" data-id="victory-park"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Victoria_Park_inside.jpg/500px-Victoria_Park_inside.jpg" alt="" loading="lazy"><span><strong>Victory park</strong><em>Парк победы</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Victoria_Park_inside.jpg/500px-Victoria_Park_inside.jpg" alt="Victory park" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Victoria_Park_inside.jpg" target="_blank" rel="noopener">Sorneguer</a>, CC BY-SA 4.0</small>
+  <p>A wide path between tall trees, with steps up to a white column.</p><p><b>Also written</b> Victoria Park</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.48427,78.40702" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-river-park"><button aria-expanded="false" data-id="river-park"><span class="shot">No photo yet</span><span><strong>River Park</strong><em>Ривер парк · Ривер паркта</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.47761,78.38505" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-afghan-park"><button aria-expanded="false" data-id="afghan-park"><span class="shot">No photo yet</span><span><strong>Afghan park</strong><em>парк Афганцев</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.48584,78.38571" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bugu"><button aria-expanded="false" data-id="bugu"><span class="shot">No photo yet</span><span><strong>Bugu bazaar</strong><em>Бугу</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49103,78.39488" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-makish-ata"><button aria-expanded="false" data-id="makish-ata"><span class="shot">No photo yet</span><span><strong>Makish-Ata bazaar</strong><em>Рынок Макиш Ата · Макиш Ата базары</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49035,78.39355" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-big-bazaar"><button aria-expanded="false" data-id="big-bazaar"><span class="shot">No photo yet</span><span><strong>Big Bazaar</strong><em>Большой базар</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Main bazaar, Bolshoi bazar</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49273,78.38381" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-animal-market"><button aria-expanded="false" data-id="animal-market"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Karakol_-_58_%2849361280157%29.jpg/500px-Karakol_-_58_%2849361280157%29.jpg" alt="" loading="lazy"><span><strong>Animal market</strong><em>Скотный рынок</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Karakol_-_58_%2849361280157%29.jpg/500px-Karakol_-_58_%2849361280157%29.jpg" alt="Animal market" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Karakol_-_58_%2849361280157%29.jpg" target="_blank" rel="noopener">Bruno Rijsman</a>, CC BY 2.0</small>
+  <p>Sheep, and people who sell them from the back of vans and cars.</p><p><b>Also written</b> Mal bazaar, Sunday market, Livestock market</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.5379,78.37894" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ethnomir"><button aria-expanded="false" data-id="ethnomir"><span class="shot">No photo yet</span><span><strong>EthnoMir, souvenirs</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.48771,78.39364" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ashlan-fu-alley"><button aria-expanded="false" data-id="ashlan-fu-alley"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Karakol_-_236_%2849354699193%29.jpg/500px-Karakol_-_236_%2849354699193%29.jpg" alt="" loading="lazy"><span><strong>Ashlan-fu Alley</strong><em>Ашлянфу</em><span class="seen">In 3 reels</span></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Karakol_-_236_%2849354699193%29.jpg/500px-Karakol_-_236_%2849354699193%29.jpg" alt="Ashlan-fu Alley" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Karakol_-_236_%2849354699193%29.jpg" target="_blank" rel="noopener">Bruno Rijsman</a>, CC BY 2.0</small>
+  <p>A covered passage in Bugu bazaar with small noodle bars on both sides.</p><p><b>Also written</b> Ashlyan-fu, Bugu bazaar noodles</p>
+  <p><b>In our reels</b></p><ul><li><a href="./#watch-WNCy8SeRyJ4">The Dungan side of Karakol, from second 44</a></li><li><a href="./#watch-kqEpLpPpB8M">A bowl of ashlan-fu, from start to finish, from second 0</a></li><li><a href="./#watch-sXgc-XiEzwQ">Noodles at Bugu bazaar, from second 27</a></li></ul>
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49103,78.39468" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-skvers"><button aria-expanded="false" data-id="skvers"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Karakol_-_273_%2849359990221%29.jpg/500px-Karakol_-_273_%2849359990221%29.jpg" alt="" loading="lazy"><span><strong>Skver's burger</strong><em>Скверс Бургер</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Karakol_-_273_%2849359990221%29.jpg/500px-Karakol_-_273_%2849359990221%29.jpg" alt="Skver's burger" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Karakol_-_273_%2849359990221%29.jpg" target="_blank" rel="noopener">Bruno Rijsman</a>, CC BY 2.0</small>
+  <p>A small wooden building with a sloping roof.</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49197,78.3957" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-dastorkon"><button aria-expanded="false" data-id="dastorkon"><span class="shot">No photo yet</span><span><strong>Dastorkon</strong><em>Дасторкон</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.4986,78.38366" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-altyn-kumara"><button aria-expanded="false" data-id="altyn-kumara"><span class="shot">No photo yet</span><span><strong>Altyn Kumara</strong><em>Алтын Кумара</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49833,78.38329" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-lighthouse-karakol"><button aria-expanded="false" data-id="lighthouse-karakol"><span class="shot">No photo yet</span><span><strong>Lighthouse Karakol</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.48801,78.40366" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-lighthouse-coffee"><button aria-expanded="false" data-id="lighthouse-coffee"><span class="shot">No photo yet</span><span><strong>Lighthouse Coffee &amp; Tea</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.47885,78.41483" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-duet"><button aria-expanded="false" data-id="duet"><span class="shot">No photo yet</span><span><strong>Duet coffee shop</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.4834,78.40353" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-alma"><button aria-expanded="false" data-id="alma"><span class="shot">No photo yet</span><span><strong>Alma</strong><em>Алма</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.48773,78.38828" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-zarina"><button aria-expanded="false" data-id="zarina"><span class="shot">No photo yet</span><span><strong>Cafe Zarina</strong><em>Зарина</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49014,78.39172" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-karakol-cafe"><button aria-expanded="false" data-id="karakol-cafe"><span class="shot">No photo yet</span><span><strong>Karakol cafe</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49003,78.39163" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-lux"><button aria-expanded="false" data-id="lux"><span class="shot">No photo yet</span><span><strong>Lux</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49022,78.39218" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-sierra"><button aria-expanded="false" data-id="sierra"><span class="shot">No photo yet</span><span><strong>Sierra Coffee</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.48491,78.38257" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-karapresso"><button aria-expanded="false" data-id="karapresso"><span class="shot">No photo yet</span><span><strong>KaraPresso</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49042,78.39776" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-giraffe"><button aria-expanded="false" data-id="giraffe"><span class="shot">No photo yet</span><span><strong>Giraffe Coffee</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49257,78.39199" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-coffee-lodge"><button aria-expanded="false" data-id="coffee-lodge"><span class="shot">No photo yet</span><span><strong>Coffee Lodge</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.47826,78.39621" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-lovely-pizza"><button aria-expanded="false" data-id="lovely-pizza"><span class="shot">No photo yet</span><span><strong>Lovely Pizza</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49217,78.40046" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-imperial-pizza"><button aria-expanded="false" data-id="imperial-pizza"><span class="shot">No photo yet</span><span><strong>Imperial Pizza</strong><em>Империя пиццы</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.48308,78.40203" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-lezzet"><button aria-expanded="false" data-id="lezzet"><span class="shot">No photo yet</span><span><strong>Lezzet, Turkish food</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.50287,78.39172" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-altay"><button aria-expanded="false" data-id="altay"><span class="shot">No photo yet</span><span><strong>Altay</strong><em>Алтай</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49247,78.39456" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ashlan-fu-piroshky"><button aria-expanded="false" data-id="ashlan-fu-piroshky"><span class="shot">No photo yet</span><span><strong>Ashlan-fu &amp; Piroshky</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49219,78.3913" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ashlan-fu-jamansariev"><button aria-expanded="false" data-id="ashlan-fu-jamansariev"><span class="shot">No photo yet</span><span><strong>Ashlan-fu, Jamansariev street</strong><em>Ашлянфу</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49404,78.38586" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-dungan-restaurant"><button aria-expanded="false" data-id="dungan-restaurant"><span class="shot">No photo yet</span><span><strong>Dungan Restaurant</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.48761,78.41342" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-zarina-yrdyk"><button aria-expanded="false" data-id="zarina-yrdyk"><span class="shot">No photo yet</span><span><strong>Dungan meal at Zarina's, Yrdyk</strong><em>Дунгаская трапеза у Зарины</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.46149,78.29924" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-nur-yrdyk"><button aria-expanded="false" data-id="nur-yrdyk"><span class="shot">No photo yet</span><span><strong>Nur, on the way to Yrdyk</strong><em>Нур</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.47506,78.30023" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-mustafa"><button aria-expanded="false" data-id="mustafa"><span class="shot">No photo yet</span><span><strong>Mustafa</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.48927,78.39059" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kalinka"><button aria-expanded="false" data-id="kalinka"><span class="shot">No photo yet</span><span><strong>Kalinka</strong><em>Калинка</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.4894,78.39998" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-orukh"><button aria-expanded="false" data-id="orukh"><span class="shot">No photo yet</span><span><strong>Oruk</strong><em>Орук</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49216,78.39481" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ala-too"><button aria-expanded="false" data-id="ala-too"><span class="shot">No photo yet</span><span><strong>Ala-Too</strong><em>Ала-Тоо</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.47411,78.38863" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-khan-tengri"><button aria-expanded="false" data-id="khan-tengri"><span class="shot">No photo yet</span><span><strong>Khan-Tengri</strong><em>Хан-Тенгри</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.50016,78.38894" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bai-mangal"><button aria-expanded="false" data-id="bai-mangal"><span class="shot">No photo yet</span><span><strong>Bai Mangal</strong><em>Бай Мангал</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.47732,78.39698" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-karakolka"><button aria-expanded="false" data-id="karakolka"><span class="shot">No photo yet</span><span><strong>Karakolka</strong><em>Караколка</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.48462,78.38135" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-saimaluu"><button aria-expanded="false" data-id="saimaluu"><span class="shot">No photo yet</span><span><strong>Saimaluu</strong><em>Саймалуу</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49242,78.40582" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-jibek"><button aria-expanded="false" data-id="jibek"><span class="shot">No photo yet</span><span><strong>Jibek Shelk burger</strong><em>Жибек Shelk burger</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.48126,78.39981" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-eki-dos"><button aria-expanded="false" data-id="eki-dos"><span class="shot">No photo yet</span><span><strong>Eki Dos, kebab</strong><em>Эки Дос</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49076,78.39455" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-big-burger"><button aria-expanded="false" data-id="big-burger"><span class="shot">No photo yet</span><span><strong>Big Burger</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49075,78.39402" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kyz-saikal"><button aria-expanded="false" data-id="kyz-saikal"><span class="shot">No photo yet</span><span><strong>Kyz-Saikal</strong><em>Кыз-Сайкал</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.48749,78.39506" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-dinara"><button aria-expanded="false" data-id="dinara"><span class="shot">No photo yet</span><span><strong>Dinara</strong><em>Динара</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49081,78.39176" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-boorsok"><button aria-expanded="false" data-id="boorsok"><span class="shot">No photo yet</span><span><strong>Boorsok</strong><em>Боорсок</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49073,78.3956" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-beshbarmak"><button aria-expanded="false" data-id="beshbarmak"><span class="shot">No photo yet</span><span><strong>Beshbarmak</strong><em>Бешбармак</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.50033,78.38874" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-shashlyk-yard"><button aria-expanded="false" data-id="shashlyk-yard"><span class="shot">No photo yet</span><span><strong>Shashlychny Dvor</strong><em>Шашлычный Двор</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.50012,78.38342" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ata-kench"><button aria-expanded="false" data-id="ata-kench"><span class="shot">No photo yet</span><span><strong>Ata-Kench</strong><em>Кафе &quot;Ата-Кенч&quot;</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49846,78.40469" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tamsham"><button aria-expanded="false" data-id="tamsham"><span class="shot">No photo yet</span><span><strong>Tamsham teahouse</strong><em>Чайхана &quot;Тамшам&quot;</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.48999,78.39687" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bai-kazan"><button aria-expanded="false" data-id="bai-kazan"><span class="shot">No photo yet</span><span><strong>Bai Kazan</strong><em>Бай казан</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49594,78.39232" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-altyn-kazyna"><button aria-expanded="false" data-id="altyn-kazyna"><span class="shot">No photo yet</span><span><strong>Altyn Kazyna</strong><em>Алтын казына</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49349,78.39233" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ellada"><button aria-expanded="false" data-id="ellada"><span class="shot">No photo yet</span><span><strong>Ellada</strong><em>Эллада</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49791,78.38335" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ak-jol"><button aria-expanded="false" data-id="ak-jol"><span class="shot">No photo yet</span><span><strong>Ak Jol</strong><em>Ак Жол</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.49574,78.37947" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li></ul>
+    <p class="foot">Points and names: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, under the Open Database License. Photos: Wikimedia Commons, with the name of each photographer under the photo.</p>
+  </div>
+  <div id="map" role="region" aria-label="Map of the places"></div>
+</main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin></script>
 <script>const YEAR = [1,2,3,4,5,6,7,8,9,10,11,12];</script>
-<script src="watch.js?v=202701010426"></script>
-<script src="places-karakol.js?v=202701010426"></script>
+<script src="watch.js?v=202701011553"></script>
+<script src="places-karakol.js?v=202701011553"></script>
 <script>const CITY = { id: "karakol", name: "Karakol", at: [42.4905, 78.3935], zoom: 14 }, PLACES = KARAKOL;</script>
-<script src="places-list.js?v=202701010426"></script>
+<script src="places-list.js?v=202701011553"></script>
 </body>
 </html>

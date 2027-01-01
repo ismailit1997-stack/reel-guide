@@ -4,19 +4,220 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Ala-Kul, place by place</title>
+<title>Ala-Kul, place by place: 59 places in Kyrgyzstan on a map</title>
+<meta name="description" content="Ala-Kul, Kyrgyzstan: 59 places. The lake, the pass, the bridges, yurt camps, tent places and springs on the trek and in the Karakol gorge, each with its own point on the map.">
+<link rel="canonical" href="https://ismailit1997-stack.github.io/reel-guide/places-ala-kul.html">
+<meta property="og:title" content="Ala-Kul, place by place: 59 places in Kyrgyzstan on a map">
+<meta property="og:description" content="Ala-Kul, Kyrgyzstan: 59 places. The lake, the pass, the bridges, yurt camps, tent places and springs on the trek and in the Karakol gorge, each with its own point on the map.">
+<meta property="og:url" content="https://ismailit1997-stack.github.io/reel-guide/places-ala-kul.html">
 <!-- The list is in places-ala-kul.js, the page itself in places-list.js and places-list.css. The Ala-Kul place page links to it (spotView in place.js) -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin>
-<link rel="stylesheet" href="places-list.css?v=202701010426">
+<link rel="stylesheet" href="places-list.css?v=202701011553">
 </head>
 <body>
+<!-- Made by make-pages.mjs, up to the first script. Change the list or places-list.js and run it again -->
+<header class="menu">
+  <a class="logo" href="./" aria-label="Kyrgyzstan, to the front page">Kg</a>
+  <nav id="tabs" aria-label="Main"><a href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="./#reels"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span>Reels</span></a><a href="./#map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5zM9 4v13.5M15 6.5V20"/></svg><span>Map</span></a><a href="./#places" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l6.5-13 4 7.5 2-3.5L21 20zM7.5 11l2 1.6 2-1.6"/></svg><span>Places</span></a><a href="./#drive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3L4 21M16 3l4 18M12 4v3M12 10.5v3M12 17v3"/></svg><span>Drive</span></a><a href="./#things"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Things to do</span></a><a href="./#news"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2h-1M7.5 9h6M7.5 12.5h6M7.5 16h3.5"/></svg><span>News</span></a></nav>
+  <a id="mine" href="./#my-trip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4.5L6 20z"/></svg><span>My trip</span></a>
+</header>
+<main>
+  <div class="side">
+    <a class="back" href="places/ala-kul/">Back to Ala-Kul</a>
+    <h1>Ala-Kul, place by place</h1>
+    <p class="lead">The lake, the pass, the bridges, yurt camps, tent places and springs on the trek and in the Karakol gorge, each with its own point on the map.<span id="orange"> The orange ones are in our reels.</span></p>
+    <div class="pick"><input id="find" type="search" placeholder="Search in English, Russian or Kyrgyz" aria-label="Search"><select id="kind" aria-label="Kind of place"><option value="">All kinds</option><option value="nature">Water, lookouts and peaks (23)</option><option value="landmark">On the road and the path (12)</option><option value="stay">Places to sleep (23)</option><option value="food">Food (1)</option></select></div>
+    <label class="only"><input type="checkbox" id="seen"> Only the ones in our reels</label>
+    <p id="count" role="status">59 places</p>
+    <ul id="list"><li class="place" id="p-lake"><button aria-expanded="false" data-id="lake"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/%D0%9E%D0%B7%D0%B5%D1%80%D0%BE_%D0%90%D0%BB%D0%B0-%D0%9A%D0%BE%D0%BB.jpg/500px-%D0%9E%D0%B7%D0%B5%D1%80%D0%BE_%D0%90%D0%BB%D0%B0-%D0%9A%D0%BE%D0%BB.jpg" alt="" loading="lazy"><span><strong>Ala-Kul lake</strong><em>Ала-Куль · Ала-Көл</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/%D0%9E%D0%B7%D0%B5%D1%80%D0%BE_%D0%90%D0%BB%D0%B0-%D0%9A%D0%BE%D0%BB.jpg/500px-%D0%9E%D0%B7%D0%B5%D1%80%D0%BE_%D0%90%D0%BB%D0%B0-%D0%9A%D0%BE%D0%BB.jpg" alt="Ala-Kul lake" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:%D0%9E%D0%B7%D0%B5%D1%80%D0%BE_%D0%90%D0%BB%D0%B0-%D0%9A%D0%BE%D0%BB.jpg" target="_blank" rel="noopener">Asel Kasymova</a>, CC BY-SA 4.0</small>
+  <p>A long turquoise lake between bare grey mountains, seen from high above.</p><p>You can only get there on foot. There are no beds at the lake, so you need a tent to sleep there. <a href="https://www.theplanetedit.com/ala-kul-trek/" target="_blank" rel="noopener">Read at theplanetedit.com</a></p><p><b>Also written</b> Ala-Kol, Alakol, Ala-Köl, Alakul</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.31772,78.53545" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-pass"><button aria-expanded="false" data-id="pass"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Lake_Ala_Kul_Trek_%28Kyrgyzstan%2C_August_2019%29_-_84_%2850565909316%29.jpg/500px-Lake_Ala_Kul_Trek_%28Kyrgyzstan%2C_August_2019%29_-_84_%2850565909316%29.jpg" alt="" loading="lazy"><span><strong>Ala-Kul pass</strong><em>перевал Ала-Куль</em><span class="seen">In 3 reels</span></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Lake_Ala_Kul_Trek_%28Kyrgyzstan%2C_August_2019%29_-_84_%2850565909316%29.jpg/500px-Lake_Ala_Kul_Trek_%28Kyrgyzstan%2C_August_2019%29_-_84_%2850565909316%29.jpg" alt="Ala-Kul pass" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Lake_Ala_Kul_Trek_%28Kyrgyzstan%2C_August_2019%29_-_84_%2850565909316%29.jpg" target="_blank" rel="noopener">Bruno Rijsman</a>, CC BY-SA 2.0</small>
+  <p>A path along a rocky ridge, with the lake far down on the right and a glacier behind it.</p><p>The highest point of the trek. Pages say anything from 3,850 to 3,920 m. The side towards Altyn-Arashan is steep, with loose stones. <a href="https://www.journalofnomads.com/ala-kul-trek/" target="_blank" rel="noopener">Read at journalofnomads.com</a></p><p><b>Also written</b> Ala-Kol pass, Panorama, Lookout, Viewpoint</p>
+  <p><b>In our reels</b></p><ul><li><a href="./#watch-TurPJYciIas">Eight days on foot, and then this lake, from second 0</a></li><li><a href="./#watch-fre6nfXxPhc">The only way down from Ala-Kul, from second 0</a></li><li><a href="./#watch-QMv8C3wp9MM">The Ala-Kul trek, day by day, from second 38</a></li></ul>
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.32639,78.54534" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-sirota"><button aria-expanded="false" data-id="sirota"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Trek-ala-kul-lake-6_%2850565150928%29.jpg/500px-Trek-ala-kul-lake-6_%2850565150928%29.jpg" alt="" loading="lazy"><span><strong>Sirota camp</strong><em>Сирота</em><span class="seen">In 1 reel</span></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Trek-ala-kul-lake-6_%2850565150928%29.jpg/500px-Trek-ala-kul-lake-6_%2850565150928%29.jpg" alt="Sirota camp" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Trek-ala-kul-lake-6_%2850565150928%29.jpg" target="_blank" rel="noopener">Bruno Rijsman</a>, CC BY-SA 2.0</small>
+  <p>White and grey yurts under the trees, next to the path.</p><p>There's more than one camp here. A bed with dinner and breakfast cost 4,500 som in 2026. <a href="https://www.theplanetedit.com/ala-kul-trek/" target="_blank" rel="noopener">Read at theplanetedit.com</a></p><p><b>Also written</b> Sirota Hut, Yurts, Yurt camp, Syrota</p>
+  <p><b>In our reels</b></p><ul><li><a href="./#watch-QMv8C3wp9MM">The Ala-Kul trek, day by day, from second 19</a></li></ul>
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.32546,78.49912" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bridge-2"><button aria-expanded="false" data-id="bridge-2"><span class="shot">No photo yet</span><span><strong>Second bridge</strong><em></em><span class="seen">In 1 reel</span></span></button><div class="more" hidden>
+  <p>The road mostly ends here. You cross on foot and go up to Sirota. Heavy rain can wash the bridge away. <a href="https://chasingadvntr.com/ala-kol-trek/" target="_blank" rel="noopener">Read at chasingadvntr.com</a></p><p><b>Also written</b> Footbridge, Hanging bridge, Suspension bridge, Trailhead</p>
+  <p><b>In our reels</b></p><ul><li><a href="./#watch-QMv8C3wp9MM">The Ala-Kul trek, day by day, from second 14</a></li></ul>
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.31772,78.47028" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-fall-lake"><button aria-expanded="false" data-id="fall-lake"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Trek-ala-kul-lake-9_%2850565154173%29.jpg/500px-Trek-ala-kul-lake-9_%2850565154173%29.jpg" alt="" loading="lazy"><span><strong>Waterfall below the lake</strong><em></em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Trek-ala-kul-lake-9_%2850565154173%29.jpg/500px-Trek-ala-kul-lake-9_%2850565154173%29.jpg" alt="Waterfall below the lake" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Trek-ala-kul-lake-9_%2850565154173%29.jpg" target="_blank" rel="noopener">Bruno Rijsman</a>, CC BY-SA 2.0</small>
+  <p>White water falling over a big round grey rock, just below the lake.</p><p>The path climbs around it, and then you see the lake. <a href="https://chasingadvntr.com/ala-kol-trek/" target="_blank" rel="noopener">Read at chasingadvntr.com</a></p><p><b>Also written</b> Waterfall, Kurgak-Tor</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.32396,78.51841" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-keldike-up"><button aria-expanded="false" data-id="keldike-up"><span class="shot">No photo yet</span><span><strong>Keldike yurt camp, under the pass</strong><em></em><span class="seen">In 1 reel</span></span></button><div class="more" hidden>
+  <p>Right below the pass. Another camp called Keldike is about 6 km further down. <a href="https://chasingadvntr.com/ala-kol-trek/" target="_blank" rel="noopener">Read at chasingadvntr.com</a></p><p><b>Also written</b> Yurts, Ala-Kul Yurt Camp, Keldeke</p>
+  <p><b>In our reels</b></p><ul><li><a href="./#watch-QMv8C3wp9MM">The Ala-Kul trek, day by day, from second 55</a></li></ul>
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.33078,78.55741" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tents-north"><button aria-expanded="false" data-id="tents-north"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Lake_Ala_Kul_Trek_%28Kyrgyzstan%2C_August_2019%29_-_91_%2850566044602%29.jpg/500px-Lake_Ala_Kul_Trek_%28Kyrgyzstan%2C_August_2019%29_-_91_%2850566044602%29.jpg" alt="" loading="lazy"><span><strong>Tent place on the north shore</strong><em></em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Lake_Ala_Kul_Trek_%28Kyrgyzstan%2C_August_2019%29_-_91_%2850566044602%29.jpg/500px-Lake_Ala_Kul_Trek_%28Kyrgyzstan%2C_August_2019%29_-_91_%2850566044602%29.jpg" alt="Tent place on the north shore" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Lake_Ala_Kul_Trek_%28Kyrgyzstan%2C_August_2019%29_-_91_%2850566044602%29.jpg" target="_blank" rel="noopener">Bruno Rijsman</a>, CC BY-SA 2.0</small>
+  <p>Light green tents in a row on the grass above the turquoise water.</p><p><b>Also written</b> Camping, Ala-Kol II</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.3189,78.52759" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-takyr-tor"><button aria-expanded="false" data-id="takyr-tor"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Lake_Ala_Kul_Trek_%28Kyrgyzstan%2C_August_2019%29_-_65_%2850565915051%29.jpg/500px-Lake_Ala_Kul_Trek_%28Kyrgyzstan%2C_August_2019%29_-_65_%2850565915051%29.jpg" alt="" loading="lazy"><span><strong>Takyr-Tor glacier</strong><em>Такыртор</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Lake_Ala_Kul_Trek_%28Kyrgyzstan%2C_August_2019%29_-_65_%2850565915051%29.jpg/500px-Lake_Ala_Kul_Trek_%28Kyrgyzstan%2C_August_2019%29_-_65_%2850565915051%29.jpg" alt="Takyr-Tor glacier" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Lake_Ala_Kul_Trek_%28Kyrgyzstan%2C_August_2019%29_-_65_%2850565915051%29.jpg" target="_blank" rel="noopener">Bruno Rijsman</a>, CC BY-SA 2.0</small>
+  <p>A wide grey glacier coming down beside a white peak, seen from the pass.</p><p><b>Also written</b> Glacier, Ice</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.29744,78.56977" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-karakol-peak"><button aria-expanded="false" data-id="karakol-peak"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Pik_Karakolskiy.JPG/500px-Pik_Karakolskiy.JPG" alt="" loading="lazy"><span><strong>Karakol peak</strong><em>пик Каракол · Каракол чокусу</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Pik_Karakolskiy.JPG/500px-Pik_Karakolskiy.JPG" alt="Karakol peak" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Pik_Karakolskiy.JPG" target="_blank" rel="noopener">Tadeáš Gregor</a>, CC BY-SA 3.0</small>
+  <p>A broad white mountain in the evening sun, with a glacier coming down in the middle.</p><p>The map says 5,216 m, but other pages say 5,281 m. <a href="https://caravanistan.com/kyrgyzstan/things-to-do/trekking/karakol/" target="_blank" rel="noopener">Read at caravanistan.com</a></p><p><b>Also written</b> Mountain, Pik Karakol</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.17243,78.46405" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ticket"><button aria-expanded="false" data-id="ticket"><span class="shot">No photo yet</span><span><strong>Ticket office at the second bridge</strong><em></em></span></button><div class="more" hidden>
+  <p>300 som for the park. One guide paid here and not at the gate. <a href="https://beyondwildplaces.com/guide-to-the-ala-kul-trek-kyrgyzstan/" target="_blank" rel="noopener">Read at beyondwildplaces.com</a></p><p><b>Also written</b> Entry fee, Park fee, Checkpoint</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.31762,78.47014" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-gate"><button aria-expanded="false" data-id="gate"><span class="shot">No photo yet</span><span><strong>Gate of Karakol park</strong><em></em></span></button><div class="more" hidden>
+  <p>The park costs about 300 som, and you pay in cash. <a href="https://www.theplanetedit.com/ala-kul-trek/" target="_blank" rel="noopener">Read at theplanetedit.com</a></p><p><b>Also written</b> Entrance, Park gate, Karakol National Park, Entry fee</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.44226,78.41561" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bus-101"><button aria-expanded="false" data-id="bus-101"><span class="shot">No photo yet</span><span><strong>Last stop of minibus 101</strong><em></em></span></button><div class="more" hidden>
+  <p>30 som from Karakol in 2026. <a href="https://www.theplanetedit.com/ala-kul-trek/" target="_blank" rel="noopener">Read at theplanetedit.com</a></p><p><b>Also written</b> Bus, Marshrutka</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.44406,78.41368" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bridge-1"><button aria-expanded="false" data-id="bridge-1"><span class="shot">No photo yet</span><span><strong>First bridge</strong><em></em></span></button><div class="more" hidden>
+  <p>A taxi costs about 1,500 to 2,000 som. People mix up the two bridges, so show the driver this point on the map. <a href="https://chasingadvntr.com/ala-kol-trek/" target="_blank" rel="noopener">Read at chasingadvntr.com</a></p><p><b>Also written</b> Bridge</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.39437,78.45377" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ski-top"><button aria-expanded="false" data-id="ski-top"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/%D0%93%D0%BE%D1%80%D0%BD%D0%BE%D0%BB%D1%8B%D0%B6%D0%BA%D0%B0.jpg/500px-%D0%93%D0%BE%D1%80%D0%BD%D0%BE%D0%BB%D1%8B%D0%B6%D0%BA%D0%B0.jpg" alt="" loading="lazy"><span><strong>Top of the ski base</strong><em></em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/%D0%93%D0%BE%D1%80%D0%BD%D0%BE%D0%BB%D1%8B%D0%B6%D0%BA%D0%B0.jpg/500px-%D0%93%D0%BE%D1%80%D0%BD%D0%BE%D0%BB%D1%8B%D0%B6%D0%BA%D0%B0.jpg" alt="Top of the ski base" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:%D0%93%D0%BE%D1%80%D0%BD%D0%BE%D0%BB%D1%8B%D0%B6%D0%BA%D0%B0.jpg" target="_blank" rel="noopener">Canikissou</a>, CC BY-SA 4.0</small>
+  <p>Snowy slopes with dark trees, and the flat land by Issyk-Kul far below.</p><p>At about 3,050 m, says the map. <a href="https://www.openstreetmap.org/node/7107456385" target="_blank" rel="noopener">Read at openstreetmap.org</a></p><p><b>Also written</b> Viewpoint, Panorama, Skiing</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.39017,78.47897" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-jashyl-kol"><button aria-expanded="false" data-id="jashyl-kol"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Jashyl-kol_Karakol.jpg/500px-Jashyl-kol_Karakol.jpg" alt="" loading="lazy"><span><strong>Jashyl-Kol lake</strong><em>Жашыл-Кол · Жашыл-Көл</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Jashyl-kol_Karakol.jpg/500px-Jashyl-kol_Karakol.jpg" alt="Jashyl-Kol lake" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Jashyl-kol_Karakol.jpg" target="_blank" rel="noopener">Kanay.west</a>, CC BY-SA 4.0</small>
+  <p>A small dark green lake with stones in the water, in the late sun.</p><p>In the mountains west of the gorge, not on the trek. <a href="https://www.openstreetmap.org/way/149241986" target="_blank" rel="noopener">Read at openstreetmap.org</a></p><p><b>Also written</b> Zhashyl-Kol, Green lake</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.34162,78.40998" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-djigit"><button aria-expanded="false" data-id="djigit"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Djigit_northface_from_Kultor_Glacier.jpg/500px-Djigit_northface_from_Kultor_Glacier.jpg" alt="" loading="lazy"><span><strong>Djigit peak</strong><em>пик Джигит</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Djigit_northface_from_Kultor_Glacier.jpg/500px-Djigit_northface_from_Kultor_Glacier.jpg" alt="Djigit peak" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Djigit_northface_from_Kultor_Glacier.jpg" target="_blank" rel="noopener">Tadeáš Gregor</a>, CC BY-SA 4.0</small>
+  <p>A steep white mountain behind dark stones and an old grey glacier.</p><p><b>Also written</b> Mountain, Jigit</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.18968,78.52795" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-fall-low"><button aria-expanded="false" data-id="fall-low"><span class="shot">No photo yet</span><span><strong>Lower waterfall on the climb</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Waterfall</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.32577,78.50872" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-aziz"><button aria-expanded="false" data-id="aziz"><span class="shot">No photo yet</span><span><strong>Aziz tent camp</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Aziz Camp Site, Camping</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.31974,78.52758" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tents-shore"><button aria-expanded="false" data-id="tents-shore"><span class="shot">No photo yet</span><span><strong>Tent place by the shore</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Camping</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.31914,78.52863" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tents-fall"><button aria-expanded="false" data-id="tents-fall"><span class="shot">No photo yet</span><span><strong>Tent places above the waterfall</strong><em></em></span></button><div class="more" hidden>
+  <p>Several free spots, says the map. One hiker found it crowded and windy. <a href="https://beyondwildplaces.com/guide-to-the-ala-kul-trek-kyrgyzstan/" target="_blank" rel="noopener">Read at beyondwildplaces.com</a></p><p><b>Also written</b> Camping</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.32237,78.52063" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tents-west"><button aria-expanded="false" data-id="tents-west"><span class="shot">No photo yet</span><span><strong>Tent place at the west end of the lake</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Camping</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.32184,78.52237" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tents-west-2"><button aria-expanded="false" data-id="tents-west-2"><span class="shot">No photo yet</span><span><strong>Second tent place at the west end</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Camping</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.3216,78.52336" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-spring-west"><button aria-expanded="false" data-id="spring-west"><span class="shot">No photo yet</span><span><strong>Spring at the west end</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Water, Drinking water</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.32145,78.52318" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-spring-north"><button aria-expanded="false" data-id="spring-north"><span class="shot">No photo yet</span><span><strong>Spring on the north shore</strong><em></em></span></button><div class="more" hidden>
+  <p>Marked with a stick. It can move from season to season, says the map. <a href="https://www.openstreetmap.org/node/9906033836" target="_blank" rel="noopener">Read at openstreetmap.org</a></p><p><b>Also written</b> Water</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.3199,78.52608" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-spring-east"><button aria-expanded="false" data-id="spring-east"><span class="shot">No photo yet</span><span><strong>Spring near the climb to the pass</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Water</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.31901,78.53286" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-heart"><button aria-expanded="false" data-id="heart"><span class="shot">No photo yet</span><span><strong>Little Heart lake</strong><em>Сердечко</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Serdechko, Heart lake</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.30749,78.55484" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-panoramny"><button aria-expanded="false" data-id="panoramny"><span class="shot">No photo yet</span><span><strong>Panoramny pass</strong><em>перевал Панорамный</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Pass</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.31276,78.51863" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-sirota-lake"><button aria-expanded="false" data-id="sirota-lake"><span class="shot">No photo yet</span><span><strong>Small lake below Sirota</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Pond</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.32489,78.49571" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tents-sirota"><button aria-expanded="false" data-id="tents-sirota"><span class="shot">No photo yet</span><span><strong>Tent place on the way to Sirota</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Camping</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.32003,78.48053" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-forest-gate"><button aria-expanded="false" data-id="forest-gate"><span class="shot">No photo yet</span><span><strong>Forest Gate cafe</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Cafe, Food</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.31757,78.47032" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kerben-2"><button aria-expanded="false" data-id="kerben-2"><span class="shot">No photo yet</span><span><strong>Kerben yurt camp, Karakol gorge</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Yurts</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.31539,78.47166" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-paid-camp"><button aria-expanded="false" data-id="paid-camp"><span class="shot">No photo yet</span><span><strong>Karakol campsite</strong><em></em></span></button><div class="more" hidden>
+  <p>200 som, says the map. <a href="https://www.openstreetmap.org/node/3702916006" target="_blank" rel="noopener">Read at openstreetmap.org</a></p><p><b>Also written</b> Camping, Tents</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.31505,78.47059" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-view-bridge"><button aria-expanded="false" data-id="view-bridge"><span class="shot">No photo yet</span><span><strong>Lookout above the second bridge</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Viewpoint</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.31851,78.46947" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-footbridge"><button aria-expanded="false" data-id="footbridge"><span class="shot">No photo yet</span><span><strong>Footbridge south of the second bridge</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Bridge</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.31473,78.46902" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-yurt-village"><button aria-expanded="false" data-id="yurt-village"><span class="shot">No photo yet</span><span><strong>Karakol Yurt Village</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Yurts</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.4325,78.42091" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-etno"><button aria-expanded="false" data-id="etno"><span class="shot">No photo yet</span><span><strong>Ala-Kol Etno</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Hotel</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.42878,78.43066" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-jaisan"><button aria-expanded="false" data-id="jaisan"><span class="shot">No photo yet</span><span><strong>Jaisan</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Hotel</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.42521,78.4351" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tents-first"><button aria-expanded="false" data-id="tents-first"><span class="shot">No photo yet</span><span><strong>Tent place near the first bridge</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Camping</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.39663,78.45334" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-parking-mid"><button aria-expanded="false" data-id="parking-mid"><span class="shot">No photo yet</span><span><strong>Parking in the gorge</strong><em></em></span></button><div class="more" hidden>
+  <p>From here the road is too rough for most 4x4 cars, says the map. <a href="https://www.openstreetmap.org/node/10960130705" target="_blank" rel="noopener">Read at openstreetmap.org</a></p><p><b>Also written</b> Car park</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.3797,78.46102" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tents-mid"><button aria-expanded="false" data-id="tents-mid"><span class="shot">No photo yet</span><span><strong>Tent place by the parking</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Camping</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.38057,78.46194" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-spring-gorge"><button aria-expanded="false" data-id="spring-gorge"><span class="shot">No photo yet</span><span><strong>Spring by the road in the gorge</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Water</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.36348,78.47124" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tents-gorge"><button aria-expanded="false" data-id="tents-gorge"><span class="shot">No photo yet</span><span><strong>Tent place further up the gorge</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Camping</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.35581,78.47238" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-spring-road"><button aria-expanded="false" data-id="spring-road"><span class="shot">No photo yet</span><span><strong>Spring in the middle of the road</strong><em></em></span></button><div class="more" hidden>
+  <p>Clear water comes out of the ground here, says the map. <a href="https://www.openstreetmap.org/node/6426188514" target="_blank" rel="noopener">Read at openstreetmap.org</a></p><p><b>Also written</b> Water</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.35403,78.47102" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-view-gorge"><button aria-expanded="false" data-id="view-gorge"><span class="shot">No photo yet</span><span><strong>Lookout in the gorge</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Viewpoint</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.3389,78.46767" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-falls-gorge"><button aria-expanded="false" data-id="falls-gorge"><span class="shot">No photo yet</span><span><strong>Two waterfalls in the gorge</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Waterfall</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.32675,78.46185" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tents-up"><button aria-expanded="false" data-id="tents-up"><span class="shot">No photo yet</span><span><strong>Free tent place up the gorge</strong><em></em></span></button><div class="more" hidden>
+  <p>Room for about ten tents, says the map. <a href="https://www.openstreetmap.org/node/12120475889" target="_blank" rel="noopener">Read at openstreetmap.org</a></p><p><b>Also written</b> Camping</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.3058,78.48161" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-climbers"><button aria-expanded="false" data-id="climbers"><span class="shot">No photo yet</span><span><strong>Climbers' campsite</strong><em></em></span></button><div class="more" hidden>
+  <p>You pay to camp here, says the map. <a href="https://www.openstreetmap.org/node/5819776853" target="_blank" rel="noopener">Read at openstreetmap.org</a></p><p><b>Also written</b> Camping, Base camp, Alpine camp</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.30257,78.48468" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-spring-up"><button aria-expanded="false" data-id="spring-up"><span class="shot">No photo yet</span><span><strong>Drinking water up the gorge</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Spring, Water</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.29976,78.48555" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tents-wild"><button aria-expanded="false" data-id="tents-wild"><span class="shot">No photo yet</span><span><strong>Wild tent place up the gorge</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Camping</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.29285,78.48922" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-view-up"><button aria-expanded="false" data-id="view-up"><span class="shot">No photo yet</span><span><strong>Lookout near the Karakol glacier</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Viewpoint</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.26567,78.49167" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-devils-stone"><button aria-expanded="false" data-id="devils-stone"><span class="shot">No photo yet</span><span><strong>Devil's stone</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Rock</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.24617,78.48499" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-przhevalsky"><button aria-expanded="false" data-id="przhevalsky"><span class="shot">No photo yet</span><span><strong>Przhevalsky peak</strong><em>пик Пржевальского</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Mountain</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.34453,78.52933" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-askat"><button aria-expanded="false" data-id="askat"><span class="shot">No photo yet</span><span><strong>Askat camp, Keldike</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Yurts, Keldeke</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.3304,78.555" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tents-keldike"><button aria-expanded="false" data-id="tents-keldike"><span class="shot">No photo yet</span><span><strong>Tent place under the pass</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Camping</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.33092,78.55835" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-spring-keldike"><button aria-expanded="false" data-id="spring-keldike"><span class="shot">No photo yet</span><span><strong>Spring under the pass</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Water</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.3309,78.55701" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tents-keldike-2"><button aria-expanded="false" data-id="tents-keldike-2"><span class="shot">No photo yet</span><span><strong>Tent place below Keldike</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Camping</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.33309,78.57156" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-spring-keldike-2"><button aria-expanded="false" data-id="spring-keldike-2"><span class="shot">No photo yet</span><span><strong>Spring below Keldike</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Water</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.3331,78.56753" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ford-keldike"><button aria-expanded="false" data-id="ford-keldike"><span class="shot">No photo yet</span><span><strong>Stream crossing below Keldike</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Ford</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.34306,78.60178" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ski-base"><button aria-expanded="false" data-id="ski-base"><span class="shot">No photo yet</span><span><strong>Karakol ski base</strong><em>горнолыжная база «Каракол»</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Ski resort, Skiing, Chairlift</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=42.3968,78.47064" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li></ul>
+    <p class="foot">Points and names: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, under the Open Database License. Photos: Wikimedia Commons, with the name of each photographer under the photo.</p>
+  </div>
+  <div id="map" role="region" aria-label="Map of the places"></div>
+</main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin></script>
 <script>const YEAR = [1,2,3,4,5,6,7,8,9,10,11,12];</script>
-<script src="watch.js?v=202701010426"></script>
-<script src="places-ala-kul.js?v=202701010426"></script>
+<script src="watch.js?v=202701011553"></script>
+<script src="places-ala-kul.js?v=202701011553"></script>
 <script>const CITY = { id: "ala-kul", name: "Ala-Kul", at: innerWidth < 800 ? [42.322, 78.512] : [42.324, 78.517], zoom: innerWidth < 800 ? 12 : 13, near: 60, lead: "The lake, the pass, the bridges, yurt camps, tent places and springs on the trek and in the Karakol gorge, each with its own point on the map.", kinds: { nature: "Water, lookouts and peaks", landmark: "On the road and the path" } }, PLACES = ALA_KUL;</script>
-<script src="places-list.js?v=202701010426"></script>
+<script src="places-list.js?v=202701011553"></script>
 </body>
 </html>
