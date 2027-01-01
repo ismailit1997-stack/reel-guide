@@ -271,7 +271,7 @@ function reelBox(id) {
 function optionCard(x, o) {
   const open = optionOpen(x, o);
   return `<li class="option ${open ? "" : "shut"}"><p class="close ${o.close}">${CLOSE[o.close]}${open ? "" : `, not in ${month()}`}</p><p class="name">${esc(o.who)}</p><p class="match ${o.match}">${MATCH[o.match]}</p>
-    ${o.price ? `<p class="price">${esc(o.price)}</p>` : ""}<p>${esc(o.text)}</p>
+    ${o.price ? `<p class="price">${money(esc(o.price))}</p>` : ""}<p>${esc(o.text)}</p>
     <a class="go" href="${esc(o.link)}" ${o.link.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>${esc(o.linkText)}</a></li>`;
 }
 const eatNear = x => { const trip = EXPERIENCES.find(y => y.id === x.id), town = Object.keys(TOWNS).find(t => near(t)(trip)), list = town ? eatAt(town) : []; return list.length ? `<section><h3>Where to eat in ${TOWNS[town]}</h3><ul>${list.map(foodRow).join("")}</ul></section>` : ""; };
@@ -286,7 +286,7 @@ function expView(x) {
     <header class="place"><p class="where">${esc(p.name)}<button class="link see-map" data-map>See on the map</button></p><h1>${whole(x.title)}</h1><p>${esc(x.about)}</p></header>${x.versions ? versionPicker(x) : ""}
     <div class="answer ${kind}"><p><strong>${esc(big)}</strong></p>${small ? `<p>${esc(small)}</p>` : ""}</div>${saveBox()}
     ${instead.length ? `<section><h3>Good in ${month()} instead</h3><ul>${instead.map(row).join("")}</ul></section>` : ""}
-    <section id="guides"><h3>Who can take you</h3><dl class="facts"><div><dt>Rough price</dt><dd>${esc(x.price)}</dd></div><div><dt>Time</dt><dd>${esc(x.days)}</dd></div><div><dt>Difficulty</dt><dd>${esc(x.level)}</dd></div><div><dt>Starts in</dt><dd>${esc(x.start)}</dd></div></dl>
+    <section id="guides"><h3>Who can take you</h3><dl class="facts"><div><dt>Rough price</dt><dd>${money(esc(x.price))}</dd></div><div><dt>Time</dt><dd>${esc(x.days)}</dd></div><div><dt>Difficulty</dt><dd>${esc(x.level)}</dd></div><div><dt>Starts in</dt><dd>${esc(x.start)}</dd></div></dl>
       <ul class="options">${(top.length ? top : rest).map(o => optionCard(x, o)).join("")}</ul>
       ${top.length && rest.length ? `<details class="rest"><summary>${rest.length === 1 ? "One more option" : `${rest.length} more options`}</summary><ul class="options">${rest.map(o => optionCard(x, o)).join("")}</ul></details>` : ""}<div id="near-guides">${nearGuides(p)}</div></section>
     ${x.ride ? rideSection() : `<section class="watch"><h3>${x.reels.length > 1 ? `${x.reels.length} reels of this` : "The reel"}</h3>

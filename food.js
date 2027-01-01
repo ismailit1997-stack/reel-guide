@@ -57,11 +57,11 @@ const theFood = () => FOOD.find(f => f.id === state.food);
 const eatAt = place => FOOD.filter(f => f.place === place);
 const near = town => x => x.start.includes(TOWNS[town]);
 const wantedFood = f => (!state.tag || state.tag === EAT) && state.text.toLowerCase().split(/\s+/).every(w => [f.title, f.about, f.name, TOWNS[f.place], "restaurant cafe café food eat", ...f.ordered.map(o => o.name)].join(" ").toLowerCase().includes(w));
-const foodRow = f => `<li><button class="row" data-food="${f.id}"><i class="thumb eat" aria-hidden="true"><img src="https://i.ytimg.com/vi/${f.video.id}/mq2.jpg" alt="" loading="lazy" onerror="this.remove()"></i><span class="row-text"><strong>${esc(f.title)}</strong><span>${TOWNS[f.place]}</span><em>${esc(f.ordered.at(-1).price || f.paid || "Open " + f.hours)}</em></span></button></li>`;
+const foodRow = f => `<li><button class="row" data-food="${f.id}"><i class="thumb eat" aria-hidden="true"><img src="https://i.ytimg.com/vi/${f.video.id}/mq2.jpg" alt="" loading="lazy" onerror="this.remove()"></i><span class="row-text"><strong>${esc(f.title)}</strong><span>${TOWNS[f.place]}</span><em>${money(esc(f.ordered.at(-1).price || f.paid || "Open " + f.hours), { press: false })}</em></span></button></li>`;
 
 function dishes(f) {
   const played = f.ordered.filter(o => "sec" in o);
-  return f.ordered.map(o => { const k = played.indexOf(o), inside = `<span class="dish-text"><strong>${esc(o.name)}</strong><span>${esc(o.text)}</span>${o.price ? `<b>${esc(o.price)}</b>` : ""}</span>${k < 0 ? "" : `<small>${clock(o.sec)}</small>`}`;
+  return f.ordered.map(o => { const k = played.indexOf(o), inside = `<span class="dish-text"><strong>${esc(o.name)}</strong><span>${esc(o.text)}</span>${o.price ? `<b>${money(esc(o.price), { press: false })}</b>` : ""}</span>${k < 0 ? "" : `<small>${clock(o.sec)}</small>`}`;
     return `<li>${k < 0 ? `<div>${inside}</div>` : SHARED ? `<a href="${yt(f.video.id, o.sec)}" target="_blank" rel="noopener">${inside}</a>` : `<button data-step="${k}" aria-pressed="false">${inside}</button>`}</li>`; }).join("");
 }
 function foodView(f) {

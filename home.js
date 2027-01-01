@@ -102,7 +102,7 @@ document.addEventListener("click", e => {
   const b = e.target.closest?.("a, button"); if (!b) return; const d = b.dataset;
   if (d.watch) { e.preventDefault(); return openWatch(d.watch); }
   if (d.go && b.matches("a")) { e.preventDefault(); return goView(d.go); }
-  if ("loud" in d) { feed.muted = !feed.muted; clips.tube?.mute(feed.muted); return paintLoud(); }
+  if ("loud" in d) { feed.muted = !feed.muted; sound.front = !feed.muted; sound.saved = feed.muted ? "off" : "on"; clips.tube?.mute(feed.muted); return paintLoud(); }
   if (d.swap) { // another reel from the same place
     const box = b.closest(".band"), h = box.querySelector(".clip"), r = WATCH.find(r => r.id === d.swap), t = box.querySelector(".now-title"); if (clips.host === h) stopClip(); stopSpot();
     h.dataset.clip = r.id; h.innerHTML = shotOf(r); allOf("[data-swap]", box).forEach(x => x.setAttribute("aria-pressed", x === b)); t.textContent = r.title; t.dataset.watch = r.id; t.setAttribute("href", "#watch-" + r.id); clips.want = h; return chooseClip();

@@ -38,7 +38,7 @@ function spotWhen(id) {
 }
 // Where two sources say different things, both are shown
 const spotDiffer = (p, part) => (p.differ || []).filter(d => d.part === part).map(d => `<div class="differ"><h4>${esc(d.about)} Sources don't agree</h4><ul>${d.says.map(s => `<li>${esc(s.text)} ${out(s.link, esc(s.by))}</li>`).join("")}</ul>${d.so ? `<p>${esc(d.so)}</p>` : ""}</div>`).join("");
-const spotWays = p => `<ul class="ways">${p.ways.map(w => `<li><div><strong>${esc(w.how)}</strong><p>${esc(w.text)}</p></div><dl>${w.time ? `<div><dt>Time</dt><dd>${esc(w.time)}</dd></div>` : ""}<div><dt>Cost</dt><dd>${w.cost ? esc(w.cost) : "We don't know"}${w.on ? ` <small>${esc(w.on)}</small>` : ""}</dd></div></dl></li>`).join("")}</ul>${spotDiffer(p, "ways")}`;
+const spotWays = p => `<ul class="ways">${p.ways.map(w => `<li><div><strong>${esc(w.how)}</strong><p>${esc(w.text)}</p></div><dl>${w.time ? `<div><dt>Time</dt><dd>${esc(w.time)}</dd></div>` : ""}<div><dt>Cost</dt><dd>${w.cost ? money(esc(w.cost)) : "We don't know"}${w.on ? ` <small>${esc(w.on)}</small>` : ""}</dd></div></dl></li>`).join("")}</ul>${spotDiffer(p, "ways")}`;
 // Everybody we know who takes people here: our own list, then the options on the pages about things to do, then companies that posted a reel
 function takers(id) {
   const same = (a, b) => a.toLowerCase().replace(/[^a-z0-9]/g, "") === b.toLowerCase().replace(/[^a-z0-9]/g, ""), list = INFO[id].take.map(t => ({ ...t }));
@@ -51,7 +51,7 @@ const linkWord = l => l.startsWith("tel:") ? "Call" : l.includes("youtube.com") 
 function spotWho(id) {
   const p = INFO[id], list = takers(id);
   return `<div class="own ${p.own.ok ? "yes" : ""}"><h3>${p.own.ok ? "You can go on your own" : "Not easy on your own"}</h3><p>${esc(p.own.text)}</p></div>
-    ${list.length ? `<h3>Companies and local offices we know</h3><ul class="takers">${list.map(t => `<li><div><strong>${esc(t.who)}</strong>${t.posted ? `<b class="posted">Posted a reel from here</b>` : ""}<p>${esc(t.what)}</p>${t.price ? `<p class="cost">${esc(t.price)}${t.on ? ` <small>${esc(t.on)}</small>` : ""}</p>` : ""}</div>${out(t.link, linkWord(t.link))}</li>`).join("")}</ul>` : `<p>We haven't found a company with this trip on its own page yet.</p>`}
+    ${list.length ? `<h3>Companies and local offices we know</h3><ul class="takers">${list.map(t => `<li><div><strong>${esc(t.who)}</strong>${t.posted ? `<b class="posted">Posted a reel from here</b>` : ""}<p>${esc(t.what)}</p>${t.price ? `<p class="cost">${money(esc(t.price))}${t.on ? ` <small>${esc(t.on)}</small>` : ""}</p>` : ""}</div>${out(t.link, linkWord(t.link))}</li>`).join("")}</ul>` : `<p>We haven't found a company with this trip on its own page yet.</p>`}
     <p class="small-note">Nobody pays to be on this list. We haven't travelled with these companies, so check the price and what's included before you pay.</p>${spotDiffer(p, "who")}`;
 }
 const spotCard = r => `<li data-spotreel="${r.id}"><div class="spot-film"><button data-spotplay="${r.id}" aria-label="Play ${esc(r.title)}, by ${esc(r.by)}"><img src="${poster(r)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${r.id}/hqdefault.jpg'"><i aria-hidden="true">${icon("play")}</i></button></div>
@@ -61,16 +61,16 @@ const SEE = { talas: "We have a list of about 100 places in and around Talas: Ma
 const SEE_TITLE = { talas: "What to see in and around Talas", naryn: "What to see in and around Naryn", uzgen: "What to see in Uzgen", arslanbob: "What to see in Arslanbob", "issyk-kul": "What to see around the lake", "ala-archa": "What to see in the park", arashan: "What to see in the valley", "ala-kul": "Places on the trek", "song-kul": "What to see around the lake", "kel-suu": "At the lake and on the way", "tash-rabat": "What else to see around here" };
 const SEE_IN = { skazka: "issyk-kul", "jeti-oguz": "issyk-kul", bokonbayevo: "issyk-kul", "ak-say": "issyk-kul" };
 // The parts of a finished page: see, sleep and eat are lists with a price and where it comes from. Beyond "first" rows the rest is folded away
-const spotFact = f => `<li><div><strong>${esc(f.name)}</strong>${f.cost ? `<b>${esc(f.cost)}</b>` : ""}</div><p>${esc(f.text)}</p><small>${f.hours ? `${esc(f.hours)}. ` : ""}${out(f.link, esc(f.by))}${f.on ? `, ${esc(f.on)}` : ""}</small></li>`;
+const spotFact = f => `<li><div><strong>${esc(f.name)}</strong>${f.cost ? `<b>${money(esc(f.cost))}</b>` : ""}</div><p>${esc(f.text)}</p><small>${f.hours ? `${esc(f.hours)}. ` : ""}${out(f.link, esc(f.by))}${f.on ? `, ${esc(f.on)}` : ""}</small></li>`;
 const spotFacts = (list, first = 4) => `<ul class="finds">${list.slice(0, first).map(spotFact).join("")}</ul>${list.length > first ? `<details class="rest"><summary>Show ${list.length - first} more</summary><ul class="finds">${list.slice(first).map(spotFact).join("")}</ul></details>` : ""}`;
-const spotMoney = p => `${p.money.trips.map(t => `<div class="sum"><h3>${esc(t.how)}</h3><dl>${t.parts.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}<div class="all"><dt>Together</dt><dd>${esc(t.all)}</dd></div></dl></div>`).join("")}<p class="small-note">${esc(p.money.note)}</p>`;
+const spotMoney = p => `${p.money.trips.map(t => `<div class="sum"><h3>${esc(t.how)}</h3><dl>${t.parts.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${money(esc(b))}</dd></div>`).join("")}<div class="all"><dt>Together</dt><dd>${money(esc(t.all))}</dd></div></dl></div>`).join("")}<p class="small-note">${esc(p.money.note)}</p>`;
 const SPOT_JUMP = [["when", "When to go"], ["first", "For beginners"], ["see", "What to see"], ["ways", "Getting there"], ["money", "Whole cost"], ["sleep", "Sleep"], ["eat", "Eat"], ["who", "Who can take you"], ["reels", "Reels"], ["near", "Map"]]; // the buttons at the top of a finished page
 function spotView(id) {
   const w = WHERE[id], p = INFO[id], reels = spotReels(id), eat = eatAt(id), things = EXPERIENCES.filter(x => x.place === id || x.id === w.exp);
   const part = (name, title, html) => `<section class="spot-part" id="spot-${name}"><h2>${title}</h2><div>${html}</div></section>`;
   return `<div class="bar-top">${backButton()}${whenBox()}</div>${band(id, { top: true, first: id === "bishkek" ? BAZAAR : "" })}<article class="spot">
     ${newsBox("spot", id)}
-    <dl class="glance"><div><dt>Best months</dt><dd>${esc(p.glance.best)}</dd></div><div><dt>Fewest days from Bishkek</dt><dd>${w.days ? count(w.days, "day") : "We don't know"}${id === "bishkek" ? "" : `<small>there and back</small>`}</dd></div><div><dt>Cost</dt><dd>${esc(p.glance.cost)}</dd></div><div><dt>How hard</dt><dd>${esc(p.glance.hard)}</dd></div></dl>
+    <dl class="glance"><div><dt>Best months</dt><dd>${esc(p.glance.best)}</dd></div><div><dt>Fewest days from Bishkek</dt><dd>${w.days ? count(w.days, "day") : "We don't know"}${id === "bishkek" ? "" : `<small>there and back</small>`}</dd></div><div><dt>Cost</dt><dd>${money(esc(p.glance.cost))}</dd></div><div><dt>How hard</dt><dd>${esc(p.glance.hard)}</dd></div></dl>
     ${p.first ? `<nav class="jump" aria-label="Parts of this page">${SPOT_JUMP.map(([to, text]) => `<button data-spotgo="${to}">${text}</button>`).join("")}</nav>` : ""}
     ${part("when", "Can you go?", spotWhen(id))}
     ${p.first ? part("first", "Can a beginner do it?", `<ul class="know">${p.first.map(k => `<li>${esc(k)}</li>`).join("")}</ul>`) : ""}
@@ -135,11 +135,11 @@ function mountSpot(id) {
 }
 // The map of all reels comes back as it was: same spot, same filters, same open card
 let mapWas = null;
-function rememberMap() { if (wideMap) mapWas = { at: wideMap.getCenter(), zoom: wideMap.getZoom(), ids: peek.ids, name: $("#peek h2")?.textContent, y: [$("#explore").scrollTop, $(".explore-list").scrollTop, $("#peek").scrollTop] }; }
+function rememberMap() { if (wideMap) mapWas = { trip: tripOn.id && { ...tripOn }, at: wideMap.getCenter(), zoom: wideMap.getZoom(), ids: peek.ids, name: $("#peek h2")?.textContent, y: [$("#explore").scrollTop, $(".explore-list").scrollTop, $("#peek").scrollTop] }; }
 function restoreMap() { // true when there was something to go back to
   const was = mapWas; mapWas = null; if (!was) return false;
   wideMap.invalidateSize({ pan: false }); wideMap.setView(was.at, was.zoom, { animate: false }); drawExplore();
-  if (was.ids) openPeek(was.ids, variedReels(watchList("place").filter(r => was.ids.includes(r.place))), was.name);
+  if (was.trip) openTrip(was.trip.id, was.trip); else if (was.ids) openPeek(was.ids, variedReels(watchList("place").filter(r => was.ids.includes(r.place))), was.name);
   [$("#explore"), $(".explore-list"), $("#peek")].forEach((el, i) => { el.scrollTop = was.y[i]; }); return true;
 }
 // Links to a place, anywhere on the site. With Ctrl, Shift or the middle button the browser opens a new tab as usual

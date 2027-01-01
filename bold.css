@@ -21,6 +21,9 @@
 .bold .bar .ok { background:var(--season); color:#6d0a1b; } .bold .bar .best, .bold .legend .best::before { background:var(--red); color:#fff; } .bold .bar .mine { box-shadow:0 0 0 2px #fff, 0 0 0 4.5px var(--black); } .bold .year .mine { background:#ffe9a8; } .bold .legend .ok::before { background:var(--season); }
 .bold :is(.switch, .reel, .steps, .dishes) :is(small, span) { color:inherit; } .bold .reel { color:var(--soft); }
 
+.bold #money-box { --card:#fff; --ice:#f5e9ec; --soft:#6d5a60; } .bold #money-box [data-coin] { border-radius:8px; } .bold #money-box [data-coin][aria-pressed=true] { background:var(--black); color:#fff; }
+
+.bold #explore.trip { --when:#14663f; --way:#0b5f73; --cost:#a33a0a; } .bold .trip-facts .sec-when { background:#def1e4; } .bold .trip-facts .sec-way { background:#d9eef2; } .bold .trip-facts .sec-cost { background:#ffe5d6; } .bold .trip-facts .sec-hard { background:#f5e9ec; } .bold .trip-stops b { background:var(--black); color:#fff; } .bold .trip-facts > div, .bold .trip-stops button { border-radius:8px; }
 /* Menu */
 .bold :is(.top, .menu) { background:var(--red); color:#fff; } .bold .logo { border-radius:8px; background:var(--sun); color:var(--black); font-weight:900; font-stretch:115%; }
 .bold :is(#tabs a, #mine) { border-radius:8px; color:#fff; font-weight:600; } .bold :is(#tabs a:hover, #mine:hover) { background:#a50c25; color:#fff; } .bold :is(.top, .menu) [aria-current=page], .bold body:is([data-view=place], [data-view=reels]) .top [aria-current=page] { background:#fff; color:var(--red) !important; } .bold #mine b { background:var(--sun); color:var(--black); }

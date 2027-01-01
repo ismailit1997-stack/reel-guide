@@ -47,27 +47,28 @@ const icon = n => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[n
 
 /* A YouTube player in a box. Only one is ever playing on the page */
 function tube(box, on) {
-  const me = { muted: true }; let p = null, ready = false, want = null, dead = false, late = 0;
+  const me = { muted: true }; let p = null, ready = false, want = null, dead = false, late = 0, loud = 0, calmly = false; // loud: when the sound went on. An iPhone that refuses it stops the video
   const show = yes => box.classList.toggle("on", yes);
   const mine = () => p?.getVideoData?.()?.video_id === want?.id;
-  const go = () => { p.loadVideoById({ videoId: want.id, startSeconds: want.from || want.start || 0, ...(want.end ? { endSeconds: want.end } : {}) }); me.muted ? p.mute() : p.unMute(); };
+  const go = () => { p.loadVideoById({ videoId: want.id, startSeconds: want.from || want.start || 0, ...(want.end ? { endSeconds: want.end } : {}) }); if (me.muted) return p.mute(); p.unMute(); loud = Date.now(); clearTimeout(me.try); me.try = setTimeout(() => { if (!dead && !me.muted && ![1, 2, 3].includes(p?.getPlayerState?.())) quiet(); }, 5000); };
+  const quiet = () => { loud = 0; wait(); me.mute(true); on.muted?.(); p.playVideo(); };
   // When it doesn't start by itself, show YouTube's own player so it can be tapped
-  const wait = () => { clearTimeout(late); late = setTimeout(() => { if (!dead && want && p?.getPlayerState?.() !== 1) { show(true); on.stuck?.(); } }, 6000); };
+  const wait = () => { clearTimeout(late); late = setTimeout(() => { if (!dead && want && p?.getPlayerState?.() !== 1) { box.classList.remove("plays"); show(true); on.stuck?.(); } }, 6000); };
   box.innerHTML = "<div></div>"; show(false);
   me.load = (id, start, end, from) => { want = { id, start, end, from }; // from: go on from this second, the first time
-    show(false); wait(); if (ready) go(); };
+    box.classList.remove("plays"); show(false); wait(); if (ready) go(); };
   me.time = () => ready && mine() ? p.getCurrentTime?.() : undefined;
   me.seek = s => { if (ready) { p.seekTo(s, true); p.playVideo(); } };
-  me.pause = yes => { if (ready) yes ? p.pauseVideo() : p.playVideo(); };
-  me.mute = yes => { me.muted = yes; if (ready) yes ? p.mute() : (p.unMute(), p.setVolume(100)); };
-  me.stop = () => { dead = true; clearTimeout(late); try { p?.destroy(); } catch {} box.innerHTML = ""; show(false); };
+  me.pause = yes => { calmly = yes; if (ready) yes ? p.pauseVideo() : p.playVideo(); };
+  me.mute = yes => { me.muted = yes; if (ready) yes ? p.mute() : (p.unMute(), p.setVolume(100), loud = Date.now()); };
+  me.stop = () => { dead = true; clearTimeout(late); clearTimeout(me.try); try { p?.destroy(); } catch {} box.innerHTML = ""; show(false); };
   youtube().then(() => {
     if (dead) return;
     p = new YT.Player(box.firstElementChild, { host: "https://www.youtube-nocookie.com", width: "100%", height: "100%", playerVars: { autoplay: 1, mute: 1, controls: 0, playsinline: 1, rel: 0, fs: 0, iv_load_policy: 3, disablekb: 1 },
       events: { onReady: () => { ready = true; p.getIframe().title = "The reel, from YouTube"; if (want) go(); },
         onStateChange: ({ data }) => { if (dead || !mine()) return;
-          if (data === 1) { clearTimeout(late); show(true); on.play?.(); } else if (data === 2) on.pause?.(); else if (data === 0) on.end ? on.end() : me.seek(want.start || 0); },
-        onAutoplayBlocked: () => { if (!me.muted) { me.mute(true); on.muted?.(); p.playVideo(); } else { show(true); on.stuck?.(); } },
+          if (data === 1) { clearTimeout(late); show(true); box.classList.add("plays"); on.play?.(); } else if (data === 2) { if (!me.muted && !calmly && Date.now() - loud < 1500) return quiet(); on.pause?.(); } else if (data === 0) on.end ? on.end() : me.seek(want.start || 0); },
+        onAutoplayBlocked: () => { if (!me.muted) quiet(); else { box.classList.remove("plays"); show(true); on.stuck?.(); } },
         onError: () => { clearTimeout(late); on.fail?.(); } } });
   }, () => on.fail?.());
   return me;
@@ -94,6 +95,23 @@ function onlyView() {
 }
 function cutPick(k) { pick[k] = k === "views" ? 0 : ""; }
 function takeChip(c) { const on = chipOn(c); if (!c) return clearPick(); pick.near = c === "near" && !on; pick.tag = c !== "near" && !on ? c : ""; }
+
+/* Sound. A tap on a reel plays it with sound, as on YouTube. Somebody who turned it off keeps it off, also the next time.
+   A browser can refuse sound on a page nobody touched yet. Then it plays without, and the next tap turns it on */
+const sound = { key: "reel-sound", tapped: false, blocked: false, front: false, tries: 0, at: 0,
+  get saved() { try { return localStorage.getItem(this.key); } catch { return null; } }, set saved(v) { try { localStorage.setItem(this.key, v); } catch {} },
+  wanted() { return this.saved ? this.saved === "on" : this.tapped; } };
+function turnSound(on) { sound.saved = on ? "on" : "off"; sound.blocked = false; feed.muted = !on; feed.tube?.mute(!on); drawRail(); }
+["click", "touchend"].forEach(type => document.addEventListener(type, e => {
+  if (!sound.blocked || sound.tries > 1 || document.body.dataset.view !== "reels" || e.target.closest?.("[data-sound]") || navigator.userActivation?.isActive === false) return;
+  sound.blocked = false; sound.tries++; sound.at = Date.now(); feed.muted = false; feed.tube?.mute(false); drawRail();
+}, { passive: true }));
+// A tap anywhere on the video stops it or lets it go on. Nothing lies over the player (YouTube's rule): on a phone its taps fall through to the list behind it,
+// but only once the reel has played (.plays), so a player that has something to say, or has to be tapped to start, still gets them
+$("#reels").addEventListener("click", e => {
+  if (!feed.tube || !$("#tube.plays") || e.target.closest("a, button") || Date.now() - sound.at < 700) return; // that tap turned the sound on
+  feed.tube.pause(!feed.paused); playing(feed.paused);
+});
 
 /* The reels */
 const reelNow = () => feed.list[feed.i];
@@ -125,8 +143,8 @@ function openFeed(id) { // (re)builds the list. id: the reel to stand on, if it'
   box.classList.toggle("none", !feed.list.length);
   if (!feed.list.length) { $("#reels").innerHTML = ""; $("#rail").innerHTML = ""; $("#next-up").innerHTML = ""; $("#reel-info").innerHTML = `<h1>No reels for that yet</h1><p>${noneText()}</p>${nearestView()}<button class="link" data-clearpick>Show all the reels</button>`; document.title = "Kyrgyzstan, reel by reel"; return; }
   $("#reels").innerHTML = feed.list.map(slide).join("") + `<div class="tube" id="tube"></div>`;
-  feed.tube = tube($("#tube"), { play: () => { playing(true); if (reading.on) { reading.held = true; feed.tube.pause(true); } }, pause: () => playing(false), muted: () => { feed.muted = true; drawRail(); }, stuck: () => playing(false), fail: () => { const n = $("#now"); if (n) n.innerHTML = `<p>This reel doesn't play here. <a href="https://www.youtube.com/shorts/${reelNow().id}" target="_blank" rel="noopener">Watch it on YouTube</a></p>`; } });
-  feed.tube.mute(feed.muted);
+  feed.tube = tube($("#tube"), { play: () => { playing(true); if (reading.on) { reading.held = true; feed.tube.pause(true); } }, pause: () => playing(false), muted: () => { feed.muted = true; sound.blocked = true; drawRail(); }, stuck: () => playing(false), fail: () => { const n = $("#now"); if (n) n.innerHTML = `<p>This reel doesn't play here. <a href="https://www.youtube.com/shorts/${reelNow().id}" target="_blank" rel="noopener">Watch it on YouTube</a></p>`; } });
+  feed.tube.mute(feed.muted); sound.blocked = false;
   if (liveMap) { const had = liveMap.getSize().x; liveMap.invalidateSize({ pan: false }); if (!had) feed.where = ""; } // the map was hidden, so it has to measure itself again
   freeReel(); feed.h = $("#reels").clientHeight; $("#reels").scrollTop = feed.i * feed.h; stand(true);
   feed.timer = setInterval(tick, 150);
@@ -215,7 +233,7 @@ function beatNow() {
   document.querySelectorAll("#now [data-beat]").forEach((el, i) => { const from = r.beats[i].sec, to = r.beats[i + 1]?.sec ?? end; el.style.setProperty("--done", Math.max(0, Math.min(1, (feed.sec - from) / (to - from)))); });
   if (k !== feed.beat) {
     feed.beat = k; const said = $("#now-said"); if (!said) return;
-    said.innerHTML = `<strong>${esc(b.name)}</strong>${b.text ? `<span>${inEuro(esc(b.text))}</span>` : ""}`; said.classList.remove("new"); void said.offsetWidth; said.classList.add("new");
+    said.innerHTML = `<strong>${esc(b.name)}</strong>${b.text ? `<span>${money(esc(b.text))}</span>` : ""}`; said.classList.remove("new"); void said.offsetWidth; said.classList.add("new");
     document.querySelectorAll("#now [data-beat]").forEach((el, i) => el.setAttribute("aria-pressed", i === k));
     if (!reading.on) { const to = b.way ? b.way[1] : b.at || r.place, at = aboutPlace(r, to); textFor(r, at, !!b.way && at === to); }
     showWhere(spotOf(r, b, k));
@@ -269,7 +287,7 @@ function takesYou(r, at) {
   const open = x && !f ? x.options.filter(o => o.price && optionOpen(x, o)).slice(0, 2) : [];
   const more = f || open.length ? null : placeTakers(r, at), alone = more && !x && r.tags[0] !== "Food" && !more.cold ? more.own : null, name = more && esc(WHERE[more.id].name);
   const rows = [...(r.made === "company" ? [{ who: r.by, price: r.offer || "Posted this reel", link: channel(r) }] : []), ...open.map(({ who, price, link }) => ({ who, price, link })), ...(more?.list || [])]; // their text is about the reel on their own page
-  const text = `${rows.length || alone || more?.cold ? `<h3>${icon("who")}Who can take you</h3>` : ""}${alone ? `<p class="alone"><strong>${alone.ok ? "You can go on your own." : "It's not easy on your own."}</strong> ${esc(alone.text)}</p>` : ""}${rows.length ? `<ul class="offers">${rows.map(o => `<li><span><strong>${esc(o.who)}</strong>${[o.text && `<small>${esc(o.text)}</small>`, o.price && `<small class="price">${esc(o.price)}</small>`].filter(Boolean).join("")}</span><a href="${esc(o.link)}" ${o.link.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>${o.link.startsWith("tel:") ? "Call" : o.link.includes("youtube.com") ? "Channel" : "Open"}</a></li>`).join("")}</ul>` : ""}${more?.list.length ? `<p class="small-note">These companies go to ${name}, but maybe not on exactly this trip. Ask before you pay.</p>` : ""}${more?.cold ? `<p class="small-note">${more.list.length ? "Few companies go" : `We don't know ${rows.length ? "another" : "a"} company that goes`} there at this time of year.</p>` : ""}
+  const text = `${rows.length || alone || more?.cold ? `<h3>${icon("who")}Who can take you</h3>` : ""}${alone ? `<p class="alone"><strong>${alone.ok ? "You can go on your own." : "It's not easy on your own."}</strong> ${money(esc(alone.text))}</p>` : ""}${rows.length ? `<ul class="offers">${rows.map(o => `<li><span><strong>${esc(o.who)}</strong>${[o.text && `<small>${money(esc(o.text))}</small>`, o.price && `<small class="price">${money(esc(o.price))}</small>`].filter(Boolean).join("")}</span><a href="${esc(o.link)}" ${o.link.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>${o.link.startsWith("tel:") ? "Call" : o.link.includes("youtube.com") ? "Channel" : "Open"}</a></li>`).join("")}</ul>` : ""}${more?.list.length ? `<p class="small-note">These companies go to ${name}, but maybe not on exactly this trip. Ask before you pay.</p>` : ""}${more?.cold ? `<p class="small-note">${more.list.length ? "Few companies go" : `We don't know ${rows.length ? "another" : "a"} company that goes`} there at this time of year.</p>` : ""}
     ${f ? `<button class="go" data-food="${f.id}">Where to eat it</button>` : x ? `<button class="go" data-exp="${x.id}"${r.version ? ` data-from="${r.id}"` : ""}>How to do this yourself</button>` : more ? `<a class="go" ${spotTo(more.id)}>Everything about ${name}</a>` : ""}${w.link ? `<a class="go${x || f || more ? " second" : ""}" href="${w.link}" target="_blank" rel="noopener">${w.linkText}</a>` : ""}`.trim();
   return text && `<section class="sec sec-who">${text}</section>`;
 }
@@ -284,9 +302,6 @@ const ROADS = { "ala-archa": ["About 1 hour", "by bus"], burana: ["About 1.5 hou
   skazka: ["4 to 5 hours", "by car"], "ak-say": ["4.5 to 5 hours", "by car"], bokonbayevo: ["5 to 6 hours", "by minibus"], "issyk-kul": ["4 to 5 hours", "by minibus"], "song-kul": ["5 to 7 hours", "by car"], "kel-suu": ["9 to 14 hours", "by car"], "tash-rabat": ["6 to 7 hours", "by car"], arslanbob: ["9 to 12 hours", "by road"],
   osh: ["40 minutes", "by plane"], "osh-city": ["40 minutes", "by plane"], uzgen: ["11 to 14 hours", "by shared taxi"], "jalal-abad": ["8 to 10 hours", "by shared taxi"], naryn: ["5 to 7 hours", "by minibus"], talas: ["5 to 6 hours", "by shared taxi"] };
 const HARD = { "karakol-ski": "Every level", "kel-suu": "Moderate" }, hardOf = id => HARD[id] || (INFO[id]?.glance?.hard || "").split(/[.,]/)[0].replace(/ but .*/, "");
-// The som prices in Reels in euro too, rounded. One euro was 93.6 som at the National Bank on 26 December 2026. Change it when the rate moves a lot
-const SOM_IN_EURO = 93.6, euro = som => { const e = +som.replace(/\D/g, "") / SOM_IN_EURO; return "€" + (e < 10 ? (Math.round(e * 10) / 10).toFixed(2) : e < 100 ? Math.round(e) : (Math.round(e / 5) * 5).toLocaleString("en")); };
-const inEuro = text => text.replace(/(\d[\d,]*)(?:( to | and | or )(\d[\d,]*))? som\b/g, (all, a, mid, b) => `${all} (${euro(a)}${b ? mid + euro(b) : ""})`);
 const shape = l => `M${l.map(([lat, lon]) => project({ lat, lon }).map(n => n.toFixed(1)).join(" ")).join("L")}Z`;
 function wayMap(at) { // the whole country, with the place and Bishkek
   const w = WHERE[at], [bx, by] = project(WHERE.bishkek), [x, y] = w.none ? [0, 0] : project(w), far = !w.none && Math.hypot(x - bx, y - by) > 7, low = y > 46, side = x < 28 ? "start" : x > 84 ? "end" : "middle", left = !(far && x < bx && y < 22);
@@ -301,7 +316,7 @@ function topView(r, at, who) {
 function sideView(r, at, ms, best) {
   const w = WHERE[at], [, small, big] = COSTS[at]?.[1].match(/^(From|About|Up to)? ?(.*)$/) || [], when = best.length ? best : ms, road = ROADS[at], hard = hardOf(at);
   return `${onlyView()}<p class="side-place">${spotOn(at) ? `<a id="side-name" ${spotTo(at)}>${esc(w.name)}</a>` : `<span id="side-name">${esc(w.name)}</span>`}${at === r.place && r.sure === "looks" ? "<small>Our best guess</small>" : ""}</p>${reelNews(at)}<h1 class="side-title">${esc(r.title)}</h1>
-    ${w.none ? "" : `<dl class="side-facts"><div class="sec-when"><dt>${icon("when")}Best time</dt><dd>${best.join() === "4,5,9,10" ? "Spring, autumn" : span(when)}</dd><dd class="ticks" aria-hidden="true">${MONTHS.map((_, i) => `<i class="${best.includes(i + 1) || !best.length && ms.includes(i + 1) ? "best" : ms.includes(i + 1) ? "ok" : ""}"></i>`).join("")}</dd></div>${big ? `<div class="sec-cost"><dt>${icon("cost")}${COSTS[at][0]}</dt><dd>${small ? `<small>${small}</small> ` : ""}<span>${big}</span>${/^[\d,]+ som$/.test(big) ? `<small class="euro">about ${euro(big)}</small>` : ""}</dd></div>` : ""}${road ? `<div class="sec-way"><dt>${icon("way")}${road[2] || "From Bishkek"}</dt><dd>${road[0]}<small class="euro">${road[1]}</small></dd></div>` : ""}${hard ? `<div class="sec-hard"><dt>${icon("hard")}How hard</dt><dd>${hard}</dd></div>` : ""}</dl>`}`;
+    ${w.none ? "" : `<dl class="side-facts"><div class="sec-when"><dt>${icon("when")}Best time</dt><dd>${best.join() === "4,5,9,10" ? "Spring, autumn" : span(when)}</dd><dd class="ticks" aria-hidden="true">${MONTHS.map((_, i) => `<i class="${best.includes(i + 1) || !best.length && ms.includes(i + 1) ? "best" : ms.includes(i + 1) ? "ok" : ""}"></i>`).join("")}</dd></div>${big ? `<div class="sec-cost"><dt>${icon("cost")}${COSTS[at][0]}</dt><dd>${small ? `<small>${small}</small> ` : ""}${/\d/.test(big) ? money(big, { about: true }) : `<span>${big}</span>`}</dd></div>` : ""}${road ? `<div class="sec-way"><dt>${icon("way")}${road[2] || "From Bishkek"}</dt><dd>${road[0]}<small class="euro">${road[1]}</small></dd></div>` : ""}${hard ? `<div class="sec-hard"><dt>${icon("hard")}How hard</dt><dd>${hard}</dd></div>` : ""}</dl>`}`;
 }
 function fitSide() { // as many boxes beside the video as there is room for: first the way gets shorter, then it goes, and last the little months
   const box = $("#place-side .side-facts"); if (!box || !phone.matches) return; box.classList.remove("fit1", "fit2", "fit3");
@@ -313,21 +328,21 @@ function placeView(r, at) { // three parts: can I go (when), who can take me (wh
   if (w.none) return { when: "<p>We only put a reel on the map when we know where it was filmed, or have a good guess.</p>", who: "", facts: "", top: topView(r, at, ""), side: sideView(r, at, [], []) };
   const ms = here ? monthsOf(r) : w.months || x.months, best = here ? bestOf(r) : w.best || x?.best || [], when = here && r.winter ? "This is only possible in winter, when the ice is thick enough." : w.when || x.when, cost = w.cost || x?.price;
   const who = takesYou(r, at);
-  return { who: inEuro(who), top: topView(r, at, who), side: sideView(r, at, ms, best), when: `${daysView(here ? r : null, w)}
-    <section class="sec sec-when"><h3>${icon("when")}When to go</h3>${state.month ? `<p class="status ${ms.includes(state.month) ? "now" : "shut"}">${ms.includes(state.month) ? "Works" : "Not"} in ${month()}</p>` : ""}${bars(ms, best)}<p>${inEuro(esc(when))}</p>
-    ${w.tip ? `<p class="heads">${inEuro(esc(w.tip))}</p>` : ""}</section>`,
-    facts: `<dl class="info-facts"><div class="sec sec-way"><dt>${icon("way")}Getting there</dt><dd>${inEuro(esc(w.go))}</dd></div>${cost ? `<div class="sec sec-cost"><dt>${icon("cost")}What it costs</dt><dd>${inEuro(esc(cost))}</dd></div>` : ""}</dl>` };
+  return { who, top: topView(r, at, who), side: sideView(r, at, ms, best), when: `${daysView(here ? r : null, w)}
+    <section class="sec sec-when"><h3>${icon("when")}When to go</h3>${state.month ? `<p class="status ${ms.includes(state.month) ? "now" : "shut"}">${ms.includes(state.month) ? "Works" : "Not"} in ${month()}</p>` : ""}${bars(ms, best)}<p>${money(esc(when))}</p>
+    ${w.tip ? `<p class="heads">${money(esc(w.tip))}</p>` : ""}</section>`,
+    facts: `<dl class="info-facts"><div class="sec sec-way"><dt>${icon("way")}Getting there</dt><dd>${money(esc(w.go))}</dd></div>${cost ? `<div class="sec sec-cost"><dt>${icon("cost")}What it costs</dt><dd>${money(esc(cost))}</dd></div>` : ""}</dl>` };
 }
 function daysView(r, w) { // how many days the place takes from Bishkek
   const n = r?.days || w.days; if (!n) return "";
-  return `<section class="sec sec-way"><h3>${icon("way")}How many days</h3>${state.days ? `<p class="status ${n <= state.days ? "now" : "shut"}">${n <= state.days ? `Fits in ${DAYS[state.days]}` : `Too long for ${DAYS[state.days]}`}</p>` : ""}<p><strong>At least ${count(n, "day")}${w === WHERE.bishkek ? "" : ", there and back from Bishkek"}.</strong> ${inEuro(esc(r?.stay || w.stay))}</p></section>`;
+  return `<section class="sec sec-way"><h3>${icon("way")}How many days</h3>${state.days ? `<p class="status ${n <= state.days ? "now" : "shut"}">${n <= state.days ? `Fits in ${DAYS[state.days]}` : `Too long for ${DAYS[state.days]}`}</p>` : ""}<p><strong>At least ${count(n, "day")}${w === WHERE.bishkek ? "" : ", there and back from Bishkek"}.</strong> ${money(esc(r?.stay || w.stay))}</p></section>`;
 }
 function infoView(r) {
   const end = r.end || r.len, from = r.start || 0, p = placeView(r, r.place);
   return `<div class="info-main"><p class="info-place">${spotOn(r.place) ? `<a id="place-name" ${spotTo(r.place)}>${esc(whereOf(r).name)}</a>` : `<span id="place-name">${esc(whereOf(r).name)}</span>`}${r.sure === "looks" ? ` <b class="sure looks">Our best guess</b>` : r.sure === "no" ? ` <b class="sure no">We don't know where</b>` : ""}</p>${reelNews(r.place)}
     <h1>${esc(r.title)}</h1><div id="place-side">${p.side}</div><div id="place-top">${p.top}</div>
     <div id="now"><div class="beats" role="group" aria-label="Parts of this reel">${r.beats.map((b, i) => `<button data-beat="${i}" aria-label="${clock(b.sec - from)} ${esc(b.name)}" title="${esc(b.name)}" style="flex-grow:${((r.beats[i + 1]?.sec ?? end) - b.sec).toFixed(1)}"></button>`).join("")}</div><p id="now-said"></p></div>
-    <p class="info-about">${inEuro(esc(r.about))}${r.sure === "looks" ? ` The reel doesn't say where it was filmed. Many eagle hunters who welcome visitors live around here.` : ""}</p>
+    <p class="info-about">${money(esc(r.about))}${r.sure === "looks" ? ` The reel doesn't say where it was filmed. Many eagle hunters who welcome visitors live around here.` : ""}</p>
     ${fewView(watchList().length)}<div id="place-when">${p.when}</div></div>
     <div class="info-more"><div id="place-who">${p.who}</div><div id="place-facts">${p.facts}</div>
     <p class="info-by">Filmed by <a href="${channel(r)}" target="_blank" rel="noopener">${esc(r.by)}</a>${r.views ? `, ${seen(r.views)}` : ""}. ${sameHere(r)}</p></div>`;
@@ -353,7 +368,7 @@ const feedClick = e => {
   if (d.goto) return goReel(+d.goto);
   if (reading.on && (d.beat || "pause" in d)) { reading.held = true; toReel(); if (!d.beat) return; } // they want to watch again
   if (d.beat) { feed.sec = reelNow().beats[d.beat].sec; feed.tube?.seek(feed.sec); return beatNow(); }
-  if ("sound" in d) { feed.muted = !feed.muted; feed.tube.mute(feed.muted); return drawRail(); }
+  if ("sound" in d) return turnSound(feed.muted);
   if ("pause" in d) { feed.tube.pause(!feed.paused); return playing(feed.paused); }
   if ("keep" in d) { keepReel("watch-" + reelNow().id); return drawRail(); }
   if ("share" in d) return shareReel(b);
@@ -372,7 +387,7 @@ addEventListener("resize", () => { if (document.body.dataset.view !== "reels" ||
 addEventListener("keydown", e => {
   if (document.body.dataset.view !== "reels" || e.ctrlKey || e.metaKey || e.altKey || e.target.closest("input, select, textarea, .leaflet-container")) return;
   const step = { ArrowDown: 1, j: 1, PageDown: 1, ArrowUp: -1, k: -1, PageUp: -1 }[e.key];
-  if (step) { e.preventDefault(); goReel(feed.i + step); } else if (e.key === " " && !e.target.closest("button, a")) { e.preventDefault(); $("#rail [data-pause]")?.click(); } else if (e.key === "m") $("#rail [data-sound]")?.click();
+  if (step) { e.preventDefault(); goReel(feed.i + step); } else if (e.key === " " && !e.target.closest("button, a")) { e.preventDefault(); $("#rail [data-pause]")?.click(); } else if (e.key === "m") $("#rail [data-sound]")?.click(); else if (["AudioVolumeUp", "AudioVolumeDown"].includes(e.key) && feed.muted) turnSound(true); // phones never tell a page about these keys, some computers do
 });
 { let from = null; const info = $("#reel-info"); // on a phone: swipe the text sideways for the next reel
   info.addEventListener("touchstart", e => { from = [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
@@ -380,8 +395,7 @@ addEventListener("keydown", e => {
 
 // On a phone: swipe what stands beside the video for the next reel too, and tap a map to see the place on the big one
 function openHere() {
-  const id = feed.place, w = WHERE[id]; goView("map"); if (w.none || !wideMap) return;
-  wideMap.setView([w.lat, w.lon], w.city ? 12 : 10, { animate: false }); openPeek([id], variedReels(WATCH.filter(r => r.place === id)), w.name);
+  const id = feed.place, from = { reel: reelNow().id, sec: feed.sec }; mapWas = null; goView("map"); openTrip(id, from);
 }
 $(".live").addEventListener("click", e => { if (phone.matches && !e.target.closest("a, button")) openHere(); });
 { let from = null; const box = $("#feed"), beside = e => phone.matches && e.target.closest("#place-side, #rail");
@@ -435,7 +449,7 @@ function groups() {
 const variedReels = reels => { const by = new Map(); reels.forEach(r => by.set(r.by, [...(by.get(r.by) || []), r])); return [...[...by.values()].map(l => l[0]), ...[...by.values()].flatMap(l => l.slice(1))]; }; // a different creator each time, then the rest
 const nameOf = g => g.w.name.replace("Sulaiman-Too, ", "") + (g.ids.length > 1 ? ` and ${g.ids.length - 1} nearby` : "");
 function drawBubbles() {
-  if (!wideMap || document.body.dataset.view !== "map") return; bubbles.clearLayers();
+  if (!wideMap || document.body.dataset.view !== "map" || tripOn.id) return; bubbles.clearLayers();
   const plainOnes = picked() || state.days || state.month ? [] : OTHERS;
   groups().forEach(g => {
     const top = variedReels(g.reels), chosen = pick.place && pick.place.split("+").some(k => g.ids.includes(k));
@@ -475,14 +489,14 @@ function cutTo(i) {
   peek.tube.load(r.id, cutOf(r));
 }
 const nextCut = () => { if (peek.list.length) cutTo((peek.i + 1) % peek.list.length); };
-function closePeek() { clearInterval(peek.timer); peek.tube?.stop(); Object.assign(peek, { ids: null, list: [], tube: null, until: 0 }); $("#peek").innerHTML = ""; $("#hover").innerHTML = ""; $("#explore").classList.remove("peeking"); }
+function closePeek() { closeTrip(); clearInterval(peek.timer); peek.tube?.stop(); Object.assign(peek, { ids: null, list: [], tube: null, until: 0 }); $("#peek").innerHTML = ""; $("#hover").innerHTML = ""; $("#explore").classList.remove("peeking"); }
 $("#explore").addEventListener("click", e => {
   if (phone.matches && peek.tube && e.target.closest(".peek-film")) return openWatch(peek.list[peek.i].id, peek.tube.time());
   const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
   if ("chip" in d) { takeChip(d.chip); if (!d.chip) pick.tag = ""; closePeek(); return paint(); }
   if (d.try) return takeTry(b);
   if ("clearpick" in d) { clearPick(); clearTrip(); closePeek(); paint(); return fitWide(); }
-  if ("closepeek" in d) return closePeek();
+  if ("closepeek" in d) { const trip = tripOn.id; closePeek(); if (trip) { drawExplore(); fitWide(); } return; }
   if ("startpeek" in d) return startPeek();
   if ("watchall" in d) { const ids = peek.ids.join("+"), first = peek.list[0].id; pick.place = ids; feed.moved = true; return openWatch(first); }
   if (d.open) { feed.moved = true; return openWatch(d.open); }
@@ -493,7 +507,7 @@ $("#explore").addEventListener("change", e => {
   const f = e.target.dataset.f; if (!f) return; pick[f] = f === "views" ? +e.target.value : f === "most" ? !!e.target.value : e.target.value;
   closePeek(); drawExplore(); if (f === "place" || f === "by") fitWide(); $(`[data-f="${f}"]`)?.focus({ preventScroll: true });
 });
-addEventListener("keydown", e => { if (e.key === "Escape") { if (peek.ids) closePeek(); } });
+addEventListener("keydown", e => { if (e.key === "Escape") { if (peek.ids) $("#peek [data-closepeek]")?.click(); } });
 
 /* The bar at the top, and moving between the three views */
 // The days and the month. Kept for this visit, so a reload doesn't lose them
@@ -520,9 +534,10 @@ function paintTop() {
 let shown = "";
 function showView(view) { // called from paint()
   const before = shown; shown = view; document.body.dataset.view = view; if (view !== "reels") tint(state.place || current()?.place || theFood()?.place || "");
-  if (view !== "reels") closeFeed(); if (view !== "map") closePeek();
+  if (view !== "reels") closeFeed(); if (before === "reels" && view !== before) feed.muted = !sound.front; // the front page stays silent unless they turned it on there
+  if (view !== "map") closePeek();
   paintTop();
-  if (view === "reels") { openFeed(feed.want); feed.want = null; if (before !== view) { liveMap?.invalidateSize({ pan: false }); feed.where = ""; feed.beat = -1; if (reelNow()) beatNow(); } }
+  if (view === "reels") { if (before !== view) feed.muted = !sound.wanted(); openFeed(feed.want); feed.want = null; if (before !== view) { liveMap?.invalidateSize({ pan: false }); feed.where = ""; feed.beat = -1; if (reelNow()) beatNow(); } }
   if (view === "map" && !(before !== view && restoreMap())) { if (before !== view) fitWide(); drawExplore(); }
   if (["page", "list"].includes(view) && ["home", "places", "news", "drive", "reels", "map", "place", ""].includes(before)) map?.invalidateSize({ pan: false });
   if (before !== view) drawFront(view, before); resetClips(); freshNews();
@@ -530,7 +545,7 @@ function showView(view) { // called from paint()
 const HASH = { drive: () => driveHash(), news: () => "news", home: () => "", places: () => "places", reels: () => feed.moved && reelNow() ? "watch-" + reelNow().id : "reels", map: () => "map", list: () => "things" };
 const backName = () => ({ home: "← Back to the front page", places: "← All places", news: "← Back to the news", drive: "← Back to the drive", reels: "← Back to the reels", map: "← Back to the map", list: "← All things to do" }[state.view]);
 function goView(view) { state.view = view; setHash(HASH[view]()); goHome(); }
-function openWatch(id, from = 0) { feed.from = from; state.view = "reels"; feed.want = id; feed.moved = true; setHash("watch-" + id); goHome(); }
+function openWatch(id, from = 0) { sound.tapped = true; feed.from = from; state.view = "reels"; feed.want = id; feed.moved = true; setHash("watch-" + id); goHome(); }
 $("#top").addEventListener("click", e => { const b = e.target.closest("button, a"); if (!b || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; if (b.dataset.view) { e.preventDefault(); goView(b.dataset.view); } if (b.id === "mine") openPlan(); });
 $("#when-top").onchange = e => setTrip({ month: +e.target.value });
 $("#days-top").onchange = e => setTrip({ days: +e.target.value });
