@@ -87,10 +87,14 @@ function drawFront(view, before) { // called from showView()
   const y = front.back ? front.y[view] || 0 : 0; front.back = false; if (FRONT.includes(view) && !ready) setTimeout(() => scrollTo(0, y));
 }
 addEventListener("scroll", () => { if (FRONT.includes(document.body.dataset.view)) front.last = scrollY; }, { passive: true });
+// On a phone a tap on any short opens it in Reels, where it goes on from the same second. From a place page the reels of that place come next.
+// look.css lets the tap through the small player, so YouTube's own buttons don't show up
+function tapReel(id, from) { if (state.place) { clearPick(); pick.place = spotParts(state.place).join("+"); } openWatch(id, from); }
 const tint = id => document.body.style.setProperty("--accent", hue(id));
 
 document.addEventListener("click", e => {
   if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  const h = phone.matches && e.target.closest?.(".clip"); if (h) { e.preventDefault(); return tapReel(h.dataset.clip, clips.host === h ? clips.tube.time() : 0); }
   const b = e.target.closest?.("a, button"); if (!b) return; const d = b.dataset;
   if (d.watch) { e.preventDefault(); return openWatch(d.watch); }
   if (d.go && b.matches("a")) { e.preventDefault(); return goView(d.go); }

@@ -88,3 +88,6 @@ body[data-view=place] .panel { padding:0 0 90px; } body[data-view=place] .panel 
 }
 body[data-view=list] #list > ul:first-child { margin-top:28px; }
 #country { background:#0f1113d9; } #country path { fill:#ffffff40; stroke:#ffffffb3; } #country circle { fill:var(--accent); }
+
+/* On a phone a tap on a playing short opens it in Reels (tapReel in home.js). The cursor is for iPhones: without it they don't report the tap */
+@media (max-width:799px) { :is(.clip, .peek-film) { cursor:pointer; } :is(.clip, .peek-film) .tube.on { pointer-events:none; } }

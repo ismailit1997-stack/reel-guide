@@ -40,7 +40,7 @@ const noneText = () => state.days || state.month ? `We have no reels for ${tripN
 function takeTry(b) { const [days, m] = b.dataset.try.split(",").map(Number); if ("drop" in b.dataset) clearPick(); setTrip({ days, month: m }); }
 const groupName = ids => { const [a, ...more] = ids.split("+"); return WHERE[a].name + (more.length ? " and nearby" : ""); };
 
-const ICON = { sound: "M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11", mute: "M4 9v6h4l5 4V5L8 9zM17 9.5l5 5M22 9.5l-5 5", pause: "M8 5v14M16 5v14", play: "M7 4.5v15l12-7.5z", save: "M6 4h12v16l-6-4.5L6 20z", share: "M12 15V4M8 7.5 12 3.5l4 4M5 12v8h14v-8", up: "M5 15l7-7 7 7", down: "M5 9l7 7 7-7" };
+const ICON = { sound: "M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11", mute: "M4 9v6h4l5 4V5L8 9zM17 9.5l5 5M22 9.5l-5 5", pause: "M8 5v14M16 5v14", play: "M7 4.5v15l12-7.5z", save: "M6 4h12v16l-6-4.5L6 20z", share: "M12 15V4M8 7.5 12 3.5l4 4M5 12v8h14v-8", up: "M5 15l7-7 7 7", down: "M5 9l7 7 7-7", info: "M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21zM12 7.2a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8z" };
 const icon = n => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[n]}"/></svg>`;
 
 /* A YouTube player in a box. Only one is ever playing on the page */
@@ -48,11 +48,12 @@ function tube(box, on) {
   const me = { muted: true }; let p = null, ready = false, want = null, dead = false, late = 0;
   const show = yes => box.classList.toggle("on", yes);
   const mine = () => p?.getVideoData?.()?.video_id === want?.id;
-  const go = () => { p.loadVideoById({ videoId: want.id, startSeconds: want.start || 0, ...(want.end ? { endSeconds: want.end } : {}) }); me.muted ? p.mute() : p.unMute(); };
+  const go = () => { p.loadVideoById({ videoId: want.id, startSeconds: want.from || want.start || 0, ...(want.end ? { endSeconds: want.end } : {}) }); me.muted ? p.mute() : p.unMute(); };
   // When it doesn't start by itself, show YouTube's own player so it can be tapped
   const wait = () => { clearTimeout(late); late = setTimeout(() => { if (!dead && want && p?.getPlayerState?.() !== 1) { show(true); on.stuck?.(); } }, 6000); };
   box.innerHTML = "<div></div>"; show(false);
-  me.load = (id, start, end) => { want = { id, start, end }; show(false); wait(); if (ready) go(); };
+  me.load = (id, start, end, from) => { want = { id, start, end, from }; // from: go on from this second, the first time
+    show(false); wait(); if (ready) go(); };
   me.time = () => ready && mine() ? p.getCurrentTime?.() : undefined;
   me.seek = s => { if (ready) { p.seekTo(s, true); p.playVideo(); } };
   me.pause = yes => { if (ready) yes ? p.pauseVideo() : p.playVideo(); };
@@ -94,16 +95,23 @@ const railButton = (d, name, label, extra = "") => `<button data-${d} ${extra}>$
 function rail() {
   const r = reelNow(), on = r && isSaved("watch-" + r.id);
   return railButton("sound", feed.muted ? "mute" : "sound", feed.muted ? "Sound off" : "Sound on", `aria-pressed="${!feed.muted}"`) + railButton("pause", feed.paused ? "play" : "pause", feed.paused ? "Play" : "Pause")
-    + railButton("keep", "save", on ? "Saved" : "Save", `aria-pressed="${!!on}"`) + railButton("share", "share", "Share")
+    + railButton("keep", "save", on ? "Saved" : "Save", `aria-pressed="${!!on}"`) + railButton("share", "share", "Share") + railButton("toinfo", "info", "Info", `aria-label="Go to the map and the information"`) // Info: only on a phone, where they are below the video
     + `<span class="steps-ud">${railButton("prev", "up", "Previous", feed.i ? "" : "disabled")}${railButton("next", "down", "Next", feed.i < feed.list.length - 1 ? "" : "disabled")}</span>`;
 }
 // On a wide screen the next two reels stand beside this one. After the last reel it starts again with the first
 function nextUp() { const l = feed.list, n = Math.min(2, l.length - 1); return Array.from({ length: n }, (_, k) => (feed.i + 1 + k) % l.length).map(i => `<button data-goto="${i}"><img src="${poster(l[i])}" alt="" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${l[i].id}/hqdefault.jpg'"><strong>${esc(l[i].title)}</strong><span>${esc(whereOf(l[i]).name)}</span></button>`).join(""); }
+// The reels never run out: after the chosen ones come all the others (first those that fit the days and the month), and then it starts again
+function moreReels() {
+  if (!feed.list.length || feed.list.length - feed.i > 6) return;
+  const own = feed.list.slice(0, feed.own), rest = WATCH.filter(r => !own.includes(r)), all = [...own, ...rest.filter(r => fitsTrip(r)), ...rest.filter(r => !fitsTrip(r))], n = feed.list.length;
+  const add = Array.from({ length: 20 }, (_, k) => all[(n + k) % all.length]); feed.list = [...feed.list, ...add];
+  $("#tube").insertAdjacentHTML("beforebegin", add.map((r, k) => slide(r, n + k)).join(""));
+}
 function openFeed(id) { // (re)builds the list. id: the reel to stand on, if it's in there
   const box = $("#feed"), keep = id || reelNow()?.id; feed.list = watchList();
   // A reel somebody opened by a link, "My trip" or the back button is always shown. If it doesn't fit the days or the month, it goes in front and says so
   if (id && !feed.list.some(r => r.id === id)) { clearPick(); feed.list = watchList(); const r = WATCH.find(r => r.id === id); if (!feed.list.includes(r)) feed.list = [r, ...feed.list]; }
-  feed.i = Math.max(0, feed.list.findIndex(r => r.id === keep)); closeFeed();
+  feed.own = feed.list.length; feed.i = Math.max(0, feed.list.findIndex(r => r.id === keep)); closeFeed();
   $("#chips").innerHTML = chipRow(); paintTrip();
   $("#kind-top").innerHTML = kindRow(); $("#kind-top").classList.toggle("set", !!picked());
   Object.entries(liveDots).forEach(([place, m]) => WATCH.some(r => r.place === place && fitsTrip(r)) ? m.addTo(liveMap) : m.remove());
@@ -120,14 +128,14 @@ function closeFeed() { clearInterval(feed.timer); clearTimeout(feed.load); feed.
 const playing = yes => { feed.paused = !yes; drawRail(); };
 const drawRail = () => { const had = document.activeElement?.closest("#rail button")?.getAttributeNames().find(n => n.startsWith("data-")); $("#rail").innerHTML = rail(); if (had) $(`#rail [${had}]`)?.focus({ preventScroll: true }); };
 function stand(now) { // the visitor stopped on a reel: everything beside it changes at once, the video a moment later
-  const r = reelNow(); tint(r.place); feed.sec = r.start || 0; feed.beat = -1; feed.paused = false; feed.place = r.place;
+  moreReels(); const r = reelNow(), from = feed.from < (r.end || r.len || 1e9) - 2 ? feed.from : 0; feed.from = 0; tint(r.place); feed.sec = from || r.start || 0; feed.beat = -1; feed.paused = false; feed.place = r.place;
   $("#tube").classList.remove("on");
   document.querySelectorAll("[data-slide]").forEach((s, i) => s.classList.toggle("here", i === feed.i));
   const back = $("#feed-back"), old = back.lastElementChild, img = Object.assign(new Image(), { alt: "", src: poster(r) }); back.append(img); setTimeout(() => old?.remove(), 700);
   $("#reel-info").innerHTML = infoView(r); $("#reel-info").scrollTop = 0; readFrom(); $("#next-up").innerHTML = nextUp(); drawRail(); beatNow();
   if (feed.moved) try { history.replaceState(null, "", address("watch-" + r.id)); } catch {}
   document.title = r.title;
-  clearTimeout(feed.load); feed.load = setTimeout(() => { const t = $("#tube"); if (!t || !feed.tube) return; t.style.top = feed.i * 100 + "%"; t.classList.toggle("wide", !!r.wide); feed.tube.load(r.id, r.start, r.end); }, now ? 0 : 180);
+  clearTimeout(feed.load); feed.load = setTimeout(() => { const t = $("#tube"); if (!t || !feed.tube) return; t.style.top = feed.i * 100 + "%"; t.classList.toggle("wide", !!r.wide); feed.tube.load(r.id, r.start, r.end, from); }, now ? 0 : 180);
 }
 // On a phone the whole page scrolls: the reel goes up while somebody reads, pauses when most of it is gone, and goes on when they come back
 const reading = { on: false, held: false };
@@ -296,7 +304,7 @@ const feedClick = e => {
   if (d.try) return takeTry(b);
   if ("clearpick" in d) { clearPick(); clearTrip(); return paint(); }
   if (d.view) return goView(d.view);
-  if (d.only) { clearPick(); pick.place = d.only; const id = reelNow().id; feed.moved = true; paint(); return goReel(feed.list.findIndex(r => r.id === id) + 1 < feed.list.length ? feed.list.findIndex(r => r.id === id) + 1 : 0); }
+  if (d.only) { clearPick(); pick.place = d.only; const id = reelNow().id; feed.moved = true; paint(); const next = feed.list.findIndex(r => r.id === id) + 1; return goReel(next < feed.own ? next : 0); }
   if (d.goto) return goReel(+d.goto);
   if (reading.on && (d.beat || "pause" in d)) { reading.held = true; toReel(); if (!d.beat) return; } // they want to watch again
   if (d.beat) { feed.sec = reelNow().beats[d.beat].sec; feed.tube?.seek(feed.sec); return beatNow(); }
@@ -305,6 +313,7 @@ const feedClick = e => {
   if ("keep" in d) { keepReel("watch-" + reelNow().id); return drawRail(); }
   if ("share" in d) return shareReel(b);
   if ("toreel" in d) return toReel();
+  if ("toinfo" in d) return $(".feed-body").scrollTo({ top: $("#reels").clientHeight + 4, behavior: calm.matches ? "instant" : "smooth" });
   if ("prev" in d) return goReel(feed.i - 1);
   if ("next" in d) return goReel(feed.i + 1);
   if (d.food) return openFood(d.food);
@@ -412,6 +421,7 @@ function cutTo(i) {
 const nextCut = () => { if (peek.list.length) cutTo((peek.i + 1) % peek.list.length); };
 function closePeek() { clearInterval(peek.timer); peek.tube?.stop(); Object.assign(peek, { ids: null, list: [], tube: null, until: 0 }); $("#peek").innerHTML = ""; $("#hover").innerHTML = ""; $("#explore").classList.remove("peeking"); }
 $("#explore").addEventListener("click", e => {
+  if (phone.matches && peek.tube && e.target.closest(".peek-film")) return openWatch(peek.list[peek.i].id, peek.tube.time());
   const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
   if ("chip" in d) { takeChip(d.chip); if (!d.chip) pick.tag = ""; closePeek(); return paint(); }
   if (d.try) return takeTry(b);
@@ -438,8 +448,8 @@ function setTrip(t) { Object.assign(state, t); ask.gone = true; closePeek(); pai
 const roomy = matchMedia("(min-width:1360px)"); roomy.addEventListener("change", () => paintTrip()); // the reel stands in the middle, and the days, the month and the kind share one short line
 function paintTrip() {
   const n = state.days || state.month ? watchList().length : 0, row = $("#trip-row");
-  $("#days-top").innerHTML = option(0, state.days ? "Any number of days" : roomy.matches && document.body.dataset.view === "reels" ? "How long?" : "How many days?", !state.days) + `<optgroup label="Full days, without your flights">${DAYS.slice(1).map((d, i) => option(i + 1, d, i + 1 === state.days)).join("")}</optgroup>`;
-  $("#when-top").innerHTML = [state.month ? "Any month" : roomy.matches && document.body.dataset.view === "reels" ? "When?" : "Which month?", ...LONG].map((m, i) => option(i, m, i === state.month)).join("");
+  $("#days-top").innerHTML = option(0, state.days ? "Any number of days" : (roomy.matches || phone.matches) && document.body.dataset.view === "reels" ? "How long?" : "How many days?", !state.days) + `<optgroup label="Full days, without your flights">${DAYS.slice(1).map((d, i) => option(i + 1, d, i + 1 === state.days)).join("")}</optgroup>`;
+  $("#when-top").innerHTML = [state.month ? "Any month" : (roomy.matches || phone.matches) && document.body.dataset.view === "reels" ? "When?" : "Which month?", ...LONG].map((m, i) => option(i, m, i === state.month)).join("");
   $("#days-top").classList.toggle("set", !!state.days); $("#when-top").classList.toggle("set", !!state.month);
   row.classList.toggle("asking", ask.on()); $("#trip-clear").hidden = !state.days && !state.month;
   $("#trip-said").textContent = state.days || state.month ? `${count(n, "reel")} ${n === 1 ? "fits" : "fit"}` : "";
@@ -464,7 +474,7 @@ function showView(view) { // called from paint()
 const HASH = { drive: () => driveHash(), news: () => "news", home: () => "", places: () => "places", reels: () => feed.moved && reelNow() ? "watch-" + reelNow().id : "reels", map: () => "map", list: () => "things" };
 const backName = () => ({ home: "← Back to the front page", places: "← All places", news: "← Back to the news", drive: "← Back to the drive", reels: "← Back to the reels", map: "← Back to the map", list: "← All things to do" }[state.view]);
 function goView(view) { state.view = view; setHash(HASH[view]()); goHome(); }
-function openWatch(id) { state.view = "reels"; feed.want = id; feed.moved = true; setHash("watch-" + id); goHome(); }
+function openWatch(id, from = 0) { feed.from = from; state.view = "reels"; feed.want = id; feed.moved = true; setHash("watch-" + id); goHome(); }
 $("#top").addEventListener("click", e => { const b = e.target.closest("button, a"); if (!b || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; if (b.dataset.view) { e.preventDefault(); goView(b.dataset.view); } if (b.id === "mine") openPlan(); });
 $("#when-top").onchange = e => setTrip({ month: +e.target.value });
 $("#days-top").onchange = e => setTrip({ days: +e.target.value });

@@ -149,7 +149,7 @@ document.addEventListener("click", e => {
 });
 // Returns true when the click belonged to a place page
 function spotClick(d) {
-  if (d.spotplay) return playSpot(d.spotplay), true;
+  if (d.spotplay) return phone.matches ? tapReel(d.spotplay) : playSpot(d.spotplay), true;
   if (d.spotgo) { const h = $(`#spot-${d.spotgo} h2`); h.tabIndex = -1; h.focus({ preventScroll: true }); h.parentElement.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); return true; }
   if (d.spotall) { clearPick(); clearTrip(); pick.place = spotParts(d.spotall).join("+"); return openWatch(spotReels(d.spotall)[0].id), true; }
   if (d.spotmap) { mapWas = null; clearPick(); clearTrip(); return openExplore(d.spotmap), true; }
