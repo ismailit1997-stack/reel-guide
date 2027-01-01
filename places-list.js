@@ -31,7 +31,7 @@ const listPage = () => `<header class="menu">
   <div class="side">
     <a class="back" href="places/${CITY.id}/">Back to ${CITY.name}</a>
     <h1>${CITY.name}, place by place</h1>
-    <p class="lead">${LEAD}${shown ? `<span id="orange"> The orange ones are in our reels.</span>` : ""}</p>
+    <p class="lead">${LEAD}${shown ? `<span id="orange"> The ${document.documentElement.classList?.contains("bold") ? "red" : "orange"} ones are in our reels.</span>` : ""}</p>
     <div class="pick"><input id="find" type="search" placeholder="Search in English, Russian or Kyrgyz" aria-label="Search"><select id="kind" aria-label="Kind of place">${KINDS}</select></div>
     <label class="only"${shown ? "" : ` style="display:none"`}><input type="checkbox" id="seen"> Only the ones in our reels</label>
     <p id="count" role="status">${amount(PLACES)}</p>

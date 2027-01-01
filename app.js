@@ -120,7 +120,7 @@ if (map) {
   L.control.attribution({ prefix: false, position: "bottomright" }).addTo(map);
   if (SHARED) {
     const edge = [[43.765143, 74.19342], [40.92389, 81.609192]];
-    L.imageOverlay("map.jpg", edge, { attribution: CREDIT, className: "ground" }).addTo(map);
+    L.imageOverlay(FILES + "map.jpg", edge, { attribution: CREDIT, className: "ground" }).addTo(map);
     map.setMaxBounds(edge); map.setMaxZoom(10.5);
   } else ground = L.tileLayer("https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg", { attribution: CREDIT }).addTo(map);
   PLACES.forEach(p => {

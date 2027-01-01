@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" class="bold" data-files="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Arslanbob, place by place: 25 places in Kyrgyzstan on a map</title>
+<meta name="description" content="Arslanbob, Kyrgyzstan: 25 places. The waterfalls, lookouts, lakes and other places in and around Arslanbob, each with its own point on the map.">
+<link rel="canonical" href="https://ismailit1997-stack.github.io/reel-guide/places-arslanbob.html">
+<meta property="og:title" content="Arslanbob, place by place: 25 places in Kyrgyzstan on a map">
+<meta property="og:description" content="Arslanbob, Kyrgyzstan: 25 places. The waterfalls, lookouts, lakes and other places in and around Arslanbob, each with its own point on the map.">
+<meta property="og:url" content="https://ismailit1997-stack.github.io/reel-guide/places-arslanbob.html">
+<!-- The list is in places-arslanbob.js, the page itself in places-list.js and places-list.css. The Arslanbob place page links to it (spotView in place.js) -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin>
+<link rel="stylesheet" href="../places-list.css?v=202701011830">
+<link rel="stylesheet" href="../bold-list.css?v=202701011830">
+</head>
+<body>
+<!-- Made by make-pages.mjs, up to the first script. Change the list or places-list.js and run it again -->
+<header class="menu">
+  <a class="logo" href="./" aria-label="Kyrgyzstan, to the front page">Kg</a>
+  <nav id="tabs" aria-label="Main"><a href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="./#reels"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span>Reels</span></a><a href="./#map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5zM9 4v13.5M15 6.5V20"/></svg><span>Map</span></a><a href="./#places" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l6.5-13 4 7.5 2-3.5L21 20zM7.5 11l2 1.6 2-1.6"/></svg><span>Places</span></a><a href="./#drive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3L4 21M16 3l4 18M12 4v3M12 10.5v3M12 17v3"/></svg><span>Drive</span></a><a href="./#things"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Things to do</span></a><a href="./#news"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2h-1M7.5 9h6M7.5 12.5h6M7.5 16h3.5"/></svg><span>News</span></a></nav>
+  <a id="mine" href="./#my-trip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4.5L6 20z"/></svg><span>My trip</span></a>
+</header>
+<main>
+  <div class="side">
+    <a class="back" href="places/arslanbob/">Back to Arslanbob</a>
+    <h1>Arslanbob, place by place</h1>
+    <p class="lead">The waterfalls, lookouts, lakes and other places in and around Arslanbob, each with its own point on the map.<span id="orange"> The red ones are in our reels.</span></p>
+    <div class="pick"><input id="find" type="search" placeholder="Search in English, Russian or Kyrgyz" aria-label="Search"><select id="kind" aria-label="Kind of place"><option value="">All kinds</option><option value="nature">Canyons, waterfalls and rocks (7)</option><option value="landmark">Other things to spot (11)</option><option value="faith">Mosques and churches (1)</option><option value="market">Bazaars (1)</option><option value="park">Parks (1)</option><option value="food">Food (4)</option></select></div>
+    <label class="only"><input type="checkbox" id="seen"> Only the ones in our reels</label>
+    <p id="count" role="status">25 places</p>
+    <ul id="list"><li class="place" id="p-small-waterfall"><button aria-expanded="false" data-id="small-waterfall"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Arslanbob_Small_Waterfall.jpg/500px-Arslanbob_Small_Waterfall.jpg" alt="" loading="lazy"><span><strong>Small waterfall</strong><em>Малый водопад · Кичинекей шаркыратма</em><span class="seen">In 1 reel</span></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Arslanbob_Small_Waterfall.jpg/500px-Arslanbob_Small_Waterfall.jpg" alt="Small waterfall" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Arslanbob_Small_Waterfall.jpg" target="_blank" rel="noopener">Kondephy</a>, CC BY-SA 4.0</small>
+  <p>Water falls over a wide rock wall with moss on it, into a stony stream.</p><p>About 23 metres high, and an easy walk from the village. <a href="https://advantour.com/kyrgyzstan/arslanbob.htm" target="_blank" rel="noopener">Read at advantour.com</a></p><p><b>Also written</b> Twin waterfall, Kichinekey sharkyratma</p>
+  <p><b>In our reels</b></p><ul><li><a href="./#watch-NW5ehnV7m28">Walnut harvest in Arslanbob, from second 68</a></li></ul>
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.34578,72.93736" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-big-waterfall"><button aria-expanded="false" data-id="big-waterfall"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Arslanbob-the_big_waterfall.jpg/500px-Arslanbob-the_big_waterfall.jpg" alt="" loading="lazy"><span><strong>Big waterfall</strong><em>Большой водопад · Чоң шаркыратма</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Arslanbob-the_big_waterfall.jpg/500px-Arslanbob-the_big_waterfall.jpg" alt="Big waterfall" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Arslanbob-the_big_waterfall.jpg" target="_blank" rel="noopener">Betta27</a>, CC BY 4.0</small>
+  <p>A thin white line of water, down a very high yellow rock wall.</p><p>About 80 metres high. You can't go right up to it, because the water falls into a deep gap. <a href="https://www.advantour.com/kyrgyzstan/nature/waterfalls/arslanbob.htm" target="_blank" rel="noopener">Read at advantour.com</a></p><p><b>Also written</b> Chong sharkyratma</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.38036,72.9362" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-second-cascade"><button aria-expanded="false" data-id="second-cascade"><span class="shot">No photo yet</span><span><strong>Second waterfall, on the way to the big one</strong><em>Вторичный каскад · Экинчилик каскад</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.37953,72.93462" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-walnut-forest"><button aria-expanded="false" data-id="walnut-forest"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Walnut_forest_in_Arslanbab.jpg/500px-Walnut_forest_in_Arslanbab.jpg" alt="" loading="lazy"><span><strong>Walnut forest</strong><em>Ореховый лес · Жаңгак токою</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Walnut_forest_in_Arslanbab.jpg/500px-Walnut_forest_in_Arslanbab.jpg" alt="Walnut forest" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Walnut_forest_in_Arslanbab.jpg" target="_blank" rel="noopener">surrealpenguin</a>, CC BY-SA 2.0</small>
+  <p>Old trees with thick trunks, and dry leaves on the ground.</p><p>Up to 1,500 tons of walnuts are picked in the valley every year. <a href="https://advantour.com/kyrgyzstan/arslanbob.htm" target="_blank" rel="noopener">Read at advantour.com</a></p><p><b>Also written</b> Jangak tokoyu</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.34485,72.96394" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-panorama-cliff"><button aria-expanded="false" data-id="panorama-cliff"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Arslanbab_1.jpg/500px-Arslanbab_1.jpg" alt="" loading="lazy"><span><strong>Lookout on top of the cliff</strong><em>Панорамная площадка (на вершине скалы) · Панорамалык чекит (асканын чокусу)</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Arslanbab_1.jpg/500px-Arslanbab_1.jpg" alt="Lookout on top of the cliff" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Arslanbab_1.jpg" target="_blank" rel="noopener">Nurkama1</a>, CC BY-SA 4.0</small>
+  <p>White cliffs, and the whole village between green hills.</p><p><b>Also written</b> Panorama Point</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.34001,72.94137" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-cliff-cave"><button aria-expanded="false" data-id="cliff-cave"><span class="shot">No photo yet</span><span><strong>Small cave under the lookout</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.33712,72.94205" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-lookout-village"><button aria-expanded="false" data-id="lookout-village"><span class="shot">No photo yet</span><span><strong>Lookout above the village</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.33875,72.93828" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-forest-view-360"><button aria-expanded="false" data-id="forest-view-360"><span class="shot">No photo yet</span><span><strong>Lookout over the walnut forest</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.36221,72.96523" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-forest-view-south"><button aria-expanded="false" data-id="forest-view-south"><span class="shot">No photo yet</span><span><strong>Lookout over the forest and the village, from the south</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.30696,72.94955" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-panorama-west"><button aria-expanded="false" data-id="panorama-west"><span class="shot">No photo yet</span><span><strong>Lookout in the west</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.33146,72.90813" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-holy-rock"><button aria-expanded="false" data-id="holy-rock"><span class="shot">No photo yet</span><span><strong>The Holy Rock</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.37934,72.89438" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-zip-line"><button aria-expanded="false" data-id="zip-line"><span class="shot">No photo yet</span><span><strong>Zip line by the small waterfall</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.34549,72.93746" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-turbaza"><button aria-expanded="false" data-id="turbaza"><span class="shot">No photo yet</span><span><strong>Turbaza, the old Soviet holiday camp</strong><em>Турбаза</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.35389,72.92727" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-cbt"><button aria-expanded="false" data-id="cbt"><span class="shot">No photo yet</span><span><strong>CBT office</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Tourist information, Guides and guesthouses</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.33836,72.92796" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-centre"><button aria-expanded="false" data-id="centre"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Arslanbob_01.jpg/500px-Arslanbob_01.jpg" alt="" loading="lazy"><span><strong>Village centre, with the 4x4 taxis</strong><em></em><span class="seen">In 1 reel</span></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Arslanbob_01.jpg/500px-Arslanbob_01.jpg" alt="Village centre, with the 4x4 taxis" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Arslanbob_01.jpg" target="_blank" rel="noopener">Mirzoulugʻbek</a>, CC0</small>
+  <p>A big open space with Russian jeeps waiting under the trees.</p><p><b>Also written</b> UAZ, Taxi</p>
+  <p><b>In our reels</b></p><ul><li><a href="./#watch-c9aA15pJHsE">Arslanbob village in winter, from second 0</a></li></ul>
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.33781,72.92778" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-mosque"><button aria-expanded="false" data-id="mosque"><span class="shot">No photo yet</span><span><strong>Mosque in the centre</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.33804,72.92959" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bazaar"><button aria-expanded="false" data-id="bazaar"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Arslanbob_market_from_west.jpg/500px-Arslanbob_market_from_west.jpg" alt="" loading="lazy"><span><strong>Bazaar</strong><em>Базар</em><span class="seen">In 1 reel</span></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Arslanbob_market_from_west.jpg/500px-Arslanbob_market_from_west.jpg" alt="Bazaar" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Arslanbob_market_from_west.jpg" target="_blank" rel="noopener">Kondephy</a>, CC BY-SA 4.0</small>
+  <p>A busy street with small shops on both sides and cars in the middle.</p><p><b>Also written</b> Market</p>
+  <p><b>In our reels</b></p><ul><li><a href="./#watch-fIhMuS3UYoY">A first day in Arslanbob, from second 16</a></li></ul>
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.33732,72.92999" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-upper-lake"><button aria-expanded="false" data-id="upper-lake"><span class="shot">No photo yet</span><span><strong>Upper lake, south of the village</strong><em>Верхнее озеро · Жогорку көл</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.30914,72.95752" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-lower-lake"><button aria-expanded="false" data-id="lower-lake"><span class="shot">No photo yet</span><span><strong>Lower lake, south of the village</strong><em>Нижнее озеро · Төмөнкү көл</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.30933,72.96371" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kol-kupan"><button aria-expanded="false" data-id="kol-kupan"><span class="shot">No photo yet</span><span><strong>Köl-Kupan lake</strong><em>озеро Колкупан (Кутманкуль)</em></span></button><div class="more" hidden>
+  <p>A mountain lake at about 2,880 metres, a long hike from the village. <a href="https://www.openstreetmap.org/way/144777224" target="_blank" rel="noopener">Read at openstreetmap.org</a></p><p><b>Also written</b> Kutman-Kol, Kutmankul</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.43745,72.87856" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-dashman"><button aria-expanded="false" data-id="dashman"><span class="shot">No photo yet</span><span><strong>Dashman nature reserve</strong><em>Дашманский государственный заповедник.</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.37865,73.03175" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-cafe-centre"><button aria-expanded="false" data-id="cafe-centre"><span class="shot">No photo yet</span><span><strong>Cafe in the centre</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.33757,72.92923" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-fajar"><button aria-expanded="false" data-id="fajar"><span class="shot">No photo yet</span><span><strong>Fajar Ars, by the small waterfall</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.34419,72.93533" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ice-cream"><button aria-expanded="false" data-id="ice-cream"><span class="shot">No photo yet</span><span><strong>Ice cream man</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.33762,72.92954" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bakery"><button aria-expanded="false" data-id="bakery"><span class="shot">No photo yet</span><span><strong>Bakery with fresh bread</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=41.3375,72.92881" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li></ul>
+    <p class="foot">Points and names: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, under the Open Database License. Photos: Wikimedia Commons, with the name of each photographer under the photo.</p>
+  </div>
+  <div id="map" role="region" aria-label="Map of the places"></div>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin></script>
+<script>const YEAR = [1,2,3,4,5,6,7,8,9,10,11,12];</script>
+<script src="../watch.js?v=202701011830"></script>
+<script src="../places-arslanbob.js?v=202701011830"></script>
+<script>const CITY = { id: "arslanbob", name: "Arslanbob", at: [41.345, 72.932], zoom: 13, lead: "The waterfalls, lookouts, lakes and other places in and around Arslanbob, each with its own point on the map." }, PLACES = ARSLANBOB;</script>
+<script src="../places-list.js?v=202701011830"></script>
+</body>
+</html>

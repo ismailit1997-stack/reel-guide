@@ -122,7 +122,7 @@ function drawNews() { // keeps the keyboard where it was
 async function getNews() {
   if (!WEB || Date.now() - news.asked < 6e5) return; news.asked = Date.now();
   const read = async u => { const r = await fetch(u, { cache: "no-cache" }); if (!r.ok) throw r.status; return r.json(); };
-  for (const u of !NEWS_EXAMPLE && /\.github\.io$/.test(location.hostname) ? [LIVE_NEWS, "news-live.json"] : ["news-live.json"]) try { news.live = await read(u); break; } catch {}
+  for (const u of !NEWS_EXAMPLE && /\.github\.io$/.test(location.hostname) ? [LIVE_NEWS, FILES + "news-live.json"] : [FILES + "news-live.json"]) try { news.live = await read(u); break; } catch {}
   news.done = true; drawNews();
 }
 async function getAir() {

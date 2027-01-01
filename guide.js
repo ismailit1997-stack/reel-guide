@@ -39,7 +39,7 @@ function goAt(time) { // where the recording was at that time
 /* Tapping in the parts */
 const tap = { draft: null, sec: 0, wrong: "", routeNote: "" };
 const partBefore = d => MINE.parts.filter((p, i) => i !== d.i && p.sec <= d.sec && p.go !== null).at(-1)?.go ?? 0;
-const routePic = (dots, kind = "view") => !route.pictured ? (route.points.length || kind === "tap" ? `<div class="route mini" data-mini="${kind}" role="img" aria-label="Map of the route"></div>` : "") : `<svg class="route" viewBox="${FRAME.join(" ")}" role="img" aria-label="The route${route.pictured ? " on a satellite picture" : ""}">${route.pictured ? `<image href="route.jpg" width="460" height="720"/>` : ""}<polyline points="${route.xy.join(" ")}" class="under"/><polyline points="${route.xy.join(" ")}"/>${dots}</svg>`;
+const routePic = (dots, kind = "view") => !route.pictured ? (route.points.length || kind === "tap" ? `<div class="route mini" data-mini="${kind}" role="img" aria-label="Map of the route"></div>` : "") : `<svg class="route" viewBox="${FRAME.join(" ")}" role="img" aria-label="The route${route.pictured ? " on a satellite picture" : ""}">${route.pictured ? `<image href="${FILES}route.jpg" width="460" height="720"/>` : ""}<polyline points="${route.xy.join(" ")}" class="under"/><polyline points="${route.xy.join(" ")}"/>${dots}</svg>`;
 const numbered = () => MINE.parts.map((p, i) => ({ ...p, n: i + 1 })).filter(p => p.go !== null).map(p => `<g class="route-n" transform="translate(${along(p.go)})"><circle r="26"/><text dy="10">${p.n}</text></g>`).join("");
 function tapWork() {
   const d = tap.draft, own = route.start !== null;

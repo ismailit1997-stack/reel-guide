@@ -1,0 +1,6 @@
+/* The lists (places-….html) in the bold version. On top of places-list.css */
+.bold:root { --ink:#1c1014; --soft:#6d5a60; --bg:#fff; --card:#f9f1f3; --edge:#a58e95; --mark:#c8102e; color-scheme:light; }
+.bold body { font-family:"Archivo",system-ui,sans-serif; } .bold :focus-visible { outline-color:#1c1014; } .bold h1 { font-weight:900; font-stretch:116%; line-height:.95; } .bold .place { border-color:#e8dde0; } .bold .place strong { font-weight:800; }
+.bold .menu { background:#c8102e; color:#fff; } .bold .logo { border-radius:8px; background:#ffc72c; color:#1c1014; font-weight:900; font-stretch:115%; } .bold :is(#tabs a, #mine) { border-radius:8px; color:#fff; font-weight:600; } .bold :is(#tabs a:hover, #mine:hover) { background:#a50c25; } .bold #tabs [aria-current=page] { background:#fff; color:#c8102e; } .bold #mine b { background:#ffc72c; }
+.bold .dot { background:#1c1014; } .bold .dot.on-reel { background:#c8102e; } .bold .dot.now { background:#ffc72c; border-color:#1c1014; }
+@media (max-width:799px) { .bold #tabs { background:#fff; border-color:#e8dde0; } .bold #tabs a, .bold #tabs a:hover { color:#6d5a60; } .bold #tabs [aria-current=page] { background:none !important; color:#c8102e; font-weight:800; } }

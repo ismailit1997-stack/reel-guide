@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en" class="bold" data-files="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Osh, place by place: 167 places in Kyrgyzstan on a map</title>
+<meta name="description" content="Osh, Kyrgyzstan: 167 places. Statues, buildings, parks and places to eat, each with its own point on the map.">
+<link rel="canonical" href="https://ismailit1997-stack.github.io/reel-guide/places-osh.html">
+<meta property="og:title" content="Osh, place by place: 167 places in Kyrgyzstan on a map">
+<meta property="og:description" content="Osh, Kyrgyzstan: 167 places. Statues, buildings, parks and places to eat, each with its own point on the map.">
+<meta property="og:url" content="https://ismailit1997-stack.github.io/reel-guide/places-osh.html">
+<!-- The list is in places-osh.js, the page itself in places-list.js and places-list.css. The Osh place page links to it (spotView in place.js) -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin>
+<link rel="stylesheet" href="../places-list.css?v=202701011830">
+<link rel="stylesheet" href="../bold-list.css?v=202701011830">
+</head>
+<body>
+<!-- Made by make-pages.mjs, up to the first script. Change the list or places-list.js and run it again -->
+<header class="menu">
+  <a class="logo" href="./" aria-label="Kyrgyzstan, to the front page">Kg</a>
+  <nav id="tabs" aria-label="Main"><a href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="./#reels"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span>Reels</span></a><a href="./#map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5zM9 4v13.5M15 6.5V20"/></svg><span>Map</span></a><a href="./#places" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l6.5-13 4 7.5 2-3.5L21 20zM7.5 11l2 1.6 2-1.6"/></svg><span>Places</span></a><a href="./#drive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3L4 21M16 3l4 18M12 4v3M12 10.5v3M12 17v3"/></svg><span>Drive</span></a><a href="./#things"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Things to do</span></a><a href="./#news"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2h-1M7.5 9h6M7.5 12.5h6M7.5 16h3.5"/></svg><span>News</span></a></nav>
+  <a id="mine" href="./#my-trip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4.5L6 20z"/></svg><span>My trip</span></a>
+</header>
+<main>
+  <div class="side">
+    <a class="back" href="places/osh/">Back to Osh</a>
+    <h1>Osh, place by place</h1>
+    <p class="lead">Statues, buildings, parks and places to eat, each with its own point on the map.<span id="orange"> The red ones are in our reels.</span></p>
+    <div class="pick"><input id="find" type="search" placeholder="Search in English, Russian or Kyrgyz" aria-label="Search"><select id="kind" aria-label="Kind of place"><option value="">All kinds</option><option value="landmark">Other things to spot (22)</option><option value="museum">Museums (6)</option><option value="faith">Mosques and churches (12)</option><option value="statue">Statues (23)</option><option value="memorial">Memorials (5)</option><option value="art">Murals and mosaics (9)</option><option value="building">Buildings (8)</option><option value="theatre">Theatres and cinemas (7)</option><option value="park">Parks (12)</option><option value="market">Bazaars (7)</option><option value="food">Food (56)</option></select></div>
+    <label class="only"><input type="checkbox" id="seen"> Only the ones in our reels</label>
+    <p id="count" role="status">167 places</p>
+    <ul id="list"><li class="place" id="p-sulaiman-too"><button aria-expanded="false" data-id="sulaiman-too"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/%D0%A1%D1%83%D0%BB%D0%B0%D0%B9%D0%BC%D0%B0%D0%BD-%D0%A2%D0%BE%D0%BE%D0%B4%D0%BE%D0%B3%D1%83_%D0%B6%D0%B5%D0%BB%D0%B5%D0%BA.jpg/500px-%D0%A1%D1%83%D0%BB%D0%B0%D0%B9%D0%BC%D0%B0%D0%BD-%D0%A2%D0%BE%D0%BE%D0%B4%D0%BE%D0%B3%D1%83_%D0%B6%D0%B5%D0%BB%D0%B5%D0%BA.jpg" alt="" loading="lazy"><span><strong>Sulaiman-Too, the first peak</strong><em>Сулайман-Тоо</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/%D0%A1%D1%83%D0%BB%D0%B0%D0%B9%D0%BC%D0%B0%D0%BD-%D0%A2%D0%BE%D0%BE%D0%B4%D0%BE%D0%B3%D1%83_%D0%B6%D0%B5%D0%BB%D0%B5%D0%BA.jpg/500px-%D0%A1%D1%83%D0%BB%D0%B0%D0%B9%D0%BC%D0%B0%D0%BD-%D0%A2%D0%BE%D0%BE%D0%B4%D0%BE%D0%B3%D1%83_%D0%B6%D0%B5%D0%BB%D0%B5%D0%BA.jpg" alt="Sulaiman-Too, the first peak" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:%D0%A1%D1%83%D0%BB%D0%B0%D0%B9%D0%BC%D0%B0%D0%BD-%D0%A2%D0%BE%D0%BE%D0%B4%D0%BE%D0%B3%D1%83_%D0%B6%D0%B5%D0%BB%D0%B5%D0%BA.jpg" target="_blank" rel="noopener">Mamatkazy</a>, CC BY-SA 4.0</small>
+  <p>A bare rock peak in the middle of the city.</p><p>The mountain has been on the UNESCO World Heritage List since 2009. <a href="https://whc.unesco.org/en/list/1230" target="_blank" rel="noopener">Read at whc.unesco.org</a></p><p><b>Also written</b> Suleiman mountain, Solomon's Throne, Sulayman Mountain, Buura-Too</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.53077,72.78977" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tiled-gate"><button aria-expanded="false" data-id="tiled-gate"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Structure_on_Sulayman_Mountain.jpg/500px-Structure_on_Sulayman_Mountain.jpg" alt="" loading="lazy"><span><strong>Tiled gate at the start of the steps</strong><em></em><span class="seen">In 2 reels</span></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Structure_on_Sulayman_Mountain.jpg/500px-Structure_on_Sulayman_Mountain.jpg" alt="Tiled gate at the start of the steps" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Structure_on_Sulayman_Mountain.jpg" target="_blank" rel="noopener">Adam Harangozó</a>, CC BY-SA 4.0</small>
+  <p>A brick arch with blue tiles and a small dome. The steps up the mountain start right behind it.</p><p><b>Also written</b> East entrance, Sulaiman-Too gate</p>
+  <p><b>In our reels</b></p><ul><li><a href="./#watch-SLRrpxeiUcY">A day on the holy mountain in Osh, from second 0</a></li><li><a href="./#watch-ZSTZO9g6Iww">Up Sulaiman-Too on a cloudy day, from second 45</a></li></ul>
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.53117,72.7922" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-viewpoint-flag"><button aria-expanded="false" data-id="viewpoint-flag"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Osh_03-2016_img32_Sulayman_Mountain_viewpoint.jpg/500px-Osh_03-2016_img32_Sulayman_Mountain_viewpoint.jpg" alt="" loading="lazy"><span><strong>Viewpoint with the flag</strong><em></em><span class="seen">In 1 reel</span></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Osh_03-2016_img32_Sulayman_Mountain_viewpoint.jpg/500px-Osh_03-2016_img32_Sulayman_Mountain_viewpoint.jpg" alt="Viewpoint with the flag" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Osh_03-2016_img32_Sulayman_Mountain_viewpoint.jpg" target="_blank" rel="noopener">A.Savin</a>, Free Art License</small>
+  <p>A rocky top with railings and a red flag, and the whole city below.</p><p><b>Also written</b> Osh from above, Sulaiman-Too viewpoint</p>
+  <p><b>In our reels</b></p><ul><li><a href="./#watch-SLRrpxeiUcY">A day on the holy mountain in Osh, from second 18</a></li></ul>
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.53056,72.79061" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bel-tash"><button aria-expanded="false" data-id="bel-tash"><span class="shot">No photo yet</span><span><strong>Bel-Tash, the sliding stone</strong><em>Бел-Таш</em></span></button><div class="more" hidden>
+  <p>People slide down it on their back. The rock is smooth from all the visitors. <a href="https://www.openstreetmap.org/node/9699902517" target="_blank" rel="noopener">Read at openstreetmap.org</a></p><p><b>Also written</b> Sliding stone</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.53055,72.79018" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-eshen-cave"><button aria-expanded="false" data-id="eshen-cave"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/%D0%9F%D0%B5%D1%89%D0%B5%D1%80%D0%B0_%D0%AD%D1%88%D0%B5%D0%BD-%D0%A3%D0%BD%D0%BA%D1%83%D1%80._Cave_Eschen-Unkur._-_panoramio.jpg/500px-%D0%9F%D0%B5%D1%89%D0%B5%D1%80%D0%B0_%D0%AD%D1%88%D0%B5%D0%BD-%D0%A3%D0%BD%D0%BA%D1%83%D1%80._Cave_Eschen-Unkur._-_panoramio.jpg" alt="" loading="lazy"><span><strong>Eshen-Unkur cave</strong><em>пещера Эшен · Эшен үңкүр</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/%D0%9F%D0%B5%D1%89%D0%B5%D1%80%D0%B0_%D0%AD%D1%88%D0%B5%D0%BD-%D0%A3%D0%BD%D0%BA%D1%83%D1%80._Cave_Eschen-Unkur._-_panoramio.jpg/500px-%D0%9F%D0%B5%D1%89%D0%B5%D1%80%D0%B0_%D0%AD%D1%88%D0%B5%D0%BD-%D0%A3%D0%BD%D0%BA%D1%83%D1%80._Cave_Eschen-Unkur._-_panoramio.jpg" alt="Eshen-Unkur cave" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B5%D1%89%D0%B5%D1%80%D0%B0_%D0%AD%D1%88%D0%B5%D0%BD-%D0%A3%D0%BD%D0%BA%D1%83%D1%80._Cave_Eschen-Unkur._-_panoramio.jpg" target="_blank" rel="noopener">deactualizator</a>, CC BY 3.0</small>
+  <p>A dark cave with several openings, with light coming in from above.</p><p><b>Also written</b> Ishen-Unkur</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.52945,72.78434" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-chilten-cave"><button aria-expanded="false" data-id="chilten-cave"><span class="shot">No photo yet</span><span><strong>Chilten-Kana cave</strong><em>пещера Чилтен Кана · Чилтен Кана үңкүрү</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.52986,72.78591" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tamchy-cave"><button aria-expanded="false" data-id="tamchy-cave"><span class="shot">No photo yet</span><span><strong>Tamchy-Tamar cave</strong><em>Тамчы-Тамар · Тамчы тамар үңкүрү</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.53043,72.78902" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-viewpoint-west"><button aria-expanded="false" data-id="viewpoint-west"><span class="shot">No photo yet</span><span><strong>Viewpoint between the peaks</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.53009,72.78484" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-fire-gate"><button aria-expanded="false" data-id="fire-gate"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/%D0%92%D0%BE%D1%80%D0%BE%D1%82%D0%B0_%D0%9E%D0%B3%D0%BD%D1%8F._Gates_of_Fire_-_panoramio.jpg/500px-%D0%92%D0%BE%D1%80%D0%BE%D1%82%D0%B0_%D0%9E%D0%B3%D0%BD%D1%8F._Gates_of_Fire_-_panoramio.jpg" alt="" loading="lazy"><span><strong>Gates of Fire</strong><em>Ворота Огня</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/%D0%92%D0%BE%D1%80%D0%BE%D1%82%D0%B0_%D0%9E%D0%B3%D0%BD%D1%8F._Gates_of_Fire_-_panoramio.jpg/500px-%D0%92%D0%BE%D1%80%D0%BE%D1%82%D0%B0_%D0%9E%D0%B3%D0%BD%D1%8F._Gates_of_Fire_-_panoramio.jpg" alt="Gates of Fire" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:%D0%92%D0%BE%D1%80%D0%BE%D1%82%D0%B0_%D0%9E%D0%B3%D0%BD%D1%8F._Gates_of_Fire_-_panoramio.jpg" target="_blank" rel="noopener">deactualizator</a>, CC BY 3.0</small>
+  <p>Two curved white stone horns that almost touch at the top.</p><p><b>Also written</b> Ot-Darbaza</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.52744,72.78104" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-petroglyphs"><button aria-expanded="false" data-id="petroglyphs"><span class="shot">No photo yet</span><span><strong>Stones with old rock drawings</strong><em>Петроглифы</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Petroglyphs</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.52997,72.79206" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bath-house"><button aria-expanded="false" data-id="bath-house"><span class="shot">No photo yet</span><span><strong>Medieval bath-house</strong><em>Средневековая баня</em></span></button><div class="more" hidden>
+  <p>What is left of a public bath from the 10th to 12th century. <a href="https://www.openstreetmap.org/way/1360679373" target="_blank" rel="noopener">Read at openstreetmap.org</a></p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.53177,72.793" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-cave-museum"><button aria-expanded="false" data-id="cave-museum"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/%D0%A1%D1%83%D0%BB%D0%B0%D0%B9%D0%BC%D0%B0%D0%BD-%D0%A2%D0%BE%D0%BE_%D0%BC%D1%83%D0%B7%D0%B5%D0%B9.jpg/500px-%D0%A1%D1%83%D0%BB%D0%B0%D0%B9%D0%BC%D0%B0%D0%BD-%D0%A2%D0%BE%D0%BE_%D0%BC%D1%83%D0%B7%D0%B5%D0%B9.jpg" alt="" loading="lazy"><span><strong>Cave museum on Sulaiman-Too</strong><em>Историко-этнографический музей Сулайман-Тоо</em><span class="seen">In 1 reel</span></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/%D0%A1%D1%83%D0%BB%D0%B0%D0%B9%D0%BC%D0%B0%D0%BD-%D0%A2%D0%BE%D0%BE_%D0%BC%D1%83%D0%B7%D0%B5%D0%B9.jpg/500px-%D0%A1%D1%83%D0%BB%D0%B0%D0%B9%D0%BC%D0%B0%D0%BD-%D0%A2%D0%BE%D0%BE_%D0%BC%D1%83%D0%B7%D0%B5%D0%B9.jpg" alt="Cave museum on Sulaiman-Too" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:%D0%A1%D1%83%D0%BB%D0%B0%D0%B9%D0%BC%D0%B0%D0%BD-%D0%A2%D0%BE%D0%BE_%D0%BC%D1%83%D0%B7%D0%B5%D0%B9.jpg" target="_blank" rel="noopener">Nefesh03</a>, CC BY-SA 4.0</small>
+  <p>A big round concrete arch with windows, set into the side of the mountain. Inside there are stone stairs and stuffed mountain goats.</p><p>Closed since 23 November 2026 while it's being renovated. There is no date for when it opens again. <a href="https://economist.kg/society/2026/11/24/sulayman-too-rekonstruktsiya-muzei.md" target="_blank" rel="noopener">Read at economist.kg</a></p><p><b>Also written</b> Rusha-Unkur, Sulaiman-Too museum</p>
+  <p><b>In our reels</b></p><ul><li><a href="./#watch-SLRrpxeiUcY">A day on the holy mountain in Osh, from second 37</a></li></ul>
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.52866,72.78373" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-history-museum"><button aria-expanded="false" data-id="history-museum"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Building_at_Sulayman_Mountain_in_Osh.jpg/500px-Building_at_Sulayman_Mountain_in_Osh.jpg" alt="" loading="lazy"><span><strong>Sulaiman-Too museum, main building</strong><em>Археологический музей</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Building_at_Sulayman_Mountain_in_Osh.jpg/500px-Building_at_Sulayman_Mountain_in_Osh.jpg" alt="Sulaiman-Too museum, main building" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Building_at_Sulayman_Mountain_in_Osh.jpg" target="_blank" rel="noopener">Adam Harangozó</a>, CC BY-SA 4.0</small>
+  <p>A long low stone building with the mountain right behind it.</p><p>The museums closed for renovation on 23 November 2026, but the exhibition hall in the main building stayed open. <a href="https://economist.kg/society/2026/11/24/sulayman-too-rekonstruktsiya-muzei.md" target="_blank" rel="noopener">Read at economist.kg</a></p><p><b>Also written</b> Archaeological museum, Local history museum</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.52964,72.79281" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-three-storey-yurt"><button aria-expanded="false" data-id="three-storey-yurt"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/%D0%9E%D1%88._%D0%9C%D1%83%D0%B7%D0%B5%D0%B9_%D0%90%D0%BB%D1%8B%D0%BC%D0%B1%D0%B5%D0%BA%D0%B0_%D0%94%D0%B0%D1%82%D0%BA%D0%B8.jpg/500px-%D0%9E%D1%88._%D0%9C%D1%83%D0%B7%D0%B5%D0%B9_%D0%90%D0%BB%D1%8B%D0%BC%D0%B1%D0%B5%D0%BA%D0%B0_%D0%94%D0%B0%D1%82%D0%BA%D0%B8.jpg" alt="" loading="lazy"><span><strong>Three-storey yurt</strong><em>Трёхъярусная юрта</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/%D0%9E%D1%88._%D0%9C%D1%83%D0%B7%D0%B5%D0%B9_%D0%90%D0%BB%D1%8B%D0%BC%D0%B1%D0%B5%D0%BA%D0%B0_%D0%94%D0%B0%D1%82%D0%BA%D0%B8.jpg/500px-%D0%9E%D1%88._%D0%9C%D1%83%D0%B7%D0%B5%D0%B9_%D0%90%D0%BB%D1%8B%D0%BC%D0%B1%D0%B5%D0%BA%D0%B0_%D0%94%D0%B0%D1%82%D0%BA%D0%B8.jpg" alt="Three-storey yurt" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:%D0%9E%D1%88._%D0%9C%D1%83%D0%B7%D0%B5%D0%B9_%D0%90%D0%BB%D1%8B%D0%BC%D0%B1%D0%B5%D0%BA%D0%B0_%D0%94%D0%B0%D1%82%D0%BA%D0%B8.jpg" target="_blank" rel="noopener">DNikon</a>, CC BY-SA 4.0</small>
+  <p>A very big white yurt in three steps, with a small pavilion at the door.</p><p>Built in 1995 for the 1,000 years of the Manas epic. There is a small museum and a souvenir shop inside. <a href="https://eurasia.travel/kyrgyzstan/osh/three-story-yurt/" target="_blank" rel="noopener">Read at eurasia.travel</a></p><p><b>Also written</b> Alymbek Datka museum, Three-level yurt, Souvenirs</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.52978,72.79381" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-fine-arts"><button aria-expanded="false" data-id="fine-arts"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Museum_of_Fine_Arts_-_panoramio_%282%29.jpg/500px-Museum_of_Fine_Arts_-_panoramio_%282%29.jpg" alt="" loading="lazy"><span><strong>Museum of Fine Arts</strong><em>Ошский областной музей изобразительных искусств имени Тургунбая Садыкова · Тургунбай Садыков атындагы Ош облустук корком сурот музейи</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Museum_of_Fine_Arts_-_panoramio_%282%29.jpg/500px-Museum_of_Fine_Arts_-_panoramio_%282%29.jpg" alt="Museum of Fine Arts" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Museum_of_Fine_Arts_-_panoramio_%282%29.jpg" target="_blank" rel="noopener">deactualizator</a>, CC BY 3.0</small>
+  <p>A pale building with the mountain behind it, next to the old mosque.</p><p><b>Also written</b> Sadykov museum</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.53195,72.79221" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kazakh-friendship"><button aria-expanded="false" data-id="kazakh-friendship"><span class="shot">No photo yet</span><span><strong>Kyrgyz-Kazakh friendship museum</strong><em>Кыргыз-казак достугу</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Abai museum</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.52676,72.77772" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-sulaiman-mosque"><button aria-expanded="false" data-id="sulaiman-mosque"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Sulayman-Too_Mosque_in_Osh.jpg/500px-Sulayman-Too_Mosque_in_Osh.jpg" alt="" loading="lazy"><span><strong>Sulaiman-Too mosque</strong><em>Мечеть &quot;Сулайман-Тоо&quot; · Сулайман-Тоо мечити</em><span class="seen">In 1 reel</span></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Sulayman-Too_Mosque_in_Osh.jpg/500px-Sulayman-Too_Mosque_in_Osh.jpg" alt="Sulaiman-Too mosque" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Sulayman-Too_Mosque_in_Osh.jpg" target="_blank" rel="noopener">Adam Harangozó</a>, CC BY-SA 4.0</small>
+  <p>A big pale mosque with a blue-grey dome and four thin brick minarets.</p><p><b>Also written</b> New mosque</p>
+  <p><b>In our reels</b></p><ul><li><a href="./#watch-SLRrpxeiUcY">A day on the holy mountain in Osh, from second 48</a></li></ul>
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.52743,72.78562" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ravat-mosque"><button aria-expanded="false" data-id="ravat-mosque"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/%D0%9C%D0%B5%D1%87%D0%B5%D1%82%D1%8C_%D0%A0%D0%B0%D0%B2%D0%B0%D1%82_%D0%90%D0%B1%D0%B4%D1%83%D0%BB%D0%BB%D0%B0%D1%85%D0%B0%D0%BD%D0%B0._Abdulla_Mosque_Rawat_-_panoramio.jpg/500px-%D0%9C%D0%B5%D1%87%D0%B5%D1%82%D1%8C_%D0%A0%D0%B0%D0%B2%D0%B0%D1%82_%D0%90%D0%B1%D0%B4%D1%83%D0%BB%D0%BB%D0%B0%D1%85%D0%B0%D0%BD%D0%B0._Abdulla_Mosque_Rawat_-_panoramio.jpg" alt="" loading="lazy"><span><strong>Ravat Abdullah Khan mosque</strong><em>Мечеть рабат Абдуллы-хана</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/%D0%9C%D0%B5%D1%87%D0%B5%D1%82%D1%8C_%D0%A0%D0%B0%D0%B2%D0%B0%D1%82_%D0%90%D0%B1%D0%B4%D1%83%D0%BB%D0%BB%D0%B0%D1%85%D0%B0%D0%BD%D0%B0._Abdulla_Mosque_Rawat_-_panoramio.jpg/500px-%D0%9C%D0%B5%D1%87%D0%B5%D1%82%D1%8C_%D0%A0%D0%B0%D0%B2%D0%B0%D1%82_%D0%90%D0%B1%D0%B4%D1%83%D0%BB%D0%BB%D0%B0%D1%85%D0%B0%D0%BD%D0%B0._Abdulla_Mosque_Rawat_-_panoramio.jpg" alt="Ravat Abdullah Khan mosque" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B5%D1%87%D0%B5%D1%82%D1%8C_%D0%A0%D0%B0%D0%B2%D0%B0%D1%82_%D0%90%D0%B1%D0%B4%D1%83%D0%BB%D0%BB%D0%B0%D1%85%D0%B0%D0%BD%D0%B0._Abdulla_Mosque_Rawat_-_panoramio.jpg" target="_blank" rel="noopener">deactualizator</a>, CC BY 3.0</small>
+  <p>A quiet courtyard with a tall white arch and long wooden porches.</p><p>Built at the end of the 16th century, and changed many times since. It's the oldest mosque in Osh. <a href="https://24.kg/obschestvo/391309_istoriya_samoy_staroy_mecheti_osha_chetyire_veka_peremen_/" target="_blank" rel="noopener">Read at 24.kg</a></p><p><b>Also written</b> Rabat Abdul Khan, Oldest mosque in Osh</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.53199,72.7917" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-babur-house"><button aria-expanded="false" data-id="babur-house"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/%D0%91%D0%B0%D0%B1%D1%83%D1%80%D0%B4%D1%83%D0%BD_%D2%AF%D0%B9%D2%AF.jpg/500px-%D0%91%D0%B0%D0%B1%D1%83%D1%80%D0%B4%D1%83%D0%BD_%D2%AF%D0%B9%D2%AF.jpg" alt="" loading="lazy"><span><strong>Babur's house</strong><em>Домик Бабура</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/%D0%91%D0%B0%D0%B1%D1%83%D1%80%D0%B4%D1%83%D0%BD_%D2%AF%D0%B9%D2%AF.jpg/500px-%D0%91%D0%B0%D0%B1%D1%83%D1%80%D0%B4%D1%83%D0%BD_%D2%AF%D0%B9%D2%AF.jpg" alt="Babur's house" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:%D0%91%D0%B0%D0%B1%D1%83%D1%80%D0%B4%D1%83%D0%BD_%D2%AF%D0%B9%D2%AF.jpg" target="_blank" rel="noopener">Adamboluu</a>, CC BY-SA 4.0</small>
+  <p>A very small brick prayer house with a white carved front, up on the first peak.</p><p>One room, rebuilt in 1989. The first prayer room here goes back to 1497. <a href="https://www.lonelyplanet.com/points-of-interest/baburs-house/493520" target="_blank" rel="noopener">Read at lonelyplanet.com</a></p><p><b>Also written</b> Dom Babura, Takht-i-Suleiman mosque</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.53051,72.79043" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-asaf-mausoleum"><button aria-expanded="false" data-id="asaf-mausoleum"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Mausoleum_of_Asif_ibn_Barkhiya_in_Osh.jpg/500px-Mausoleum_of_Asif_ibn_Barkhiya_in_Osh.jpg" alt="" loading="lazy"><span><strong>Mausoleum of Asaf ibn Burkhiya</strong><em>Мавзолей Асаф ибн Бурхия · Асаф ибн Бурхия күмбөзү</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Mausoleum_of_Asif_ibn_Barkhiya_in_Osh.jpg/500px-Mausoleum_of_Asif_ibn_Barkhiya_in_Osh.jpg" alt="Mausoleum of Asaf ibn Burkhiya" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Mausoleum_of_Asif_ibn_Barkhiya_in_Osh.jpg" target="_blank" rel="noopener">Adam Harangozó</a>, CC BY-SA 4.0</small>
+  <p>A tall square brick front with a small blue door, at the foot of the mountain.</p><p>Built in the 18th century, probably where an older holy building stood. <a href="https://advantour.com/kyrgyzstan/osh/asaf-ibn-burhia.htm" target="_blank" rel="noopener">Read at advantour.com</a></p><p><b>Also written</b> Asif ibn Barkhiya tomb</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.52953,72.79196" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-church"><button aria-expanded="false" data-id="church"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Osh_03-2016_img18_StMichael_Church.jpg/500px-Osh_03-2016_img18_StMichael_Church.jpg" alt="" loading="lazy"><span><strong>Church of the Archangel Michael</strong><em>Храм Архистратига Божия Михаила</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Osh_03-2016_img18_StMichael_Church.jpg/500px-Osh_03-2016_img18_StMichael_Church.jpg" alt="Church of the Archangel Michael" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Osh_03-2016_img18_StMichael_Church.jpg" target="_blank" rel="noopener">A.Savin</a>, Free Art License</small>
+  <p>A sky blue and white church with a dome.</p><p>Built between 1904 and 1910. It was a club in Soviet times, and a church again from 1992. <a href="https://eurasia.travel/kyrgyzstan/osh/orthodox-church/" target="_blank" rel="noopener">Read at eurasia.travel</a></p><p><b>Also written</b> Russian Orthodox church, St Michael</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.51553,72.80579" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-catholic-chapel"><button aria-expanded="false" data-id="catholic-chapel"><span class="shot">No photo yet</span><span><strong>Catholic chapel of Saint Teresa of Kolkata</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.51355,72.8142" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-termizi-mosque"><button aria-expanded="false" data-id="termizi-mosque"><span class="shot">No photo yet</span><span><strong>Imam at-Termizi central mosque</strong><em>Имам ат-Термизий атындагы борбордук мечит</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.53745,72.83789" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bukhari-mosque"><button aria-expanded="false" data-id="bukhari-mosque"><span class="shot">No photo yet</span><span><strong>Al-Bukhari mosque</strong><em>Аль Бухари</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.54259,72.80203" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-manas-ata-mosque"><button aria-expanded="false" data-id="manas-ata-mosque"><span class="shot">No photo yet</span><span><strong>Manas-Ata mosque</strong><em>Манас-Ата мечити</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.56398,72.79909" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-acha-mazar"><button aria-expanded="false" data-id="acha-mazar"><span class="shot">No photo yet</span><span><strong>Acha-Mazar mosque</strong><em>Ача-Мазар</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.52225,72.78493" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-badr-mosque"><button aria-expanded="false" data-id="badr-mosque"><span class="shot">No photo yet</span><span><strong>Badr mosque</strong><em>Мечеть Бадр</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.50171,72.83487" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-robbaniy-mosque"><button aria-expanded="false" data-id="robbaniy-mosque"><span class="shot">No photo yet</span><span><strong>Robbaniy mosque</strong><em>Роббаний</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.50276,72.80842" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kurmanjan-datka"><button aria-expanded="false" data-id="kurmanjan-datka"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Statue_of_Kurmajan_Datka%2C_Osh.jpg/500px-Statue_of_Kurmajan_Datka%2C_Osh.jpg" alt="" loading="lazy"><span><strong>Kurmanjan Datka on her horse</strong><em>Датка</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Statue_of_Kurmajan_Datka%2C_Osh.jpg/500px-Statue_of_Kurmajan_Datka%2C_Osh.jpg" alt="Kurmanjan Datka on her horse" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Statue_of_Kurmajan_Datka%2C_Osh.jpg" target="_blank" rel="noopener">Bernard Gagnon</a>, CC0</small>
+  <p>A woman on a horse, in reddish stone on a high plinth.</p><p><b>Also written</b> Queen of the Alai, Datka statue</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.53556,72.79488" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kurmanjan-datka-211"><button aria-expanded="false" data-id="kurmanjan-datka-211"><span class="shot">No photo yet</span><span><strong>Kurmanjan Datka monument, by number 211</strong><em>Памятник Курманжан Датка</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.52723,72.79487" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-alymbek-datka"><button aria-expanded="false" data-id="alymbek-datka"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/%D0%9E%D1%88._%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%90%D0%BB%D1%8B%D0%BC%D0%B1%D0%B5%D0%BA%D1%83_%D0%94%D0%B0%D1%82%D0%BA%D0%B5.jpg/500px-%D0%9E%D1%88._%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%90%D0%BB%D1%8B%D0%BC%D0%B1%D0%B5%D0%BA%D1%83_%D0%94%D0%B0%D1%82%D0%BA%D0%B5.jpg" alt="" loading="lazy"><span><strong>Alymbek Datka statue</strong><em>Памятник Алымбеку датке</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/%D0%9E%D1%88._%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%90%D0%BB%D1%8B%D0%BC%D0%B1%D0%B5%D0%BA%D1%83_%D0%94%D0%B0%D1%82%D0%BA%D0%B5.jpg/500px-%D0%9E%D1%88._%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%90%D0%BB%D1%8B%D0%BC%D0%B1%D0%B5%D0%BA%D1%83_%D0%94%D0%B0%D1%82%D0%BA%D0%B5.jpg" alt="Alymbek Datka statue" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:%D0%9E%D1%88._%D0%9F%D0%B0%D0%BC%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%90%D0%BB%D1%8B%D0%BC%D0%B1%D0%B5%D0%BA%D1%83_%D0%94%D0%B0%D1%82%D0%BA%D0%B5.jpg" target="_blank" rel="noopener">DNikon</a>, CC BY-SA 4.0</small>
+  <p>A bronze man in a long coat on a black stone plinth, between trees.</p><p><b>Also written</b> Alimbek Datka</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.53007,72.79379" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-alymbek-datka-east"><button aria-expanded="false" data-id="alymbek-datka-east"><span class="shot">No photo yet</span><span><strong>Alymbek Datka statue, by the east town gate</strong><em>Алымбек датка</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.53497,72.81507" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-independence"><button aria-expanded="false" data-id="independence"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Independence_Monument_in_Osh.jpg/500px-Independence_Monument_in_Osh.jpg" alt="" loading="lazy"><span><strong>Independence monument</strong><em>Памятник независимости Кыргызстана</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Independence_Monument_in_Osh.jpg/500px-Independence_Monument_in_Osh.jpg" alt="Independence monument" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Independence_Monument_in_Osh.jpg" target="_blank" rel="noopener">Adam Harangozó</a>, CC BY-SA 4.0</small>
+  <p>A tall pale stone in the shape of an open book, with the mountain behind it.</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.5302,72.79317" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-isanov"><button aria-expanded="false" data-id="isanov"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Nasirdin_Isanov_03.jpg/500px-Nasirdin_Isanov_03.jpg" alt="" loading="lazy"><span><strong>Nasirdin Isanov statue</strong><em>Памятник Насирдину Исанову</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Nasirdin_Isanov_03.jpg/500px-Nasirdin_Isanov_03.jpg" alt="Nasirdin Isanov statue" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Nasirdin_Isanov_03.jpg" target="_blank" rel="noopener">Mirzoulugʻbek</a>, CC0</small>
+  <p>A standing man in a suit, in front of the red university building.</p><p>Unveiled on 31 August 2023. <a href="https://24.kg/vlast/273892_voshe_otkryit_pamyatnik_gosudarstvennomu_ipoliticheskomu_deyatelyu_nasirdinu_isanovu/" target="_blank" rel="noopener">Read at 24.kg</a></p><p><b>Also written</b> University statue</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.53174,72.79514" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-navoi"><button aria-expanded="false" data-id="navoi"><span class="shot">No photo yet</span><span><strong>Alisher Navoi statue</strong><em>Памятник Алишеру Навои</em></span></button><div class="more" hidden>
+  <p>Unveiled on 12 December 2025, where Kurmanjan Datka street meets Navoi street. <a href="https://www.uzdaily.uz/ru/v-oshe-otkryt-pamiatnik-alisheru-navoi/" target="_blank" rel="noopener">Read at uzdaily.uz</a></p><p><b>Also written</b> Navoiy</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.53569,72.79277" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-abai"><button aria-expanded="false" data-id="abai"><span class="shot">No photo yet</span><span><strong>Abai statue</strong><em>Абай Кунанбай уулу</em></span></button><div class="more" hidden>
+  <p>Opened in November 2025, together with a street and a museum with his name. <a href="https://www.gov.kz/memleket/entities/mam/press/news/details/1112246?lang=ru" target="_blank" rel="noopener">Read at gov.kz</a></p><p><b>Also written</b> Abay Kunanbaev</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.52685,72.77758" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-manas"><button aria-expanded="false" data-id="manas"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Manas_statue_%281%29_%2830507326965%29.jpg/500px-Manas_statue_%281%29_%2830507326965%29.jpg" alt="" loading="lazy"><span><strong>Manas statue</strong><em>Айкол Манас</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Manas_statue_%281%29_%2830507326965%29.jpg/500px-Manas_statue_%281%29_%2830507326965%29.jpg" alt="Manas statue" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Manas_statue_%281%29_%2830507326965%29.jpg" target="_blank" rel="noopener">Hans Birger Nilsen</a>, CC BY-SA 2.0</small>
+  <p>Manas on a horse on top of a high slanted rock, in the middle of a big roundabout.</p><p><b>Also written</b> Aikol Manas</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.56777,72.78481" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kanykei"><button aria-expanded="false" data-id="kanykei"><span class="shot">No photo yet</span><span><strong>Kanykei statue</strong><em>Каныкей</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.54799,72.8004" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-barsbek"><button aria-expanded="false" data-id="barsbek"><span class="shot">No photo yet</span><span><strong>Barsbek statue</strong><em>Барсбек</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Barsbek Kagan roundabout</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.52298,72.76091" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-barsbek-centre"><button aria-expanded="false" data-id="barsbek-centre"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Barsbek_center_-_panoramio.jpg/500px-Barsbek_center_-_panoramio.jpg" alt="" loading="lazy"><span><strong>Three figures under a yurt frame, Barsbek centre</strong><em></em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Barsbek_center_-_panoramio.jpg/500px-Barsbek_center_-_panoramio.jpg" alt="Three figures under a yurt frame, Barsbek centre" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Barsbek_center_-_panoramio.jpg" target="_blank" rel="noopener">deactualizator</a>, CC BY 3.0</small>
+  <p>Three bronze figures under the metal frame of a yurt.</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.51741,72.74246" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-abdykadyrov"><button aria-expanded="false" data-id="abdykadyrov"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Statue_of_Rysbai_Abdykadyrov_in_Osh.jpg/500px-Statue_of_Rysbai_Abdykadyrov_in_Osh.jpg" alt="" loading="lazy"><span><strong>Rysbai Abdykadyrov statue</strong><em>Рысбай Абдыкадыров</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Statue_of_Rysbai_Abdykadyrov_in_Osh.jpg/500px-Statue_of_Rysbai_Abdykadyrov_in_Osh.jpg" alt="Rysbai Abdykadyrov statue" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Statue_of_Rysbai_Abdykadyrov_in_Osh.jpg" target="_blank" rel="noopener">Adam Harangozó</a>, CC BY-SA 4.0</small>
+  <p>A sitting man in reddish stone, on a white plinth.</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.53658,72.79514" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ibraimov"><button aria-expanded="false" data-id="ibraimov"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Monument_S.Ibraimov_-_panoramio.jpg/500px-Monument_S.Ibraimov_-_panoramio.jpg" alt="" loading="lazy"><span><strong>Sultan Ibraimov statue</strong><em>Султан Ибраимов</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Monument_S.Ibraimov_-_panoramio.jpg/500px-Monument_S.Ibraimov_-_panoramio.jpg" alt="Sultan Ibraimov statue" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Monument_S.Ibraimov_-_panoramio.jpg" target="_blank" rel="noopener">deactualizator</a>, CC BY 3.0</small>
+  <p>A dark standing man on a tall square stone, next to the drama theatre.</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.5195,72.80192" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-toktogul"><button aria-expanded="false" data-id="toktogul"><span class="shot">No photo yet</span><span><strong>Toktogul statue</strong><em>Токтогул Сатылганов</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.51555,72.80751" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-moldo-niyaz"><button aria-expanded="false" data-id="moldo-niyaz"><span class="shot">No photo yet</span><span><strong>Moldo Niyaz statue</strong><em>Молдо Нияз</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.52001,72.80203" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-niyazaly"><button aria-expanded="false" data-id="niyazaly"><span class="shot">No photo yet</span><span><strong>Niyazaly statue</strong><em>Ниязалы</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.52052,72.8016" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-mamakeev"><button aria-expanded="false" data-id="mamakeev"><span class="shot">No photo yet</span><span><strong>Kurmanbek Mamakeev statue</strong><em>Мамакеев Курманобек</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.53613,72.79595" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bokonbaev"><button aria-expanded="false" data-id="bokonbaev"><span class="shot">No photo yet</span><span><strong>Bokonbaev statue</strong><em>Боконбаев</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.50042,72.82519" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-orozbekov"><button aria-expanded="false" data-id="orozbekov"><span class="shot">No photo yet</span><span><strong>Abdykadyr Orozbekov statue</strong><em>Орозбеков Абдыкадыр</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.51679,72.80341" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-voroshilov"><button aria-expanded="false" data-id="voroshilov"><span class="shot">No photo yet</span><span><strong>Voroshilov statue</strong><em>Ворошилов</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.49153,72.80875" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-cosmonaut"><button aria-expanded="false" data-id="cosmonaut"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Monument_to_the_Conquerors_of_Space_-_panoramio.jpg/500px-Monument_to_the_Conquerors_of_Space_-_panoramio.jpg" alt="" loading="lazy"><span><strong>Cosmonaut and rocket</strong><em>Памятник покорителям космоса</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Monument_to_the_Conquerors_of_Space_-_panoramio.jpg/500px-Monument_to_the_Conquerors_of_Space_-_panoramio.jpg" alt="Cosmonaut and rocket" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Monument_to_the_Conquerors_of_Space_-_panoramio.jpg" target="_blank" rel="noopener">deactualizator</a>, CC BY 3.0</small>
+  <p>A silver cosmonaut with his arms up, in front of a tall thin rocket.</p><p><b>Also written</b> Conquerors of Space, Cosmonauts square</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.55016,72.80191" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-truck"><button aria-expanded="false" data-id="truck"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Monument_to_the_legendary_truck_-_panoramio.jpg/500px-Monument_to_the_legendary_truck_-_panoramio.jpg" alt="" loading="lazy"><span><strong>Old truck on a plinth</strong><em></em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Monument_to_the_legendary_truck_-_panoramio.jpg/500px-Monument_to_the_legendary_truck_-_panoramio.jpg" alt="Old truck on a plinth" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Monument_to_the_legendary_truck_-_panoramio.jpg" target="_blank" rel="noopener">deactualizator</a>, CC BY 3.0</small>
+  <p>A black truck from Soviet times on a big stone block.</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.54329,72.80278" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-eternal-flame"><button aria-expanded="false" data-id="eternal-flame"><span class="shot">No photo yet</span><span><strong>Eternal flame</strong><em>Вечный огонь</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.5163,72.80582" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-chernobyl"><button aria-expanded="false" data-id="chernobyl"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Chernobyl_Liquidators_Memorial_in_Osh.jpg/500px-Chernobyl_Liquidators_Memorial_in_Osh.jpg" alt="" loading="lazy"><span><strong>Chernobyl memorial</strong><em>Памятник Аварии на Чернобыльской АЭС</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Chernobyl_Liquidators_Memorial_in_Osh.jpg/500px-Chernobyl_Liquidators_Memorial_in_Osh.jpg" alt="Chernobyl memorial" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Chernobyl_Liquidators_Memorial_in_Osh.jpg" target="_blank" rel="noopener">Adam Harangozó</a>, CC BY-SA 4.0</small>
+  <p>Two red-brown wings with a white ball between them.</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.51575,72.8063" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-afghan-batken"><button aria-expanded="false" data-id="afghan-batken"><span class="shot">No photo yet</span><span><strong>Memorial to soldiers in Afghanistan and Batken</strong><em>Мемориал солдатам Афганской войны и Баткенских событий</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.5162,72.80947" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-peace-bell"><button aria-expanded="false" data-id="peace-bell"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Peace_Bell_-_panoramio.jpg/500px-Peace_Bell_-_panoramio.jpg" alt="" loading="lazy"><span><strong>Peace Bell</strong><em>Колокол мира</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Peace_Bell_-_panoramio.jpg/500px-Peace_Bell_-_panoramio.jpg" alt="Peace Bell" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Peace_Bell_-_panoramio.jpg" target="_blank" rel="noopener">deactualizator</a>, CC BY 3.0</small>
+  <p>A bell in a thin metal frame, at the end of a red brick path.</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.51574,72.80521" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-zadneprovsky"><button aria-expanded="false" data-id="zadneprovsky"><span class="shot">No photo yet</span><span><strong>Yuri Zadneprovsky monument</strong><em>Ю. А. Заднепровский</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.51552,72.80457" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-flagpole"><button aria-expanded="false" data-id="flagpole"><span class="shot">No photo yet</span><span><strong>Big flagpole, where Lenin stood</strong><em>Флагшток на центральной площади</em></span></button><div class="more" hidden>
+  <p>The flagpole is 95 metres and opened in October 2025. Until June 2025 a very big Lenin stood here. The city said it was moved to the park behind the square. <a href="https://360.ru/news/mir/ne-prosto-simvol-v-kirgizii-vmesto-pamjatnika-leninu-ustanovili-gigantskij-flagshtok/" target="_blank" rel="noopener">Read at 360.ru</a>, <a href="https://kaktus.media/doc/525247_v_merii_osha_rasskazali_kyda_perenesyt_pamiatnik_leniny_i_chto_ystanoviat_na_ploshadi_goroda.html" target="_blank" rel="noopener">Read at kaktus.media</a></p><p><b>Also written</b> Lenin statue, Lenin square, Central square</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.51755,72.80574" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-new-bridge"><button aria-expanded="false" data-id="new-bridge"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/%22New_Bridge%22_-_panoramio.jpg/500px-%22New_Bridge%22_-_panoramio.jpg" alt="" loading="lazy"><span><strong>Bridge on Abdykadyrov street</strong><em></em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/%22New_Bridge%22_-_panoramio.jpg/500px-%22New_Bridge%22_-_panoramio.jpg" alt="Bridge on Abdykadyrov street" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:%22New_Bridge%22_-_panoramio.jpg" target="_blank" rel="noopener">deactualizator</a>, CC BY 3.0</small>
+  <p>A wide road over the river, with flower pots in the middle.</p><p><b>Also written</b> New Bridge</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.52651,72.80164" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bridge-bazaar"><button aria-expanded="false" data-id="bridge-bazaar"><span class="shot">No photo yet</span><span><strong>Bridge to the old bazaar</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.53682,72.79793" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-town-gate-east"><button aria-expanded="false" data-id="town-gate-east"><span class="shot">No photo yet</span><span><strong>East town gate</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.53494,72.81459" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-stadium"><button aria-expanded="false" data-id="stadium"><span class="shot">No photo yet</span><span><strong>Suyumbaev stadium</strong><em>Стадион имени  А.С. Суюмбаева</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.5208,72.80478" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-zoo"><button aria-expanded="false" data-id="zoo"><span class="shot">No photo yet</span><span><strong>Osh zoo</strong><em>Зоопарк</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.52826,72.79957" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-wheel-toktogul"><button aria-expanded="false" data-id="wheel-toktogul"><span class="shot">No photo yet</span><span><strong>Big wheel in Toktogul park</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Ferris wheel</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.51888,72.80704" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-airport"><button aria-expanded="false" data-id="airport"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Osh_International_Airport.JPG/500px-Osh_International_Airport.JPG" alt="" loading="lazy"><span><strong>Osh airport</strong><em>Международный аэропорт Ош · Ош Эл Аралык Аэропорту</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Osh_International_Airport.JPG/500px-Osh_International_Airport.JPG" alt="Osh airport" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Osh_International_Airport.JPG" target="_blank" rel="noopener">Jjm2311</a>, CC BY-SA 3.0 de</small>
+  <p>A long dark glass building with OSH in big letters on the roof.</p><p><b>Also written</b> OSS</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.609,72.7933" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bus-new"><button aria-expanded="false" data-id="bus-new"><span class="shot">No photo yet</span><span><strong>New bus station</strong><em>Новый автовокзал</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Central bus station</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.56205,72.77081" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bus-alay"><button aria-expanded="false" data-id="bus-alay"><span class="shot">No photo yet</span><span><strong>Minibuses to Sary-Tash, Sary-Mogol and the Alay valley</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Alay bus stand, Peak Lenin</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.53428,72.81104" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-station"><button aria-expanded="false" data-id="station"><span class="shot">No photo yet</span><span><strong>Osh-1 train station</strong><em>Ош-1</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.54434,72.80791" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-peace-mural"><button aria-expanded="false" data-id="peace-mural"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Public_artwork_in_Osh.jpg/500px-Public_artwork_in_Osh.jpg" alt="" loading="lazy"><span><strong>House of Happiness mosaic</strong><em></em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Public_artwork_in_Osh.jpg/500px-Public_artwork_in_Osh.jpg" alt="House of Happiness mosaic" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Public_artwork_in_Osh.jpg" target="_blank" rel="noopener">Adam Harangozó</a>, CC BY-SA 4.0</small>
+  <p>Two big white hands with a red, yellow and blue bird, on the end of a block of flats.</p><p><b>Also written</b> Hands and bird, Peace mural</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.52759,72.79479" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-theatre-mosaic"><button aria-expanded="false" data-id="theatre-mosaic"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Mosaic_-_panoramio_%284%29.jpg/500px-Mosaic_-_panoramio_%284%29.jpg" alt="" loading="lazy"><span><strong>Mosaic on the drama theatre</strong><em></em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Mosaic_-_panoramio_%284%29.jpg/500px-Mosaic_-_panoramio_%284%29.jpg" alt="Mosaic on the drama theatre" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Mosaic_-_panoramio_%284%29.jpg" target="_blank" rel="noopener">deactualizator</a>, CC BY 3.0</small>
+  <p>A blue mosaic across a whole side wall.</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.51972,72.80132" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-olympic-bear"><button aria-expanded="false" data-id="olympic-bear"><span class="shot">No photo yet</span><span><strong>Olympic bear mosaic</strong><em>Олимпийский мишка 1980</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Misha 1980</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.54187,72.80166" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-aeroflot"><button aria-expanded="false" data-id="aeroflot"><span class="shot">No photo yet</span><span><strong>Aeroflot mosaic</strong><em>Аэрофлот 1980</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.54261,72.80148" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-airplane-wall"><button aria-expanded="false" data-id="airplane-wall"><span class="shot">No photo yet</span><span><strong>Aeroplane wall picture</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.53816,72.79896" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-mosaic-navoi"><button aria-expanded="false" data-id="mosaic-navoi"><span class="shot">No photo yet</span><span><strong>Mosaic near Navoi street</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.53715,72.80098" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-mosaic-square"><button aria-expanded="false" data-id="mosaic-square"><span class="shot">No photo yet</span><span><strong>Mosaic near the central square</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.51789,72.80459" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-mural-masaliev"><button aria-expanded="false" data-id="mural-masaliev"><span class="shot">No photo yet</span><span><strong>Mural near Masaliev avenue</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.53408,72.80437" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-mosaic-north"><button aria-expanded="false" data-id="mosaic-north"><span class="shot">No photo yet</span><span><strong>Mosaic in the north of the city</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.56848,72.80743" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-osh-university"><button aria-expanded="false" data-id="osh-university"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/%D0%93%D0%BB%D0%B0%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BA%D0%BE%D1%80%D0%BF%D1%83%D1%81_%D0%9E%D1%88%D0%93%D0%A3.jpg/500px-%D0%93%D0%BB%D0%B0%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BA%D0%BE%D1%80%D0%BF%D1%83%D1%81_%D0%9E%D1%88%D0%93%D0%A3.jpg" alt="" loading="lazy"><span><strong>Osh State University, main building</strong><em>Ошский государственный университет</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/%D0%93%D0%BB%D0%B0%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BA%D0%BE%D1%80%D0%BF%D1%83%D1%81_%D0%9E%D1%88%D0%93%D0%A3.jpg/500px-%D0%93%D0%BB%D0%B0%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BA%D0%BE%D1%80%D0%BF%D1%83%D1%81_%D0%9E%D1%88%D0%93%D0%A3.jpg" alt="Osh State University, main building" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:%D0%93%D0%BB%D0%B0%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BA%D0%BE%D1%80%D0%BF%D1%83%D1%81_%D0%9E%D1%88%D0%93%D0%A3.jpg" target="_blank" rel="noopener">Arthoum</a>, CC BY-SA 4.0</small>
+  <p>A long red building with white columns in the middle and flowers in front.</p><p><b>Also written</b> OshSU</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.53165,72.79485" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-city-hall"><button aria-expanded="false" data-id="city-hall"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Osh_Oblast_government_building_%2829874985633%29.jpg/500px-Osh_Oblast_government_building_%2829874985633%29.jpg" alt="" loading="lazy"><span><strong>City hall</strong><em>Мэрия города Ош</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Osh_Oblast_government_building_%2829874985633%29.jpg/500px-Osh_Oblast_government_building_%2829874985633%29.jpg" alt="City hall" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Osh_Oblast_government_building_%2829874985633%29.jpg" target="_blank" rel="noopener">Hans Birger Nilsen</a>, CC BY-SA 2.0</small>
+  <p>A long white office building on the central square.</p><p><b>Also written</b> Mayor's office</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.5168,72.80428" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-old-city-hall"><button aria-expanded="false" data-id="old-city-hall"><span class="shot">No photo yet</span><span><strong>Old city hall</strong><em>Старая Мэрия</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.5295,72.79764" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-art-school"><button aria-expanded="false" data-id="art-school"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Art_School_named_after_Gapar_Aytiyevyeva.jpg/500px-Art_School_named_after_Gapar_Aytiyevyeva.jpg" alt="" loading="lazy"><span><strong>Gapar Aitiev art school</strong><em>Художественная школа имени Гапара Айтиева</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Art_School_named_after_Gapar_Aytiyevyeva.jpg/500px-Art_School_named_after_Gapar_Aytiyevyeva.jpg" alt="Gapar Aitiev art school" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Art_School_named_after_Gapar_Aytiyevyeva.jpg" target="_blank" rel="noopener">Adam Harangozó</a>, CC BY-SA 4.0</small>
+  <p>A round white stone front with small arched windows and a bust at the door.</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.5291,72.79171" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-library"><button aria-expanded="false" data-id="library"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Regional_Library_-_panoramio.jpg/500px-Regional_Library_-_panoramio.jpg" alt="" loading="lazy"><span><strong>Regional library</strong><em>Ошская областная библиотека имени Токтогула Сатылганова · Токтогул Сатылганов атындагы Ош облустук китепкана</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Regional_Library_-_panoramio.jpg/500px-Regional_Library_-_panoramio.jpg" alt="Regional library" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Regional_Library_-_panoramio.jpg" target="_blank" rel="noopener">deactualizator</a>, CC BY 3.0</small>
+  <p>A yellow building behind a small park.</p><p><b>Also written</b> Toktogul library</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.5335,72.79242" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-residence"><button aria-expanded="false" data-id="residence"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Residence_of_the_President_-_panoramio.jpg/500px-Residence_of_the_President_-_panoramio.jpg" alt="" loading="lazy"><span><strong>President's southern residence</strong><em>Южная резиденция Президента КР</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Residence_of_the_President_-_panoramio.jpg/500px-Residence_of_the_President_-_panoramio.jpg" alt="President's southern residence" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Residence_of_the_President_-_panoramio.jpg" target="_blank" rel="noopener">deactualizator</a>, CC BY 3.0</small>
+  <p>A yellow house with two floors behind a wall.</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.50004,72.81338" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-alay-hotel"><button aria-expanded="false" data-id="alay-hotel"><span class="shot">No photo yet</span><span><strong>Alay hotel</strong><em>Гостиница &quot;Алай&quot;</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.53552,72.79351" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-post"><button aria-expanded="false" data-id="post"><span class="shot">No photo yet</span><span><strong>Main post office</strong><em>Главпочтампт</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.52983,72.79707" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-drama-theatre"><button aria-expanded="false" data-id="drama-theatre"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/%D0%9E%D1%88._%D0%9E%D1%88%D1%81%D0%BA%D0%B8%D0%B9_%D0%BD%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D0%B4%D1%80%D0%B0%D0%BC%D0%B0%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D1%82%D0%B5%D0%B0%D1%82%D1%80_%D0%B8%D0%BC%D0%B5%D0%BD%D0%B8_%D0%A1%D1%83%D0%BB%D1%82%D0%B0%D0%BD%D0%B0_%D0%98%D0%B1%D1%80%D0%B0%D0%B8%D0%BC%D0%BE%D0%B2%D0%B0.jpg/500px-%D0%9E%D1%88._%D0%9E%D1%88%D1%81%D0%BA%D0%B8%D0%B9_%D0%BD%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D0%B4%D1%80%D0%B0%D0%BC%D0%B0%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D1%82%D0%B5%D0%B0%D1%82%D1%80_%D0%B8%D0%BC%D0%B5%D0%BD%D0%B8_%D0%A1%D1%83%D0%BB%D1%82%D0%B0%D0%BD%D0%B0_%D0%98%D0%B1%D1%80%D0%B0%D0%B8%D0%BC%D0%BE%D0%B2%D0%B0.jpg" alt="" loading="lazy"><span><strong>Sultan Ibraimov drama theatre</strong><em>Ошский национальный драматический театр имени Султана Ибраимова · Султан Ибраимов атындагы Ош улуттук драма театры</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/%D0%9E%D1%88._%D0%9E%D1%88%D1%81%D0%BA%D0%B8%D0%B9_%D0%BD%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D0%B4%D1%80%D0%B0%D0%BC%D0%B0%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D1%82%D0%B5%D0%B0%D1%82%D1%80_%D0%B8%D0%BC%D0%B5%D0%BD%D0%B8_%D0%A1%D1%83%D0%BB%D1%82%D0%B0%D0%BD%D0%B0_%D0%98%D0%B1%D1%80%D0%B0%D0%B8%D0%BC%D0%BE%D0%B2%D0%B0.jpg/500px-%D0%9E%D1%88._%D0%9E%D1%88%D1%81%D0%BA%D0%B8%D0%B9_%D0%BD%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D0%B4%D1%80%D0%B0%D0%BC%D0%B0%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D1%82%D0%B5%D0%B0%D1%82%D1%80_%D0%B8%D0%BC%D0%B5%D0%BD%D0%B8_%D0%A1%D1%83%D0%BB%D1%82%D0%B0%D0%BD%D0%B0_%D0%98%D0%B1%D1%80%D0%B0%D0%B8%D0%BC%D0%BE%D0%B2%D0%B0.jpg" alt="Sultan Ibraimov drama theatre" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:%D0%9E%D1%88._%D0%9E%D1%88%D1%81%D0%BA%D0%B8%D0%B9_%D0%BD%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D0%B4%D1%80%D0%B0%D0%BC%D0%B0%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D1%82%D0%B5%D0%B0%D1%82%D1%80_%D0%B8%D0%BC%D0%B5%D0%BD%D0%B8_%D0%A1%D1%83%D0%BB%D1%82%D0%B0%D0%BD%D0%B0_%D0%98%D0%B1%D1%80%D0%B0%D0%B8%D0%BC%D0%BE%D0%B2%D0%B0.jpg" target="_blank" rel="noopener">DNikon</a>, CC BY-SA 4.0</small>
+  <p>A low wide building with a glass front, and white stone figures on the grass.</p><p><b>Also written</b> Kyrgyz drama theatre</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.51999,72.80138" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-uzbek-theatre"><button aria-expanded="false" data-id="uzbek-theatre"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/%D0%9E%D1%88_%D3%A9%D0%B7%D0%B1%D0%B5%D0%BA_%D1%82%D0%B5%D0%B0%D1%82%D1%80%D1%8B.jpg/500px-%D0%9E%D1%88_%D3%A9%D0%B7%D0%B1%D0%B5%D0%BA_%D1%82%D0%B5%D0%B0%D1%82%D1%80%D1%8B.jpg" alt="" loading="lazy"><span><strong>Babur Uzbek theatre</strong><em>Узбекский драматический театр им. З. М. Бабура · Бабур атындагы Ош Мамлекеттик академик өзбек музыкалуу драма театры</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/%D0%9E%D1%88_%D3%A9%D0%B7%D0%B1%D0%B5%D0%BA_%D1%82%D0%B5%D0%B0%D1%82%D1%80%D1%8B.jpg/500px-%D0%9E%D1%88_%D3%A9%D0%B7%D0%B1%D0%B5%D0%BA_%D1%82%D0%B5%D0%B0%D1%82%D1%80%D1%8B.jpg" alt="Babur Uzbek theatre" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:%D0%9E%D1%88_%D3%A9%D0%B7%D0%B1%D0%B5%D0%BA_%D1%82%D0%B5%D0%B0%D1%82%D1%80%D1%8B.jpg" target="_blank" rel="noopener">Arthoum</a>, CC BY-SA 4.0</small>
+  <p>A white building with a big flat roof that sticks out over the entrance.</p><p><b>Also written</b> Uzbek music and drama theatre</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.53306,72.79673" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-philharmonic"><button aria-expanded="false" data-id="philharmonic"><span class="shot">No photo yet</span><span><strong>Osh philharmonic</strong><em>Ошская областная филармония им.Р.Абдыкадырова</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.53683,72.79546" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-cinema-kyrgyzstan"><button aria-expanded="false" data-id="cinema-kyrgyzstan"><span class="shot">No photo yet</span><span><strong>Kyrgyzstan cinema</strong><em>Кинотеатр &quot;Кыргызстан&quot;</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.52419,72.78091" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-cinema-nur"><button aria-expanded="false" data-id="cinema-nur"><span class="shot">No photo yet</span><span><strong>Nur cinema</strong><em>Нур</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.51487,72.80835" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-cinema-semetei"><button aria-expanded="false" data-id="cinema-semetei"><span class="shot">No photo yet</span><span><strong>Semetei cinema</strong><em>Кинотеатр  Семетей</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.56402,72.80371" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-cinema-oshcity"><button aria-expanded="false" data-id="cinema-oshcity"><span class="shot">No photo yet</span><span><strong>Osh City cinema</strong><em>Ош Сити</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.53583,72.80407" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-saimaluu-gallery"><button aria-expanded="false" data-id="saimaluu-gallery"><span class="shot">No photo yet</span><span><strong>Saimaluu-Tash art gallery</strong><em>Арт Галерея Саймаллу Таш</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Handmade souvenirs</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.52568,72.79656" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-navoi-park"><button aria-expanded="false" data-id="navoi-park"><span class="shot">No photo yet</span><span><strong>Alisher Navoi park</strong><em>Парк Алишера Навои · Алишер Набайы сейил багы</em></span></button><div class="more" hidden>
+  <p>The city began to rebuild it in 2026. Old buildings and stalls were taken down. <a href="https://24.kg/english/357402_Alisher_Navoi_Park_in_Osh_to_be_transformed_into_modern_recreation_area/" target="_blank" rel="noopener">Read at 24.kg</a></p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.53121,72.7987" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-alymbek-square"><button aria-expanded="false" data-id="alymbek-square"><span class="shot">No photo yet</span><span><strong>Alymbek Datka square</strong><em>Сквер Алымбека датки</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.53029,72.79374" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-toktogul-park"><button aria-expanded="false" data-id="toktogul-park"><span class="shot">No photo yet</span><span><strong>Toktogul park</strong><em>Парк имени Токтогула · Токтогул Сатылганов багы</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.51844,72.80672" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ataturk-park"><button aria-expanded="false" data-id="ataturk-park"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Old_park_-_panoramio.jpg/500px-Old_park_-_panoramio.jpg" alt="" loading="lazy"><span><strong>Kemal Atatürk park</strong><em>Кемел Ататүрк сейил багы</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Old_park_-_panoramio.jpg/500px-Old_park_-_panoramio.jpg" alt="Kemal Atatürk park" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Old_park_-_panoramio.jpg" target="_blank" rel="noopener">deactualizator</a>, CC BY 3.0</small>
+  <p>A long path under tall old trees.</p><p><b>Also written</b> Old park</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.5235,72.7809" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-snowy-alley"><button aria-expanded="false" data-id="snowy-alley"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Snowy_alley_-_panoramio.jpg/500px-Snowy_alley_-_panoramio.jpg" alt="" loading="lazy"><span><strong>Snowy Alley park</strong><em>Парк &quot;Снежная Аллея&quot;</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Snowy_alley_-_panoramio.jpg/500px-Snowy_alley_-_panoramio.jpg" alt="Snowy Alley park" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Snowy_alley_-_panoramio.jpg" target="_blank" rel="noopener">deactualizator</a>, CC BY 3.0</small>
+  <p>A wide path between dark round bushes, here with snow on them.</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.53298,72.79312" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-family-park"><button aria-expanded="false" data-id="family-park"><span class="shot">No photo yet</span><span><strong>Ak-Buura family park</strong><em>Семейный парк Ак-Буура · Ак-Буура үй-бүлөлүк паркы</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.50199,72.82064" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-barpy-park"><button aria-expanded="false" data-id="barpy-park"><span class="shot">No photo yet</span><span><strong>Barpy Alykulov park</strong><em>Парк Барпы Алыкулова · Барпи Алыкулова паркы</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.50438,72.82051" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-razzakov-park"><button aria-expanded="false" data-id="razzakov-park"><span class="shot">No photo yet</span><span><strong>Iskhak Razzakov park</strong><em>И. Раззаков атындагы парк</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.55592,72.80189" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-un-square"><button aria-expanded="false" data-id="un-square"><span class="shot">No photo yet</span><span><strong>UN square</strong><em>Сквер ООН</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.52493,72.78051" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-arboretum"><button aria-expanded="false" data-id="arboretum"><span class="shot">No photo yet</span><span><strong>Botanical garden</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Arboretum</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.49124,72.82845" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kanykei-square"><button aria-expanded="false" data-id="kanykei-square"><span class="shot">No photo yet</span><span><strong>Kanykei square</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.54807,72.80035" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-sputnik-park"><button aria-expanded="false" data-id="sputnik-park"><span class="shot">No photo yet</span><span><strong>Sputnik park</strong><em>Парк Спутник</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.513,72.80308" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-old-bazaar"><button aria-expanded="false" data-id="old-bazaar"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Jayma_Bazaar%2C_Osh.jpg/500px-Jayma_Bazaar%2C_Osh.jpg" alt="" loading="lazy"><span><strong>Old bazaar by the river</strong><em>Ошский рынок (старый) · Жайма базары</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Jayma_Bazaar%2C_Osh.jpg/500px-Jayma_Bazaar%2C_Osh.jpg" alt="Old bazaar by the river" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Jayma_Bazaar%2C_Osh.jpg" target="_blank" rel="noopener">Bgag</a>, CC0</small>
+  <p>Colourful dresses on a row of shop dummies, on the street outside.</p><p>The sellers had to move out, and in March 2026 the city began to clear the place to make a green park. The photo is from before. <a href="https://24.kg/english/367026_Old_bazaar_in_Osh_to_be_demolished_green_zone_planned/amp" target="_blank" rel="noopener">Read at 24.kg</a>, <a href="https://aljazeera.com/features/2026/11/27/old-wounds-reopen-as-kyrgyzstans-osh-embraces-a-new-urban-project" target="_blank" rel="noopener">Read at aljazeera.com</a></p><p><b>Also written</b> Jayma bazaar, Jaima</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.53935,72.79682" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-new-bazaar"><button aria-expanded="false" data-id="new-bazaar"><span class="shot">No photo yet</span><span><strong>New central bazaar</strong><em>Ошский рынок</em></span></button><div class="more" hidden>
+  <p>The big new market on Osmonov street, in the west of the city. City bus 9 stops there. <a href="https://economist.kg/transport/2025/01/13/kak-dobratsia-do-novogho-tsientralnogho-rynka-v-oshie-spisok-marshrutov.md" target="_blank" rel="noopener">Read at economist.kg</a></p><p><b>Also written</b> Osh market, Central market</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.53784,72.75564" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kelechek"><button aria-expanded="false" data-id="kelechek"><span class="shot">No photo yet</span><span><strong>Kelechek bazaar</strong><em>Рынок Келечек</em></span></button><div class="more" hidden>
+  <p>The new Kelechek opened in May 2026, with more than 1,300 stalls. <a href="https://en.kabar.kg/news/new-market-with-over-1300-stalls-opens-in-osh-city/" target="_blank" rel="noopener">Read at en.kabar.kg</a></p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.53463,72.75641" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-jibek-jolu"><button aria-expanded="false" data-id="jibek-jolu"><span class="shot">No photo yet</span><span><strong>Jibek-Jolu bazaar</strong><em>Рынок Жибек-Жолу · Жибек-Жолу базары</em></span></button><div class="more" hidden>
+  <p>Opened in June 2026, with 1,400 stalls and 11 places to eat. <a href="https://economist.kg/biznes/2026/06/22/v-tsentre-osha-zarabotal-novyi-rynok-zhibek-zholu.md" target="_blank" rel="noopener">Read at economist.kg</a></p><p><b>Also written</b> Zhibek Zholu, Silk Road market</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.53659,72.75642" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-frunze"><button aria-expanded="false" data-id="frunze"><span class="shot">No photo yet</span><span><strong>Frunze bazaar</strong><em>Фрунзенский рынок</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.51115,72.80772" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-taatan"><button aria-expanded="false" data-id="taatan"><span class="shot">No photo yet</span><span><strong>Taatan shopping centre</strong><em>ТЦ Таатан</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.51302,72.81757" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-nurzaman"><button aria-expanded="false" data-id="nurzaman"><span class="shot">No photo yet</span><span><strong>Nurzaman shopping centre</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.53183,72.80749" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-navat"><button aria-expanded="false" data-id="navat"><span class="shot">No photo yet</span><span><strong>Navat</strong><em>Нават</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.52305,72.80081" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tsarskii-dvor"><button aria-expanded="false" data-id="tsarskii-dvor"><span class="shot">No photo yet</span><span><strong>Tsarskii Dvor</strong><em>Царский Двор</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.53124,72.79683" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-california-cafe"><button aria-expanded="false" data-id="california-cafe"><span class="shot">No photo yet</span><span><strong>California Cafe</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.53102,72.79567" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-sanjyra"><button aria-expanded="false" data-id="sanjyra"><span class="shot">No photo yet</span><span><strong>Sanjyra, ethnic restaurant</strong><em>Этно-ресторан Санжыра</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.53228,72.79719" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-borsok"><button aria-expanded="false" data-id="borsok"><span class="shot">No photo yet</span><span><strong>Borsok</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.52887,72.80575" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-boorsok"><button aria-expanded="false" data-id="boorsok"><span class="shot">No photo yet</span><span><strong>Boorsok</strong><em>Боорсок</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.52627,72.79553" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-pekin"><button aria-expanded="false" data-id="pekin"><span class="shot">No photo yet</span><span><strong>Pekin, Chinese food</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.53696,72.8013" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-shanghai"><button aria-expanded="false" data-id="shanghai"><span class="shot">No photo yet</span><span><strong>Shanghai, Chinese food</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.53685,72.80206" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-daejanggeum"><button aria-expanded="false" data-id="daejanggeum"><span class="shot">No photo yet</span><span><strong>Daejanggeum, Korean food</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.50806,72.8113" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ojak"><button aria-expanded="false" data-id="ojak"><span class="shot">No photo yet</span><span><strong>Ojak Kebap</strong><em>Ожак кебап</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.52644,72.79538" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-turkish"><button aria-expanded="false" data-id="turkish"><span class="shot">No photo yet</span><span><strong>Turkish restaurant</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.52835,72.7923" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-plov-centre"><button aria-expanded="false" data-id="plov-centre"><span class="shot">No photo yet</span><span><strong>Plov centre</strong><em>Центр плова</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.52574,72.79274" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ak-shumkar"><button aria-expanded="false" data-id="ak-shumkar"><span class="shot">No photo yet</span><span><strong>Ak-Shumkar</strong><em>Ак - Шумкар</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.55056,72.80127" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-enesay"><button aria-expanded="false" data-id="enesay"><span class="shot">No photo yet</span><span><strong>Enesay</strong><em>Энесай</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.52529,72.77006" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-shohsaroy"><button aria-expanded="false" data-id="shohsaroy"><span class="shot">No photo yet</span><span><strong>Shohsaroy</strong><em>Шохсарой</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.50173,72.83312" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ibrohim-ota"><button aria-expanded="false" data-id="ibrohim-ota"><span class="shot">No photo yet</span><span><strong>Ibrohim-Ota</strong><em>Иброхим-Ота</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.50586,72.8306" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-aidar-ata"><button aria-expanded="false" data-id="aidar-ata"><span class="shot">No photo yet</span><span><strong>Aidar-Ata</strong><em>Айдар-Ата</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.51637,72.80241" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-almaz"><button aria-expanded="false" data-id="almaz"><span class="shot">No photo yet</span><span><strong>Almaz</strong><em>Алмаз</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.52193,72.8015" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-osh-nuru"><button aria-expanded="false" data-id="osh-nuru"><span class="shot">No photo yet</span><span><strong>Osh Nuru</strong><em>Ош Нуру</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.52174,72.80029" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-sansara"><button aria-expanded="false" data-id="sansara"><span class="shot">No photo yet</span><span><strong>Sansara</strong><em>Сансара</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.52165,72.80103" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-magnat"><button aria-expanded="false" data-id="magnat"><span class="shot">No photo yet</span><span><strong>Magnat</strong><em>Магнат</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.52046,72.7993" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bereke"><button aria-expanded="false" data-id="bereke"><span class="shot">No photo yet</span><span><strong>Bereke</strong><em>Береке</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.52018,72.81233" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-basilicco"><button aria-expanded="false" data-id="basilicco"><span class="shot">No photo yet</span><span><strong>Basilicco</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.51209,72.80757" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-izyum"><button aria-expanded="false" data-id="izyum"><span class="shot">No photo yet</span><span><strong>Izyum</strong><em>Изюм</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.51587,72.80717" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-marrakesh"><button aria-expanded="false" data-id="marrakesh"><span class="shot">No photo yet</span><span><strong>Marrakesh</strong><em>Маракеш</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.51085,72.81119" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-grand"><button aria-expanded="false" data-id="grand"><span class="shot">No photo yet</span><span><strong>Grand</strong><em>Гранд</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.52497,72.78196" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-express"><button aria-expanded="false" data-id="express"><span class="shot">No photo yet</span><span><strong>Express</strong><em>Экспресс</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.52516,72.79892" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kapital"><button aria-expanded="false" data-id="kapital"><span class="shot">No photo yet</span><span><strong>Kapital</strong><em>Капитал</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.54922,72.79963" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-dubai"><button aria-expanded="false" data-id="dubai"><span class="shot">No photo yet</span><span><strong>Dubai</strong><em>Дубай</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.53649,72.83561" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-sierra"><button aria-expanded="false" data-id="sierra"><span class="shot">No photo yet</span><span><strong>Sierra Coffee</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.52217,72.80044" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-brio"><button aria-expanded="false" data-id="brio"><span class="shot">No photo yet</span><span><strong>Brio</strong><em>Брио</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.52689,72.79462" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-level-coffee"><button aria-expanded="false" data-id="level-coffee"><span class="shot">No photo yet</span><span><strong>Level Coffee</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.529,72.7973" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-malina"><button aria-expanded="false" data-id="malina"><span class="shot">No photo yet</span><span><strong>Malina</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.52685,72.79695" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-mesto"><button aria-expanded="false" data-id="mesto"><span class="shot">No photo yet</span><span><strong>Mesto Coffee House</strong><em>Место · Место Кофе Үйү</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.51823,72.79937" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-brownie"><button aria-expanded="false" data-id="brownie"><span class="shot">No photo yet</span><span><strong>Brownie Coffee</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.535,72.79486" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-moqqo"><button aria-expanded="false" data-id="moqqo"><span class="shot">No photo yet</span><span><strong>Moqqo</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.52463,72.79931" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-fratelli"><button aria-expanded="false" data-id="fratelli"><span class="shot">No photo yet</span><span><strong>Fratelli, Italian food</strong><em>Fratelli Италия Кафеси</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.52244,72.79922" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-dolce-vita"><button aria-expanded="false" data-id="dolce-vita"><span class="shot">No photo yet</span><span><strong>Dolce Vita</strong><em>Дольче Вита</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.51337,72.81806" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-city-pizza"><button aria-expanded="false" data-id="city-pizza"><span class="shot">No photo yet</span><span><strong>City Pizza</strong><em>Сити пицца</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.55375,72.80233" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-goodfood"><button aria-expanded="false" data-id="goodfood"><span class="shot">No photo yet</span><span><strong>GoodFood</strong><em>ГудФуд</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.55035,72.77841" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-samsa-1"><button aria-expanded="false" data-id="samsa-1"><span class="shot">No photo yet</span><span><strong>Samsa No. 1</strong><em>Самса #1</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.53549,72.78927" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-samsa-mix"><button aria-expanded="false" data-id="samsa-mix"><span class="shot">No photo yet</span><span><strong>Samsa Mix</strong><em>Самса Микс</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.53902,72.80317" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-afghan-samsa"><button aria-expanded="false" data-id="afghan-samsa"><span class="shot">No photo yet</span><span><strong>Afghan Samsa</strong><em>Афган Самса</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.56125,72.76723" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-samsa-kana"><button aria-expanded="false" data-id="samsa-kana"><span class="shot">No photo yet</span><span><strong>Samsakana</strong><em>Самса кана</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.48584,72.83157" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-mantykana"><button aria-expanded="false" data-id="mantykana"><span class="shot">No photo yet</span><span><strong>Mantykana, dumplings</strong><em>Мантыкана (&quot;Ашкана&quot;)</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.52323,72.79823" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-akram"><button aria-expanded="false" data-id="akram"><span class="shot">No photo yet</span><span><strong>Akram, dumplings</strong><em>Акрам</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.52303,72.79835" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-khan-teahouse"><button aria-expanded="false" data-id="khan-teahouse"><span class="shot">No photo yet</span><span><strong>Khan teahouse</strong><em>Чайхана &quot;Хан&quot;</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.51226,72.80682" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-darkhan-teahouse"><button aria-expanded="false" data-id="darkhan-teahouse"><span class="shot">No photo yet</span><span><strong>Darkhan teahouse</strong><em>Чайхана &quot;Дархан&quot;</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.51371,72.81577" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kambar-ata"><button aria-expanded="false" data-id="kambar-ata"><span class="shot">No photo yet</span><span><strong>Kambar-Ata teahouse</strong><em>КАМБАР-АТА Чайхана</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.5676,72.79189" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-albion"><button aria-expanded="false" data-id="albion"><span class="shot">No photo yet</span><span><strong>Albion teahouse and pub</strong><em>Альбион чайхана</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.55656,72.80435" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-dadabay-ata"><button aria-expanded="false" data-id="dadabay-ata"><span class="shot">No photo yet</span><span><strong>Dadabay Ata</strong><em>Дадабай Ата</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.55362,72.80274" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ethno-osh"><button aria-expanded="false" data-id="ethno-osh"><span class="shot">No photo yet</span><span><strong>Ethno Osh</strong><em>Этно Кафе Ош · Этно Ош Кафеси</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.51547,72.80776" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tabaka"><button aria-expanded="false" data-id="tabaka"><span class="shot">No photo yet</span><span><strong>Tabaka Centre</strong><em>Табака центр</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.55507,72.77422" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-saudia"><button aria-expanded="false" data-id="saudia"><span class="shot">No photo yet</span><span><strong>Saudia</strong><em>Саудия</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.55806,72.77131" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-sky-bar"><button aria-expanded="false" data-id="sky-bar"><span class="shot">No photo yet</span><span><strong>Sky Bar</strong><em>Скаи бар</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.53493,72.80838" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-green-house"><button aria-expanded="false" data-id="green-house"><span class="shot">No photo yet</span><span><strong>Green House bar</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.52891,72.79263" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li></ul>
+    <p class="foot">Points and names: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, under the Open Database License. Photos: Wikimedia Commons, with the name of each photographer under the photo.</p>
+  </div>
+  <div id="map" role="region" aria-label="Map of the places"></div>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin></script>
+<script>const YEAR = [1,2,3,4,5,6,7,8,9,10,11,12];</script>
+<script src="../watch.js?v=202701011830"></script>
+<script src="../places-osh.js?v=202701011830"></script>
+<script>const CITY = { id: "osh", name: "Osh", at: [40.5285, 72.796], zoom: 14 }, PLACES = OSH;</script>
+<script src="../places-list.js?v=202701011830"></script>
+</body>
+</html>

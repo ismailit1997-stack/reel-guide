@@ -87,7 +87,7 @@ const seasons = (() => {
     const by = known.filter(x => x.n <= known[0].n + 1), all = [...by, ...none].slice(0, 3);
     return { say: `We have no reel from ${LONG[m - 1]} yet. ${all.some(x => x.n === 99) ? "This is what we have." : all.length > 1 ? "These are the nearest we have." : "This is the nearest we have."}`, l: all };
   }
-  const hint = id => `<p>Press a month to see what it's like then.${spotBest(id).length ? " White is the best time." : ""}</p>`;
+  const hint = id => `<p>Press a month to see what it's like then.${spotBest(id).length ? ` <span class="best-word">White</span> is the best time.` : ""}</p>`;
   const verdict = (id, m) => spotBest(id).includes(m) ? "One of the best months" : !spotMonths(id).includes(m) || partOf(id, m).shut ? "Not the usual season" : spotBest(id).length ? "Possible" : "Works all year";
   const buttons = id => `<div class="pick-month" role="group" aria-label="Choose a month">${LONG.map((m, i) => `<button data-mo="${i + 1}" aria-pressed="false" aria-label="${m}, ${low(verdict(id, i + 1))}"${spotBest(id).includes(i + 1) ? ` class="best"` : spotMonths(id).includes(i + 1) ? ` class="ok"` : ""}>${MONTHS[i]}</button>`).join("")}</div><div class="month-said" aria-live="polite">${hint(id)}</div>`;
   const thumbs = l => l.map((x, i) => `<button data-swap="${x.r.id}" aria-pressed="${!i}" aria-label="Play: ${esc(x.r.title)}. ${esc(filmed(x.s))}">${shotOf(x.r)}<span>${esc(filmed(x.s))}</span></button>`).join("");

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en" class="bold" data-files="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Jalal-Abad, place by place: 96 places in Kyrgyzstan on a map</title>
+<meta name="description" content="Jalal-Abad, Kyrgyzstan: 96 places. Statues, buildings, springs, markets, mosques and places to eat in Jalal-Abad, officially called Manas since 2025. Each one has its own point on the map.">
+<link rel="canonical" href="https://ismailit1997-stack.github.io/reel-guide/places-jalal-abad.html">
+<meta property="og:title" content="Jalal-Abad, place by place: 96 places in Kyrgyzstan on a map">
+<meta property="og:description" content="Jalal-Abad, Kyrgyzstan: 96 places. Statues, buildings, springs, markets, mosques and places to eat in Jalal-Abad, officially called Manas since 2025. Each one has its own point on the map.">
+<meta property="og:url" content="https://ismailit1997-stack.github.io/reel-guide/places-jalal-abad.html">
+<!-- The list is in places-jalal-abad.js, the page itself in places-list.js and places-list.css. The Jalal-Abad place page links to it (spotView in place.js) -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin>
+<link rel="stylesheet" href="../places-list.css?v=202701011830">
+<link rel="stylesheet" href="../bold-list.css?v=202701011830">
+</head>
+<body>
+<!-- Made by make-pages.mjs, up to the first script. Change the list or places-list.js and run it again -->
+<header class="menu">
+  <a class="logo" href="./" aria-label="Kyrgyzstan, to the front page">Kg</a>
+  <nav id="tabs" aria-label="Main"><a href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="./#reels"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span>Reels</span></a><a href="./#map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5zM9 4v13.5M15 6.5V20"/></svg><span>Map</span></a><a href="./#places" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l6.5-13 4 7.5 2-3.5L21 20zM7.5 11l2 1.6 2-1.6"/></svg><span>Places</span></a><a href="./#drive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3L4 21M16 3l4 18M12 4v3M12 10.5v3M12 17v3"/></svg><span>Drive</span></a><a href="./#things"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Things to do</span></a><a href="./#news"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2h-1M7.5 9h6M7.5 12.5h6M7.5 16h3.5"/></svg><span>News</span></a></nav>
+  <a id="mine" href="./#my-trip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4.5L6 20z"/></svg><span>My trip</span></a>
+</header>
+<main>
+  <div class="side">
+    <a class="back" href="places/jalal-abad/">Back to Jalal-Abad</a>
+    <h1>Jalal-Abad, place by place</h1>
+    <p class="lead">Statues, buildings, springs, markets, mosques and places to eat in Jalal-Abad, officially called Manas since 2025. Each one has its own point on the map.<span id="orange"> The red ones are in our reels.</span></p>
+    <div class="pick"><input id="find" type="search" placeholder="Search in English, Russian or Kyrgyz" aria-label="Search"><select id="kind" aria-label="Kind of place"><option value="">All kinds</option><option value="landmark">Other things to spot (23)</option><option value="spring">Hot springs (4)</option><option value="statue">Statues (10)</option><option value="faith">Mosques and churches (13)</option><option value="park">Parks (2)</option><option value="building">Buildings (3)</option><option value="museum">Museums (1)</option><option value="memorial">Memorials (4)</option><option value="market">Bazaars (5)</option><option value="food">Food (31)</option></select></div>
+    <label class="only"><input type="checkbox" id="seen"> Only the ones in our reels</label>
+    <p id="count" role="status">96 places</p>
+    <ul id="list"><li class="place" id="p-manas-sign"><button aria-expanded="false" data-id="manas-sign"><span class="shot">No photo yet</span><span><strong>The big Manas letters on the hill</strong><em>Стела «Манас»</em><span class="seen">In 2 reels</span></span></button><div class="more" hidden>
+  <p>White letters with a flag behind them, and the whole city below.</p><p>The letters are 8 metres high and went up in October 2025, when the city got its new name. <a href="https://kaktus.media/doc/533241_v_gorode_manas_otkryli_novyu_stely.html" target="_blank" rel="noopener">Read at kaktus.media</a></p><p><b>Also written</b> Ayub-Too, Viewpoint, Manas sign, Jalal-Abad sign</p>
+  <p><b>In our reels</b></p><ul><li><a href="./#watch-OD1qCErLmfA">The new name on the hill above Jalal-Abad, from second 0</a></li><li><a href="./#watch-zy6agd14-Ow">Yellow leaves in Jalal-Abad, from second 51</a></li></ul>
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.92298,73.01172" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-lookout"><button aria-expanded="false" data-id="lookout"><span class="shot">No photo yet</span><span><strong>Lookout over the city</strong><em>Вид на Джалал-Абад</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.94037,73.02088" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kyz-bulak"><button aria-expanded="false" data-id="kyz-bulak"><span class="shot">No photo yet</span><span><strong>Pavilion with the spring water</strong><em>Павильон с минеральной водой</em><span class="seen">In 1 reel</span></span></button><div class="more" hidden>
+  <p>A round white hall with a zigzag roof, and taps with red cups in the middle.</p><p>The best known pavilion of the resort is called Kyz Bulak. We think it is this one. <a href="https://visitsilkroad.org/destination/jalal-abad-sanatorium/" target="_blank" rel="noopener">Read at visitsilkroad.org</a></p><p><b>Also written</b> Kyz Bulak, Sanatorium, Kurort, Mineral water</p>
+  <p><b>In our reels</b></p><ul><li><a href="./#watch-ieVAZwlxYKQ">Where people drink the spring water, from second 0</a></li></ul>
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.94628,73.03054" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kurort"><button aria-expanded="false" data-id="kurort"><span class="shot">No photo yet</span><span><strong>Jalal-Abad health resort</strong><em>Курорт Джалал-Абад</em></span></button><div class="more" hidden>
+  <p>Old plane trees, park paths and a yellow building.</p><p>A Soviet health resort that still works. Visitors can come in and look around. <a href="https://central-asia.guide/kyrgyzstan/destinations-kg/jalalabad/" target="_blank" rel="noopener">Read at central-asia.guide</a></p><p><b>Also written</b> Sanatorium, Spa, Kurort</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.94595,73.03055" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-resort-lenin"><button aria-expanded="false" data-id="resort-lenin"><span class="shot">No photo yet</span><span><strong>Lenin at the resort</strong><em>В. И. Ленин</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.94605,73.03107" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-resort-deer"><button aria-expanded="false" data-id="resort-deer"><span class="shot">No photo yet</span><span><strong>Deer at the resort</strong><em>Олени</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.94678,73.03016" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-resort-mother"><button aria-expanded="false" data-id="resort-mother"><span class="shot">No photo yet</span><span><strong>Mother and child at the resort</strong><em>Мать и дитя</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.94652,73.0316" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-font"><button aria-expanded="false" data-id="font"><span class="shot">No photo yet</span><span><strong>Mineral spring at the resort</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.9469,73.03082" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-spring-1"><button aria-expanded="false" data-id="spring-1"><span class="shot">No photo yet</span><span><strong>Drinking spring no. 1</strong><em>Источник питьевой №1</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Mineral water</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.92593,73.02051" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-hotspring"><button aria-expanded="false" data-id="hotspring"><span class="shot">No photo yet</span><span><strong>Hot spring bath</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.9273,73.01936" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-panorama"><button aria-expanded="false" data-id="panorama"><span class="shot">No photo yet</span><span><strong>Panorama restaurant, above the city</strong><em>Панорама</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.94152,73.02743" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kalpaks"><button aria-expanded="false" data-id="kalpaks"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Kolpaks.jpg/500px-Kolpaks.jpg" alt="" loading="lazy"><span><strong>Kalpak monument by the resort road</strong><em></em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Kolpaks.jpg/500px-Kolpaks.jpg" alt="Kalpak monument by the resort road" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Kolpaks.jpg" target="_blank" rel="noopener">Mirzoulug'bek</a>, CC BY-SA 4.0</small>
+  <p>A tall dark shape like a Kyrgyz hat, next to a stone wall.</p><p><b>Also written</b> Hat</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.94156,73.02754" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-azrati-ayub"><button aria-expanded="false" data-id="azrati-ayub"><span class="shot">No photo yet</span><span><strong>Azrati Ayub mosque</strong><em>Азрати Айюб</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Job, Ayup</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.94534,73.01687" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-theatre"><button aria-expanded="false" data-id="theatre"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Jalalabad_Theater.JPG/500px-Jalalabad_Theater.JPG" alt="" loading="lazy"><span><strong>Barpy theatre</strong><em>Театр имени Барпы Алыкулова · Барпы театры</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Jalalabad_Theater.JPG/500px-Jalalabad_Theater.JPG" alt="Barpy theatre" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Jalalabad_Theater.JPG" target="_blank" rel="noopener">MeatloafReview</a>, CC BY-SA 4.0</small>
+  <p>A pink and yellow building with a high porch on columns.</p><p><b>Also written</b> Barpy Alykulov, Drama theatre</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.92964,73.00742" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-toktogul"><button aria-expanded="false" data-id="toktogul"><span class="shot">No photo yet</span><span><strong>Toktogul Satylganov</strong><em>Токтогул Сатылганов</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Musician, Poet</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.92931,73.00779" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-toktogul-park"><button aria-expanded="false" data-id="toktogul-park"><span class="shot">No photo yet</span><span><strong>Toktogul park</strong><em>Парк Токтогула · Токтогул паркы</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Pushkin park</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.92898,73.00815" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-pushkin"><button aria-expanded="false" data-id="pushkin"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Pushkin_%28Kyrgyzstan%2C_Jalalabad%29.jpg/500px-Pushkin_%28Kyrgyzstan%2C_Jalalabad%29.jpg" alt="" loading="lazy"><span><strong>Bust of Pushkin</strong><em>Пушкин</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Pushkin_%28Kyrgyzstan%2C_Jalalabad%29.jpg/500px-Pushkin_%28Kyrgyzstan%2C_Jalalabad%29.jpg" alt="Bust of Pushkin" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Pushkin_%28Kyrgyzstan%2C_Jalalabad%29.jpg" target="_blank" rel="noopener">Mirzoulugʻbek</a>, CC0</small>
+  <p>A bust on a stone block, on a path with trees.</p><p><b>Also written</b> Poet</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.93059,73.00758" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-fountains"><button aria-expanded="false" data-id="fountains"><span class="shot">No photo yet</span><span><strong>Square with the fountains</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Central square</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.9281,73.00709" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-administration"><button aria-expanded="false" data-id="administration"><span class="shot">No photo yet</span><span><strong>Regional administration</strong><em>Областная администрация</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.92778,73.00595" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-mayor"><button aria-expanded="false" data-id="mayor"><span class="shot">No photo yet</span><span><strong>Mayor's office</strong><em>Мэрия</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.92986,73.00127" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-jasu"><button aria-expanded="false" data-id="jasu"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/JASU%2C_Jalal-abad_01.jpg/500px-JASU%2C_Jalal-abad_01.jpg" alt="" loading="lazy"><span><strong>Jalal-Abad State University</strong><em>ЖАГУ</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/JASU%2C_Jalal-abad_01.jpg/500px-JASU%2C_Jalal-abad_01.jpg" alt="Jalal-Abad State University" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:JASU%2C_Jalal-abad_01.jpg" target="_blank" rel="noopener">Mirzoulugʻbek</a>, CC0</small>
+  <p>A long yellow building with columns.</p><p><b>Also written</b> JASU</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.92693,73.00498" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-museum"><button aria-expanded="false" data-id="museum"><span class="shot">No photo yet</span><span><strong>City history museum</strong><em>Историко-краеведческий музей</em></span></button><div class="more" hidden>
+  <p>The labels are in Kyrgyz and Russian only. A new museum is being built. <a href="https://central-asia.guide/kyrgyzstan/destinations-kg/jalalabad/" target="_blank" rel="noopener">Read at central-asia.guide</a>, <a href="https://24.kg/en/article/sadyr-japarov-pledges-funding-for-development-of-manas-and-suzak-district" target="_blank" rel="noopener">Read at 24.kg</a></p><p><b>Also written</b> Regional museum</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.92707,73.01075" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-cinema"><button aria-expanded="false" data-id="cinema"><span class="shot">No photo yet</span><span><strong>Mir cinema</strong><em>Кинотеатр «Мир»</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.9277,73.00234" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-philharmonic"><button aria-expanded="false" data-id="philharmonic"><span class="shot">No photo yet</span><span><strong>Philharmonic hall</strong><em>Филармония</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.9403,72.99257" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-manas-park"><button aria-expanded="false" data-id="manas-park"><span class="shot">No photo yet</span><span><strong>Manas Park</strong><em>Парк «Манас» · Манас паркы</em></span></button><div class="more" hidden>
+  <p>Rebuilt in 2026, with 27 rides, a cinema, a café and places for children to play. <a href="https://www.akchabar.kg/en/news/v-dzhalal-abade-modernizirovali-park-manas-po-mekhanizmu-gchp" target="_blank" rel="noopener">Read at akchabar.kg</a></p><p><b>Also written</b> Zhenish park, Jenish, Rides, Amusement park</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.93915,72.99377" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-eternal-flame"><button aria-expanded="false" data-id="eternal-flame"><span class="shot">No photo yet</span><span><strong>Eternal flame</strong><em>Вечный огонь</em></span></button><div class="more" hidden>
+  <p>The park was rebuilt in 2026, so this may have moved. <a href="https://www.akchabar.kg/en/news/v-dzhalal-abade-modernizirovali-park-manas-po-mekhanizmu-gchp" target="_blank" rel="noopener">Read at akchabar.kg</a></p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.93926,72.99361" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-lenin"><button aria-expanded="false" data-id="lenin"><span class="shot">No photo yet</span><span><strong>Lenin</strong><em>Ленин</em></span></button><div class="more" hidden>
+  <p>In 2025 the city said a Lenin stands in this park. The park was rebuilt in 2026, so this may have moved. <a href="https://kaktus.media/doc/525556_v_djalal_abade_demontirovali_pamiatnik_leniny.html" target="_blank" rel="noopener">Read at kaktus.media</a>, <a href="https://www.akchabar.kg/en/news/v-dzhalal-abade-modernizirovali-park-manas-po-mekhanizmu-gchp" target="_blank" rel="noopener">Read at akchabar.kg</a></p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.93869,72.99318" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kirov"><button aria-expanded="false" data-id="kirov"><span class="shot">No photo yet</span><span><strong>Kirov</strong><em>Киров</em></span></button><div class="more" hidden>
+  <p>The park was rebuilt in 2026, so this may have moved. <a href="https://www.akchabar.kg/en/news/v-dzhalal-abade-modernizirovali-park-manas-po-mekhanizmu-gchp" target="_blank" rel="noopener">Read at akchabar.kg</a></p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.93871,72.99302" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-afghan"><button aria-expanded="false" data-id="afghan"><span class="shot">No photo yet</span><span><strong>Afghan war memorial</strong><em>Афганистан 1979-1989</em></span></button><div class="more" hidden>
+  <p>The park was rebuilt in 2026, so this may have moved. <a href="https://www.akchabar.kg/en/news/v-dzhalal-abade-modernizirovali-park-manas-po-mekhanizmu-gchp" target="_blank" rel="noopener">Read at akchabar.kg</a></p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.93836,72.99346" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-batken"><button aria-expanded="false" data-id="batken"><span class="shot">No photo yet</span><span><strong>Batken memorial</strong><em>Баткенским событиям</em></span></button><div class="more" hidden>
+  <p>The park was rebuilt in 2026, so this may have moved. <a href="https://www.akchabar.kg/en/news/v-dzhalal-abade-modernizirovali-park-manas-po-mekhanizmu-gchp" target="_blank" rel="noopener">Read at akchabar.kg</a></p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.93844,72.99396" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-statue-fountain"><button aria-expanded="false" data-id="statue-fountain"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Jalalabat_2024_januar_%286%29.jpg/500px-Jalalabat_2024_januar_%286%29.jpg" alt="" loading="lazy"><span><strong>Statue behind an old fountain</strong><em></em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Jalalabat_2024_januar_%286%29.jpg/500px-Jalalabat_2024_januar_%286%29.jpg" alt="Statue behind an old fountain" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Jalalabat_2024_januar_%286%29.jpg" target="_blank" rel="noopener">Mirzoulugʻbek</a>, CC0</small>
+  <p>A dark statue on a stone block, behind a round blue fountain without water.</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.92376,73.00671" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-taygaraev"><button aria-expanded="false" data-id="taygaraev"><span class="shot">No photo yet</span><span><strong>Taygaraev</strong><em>Тайгараев</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.96272,72.99023" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-station"><button aria-expanded="false" data-id="station"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/%D0%96%D0%B0%D0%BB%D0%B0%D0%BB-%D0%90%D0%B1%D0%B0%D0%B4_%D0%B1%D0%B5%D0%BA%D0%B5%D1%82%D0%B8.jpg/500px-%D0%96%D0%B0%D0%BB%D0%B0%D0%BB-%D0%90%D0%B1%D0%B0%D0%B4_%D0%B1%D0%B5%D0%BA%D0%B5%D1%82%D0%B8.jpg" alt="" loading="lazy"><span><strong>Train station</strong><em>Железнодорожный вокзал · Жалал-Абад бекети</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/%D0%96%D0%B0%D0%BB%D0%B0%D0%BB-%D0%90%D0%B1%D0%B0%D0%B4_%D0%B1%D0%B5%D0%BA%D0%B5%D1%82%D0%B8.jpg/500px-%D0%96%D0%B0%D0%BB%D0%B0%D0%BB-%D0%90%D0%B1%D0%B0%D0%B4_%D0%B1%D0%B5%D0%BA%D0%B5%D1%82%D0%B8.jpg" alt="Train station" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:%D0%96%D0%B0%D0%BB%D0%B0%D0%BB-%D0%90%D0%B1%D0%B0%D0%B4_%D0%B1%D0%B5%D0%BA%D0%B5%D1%82%D0%B8.jpg" target="_blank" rel="noopener">Mirzoulugʻbek</a>, CC0</small>
+  <p>A low grey building with a big roof over the door.</p><p>We found no passenger trains in December 2026. <a href="https://central-asia.guide/kyrgyzstan/destinations-kg/jalalabad/" target="_blank" rel="noopener">Read at central-asia.guide</a></p><p><b>Also written</b> Railway</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.92088,73.00194" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-frunze"><button aria-expanded="false" data-id="frunze"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Bust_of_Mikhail_Frunze.jpg/500px-Bust_of_Mikhail_Frunze.jpg" alt="" loading="lazy"><span><strong>Bust of Frunze</strong><em>М. В. Фрунзе</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Bust_of_Mikhail_Frunze.jpg/500px-Bust_of_Mikhail_Frunze.jpg" alt="Bust of Frunze" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Bust_of_Mikhail_Frunze.jpg" target="_blank" rel="noopener">Mirzoulugʻbek</a>, CC0</small>
+  <p>A light stone bust in the middle of flower beds.</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.92107,73.00262" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-water-tower"><button aria-expanded="false" data-id="water-tower"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/%D0%92%D0%BE%D0%B4%D0%BE%D0%BD%D0%B0%D0%BF%D0%BE%D1%80%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B0%D1%88%D0%BD%D1%8F_%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F_%D0%94%D0%B6%D0%B0%D0%BB%D0%B0%D0%BB-%D0%90%D0%B1%D0%B0%D0%B4_01.jpg/500px-%D0%92%D0%BE%D0%B4%D0%BE%D0%BD%D0%B0%D0%BF%D0%BE%D1%80%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B0%D1%88%D0%BD%D1%8F_%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F_%D0%94%D0%B6%D0%B0%D0%BB%D0%B0%D0%BB-%D0%90%D0%B1%D0%B0%D0%B4_01.jpg" alt="" loading="lazy"><span><strong>Old water tower at the station</strong><em>Водонапорная башня</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/%D0%92%D0%BE%D0%B4%D0%BE%D0%BD%D0%B0%D0%BF%D0%BE%D1%80%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B0%D1%88%D0%BD%D1%8F_%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F_%D0%94%D0%B6%D0%B0%D0%BB%D0%B0%D0%BB-%D0%90%D0%B1%D0%B0%D0%B4_01.jpg/500px-%D0%92%D0%BE%D0%B4%D0%BE%D0%BD%D0%B0%D0%BF%D0%BE%D1%80%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B0%D1%88%D0%BD%D1%8F_%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F_%D0%94%D0%B6%D0%B0%D0%BB%D0%B0%D0%BB-%D0%90%D0%B1%D0%B0%D0%B4_01.jpg" alt="Old water tower at the station" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:%D0%92%D0%BE%D0%B4%D0%BE%D0%BD%D0%B0%D0%BF%D0%BE%D1%80%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B0%D1%88%D0%BD%D1%8F_%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F_%D0%94%D0%B6%D0%B0%D0%BB%D0%B0%D0%BB-%D0%90%D0%B1%D0%B0%D0%B4_01.jpg" target="_blank" rel="noopener">Mirzoulugʻbek</a>, CC0</small>
+  <p>A round tower on thick concrete legs.</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.92102,73.00227" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-polish"><button aria-expanded="false" data-id="polish"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Polish_Soldier_Cemetery.jpg/500px-Polish_Soldier_Cemetery.jpg" alt="" loading="lazy"><span><strong>Polish soldiers' cemetery</strong><em>Польское воинское кладбище</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Polish_Soldier_Cemetery.jpg/500px-Polish_Soldier_Cemetery.jpg" alt="Polish soldiers' cemetery" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Polish_Soldier_Cemetery.jpg" target="_blank" rel="noopener">Mirzoulugʻbek</a>, CC0</small>
+  <p>A stone pillar with small stones on both sides, in grey gravel.</p><p>96 soldiers are buried here. It was rebuilt in 2010. <a href="https://dzieje.pl/node/143409" target="_blank" rel="noopener">Read at dzieje.pl</a></p><p><b>Also written</b> Polish military memorial</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.93436,73.01593" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-catholic"><button aria-expanded="false" data-id="catholic"><span class="shot">No photo yet</span><span><strong>Catholic church</strong><em>Католическая церковь</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.93357,73.00881" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bazaar"><button aria-expanded="false" data-id="bazaar"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Jalal-Abad_Central_Bazaar_06.jpg/500px-Jalal-Abad_Central_Bazaar_06.jpg" alt="" loading="lazy"><span><strong>Central bazaar</strong><em>Центральный рынок</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Jalal-Abad_Central_Bazaar_06.jpg/500px-Jalal-Abad_Central_Bazaar_06.jpg" alt="Central bazaar" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Jalal-Abad_Central_Bazaar_06.jpg" target="_blank" rel="noopener">Mirzoulugʻbek</a>, CC0</small>
+  <p>Clothes, fruit and small shops, with two stone arches over the way in.</p><p><b>Also written</b> Market</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.92891,72.99931" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bereke"><button aria-expanded="false" data-id="bereke"><span class="shot">No photo yet</span><span><strong>Bereke bazaar</strong><em>Береке базары</em></span></button><div class="more" hidden>
+  <p>Clothes, cloth and food. <a href="https://en.wikivoyage.org/wiki/Jalal-Abad" target="_blank" rel="noopener">Read at en.wikivoyage.org</a></p><p><b>Also written</b> Clothes</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.92683,72.99754" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-animal-market"><button aria-expanded="false" data-id="animal-market"><span class="shot">No photo yet</span><span><strong>Animal market</strong><em>Скотный рынок · Мал базары</em></span></button><div class="more" hidden>
+  <p>On Saturday, and best early in the morning. <a href="https://central-asia.guide/kyrgyzstan/destinations-kg/jalalabad/" target="_blank" rel="noopener">Read at central-asia.guide</a></p><p><b>Also written</b> Mal bazar, Horses, Livestock</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.97711,72.98344" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bayel"><button aria-expanded="false" data-id="bayel"><span class="shot">No photo yet</span><span><strong>Bayel bazaar</strong><em>Байэл базары</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.9247,72.96851" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-aygul"><button aria-expanded="false" data-id="aygul"><span class="shot">No photo yet</span><span><strong>Aygul department store</strong><em>ЦУМ «Айгүл»</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> TsUM</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.92791,72.9993" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-foot-bridge"><button aria-expanded="false" data-id="foot-bridge"><span class="shot">No photo yet</span><span><strong>Footbridge at the bazaar</strong><em>Пешеходный мост</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.92741,72.99987" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-water-machines"><button aria-expanded="false" data-id="water-machines"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/%D0%93%D0%B0%D0%B7_%D0%B2%D0%BE%D0%B4%D0%B0_02.jpg/500px-%D0%93%D0%B0%D0%B7_%D0%B2%D0%BE%D0%B4%D0%B0_02.jpg" alt="" loading="lazy"><span><strong>Soda water machines</strong><em>Газ-вода</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/%D0%93%D0%B0%D0%B7_%D0%B2%D0%BE%D0%B4%D0%B0_02.jpg/500px-%D0%93%D0%B0%D0%B7_%D0%B2%D0%BE%D0%B4%D0%B0_02.jpg" alt="Soda water machines" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:%D0%93%D0%B0%D0%B7_%D0%B2%D0%BE%D0%B4%D0%B0_02.jpg" target="_blank" rel="noopener">Mirzoulugʻbek</a>, CC0</small>
+  <p>Two green machines under a small roof.</p><p><b>Also written</b> Gas water</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.92712,73.00121" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bus-new"><button aria-expanded="false" data-id="bus-new"><span class="shot">No photo yet</span><span><strong>New bus station</strong><em>Новый автовокзал</em></span></button><div class="more" hidden>
+  <p>Opened in August 2026, with about 450 departures a day. <a href="https://24.kg/obschestvo/385454_vgorode_manase_zarabotal_novyiy_avtovokzal/" target="_blank" rel="noopener">Read at 24.kg</a></p><p><b>Also written</b> Minibus, Marshrutka, Shared taxi</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.96017,72.98603" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-airport"><button aria-expanded="false" data-id="airport"><span class="shot">No photo yet</span><span><strong>Airport</strong><em>Аэропорт · Жалал-Абад аэропорту</em></span></button><div class="more" hidden>
+  <p>A new airport is planned for autumn 2027. <a href="https://24.kg/en/article/new-airport-in-jalal-abad-region-planned-to-be-opened-in-autumn-2027" target="_blank" rel="noopener">Read at 24.kg</a></p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.94473,72.97763" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-rail-bridge"><button aria-expanded="false" data-id="rail-bridge"><span class="shot">No photo yet</span><span><strong>New bridge for the railway from China</strong><em>Железная дорога Китай–Кыргызстан–Узбекистан</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Construction</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.90661,73.02916" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-arch"><button aria-expanded="false" data-id="arch"><span class="shot">No photo yet</span><span><strong>Arch on the road into the city</strong><em>Арка</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.91247,72.94096" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-stadium"><button aria-expanded="false" data-id="stadium"><span class="shot">No photo yet</span><span><strong>Kurmanbek stadium</strong><em>Стадион «Курманбек»</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.94323,72.99541" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bilal"><button aria-expanded="false" data-id="bilal"><span class="shot">No photo yet</span><span><strong>Hazrat Bilal mosque</strong><em>Хазрат Билал мечити</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.92395,72.98633" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bukhari"><button aria-expanded="false" data-id="bukhari"><span class="shot">No photo yet</span><span><strong>Imam al-Bukhari mosque</strong><em>Мечеть Имам аль-Бухари</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.93705,72.99355" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-siddiq"><button aria-expanded="false" data-id="siddiq"><span class="shot">No photo yet</span><span><strong>Abu Bakr Siddiq mosque</strong><em>Мечеть Абу Бакир Сиддик</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.94769,73.00992" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-siddiq-west"><button aria-expanded="false" data-id="siddiq-west"><span class="shot">No photo yet</span><span><strong>Abu Bakr Siddiq mosque, in the west</strong><em>Абу Бакр Сиддик</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.91755,72.9871" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-rahman"><button aria-expanded="false" data-id="rahman"><span class="shot">No photo yet</span><span><strong>Baytur Rahman mosque</strong><em>Мечеть Байтур Рохман</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.94266,73.01131" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-yuldash"><button aria-expanded="false" data-id="yuldash"><span class="shot">No photo yet</span><span><strong>Yuldash Haji mosque</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.93783,73.01378" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-qibla"><button aria-expanded="false" data-id="qibla"><span class="shot">No photo yet</span><span><strong>Qiblatayn mosque</strong><em>Мечеть Кыбла Тайн</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.95221,73.01618" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-soolihin"><button aria-expanded="false" data-id="soolihin"><span class="shot">No photo yet</span><span><strong>Soolihin mosque</strong><em>Соолихин мечит</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.92165,72.96157" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ayti"><button aria-expanded="false" data-id="ayti"><span class="shot">No photo yet</span><span><strong>Ayti mosque</strong><em>Айти мечит</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.93026,72.97521" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tuhfatul"><button aria-expanded="false" data-id="tuhfatul"><span class="shot">No photo yet</span><span><strong>Tuhfatul Obidin mosque</strong><em>Тухфатул Обиддин мечити</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.93048,72.99132" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-zulpukar"><button aria-expanded="false" data-id="zulpukar"><span class="shot">No photo yet</span><span><strong>Zulpukar Sopu mosque</strong><em>Зулпукар сопу мечити</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.94476,72.96749" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bayruha"><button aria-expanded="false" data-id="bayruha"><span class="shot">No photo yet</span><span><strong>Bayruha café</strong><em>Кафе Байруха</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Samsa, Soup</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.92551,73.00034" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-sanzhyra"><button aria-expanded="false" data-id="sanzhyra"><span class="shot">No photo yet</span><span><strong>Sanzhyra, restaurant with yurts and folk decoration</strong><em>Этнокомплекс «Санжыра»</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.92519,73.01511" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-han"><button aria-expanded="false" data-id="han"><span class="shot">No photo yet</span><span><strong>Khan teahouse</strong><em>Чайхана Хан</em></span></button><div class="more" hidden>
+  <p>Open every day from 8:00 to 22:00. <a href="https://www.openstreetmap.org/node/4642124789" target="_blank" rel="noopener">Read at openstreetmap.org</a></p><p><b>Also written</b> Chaikhana</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.928,72.99731" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-odnoklassnik"><button aria-expanded="false" data-id="odnoklassnik"><span class="shot">No photo yet</span><span><strong>Odnoklassnik café</strong><em>Одноклассник</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.93251,73.00864" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-black-coffee"><button aria-expanded="false" data-id="black-coffee"><span class="shot">No photo yet</span><span><strong>Black Coffee</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.94301,73.01373" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-papamericano"><button aria-expanded="false" data-id="papamericano"><span class="shot">No photo yet</span><span><strong>Papamericano Coffee</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.94992,73.00461" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tatyana"><button aria-expanded="false" data-id="tatyana"><span class="shot">No photo yet</span><span><strong>Tatyana's Russian café</strong><em>У Татьяны</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.92997,73.00222" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bishkek"><button aria-expanded="false" data-id="bishkek"><span class="shot">No photo yet</span><span><strong>Bishkek restaurant</strong><em>Бишкек</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.92909,73.00789" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-samsa"><button aria-expanded="false" data-id="samsa"><span class="shot">No photo yet</span><span><strong>Samsa</strong><em>Самса</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.92624,73.0091" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ay-samsa"><button aria-expanded="false" data-id="ay-samsa"><span class="shot">No photo yet</span><span><strong>Ayti samsa</strong><em>Айти самса</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.93762,72.9687" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-altyn-saray"><button aria-expanded="false" data-id="altyn-saray"><span class="shot">No photo yet</span><span><strong>Altyn Saray restaurant</strong><em>Алтын сарай</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.9381,72.96903" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kyrgyzbay"><button aria-expanded="false" data-id="kyrgyzbay"><span class="shot">No photo yet</span><span><strong>Kyrgyzbay-Ajy café</strong><em>Кыргызбай-Ажы</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.92802,72.99806" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ak-bata"><button aria-expanded="false" data-id="ak-bata"><span class="shot">No photo yet</span><span><strong>Ak-Bata restaurant</strong><em>Ак-Бата</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.92761,72.9946" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-grand-ak-bata"><button aria-expanded="false" data-id="grand-ak-bata"><span class="shot">No photo yet</span><span><strong>Grand Ak-Bata restaurant</strong><em>Гранд Ак-Бата</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.92554,72.97468" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-lagman"><button aria-expanded="false" data-id="lagman"><span class="shot">No photo yet</span><span><strong>Lagmanny, for noodles</strong><em>Лагманный</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Laghman</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.92589,72.97515" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-efes"><button aria-expanded="false" data-id="efes"><span class="shot">No photo yet</span><span><strong>Efes teahouse</strong><em>Эфес</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.93138,72.97815" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-atush"><button aria-expanded="false" data-id="atush"><span class="shot">No photo yet</span><span><strong>Atush teahouse</strong><em>Атуш</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.93446,72.97896" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-rahat"><button aria-expanded="false" data-id="rahat"><span class="shot">No photo yet</span><span><strong>Rahat teahouse</strong><em>Рахат чайканасы</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.94313,72.99278" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-chaikhana-1"><button aria-expanded="false" data-id="chaikhana-1"><span class="shot">No photo yet</span><span><strong>Teahouse no. 1</strong><em>Чайхана №1</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.94543,72.98913" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ak-orgo"><button aria-expanded="false" data-id="ak-orgo"><span class="shot">No photo yet</span><span><strong>Ak-Orgo restaurant</strong><em>Ак-Орго</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.94474,72.98905" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-karavan"><button aria-expanded="false" data-id="karavan"><span class="shot">No photo yet</span><span><strong>Karavan</strong><em>Караван</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.94324,72.99294" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-taj-mahal"><button aria-expanded="false" data-id="taj-mahal"><span class="shot">No photo yet</span><span><strong>Taj Mahal café</strong><em>Тажмахал</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.94501,72.99505" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-empire"><button aria-expanded="false" data-id="empire"><span class="shot">No photo yet</span><span><strong>Imperiya café</strong><em>Империя</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.93623,72.98158" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-andalus"><button aria-expanded="false" data-id="andalus"><span class="shot">No photo yet</span><span><strong>Andalus café</strong><em>Андалус</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.92758,72.98365" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-aura"><button aria-expanded="false" data-id="aura"><span class="shot">No photo yet</span><span><strong>Aura</strong><em>Аура</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.92756,72.99591" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-sushi"><button aria-expanded="false" data-id="sushi"><span class="shot">No photo yet</span><span><strong>Sushi Time</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.92718,72.99527" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-safari"><button aria-expanded="false" data-id="safari"><span class="shot">No photo yet</span><span><strong>Safari café</strong><em>Сафари</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.93207,72.96354" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-bagery"><button aria-expanded="false" data-id="bagery"><span class="shot">No photo yet</span><span><strong>Bagery</strong><em>Багери</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.93629,72.97074" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-rich-house"><button aria-expanded="false" data-id="rich-house"><span class="shot">No photo yet</span><span><strong>Rich House</strong><em></em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.92686,72.97786" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-sofra"><button aria-expanded="false" data-id="sofra"><span class="shot">No photo yet</span><span><strong>Sofra café</strong><em>Софра</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.94979,73.00196" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-ice-cream"><button aria-expanded="false" data-id="ice-cream"><span class="shot">No photo yet</span><span><strong>Baychechekey ice cream, in the park</strong><em>Байчечекей</em></span></button><div class="more" hidden>
+  
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.93862,72.99421" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-cbt"><button aria-expanded="false" data-id="cbt"><span class="shot">No photo yet</span><span><strong>Ibragimov homestay, part of CBT</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Sleep, Guesthouse, Community based tourism</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.92581,73.00789" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-kaynar"><button aria-expanded="false" data-id="kaynar"><span class="shot">No photo yet</span><span><strong>Hotel Kaynar</strong><em>Кайнар</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Sleep</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.93057,73.00698" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-tien-shan"><button aria-expanded="false" data-id="tien-shan"><span class="shot">No photo yet</span><span><strong>Hotel Tien Shan</strong><em>Тянь-Шань</em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Sleep</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.92713,72.9961" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-sputnik"><button aria-expanded="false" data-id="sputnik"><img class="shot" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Hostel_Sputnik.jpg/500px-Hostel_Sputnik.jpg" alt="" loading="lazy"><span><strong>Hostel Sputnik</strong><em>Спутник</em></span></button><div class="more" hidden><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Hostel_Sputnik.jpg/500px-Hostel_Sputnik.jpg" alt="Hostel Sputnik" loading="lazy"><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Hostel_Sputnik.jpg" target="_blank" rel="noopener">Mirzoulugʻbek</a>, CC0</small>
+  <p>A yellow building with balconies and shops at street level.</p><p><b>Also written</b> Sleep</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.93567,72.9663" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li><li class="place" id="p-resort-hotel"><button aria-expanded="false" data-id="resort-hotel"><span class="shot">No photo yet</span><span><strong>Jalalabat Hotel, at the resort</strong><em></em></span></button><div class="more" hidden>
+  <p><b>Also written</b> Sleep</p>
+  
+  <p><a href="https://www.google.com/maps/search/?api=1&query=40.94758,73.0324" target="_blank" rel="noopener">Open the point in Google Maps</a></p></div></li></ul>
+    <p class="foot">Points and names: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, under the Open Database License. Photos: Wikimedia Commons, with the name of each photographer under the photo.</p>
+  </div>
+  <div id="map" role="region" aria-label="Map of the places"></div>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin></script>
+<script>const YEAR = [1,2,3,4,5,6,7,8,9,10,11,12];</script>
+<script src="../watch.js?v=202701011830"></script>
+<script src="../places-jalal-abad.js?v=202701011830"></script>
+<script>const CITY = { id: "jalal-abad", name: "Jalal-Abad", at: [40.935, 73.005], zoom: 13, near: 40, lead: "Statues, buildings, springs, markets, mosques and places to eat in Jalal-Abad, officially called Manas since 2025. Each one has its own point on the map." }, PLACES = JALALABAD;</script>
+<script src="../places-list.js?v=202701011830"></script>
+</body>
+</html>

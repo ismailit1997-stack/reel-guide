@@ -59,7 +59,7 @@ function mountMinis() {
     const kind = el.dataset.mini, tapping = kind === "tap", line = route.points.map(p => [p[0], p[1]]);
     const m = L.map(el, tapping ? { maxZoom: 16, zoomSnap: .5 } : { zoomControl: false, dragging: false, touchZoom: false, scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false, attributionControl: false, zoomSnap: .25 });
     minis.push(m); delete miniDots[kind];
-    const sat = SHARED ? L.imageOverlay("map.jpg", [[EDGE.n, EDGE.w], [EDGE.s, EDGE.e]], { attribution: CREDIT }) : L.tileLayer("https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg", { maxNativeZoom: 13, maxZoom: 16, attribution: CREDIT });
+    const sat = SHARED ? L.imageOverlay(FILES + "map.jpg", [[EDGE.n, EDGE.w], [EDGE.s, EDGE.e]], { attribution: CREDIT }) : L.tileLayer("https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg", { maxNativeZoom: 13, maxZoom: 16, attribution: CREDIT });
     if (tapping) {
       m.attributionControl.setPrefix(false);
       if (SHARED) sat.addTo(m); else { const names = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 16, attribution: `<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>` }).addTo(m); L.control.layers({ "Map": names, "Satellite": sat }, null, { collapsed: false }).addTo(m); }
