@@ -44,7 +44,7 @@ document.querySelectorAll("body > .menu, body > main").forEach(e => e.remove());
 document.body.insertAdjacentHTML("afterbegin", listPage());
 const map = L.map("map").setView(CITY.at, CITY.zoom), marks = {};
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: `<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>` }).addTo(map);
-for (const p of PLACES) marks[p.id] = L.marker([p.lat, p.lon], { alt: p.en, icon: L.divIcon({ className: "", iconSize: [16, 16], html: `<span class="dot ${reels[p.id] ? "on-reel" : ""}"></span>` }) }).bindTooltip(esc(p.en), { direction: "top", offset: [0, -8] }).on("click", () => open(p.id, true));
+for (const p of PLACES) marks[p.id] = L.marker([p.lat, p.lon], { alt: p.en, icon: L.divIcon({ className: "", iconSize: [16, 16], html: `<span class="dot ${reels[p.id] ? "on-reel" : ""}"></span>` }) }).bindTooltip(esc(p.en), { direction: "top", offset: [0, -8] }).on("click", () => open(p.id, true)).addTo(map);
 let now = null;
 function open(id, fromMap) {
   if (now) { document.getElementById("p-" + now)?.classList.remove("on"); const m = $(`#p-${now} .more`); if (m) m.hidden = true; $(`#p-${now} > button`)?.setAttribute("aria-expanded", "false"); marks[now].getElement()?.firstChild.classList.remove("now"); marks[now].setZIndexOffset(0); }
