@@ -29,6 +29,7 @@ function onScreen(el) { // how much of it can be seen, 0 to 1
   return b.width && x > 0 && y > 0 ? x * y / (b.width * b.height) : 0;
 }
 function chooseClip() {
+  if (typeof calm === "undefined") return; // somebody scrolls before feed.js, the last file, is here. start() in feed.js calls this again
   if (calm.matches || document.hidden || spot.playing || !["home", "places", "place"].includes(document.body.dataset.view)) return stopClip();
   const can = allOf(".clip").filter(h => onScreen(h) > .5), far = h => { const b = h.getBoundingClientRect(); return Math.abs(b.top + b.height / 2 - innerHeight / 2) + b.left * .02 - (h === clips.host ? 90 : 0); };
   if (clips.want && !can.includes(clips.want)) clips.want = null;
