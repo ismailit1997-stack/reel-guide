@@ -55,7 +55,9 @@ function band(id, { photo = id, first = "", top = false } = {}) {
 
 /* The two pages */
 const BIG = ["ala-kul", "skazka", "song-kul", "jeti-oguz", "ala-archa", "bishkek", "arashan", "bokonbayevo", "tash-rabat"]; // the places with a good photo, in the order they are shown
+const ON_FRONT = ["skazka", "song-kul", "ala-archa", "bishkek"]; // the four big places on the front page. They have to be good in every month
 const BAZAAR = "lyjUdYnMTm8"; // the reel that goes with the photo of Bishkek
+const bandWith = id => id === "bishkek" ? { first: BAZAAR } : {};
 const placeCard = id => `<li><a ${spotTo(id)}><span class="pic">${shotOf(upright(id)[0])}</span><strong>${esc(WHERE[id].name)}</strong><span>${esc(INFO[id].glance.best)}</span><span>${daysAway(id)}</span></a></li>`;
 const strip = l => `<ul class="strip">${l.map(r => `<li>${clip(r, true)}<a href="#watch-${r.id}" data-watch="${r.id}"><strong>${esc(r.title)}</strong><span>${esc(whereOf(r).name + guess(r))}</span></a></li>`).join("")}</ul>`;
 const MORE = [["#drive", "drive", "Plan a drive", "Pick a start and an end, and see what's on the way."], ["#things", "list", "Things to do", "Rides, hikes and yurts, and who can take you."], ["#map", "map", "Reels on the map", "See where the reels were filmed."]]; // the rest of the site, in short
@@ -67,14 +69,15 @@ function frontView() {
         <p>No link at hand? <button class="link" data-example>Try an example</button></p>${loudButton()}</div>${side("tPjvXc6OlQo")}</div></section>
     ${seasons.goingPart()}
     <section class="part"><header><h2>Reels from all over the country</h2>${loudButton()}<a class="see-all" href="#reels" data-go="reels">See all</a></header>${strip(BIG.map(id => upright(id).find(r => !r.sure) || upright(id)[0]))}</section>
-    ${band("bishkek", { first: BAZAAR })}
+    ${ON_FRONT.map(id => band(id, bandWith(id))).join("")}
+    <p class="more-places"><a class="go second" href="#places" data-go="places">See all ${Object.keys(INFO).filter(spotOn).length} places</a></p>
     <section class="part now-part">${newsBox("home")}</section>
     <section class="part"><header><h2>More to look at</h2></header><ul class="more-ways">${MORE.map(([to, go, name, text]) => `<li><a href="${to}" data-go="${go}"><strong>${name}</strong><span>${text}</span></a></li>`).join("")}<li><button data-alltag="Food"><strong>What people eat</strong><span>Reels with food, and where to find it.</span></button></li></ul></section>
     <footer class="part"><details class="credits"><summary>Who took the photos</summary>${credit(BIG)}</details><p class="credit">Early demo. The companies and creators shown haven't been contacted. Satellite pictures: ${CREDIT}.</p></footer>`;
 }
 function placesView() {
   const rest = Object.keys(INFO).filter(id => spotOn(id) && !BIG.includes(id));
-  return `<header class="places-head"><h1>Places</h1><p>${BIG.length + rest.length} places, each with the reels filmed there.</p></header>${BIG.map(id => band(id, id === "bishkek" ? { first: BAZAAR } : {})).join("")}
+  return `<header class="places-head"><h1>Places</h1><p>${BIG.length + rest.length} places, each with the reels filmed there.</p></header>${BIG.map(id => band(id, bandWith(id))).join("")}
     <section class="part"><header><h2>More places</h2></header><ul class="cards places">${rest.map(placeCard).join("")}</ul></section><footer class="part">${credit(BIG)}</footer>`;
 }
 const FRONT = ["home", "places", "news", "drive"]; // the views drawn in #front
