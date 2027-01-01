@@ -25,7 +25,7 @@ function clipEnded(host, r) { // in a row the next reel takes over, anywhere els
   setTimeout(chooseClip, 700);
 }
 function onScreen(el) { // how much of it can be seen, 0 to 1
-  const b = el.getBoundingClientRect(), x = Math.min(b.right, innerWidth) - Math.max(b.left, phone.matches ? 0 : 92), y = Math.min(b.bottom, innerHeight - (phone.matches ? 62 : 0)) - Math.max(b.top, phone.matches ? 52 : 0);
+  const b = el.getBoundingClientRect(), x = Math.min(b.right, innerWidth) - Math.max(b.left, phone.matches ? 0 : 92), y = Math.min(b.bottom, innerHeight - (phone.matches ? 54 : 0)) - Math.max(b.top, phone.matches ? 52 : 0);
   return b.width && x > 0 && y > 0 ? x * y / (b.width * b.height) : 0;
 }
 function chooseClip() {

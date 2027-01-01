@@ -40,7 +40,7 @@ const noneText = () => state.days || state.month ? `We have no reels for ${tripN
 function takeTry(b) { const [days, m] = b.dataset.try.split(",").map(Number); if ("drop" in b.dataset) clearPick(); setTrip({ days, month: m }); }
 const groupName = ids => { const [a, ...more] = ids.split("+"); return WHERE[a].name + (more.length ? " and nearby" : ""); };
 
-const ICON = { sound: "M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11", mute: "M4 9v6h4l5 4V5L8 9zM17 9.5l5 5M22 9.5l-5 5", pause: "M8 5v14M16 5v14", play: "M7 4.5v15l12-7.5z", save: "M6 4h12v16l-6-4.5L6 20z", share: "M12 15V4M8 7.5 12 3.5l4 4M5 12v8h14v-8", up: "M5 15l7-7 7 7", down: "M5 9l7 7 7-7", info: "M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21zM12 7.2a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8z" };
+const ICON = { sound: "M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11", mute: "M4 9v6h4l5 4V5L8 9zM17 9.5l5 5M22 9.5l-5 5", pause: "M8 5v14M16 5v14", play: "M7 4.5v15l12-7.5z", save: "M6 4h12v16l-6-4.5L6 20z", share: "M12 15V4M8 7.5 12 3.5l4 4M5 12v8h14v-8", up: "M5 15l7-7 7 7", down: "M5 9l7 7 7-7", close: "M6 6l12 12M18 6L6 18" };
 const icon = n => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[n]}"/></svg>`;
 
 /* A YouTube player in a box. Only one is ever playing on the page */
@@ -85,17 +85,22 @@ function kindRow() {
   const c = CHIPS.find(c => c && chipOn(c)) || "", more = cuts(), n = state.days || state.month || picked() ? ` (${feed.list.length})` : "", name = c => c === "near" ? "Near Bishkek" : c || "Everything";
   return (more.length ? `<option value="now" selected>${esc([...more, c && name(c)].filter(Boolean).join(", "))}${n}</option>` : "") + CHIPS.map(x => `<option value="${x}"${!more.length && x === c ? " selected" : ""}>${!x && !c && n && !more.length ? "All" : name(x)}${!more.length && x === c ? n : ""}</option>`).join("") + `<option value="more">More filters</option>`;
 }
+// On a phone the choices above the reels are gone. Somebody who chose a month, a place or a kind somewhere else sees it on the map, and can take it away there
+function paintOnly() {
+  const l = [pick.near && "Near Bishkek", ...cuts(), CHIPS.includes(pick.tag) && pick.tag, tripName()].filter(Boolean), b = $("#only-now"); b.hidden = !l.length;
+  b.innerHTML = `<span>${esc(l.join(", "))}</span>${icon("close")}`; b.setAttribute("aria-label", `Only ${l.join(", ")}. Show all the reels instead`);
+}
 function cutPick(k) { pick[k] = k === "views" ? 0 : ""; }
 function takeChip(c) { const on = chipOn(c); if (!c) return clearPick(); pick.near = c === "near" && !on; pick.tag = c !== "near" && !on ? c : ""; }
 
 /* The reels */
 const reelNow = () => feed.list[feed.i];
-const slide = (r, i) => `<article class="slide${r.wide ? " wide" : ""}" data-slide="${i}" aria-label="${esc(r.title)}, by ${esc(r.by)}"><img src="${poster(r)}" alt="" ${i > 1 ? 'loading="lazy"' : ""} onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${r.id}/hqdefault.jpg'"></article>`;
+const slide = (r, i) => `<article class="slide${r.wide ? " wide" : ""}"${r.wide ? ` style="--still:url(https://i.ytimg.com/vi/${r.id}/hqdefault.jpg)"` : ""} data-slide="${i}" aria-label="${esc(r.title)}, by ${esc(r.by)}"><img src="${poster(r)}" alt="" ${i > 1 ? 'loading="lazy"' : ""} onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${r.id}/hqdefault.jpg'"></article>`;
 const railButton = (d, name, label, extra = "") => `<button data-${d} ${extra}>${icon(name)}<span>${label}</span></button>`;
 function rail() {
   const r = reelNow(), on = r && isSaved("watch-" + r.id);
   return railButton("sound", feed.muted ? "mute" : "sound", feed.muted ? "Sound off" : "Sound on", `aria-pressed="${!feed.muted}"`) + railButton("pause", feed.paused ? "play" : "pause", feed.paused ? "Play" : "Pause")
-    + railButton("keep", "save", on ? "Saved" : "Save", `aria-pressed="${!!on}"`) + railButton("share", "share", "Share") + railButton("toinfo", "info", "Info", `aria-label="Go to the map and the information"`) // Info: only on a phone, where they are below the video
+    + railButton("keep", "save", on ? "Saved" : "Save", `aria-pressed="${!!on}"`) + railButton("share", "share", "Share")
     + `<span class="steps-ud">${railButton("prev", "up", "Previous", feed.i ? "" : "disabled")}${railButton("next", "down", "Next", feed.i < feed.list.length - 1 ? "" : "disabled")}</span>`;
 }
 // On a wide screen the next two reels stand beside this one. After the last reel it starts again with the first
@@ -112,7 +117,7 @@ function openFeed(id) { // (re)builds the list. id: the reel to stand on, if it'
   // A reel somebody opened by a link, "My trip" or the back button is always shown. If it doesn't fit the days or the month, it goes in front and says so
   if (id && !feed.list.some(r => r.id === id)) { clearPick(); feed.list = watchList(); const r = WATCH.find(r => r.id === id); if (!feed.list.includes(r)) feed.list = [r, ...feed.list]; }
   feed.own = feed.list.length; feed.i = Math.max(0, feed.list.findIndex(r => r.id === keep)); closeFeed();
-  $("#chips").innerHTML = chipRow(); paintTrip();
+  $("#chips").innerHTML = chipRow(); paintTrip(); paintOnly();
   $("#kind-top").innerHTML = kindRow(); $("#kind-top").classList.toggle("set", !!picked());
   Object.entries(liveDots).forEach(([place, m]) => WATCH.some(r => r.place === place && fitsTrip(r)) ? m.addTo(liveMap) : m.remove());
   box.classList.toggle("none", !feed.list.length);
@@ -133,6 +138,7 @@ function stand(now) { // the visitor stopped on a reel: everything beside it cha
   document.querySelectorAll("[data-slide]").forEach((s, i) => s.classList.toggle("here", i === feed.i));
   const back = $("#feed-back"), old = back.lastElementChild, img = Object.assign(new Image(), { alt: "", src: poster(r) }); back.append(img); setTimeout(() => old?.remove(), 700);
   $("#reel-info").innerHTML = infoView(r); $("#reel-info").scrollTop = 0; readFrom(); $("#next-up").innerHTML = nextUp(); drawRail(); beatNow();
+  $("#to-reel").innerHTML = `<img src="${poster(r)}" alt="" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${r.id}/hqdefault.jpg'"><span><strong>${esc(whereOf(r).name)}</strong><small>Back to the reel</small></span>${icon("up")}`;
   if (feed.moved) try { history.replaceState(null, "", address("watch-" + r.id)); } catch {}
   document.title = r.title;
   clearTimeout(feed.load); feed.load = setTimeout(() => { const t = $("#tube"); if (!t || !feed.tube) return; t.style.top = feed.i * 100 + "%"; t.classList.toggle("wide", !!r.wide); feed.tube.load(r.id, r.start, r.end, from); }, now ? 0 : 180);
@@ -264,11 +270,22 @@ function takesYou(r, at) {
   return `${rows.length || alone || more?.cold ? `<h3>Who can take you</h3>` : ""}${alone ? `<p class="alone"><strong>${alone.ok ? "You can go on your own." : "It's not easy on your own."}</strong> ${esc(alone.text)}</p>` : ""}${rows.length ? `<ul class="offers">${rows.map(o => `<li><span><strong>${esc(o.who)}</strong>${[o.text, o.price].filter(Boolean).map(t => `<small>${esc(t)}</small>`).join("")}</span><a href="${esc(o.link)}" ${o.link.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>${o.link.startsWith("tel:") ? "Call" : o.link.includes("youtube.com") ? "Channel" : "Open"}</a></li>`).join("")}</ul>` : ""}${more?.list.length ? `<p class="small-note">These companies go to ${name}, but maybe not on exactly this trip. Ask before you pay.</p>` : ""}${more?.cold ? `<p class="small-note">${more.list.length ? "Few companies go" : `We don't know ${rows.length ? "another" : "a"} company that goes`} there at this time of year.</p>` : ""}
     ${f ? `<button class="go" data-food="${f.id}">Where to eat it</button>` : x ? `<button class="go" data-exp="${x.id}"${r.version ? ` data-from="${r.id}"` : ""}>How to do this yourself</button>` : more ? `<a class="go" ${spotTo(more.id)}>Everything about ${name}</a>` : ""}${w.link ? `<a class="go${x || f || more ? " second" : ""}" href="${w.link}" target="_blank" rel="noopener">${w.linkText}</a>` : ""}`;
 }
+// On a phone this stands right under the video: when, how long and what it costs, and the way to somebody who can take you. What YouTube doesn't tell
+// Each price is the one from the place's own facts (WHERE and INFO), so change both when it changes
+const COSTS = { bishkek: ["Walking around", "Free"], "ala-archa": ["Park ticket", "250 som"], burana: ["Ticket", "About 220 som"], karakol: ["Minibus there", "About 500 som"], "karakol-ski": ["Day pass", "From 1,800 som"], "ala-kul": ["With a guide", "About $298"],
+  arashan: ["Seat, both ways", "3,750 som"], "jeti-oguz": ["Bus from Karakol", "About 100 som"], skazka: ["Ticket", "About 50 som"], bokonbayevo: ["Eagle show", "From 4,500 som"], "issyk-kul": ["City beach", "Free"], "song-kul": ["Night in a yurt", "About $25"], "kel-suu": ["3-day tour", "From $195"],
+  "tash-rabat": ["Ticket", "150 som"], arslanbob: ["Night and meals", "From $15"], osh: ["Ticket", "Up to 150 som"], "osh-city": ["Flight there", "From 4,100 som"], uzgen: ["Ride from Osh", "From 80 som"], "jalal-abad": ["Seat there", "About 1,500 som"], naryn: ["Minibus there", "600 som"], talas: ["Seat there", "From 1,000 som"] };
+function topView(r, at, ms, best, who) {
+  const w = WHERE[at], here = at === r.place, n = here ? daysOf(r) : w.days, f = here && FOOD.find(f => f.id === r.food), rows = (who.match(/<li>/g) || []).length;
+  const facts = [["Best time", best.join() === "4,5,9,10" ? "Spring, autumn" : span(best.length ? best : ms)], n && [at === "bishkek" ? "You need" : "From Bishkek", n >= 7 ? "A week" : count(n, "day")], COSTS[at]].filter(Boolean);
+  return `<dl class="glance-now">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>${f ? `<button class="see-who" data-food="${f.id}">Where to eat it</button>` : `<button class="see-who" data-toinfo="${rows ? "who" : "facts"}">${rows ? `See who can take you <b>${rows}</b>` : "See how to get there"}</button>`}`;
+}
 function placeView(r, at) { // three parts: can I go (when), who can take me (who), how to get there and what it costs (facts)
   const w = WHERE[at], here = at === r.place, x = here ? expOf(r) : EXPERIENCES.find(x => x.id === w.exp);
-  if (w.none) return { when: "<p>We only put a reel on the map when we know where it was filmed, or have a good guess.</p>", who: "", facts: "" };
+  if (w.none) return { when: "<p>We only put a reel on the map when we know where it was filmed, or have a good guess.</p>", who: "", facts: "", top: "" };
   const ms = here ? monthsOf(r) : w.months || x.months, best = here ? bestOf(r) : w.best || x?.best || [], when = here && r.winter ? "This is only possible in winter, when the ice is thick enough." : w.when || x.when, cost = w.cost || x?.price;
-  return { who: takesYou(r, at).trim(), when: `${daysView(here ? r : null, w)}
+  const who = takesYou(r, at).trim();
+  return { who, top: topView(r, at, ms, best, who), when: `${daysView(here ? r : null, w)}
     <h3>When to go</h3>${state.month ? `<p class="status ${ms.includes(state.month) ? "now" : "shut"}">${ms.includes(state.month) ? "Works" : "Not"} in ${month()}</p>` : ""}${bars(ms, best)}<p>${esc(when)}</p>
     ${w.tip ? `<p class="heads">${esc(w.tip)}</p>` : ""}`,
     facts: `<dl class="info-facts"><dt>Getting there</dt><dd>${esc(w.go)}</dd>${cost ? `<dt>What it costs</dt><dd>${esc(cost)}</dd>` : ""}</dl>` };
@@ -280,7 +297,7 @@ function daysView(r, w) { // how many days the place takes from Bishkek
 function infoView(r) {
   const end = r.end || r.len, from = r.start || 0, p = placeView(r, r.place);
   return `<div class="info-main"><p class="info-place">${spotOn(r.place) ? `<a id="place-name" ${spotTo(r.place)}>${esc(whereOf(r).name)}</a>` : `<span id="place-name">${esc(whereOf(r).name)}</span>`}${r.sure === "looks" ? ` <b class="sure looks">Our best guess</b>` : r.sure === "no" ? ` <b class="sure no">We don't know where</b>` : ""}</p>${reelNews(r.place)}
-    <h1>${esc(r.title)}</h1>
+    <h1>${esc(r.title)}</h1><div id="place-top">${p.top}</div>
     <div id="now"><div class="beats" role="group" aria-label="Parts of this reel">${r.beats.map((b, i) => `<button data-beat="${i}" aria-label="${clock(b.sec - from)} ${esc(b.name)}" title="${esc(b.name)}" style="flex-grow:${((r.beats[i + 1]?.sec ?? end) - b.sec).toFixed(1)}"></button>`).join("")}</div><p id="now-said"></p></div>
     <p class="info-about">${esc(r.about)}${r.sure === "looks" ? ` The reel doesn't say where it was filmed. Many eagle hunters who welcome visitors live around here.` : ""}</p>
     ${fewView(watchList().length)}<div id="place-when">${p.when}</div></div>
@@ -302,7 +319,7 @@ const feedClick = e => {
   if ("skiptrip" in d) { ask.gone = true; return paintTrip(); }
   if ("cleartrip" in d) { setTrip({ days: 0, month: 0 }); return $("#days-top").focus({ preventScroll: true }); }
   if (d.try) return takeTry(b);
-  if ("clearpick" in d) { clearPick(); clearTrip(); return paint(); }
+  if ("clearpick" in d) { feed.moved = true; clearPick(); clearTrip(); return paint(); }
   if (d.view) return goView(d.view);
   if (d.only) { clearPick(); pick.place = d.only; const id = reelNow().id; feed.moved = true; paint(); const next = feed.list.findIndex(r => r.id === id) + 1; return goReel(next < feed.own ? next : 0); }
   if (d.goto) return goReel(+d.goto);
@@ -313,7 +330,7 @@ const feedClick = e => {
   if ("keep" in d) { keepReel("watch-" + reelNow().id); return drawRail(); }
   if ("share" in d) return shareReel(b);
   if ("toreel" in d) return toReel();
-  if ("toinfo" in d) return $(".feed-body").scrollTo({ top: $("#reels").clientHeight + 4, behavior: calm.matches ? "instant" : "smooth" });
+  if ("toinfo" in d) { const box = $(".feed-body"); return box.scrollTo({ top: box.scrollTop + $("#place-" + d.toinfo).getBoundingClientRect().top - 72, behavior: calm.matches ? "instant" : "smooth" }); }
   if ("prev" in d) return goReel(feed.i - 1);
   if ("next" in d) return goReel(feed.i + 1);
   if (d.food) return openFood(d.food);
@@ -331,6 +348,17 @@ addEventListener("keydown", e => {
 { let from = null; const info = $("#reel-info"); // on a phone: swipe the text sideways for the next reel
   info.addEventListener("touchstart", e => { from = [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
   info.addEventListener("touchend", e => { if (!from) return; const x = e.changedTouches[0].clientX - from[0], y = e.changedTouches[0].clientY - from[1]; from = null; if (Math.abs(x) > 60 && Math.abs(x) > 2 * Math.abs(y)) goReel(feed.i + (x < 0 ? 1 : -1)); }, { passive: true }); }
+
+// On a phone the map stands beside the video: swipe it for the next reel too, or tap it to see the place on the big map
+{ let from = 0; const box = $(".live");
+  box.addEventListener("touchstart", e => { from = e.touches[0].clientY; }, { passive: true });
+  box.addEventListener("touchend", e => { const y = e.changedTouches[0].clientY - from; if (phone.matches && Math.abs(y) > 40) goReel(feed.i + (y < 0 ? 1 : -1)); }, { passive: true });
+  box.addEventListener("click", e => {
+    if (e.target.closest("#only-now")) { feed.moved = true; clearPick(); clearTrip(); return paint(); }
+    if (!phone.matches || e.target.closest("a, button")) return;
+    const id = feed.place, w = WHERE[id]; goView("map"); if (w.none || !wideMap) return;
+    wideMap.setView([w.lat, w.lon], w.city ? 12 : 10, { animate: false }); openPeek([id], variedReels(WATCH.filter(r => r.place === id)), w.name);
+  }); }
 
 /* The map of all reels */
 const wideMap = window.L && L.map("wide-map", { zoomControl: false, attributionControl: false, zoomSnap: .25, maxZoom: 15 }).setView([41.8, 75], 6);
@@ -448,8 +476,8 @@ function setTrip(t) { Object.assign(state, t); ask.gone = true; closePeek(); pai
 const roomy = matchMedia("(min-width:1360px)"); roomy.addEventListener("change", () => paintTrip()); // the reel stands in the middle, and the days, the month and the kind share one short line
 function paintTrip() {
   const n = state.days || state.month ? watchList().length : 0, row = $("#trip-row");
-  $("#days-top").innerHTML = option(0, state.days ? "Any number of days" : (roomy.matches || phone.matches) && document.body.dataset.view === "reels" ? "How long?" : "How many days?", !state.days) + `<optgroup label="Full days, without your flights">${DAYS.slice(1).map((d, i) => option(i + 1, d, i + 1 === state.days)).join("")}</optgroup>`;
-  $("#when-top").innerHTML = [state.month ? "Any month" : (roomy.matches || phone.matches) && document.body.dataset.view === "reels" ? "When?" : "Which month?", ...LONG].map((m, i) => option(i, m, i === state.month)).join("");
+  $("#days-top").innerHTML = option(0, state.days ? "Any number of days" : roomy.matches && document.body.dataset.view === "reels" ? "How long?" : "How many days?", !state.days) + `<optgroup label="Full days, without your flights">${DAYS.slice(1).map((d, i) => option(i + 1, d, i + 1 === state.days)).join("")}</optgroup>`;
+  $("#when-top").innerHTML = [state.month ? "Any month" : roomy.matches && document.body.dataset.view === "reels" ? "When?" : "Which month?", ...LONG].map((m, i) => option(i, m, i === state.month)).join("");
   $("#days-top").classList.toggle("set", !!state.days); $("#when-top").classList.toggle("set", !!state.month);
   row.classList.toggle("asking", ask.on()); $("#trip-clear").hidden = !state.days && !state.month;
   $("#trip-said").textContent = state.days || state.month ? `${count(n, "reel")} ${n === 1 ? "fits" : "fit"}` : "";
