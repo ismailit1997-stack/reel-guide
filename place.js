@@ -79,7 +79,7 @@ function spotView(id) {
     ${part("ways", id === "bishkek" ? "Getting there and around" : "Getting there from Bishkek", `${id === "bishkek" ? "" : `<p class="lead">${esc(w.stay)}</p>`}${spotWays(p)}`)}
     ${p.money ? part("money", "What the whole trip costs", spotMoney(p)) : ""}
     ${p.sleep ? part("sleep", "Where to sleep", spotFacts(p.sleep)) : ""}
-    ${p.eat ? part("eat", "Where to eat", `${spotFacts(p.eat)}${eat.length ? `<h3>With a video of the meal</h3><ul class="rows">${eat.map(foodRow).join("")}</ul>` : ""}`) : ""}
+    ${p.eat ? part("eat", "Where to eat", `${spotFacts(p.eat)}${eat.length ? `<h3>With a video of the meal</h3><ul class="rows">${eat.map(foodRow).join("")}</ul>` : ""}<p class="to-safe"><a ${eatsTo()}>What to eat in Kyrgyzstan: a picture menu with prices</a></p>`) : ""}
     ${part("who", "Who can take you", spotWho(id))}
     ${part("reels", reels.length === 1 ? "A reel from here" : `${reels.length} reels from here`, `<p class="lead">Tap one to play it here. The videos stay on YouTube, on the channels of the people who made them.</p><ul class="spot-reels">${reels.map(spotCard).join("")}</ul>${reels.length > 1 ? `<button class="go second" data-spotall="${id}">Scroll through them in the reels</button>` : ""}`)}
     ${things.length ? part("do", "What you can do here", `<ul class="rows">${things.map(row).join("")}</ul>`) : ""}
