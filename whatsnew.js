@@ -1,6 +1,8 @@
 // What was added or changed, newest first. whats-new.html shows this list, and its links open a page with the new parts marked.
 // For each publish: add one block at the top. parts: [id of the part without "spot-", or the id of something inside a part, what it is]. Without parts the link just opens the page.
 const WHATS_NEW = [
+  { id: "marks", date: "2 January 2027", title: "Statues, landmarks and parks of Bishkek", kind: "New page", page: "guide/bishkek-landmarks/", text: "Find out which statue you saw, and walk past twelve of them.",
+    parts: [["seen", "What did you see? Press what you remember"], ["walk", "The walk, with a map that moves along"], ["parks", "Which park is for you?"], ["mosaics", "Soviet mosaics you can still see"], ["new", "What older guides have wrong"], ["know", "Going into a mosque, and photos"]] },
   { id: "bazaars", date: "2 January 2027", title: "The bazaars of Bishkek", kind: "New page", page: "guide/bishkek-bazaars/", text: "Seven markets, and two maps that show what is sold where.",
     parts: [["which", "The seven markets compared"], ["find", "What are you looking for?"], ["osh", "Map of Osh Bazaar"], ["dordoi", "Map of Dordoi"], ["new", "What older guides have wrong"], ["where", "All markets on a city map"]] },
   { id: "oshmap", date: "2 January 2027", title: "Osh Bazaar", kind: "Changed", page: "sights/osh-bazaar/", text: "Only one thing is new here.", parts: [["plan-osh", "The map of the bazaar"]] },

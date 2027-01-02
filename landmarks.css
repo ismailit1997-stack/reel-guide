@@ -1,0 +1,32 @@
+/* The page "Statues, landmarks and parks of Bishkek" (landmarks.js). The frame is that of a place's own page (place.css), with parts of sights.css, safe.css and bazaars.css */
+.landmarks .pic { overflow:hidden; border-radius:16px; background:var(--deep); } .landmarks .pic img { display:block; width:100%; height:100%; object-fit:cover; } .landmarks .pic.none { display:grid; place-items:center; padding:12px; background:var(--card); color:var(--soft); text-align:center; font-size:.95rem; }
+
+/* What did you see? */
+.lm-found { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:26px 20px; } .lm-found li { display:grid; grid-template-columns:136px minmax(0,1fr); gap:16px; align-items:start; } .lm-found li:only-child { grid-column:1/-1; grid-template-columns:260px minmax(0,1fr); gap:24px; } .lm-found .pic { aspect-ratio:3/4; } .lm-found li:only-child .pic { aspect-ratio:1; }
+.lm-found strong { display:block; font-size:1.3rem; font-weight:700; line-height:1.2; letter-spacing:-.01em; } .lm-found [lang=ru] { display:block; color:var(--soft); } .lm-found p { margin:8px 0 0; } .lm-do { display:flex; flex-wrap:wrap; gap:0 18px; } .lm-do > * { padding:0; display:inline-flex; align-items:center; min-height:44px; font-weight:600; text-decoration:underline; text-underline-offset:3px; color:inherit; }
+
+/* The walk: the map stays in view while the stops go by */
+.panel .spot-part.wide:is(#spot-walk, #spot-more) { grid-template-columns:minmax(0,1fr); gap:14px; } .spot-part.wide:is(#spot-walk, #spot-more) > h2 { font-size:clamp(1.6rem, 3vw, 2.1rem); }
+.lm-walk { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:32px; align-items:start; margin-top:22px; } .lm-map { position:sticky; top:16px; } #lm-map { height:min(calc(100vh - 110px), 640px); border-radius:16px; background:var(--ice); font-family:inherit; z-index:0; } .lm-map p { display:flex; flex-wrap:wrap; gap:0 20px; margin:4px 0 0; } .lm-map p > * { padding:0; display:inline-flex; align-items:center; min-height:44px; color:inherit; font-weight:600; text-decoration:underline; text-underline-offset:3px; }
+.landmarks .lm-pin { width:26px !important; height:26px !important; margin:-13px 0 0 -13px !important; border-width:2px; background:#b3203a; color:#fff; font-size:13px; } .landmarks .lm-pin.on { width:38px !important; height:38px !important; margin:-19px 0 0 -19px !important; border-width:3px; background:#111; color:#fff; font-size:17px; }
+.lm-stops { margin:0; padding:0; list-style:none; } .lm-stops > li { padding-bottom:44px; scroll-margin-top:24px; } .lm-stops > li:last-child { padding-bottom:0; } .lm-stops .pic { aspect-ratio:4/3; }
+.lm-stops h3 { display:flex; align-items:flex-start; gap:14px; margin:16px 0 0; font-size:1.5rem; font-weight:700; line-height:1.15; letter-spacing:-.01em; } .lm-stops h3 i { flex:none; display:grid; place-items:center; width:38px; height:38px; border-radius:50%; background:#b3203a; color:#fff; font-style:normal; font-size:1.05rem; letter-spacing:0; transition:background .2s, color .2s; } .lm-stops .on h3 i { background:#fff; color:#111; } .lm-stops h3 small { display:block; margin-top:3px; color:var(--soft); font-size:1rem; font-weight:400; letter-spacing:0; } .lm-stops p { margin:10px 0 0; }
+
+/* Parks */
+.lm-parks > li { display:grid; grid-template-columns:230px minmax(0,1fr); gap:24px; align-items:start; padding:26px 0; border-top:1px solid var(--line); } .lm-parks > li:first-child { border-top:0; padding-top:0; } .lm-parks .pic { aspect-ratio:4/3; } .lm-parks h3 { margin:2px 0 0; font-size:1.35rem; font-weight:700; line-height:1.2; } .lm-parks h3 small { color:var(--soft); font-size:1rem; font-weight:400; } .lm-parks .bz-what { margin:0; font-size:1rem; color:var(--soft); } .lm-parks h3 + p { margin-top:6px; } .lm-parks dl { display:grid; gap:4px; margin:12px 0 4px; } .lm-parks dl div { display:grid; grid-template-columns:62px minmax(0,1fr); gap:10px; } .lm-parks dt { color:var(--soft); } .lm-parks dd { margin:0; }
+
+.lm-mosaics { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px; margin-bottom:12px; } .lm-mosaics li { display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-rows:auto 1fr auto; gap:2px 12px; padding:18px 20px 8px; border-radius:16px; background:var(--card); } .lm-mosaics strong { font-size:1.2rem; font-weight:600; line-height:1.25; } .lm-mosaics em { color:var(--soft); font-style:normal; } .lm-mosaics :is(p, a) { grid-column:1/-1; margin:2px 0 0; } .lm-mosaics a { display:flex; align-items:center; min-height:44px; }
+.landmarks .sight-pick { margin-bottom:12px; } .landmarks .spot-map { height:460px; } .landmarks .spot-map .small-pin { width:14px !important; height:14px !important; margin:-7px 0 0 -7px !important; border-width:2px; } .landmarks .sight-grid p { margin:4px 0 0; } .landmarks .know + h3, .landmarks .by + h3 { margin-top:26px; }
+
+/* Between a phone and a computer: one after the other, like on a phone */
+@media (max-width:1000px) { .lm-walk { gap:22px; } .lm-found { grid-template-columns:minmax(0,1fr); } }
+@media (max-width:799px) {
+  .landmarks #spot-seen .safe-chips button { min-height:42px; padding:0 13px; font-size:.98rem; } .lm-found li { scroll-margin-bottom:84px; }
+  .lm-found li, .lm-found li:only-child { grid-template-columns:112px minmax(0,1fr); gap:14px; } .lm-found li:only-child .pic { aspect-ratio:3/4; }
+  .lm-walk { grid-template-columns:minmax(0,1fr); gap:0; margin-top:14px; } .lm-map { top:0; z-index:3; margin:0 -20px 18px; background:var(--snow); } #lm-map { height:236px; border-radius:0; } .lm-map p { padding:0 20px; font-size:.95rem; }
+  .lm-stops > li { padding-bottom:34px; scroll-margin-top:300px; } .lm-stops h3 { font-size:1.35rem; }
+  .lm-parks > li { grid-template-columns:minmax(0,1fr); gap:12px; padding:22px 0; } .lm-parks .pic { aspect-ratio:16/9; } .lm-parks .pic.none { display:none; }
+  .lm-mosaics { grid-template-columns:minmax(0,1fr); gap:10px; } .landmarks .spot-map { height:340px; }
+}
+/* The front page lists this page as the eighth, so the last row has two */
+@media (min-width:800px) { ul.more-ways:has(> li:last-child:nth-child(3n+2)) { grid-template-columns:repeat(6, minmax(0,1fr)); } ul.more-ways:has(> li:last-child:nth-child(3n+2)) > li { grid-column:span 2; } ul.more-ways:has(> li:last-child:nth-child(3n+2)) > li:nth-last-child(-n+2) { grid-column:span 3; } }

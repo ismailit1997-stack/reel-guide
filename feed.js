@@ -526,7 +526,7 @@ function paintTrip() {
   tripStore.set({ days: state.days, month: state.month, gone: ask.gone });
 }
 function paintTop() {
-  const now = state.place || state.ride || state.sight || state.when || state.safe || state.eats || state.bazaars ? "places" : state.mine ? "mine" : document.body.dataset.view === "page" ? "list" : document.body.dataset.view;
+  const now = state.place || state.ride || state.sight || state.when || state.safe || state.eats || state.bazaars || state.marks ? "places" : state.mine ? "mine" : document.body.dataset.view === "page" ? "list" : document.body.dataset.view;
   document.querySelectorAll("#tabs [data-view], #mine").forEach(b => b.setAttribute("aria-current", now === (b.dataset.view || "mine") ? "page" : "false"));
   paintTrip();
   const n = store.get().length; $("#mine").innerHTML = `${icon("save")}<span>My trip</span>${n ? `<b>${n}</b>` : ""}`;

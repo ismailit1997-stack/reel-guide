@@ -24,7 +24,7 @@
   <div class="all"><strong id="left" role="status"></strong><button id="seen">I've seen everything</button></div>
   <ul class="log" id="log"></ul>
 </main>
-<script src="whatsnew.js?v=202701022030"></script>
+<script src="whatsnew.js?v=202701022245"></script>
 <script>
   // This browser remembers which lines were opened. Lines turn grey, and a block loses its yellow label when all its lines were opened
   const KEY = "kg-new-seen", read = () => { try { return new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); } catch { return new Set(); } }, keep = s => { try { localStorage.setItem(KEY, JSON.stringify([...s])); } catch {} };

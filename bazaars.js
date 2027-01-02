@@ -147,7 +147,7 @@ function bazaarsView() {
 /* Opening it, and what moves on it */
 function openBazaars() {
   if (document.body.dataset.view === "map") rememberMap();
-  Object.assign(state, { exp: null, answer: null, pick: null, moment: null, reel: null, pasted: null, unknown: null, error: "", link: "", example: false, food: null, from: null, asked: null, mine: null, opening: null, place: null, ride: null, sight: null, when: false, safe: false, eats: false, bazaars: true });
+  Object.assign(state, { exp: null, answer: null, pick: null, moment: null, reel: null, pasted: null, unknown: null, error: "", link: "", example: false, food: null, from: null, asked: null, mine: null, opening: null, place: null, ride: null, sight: null, when: false, safe: false, eats: false, marks: false, bazaars: true });
   setHash(BZR_PAGE); paint(); if (readyMade) { readyMade = false; return; } $("#panel").scrollTop = 0; if (phone.matches) scrollTo(0, 0); $(".band h1").focus({ preventScroll: true });
 }
 function bazaarsOpenNow() { // the file itself has no such line, because it depends on the time
