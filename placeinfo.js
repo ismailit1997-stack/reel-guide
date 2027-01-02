@@ -887,7 +887,7 @@ const INFO = {
     checked: "1 January 2027", pic: { id: "0KTJlpRYYsQ", frame: "oar1", y: 55, alt: "Naryn and its brown river between red hills" },
     glance: { best: "June, July and August", cost: "600 som for the minibus from Bishkek. Family guest houses are about $12 to $25 a night", hard: "Easy" },
     year: [
-      { m: [12,1,2], text: "Very cold. In January it's about -4°C by day, and nights often go below -20°C. The road over the Dolon pass can be icy." },
+      { m: [12,1,2], text: "Very cold. In January it's about -9°C by day and -19°C at night. The road over the Dolon pass can be icy." },
       { m: [3,4,5], text: "Still cold in March. May is green, and it's the wettest month." },
       { m: [6,7,8], text: "The warmest time, about 20 to 27°C by day and 5 to 10°C at night. Bring something warm for the evening." },
       { m: [9,10,11], text: "The trees in Salkyn-Tor are at their most colourful at the end of September. By the end of October they're bare." } ],

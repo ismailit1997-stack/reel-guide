@@ -10,8 +10,8 @@ const SHARED = "shared" in document.documentElement.dataset;
 // doesn't read what comes after a #. Those files are made by make-pages.mjs. The base keeps pictures and links right on every address
 const WEB = !SHARED && /^http/.test(location.protocol), ROOT = WEB ? new URL("./", document.baseURI).href : "";
 if (WEB) (document.querySelector("base") || document.head.appendChild(document.createElement("base"))).href = ROOT;
-const address = name => !WEB ? "#" + name : name.startsWith("place-") ? `${ROOT}places/${name.slice(6)}/` : rideOn(name.slice(5)) && name.startsWith("ride-") ? `${ROOT}trips/${name.slice(5)}/` : ROOT + (name && "#" + name);
-const pageName = () => { const m = WEB && location.href.startsWith(ROOT) && location.href.slice(ROOT.length).match(/^(places|trips)\/([\w-]+)\//); return m ? (m[1] === "places" ? "place-" : "ride-") + m[2] : location.hash.slice(1); };
+const address = name => !WEB ? "#" + name : name.startsWith("place-") ? `${ROOT}places/${name.slice(6)}/` : rideOn(name.slice(5)) && name.startsWith("ride-") ? `${ROOT}trips/${name.slice(5)}/` : name === "when-to-go" ? `${ROOT}guide/when-to-go/` : ROOT + (name && "#" + name);
+const pageName = () => { const m = WEB && location.href.startsWith(ROOT) && location.href.slice(ROOT.length).match(/^(places|trips|guide)\/([\w-]+)\//); return m ? ({ places: "place-", trips: "ride-", guide: "" })[m[1]] + m[2] : location.hash.slice(1); };
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
 const whole = s => esc(s).replace(/[^\s]+-[^\s]+/g, "<span class=\"whole\">$&</span>"); // no line break inside "Ala-Kul"
@@ -305,7 +305,7 @@ const expHash = x => x.id + (x.versions ? "." + x.versions[state.version].icon :
 const askText = x => `Hi, I saw this video:\n${REELS[state.reel].youtube ? yt(state.reel) : `https://www.instagram.com/reel/${state.reel}/`}\n\nI'd like to do ${x.mine || "this trip"}${state.month ? " in " + month() : ""}. Can you take me? What does it cost, and which dates work?`;
 const nextStep = x => { const ask = x.options.some(o => o.match !== "none"); return `<section class="next"><h3>${ask ? "Ask about it, or send it to a friend" : "Send it to a friend"}</h3>${ask ? `<textarea id="ask-text" rows="7" aria-label="Your message">${esc(askText(x))}</textarea><button class="go" data-copy="ask">Copy the message</button>` : ""}<button class="go second" data-copy="page">Copy the link to this page</button><p class="small" id="copy-said" role="status"></p></section>`; };
 async function copyThis(what) {
-  const text = what === "ask" ? $("#ask-text").value : what === "plan" ? planLink() : state.ride ? rideLink(state.ride) : state.place ? spotLink(state.place) : `${LIVE}#${state.food || expHash(current())}`, said = $("#copy-said");
+  const text = what === "ask" ? $("#ask-text").value : what === "plan" ? planLink() : state.when ? whenLink() : state.ride ? rideLink(state.ride) : state.place ? spotLink(state.place) : `${LIVE}#${state.food || expHash(current())}`, said = $("#copy-said");
   try { await navigator.clipboard.writeText(text); said.textContent = what === "ask" ? state.unknown ? "Copied. Paste it as a comment." : "Copied. Paste it in a message to the guide." : "Link copied."; }
   catch { if (what === "ask") $("#ask-text").select(); said.textContent = what === "ask" ? "Your browser didn't let us copy. The text is selected, so you can copy it yourself." : text; }
 }
@@ -382,14 +382,15 @@ function paint() {
   if (state.opening && pageName() !== "trip-" + state.opening) state.opening = null;
   if (state.place && pageName() !== "place-" + state.place) state.place = null; // every other page sets its own address first
   if (state.ride && pageName() !== "ride-" + state.ride) state.ride = null;
+  if (state.when && pageName() !== "when-to-go") state.when = false;
   readyRide();
   const x = current(), f = theFood(), panel = $("#panel"), top = panel.scrollTop;
-  const open = !!x || !!state.answer || state.example || !!state.food || !!state.unknown || !!state.mine || !!state.place || !!state.ride;
+  const open = !!x || !!state.answer || state.example || !!state.food || !!state.unknown || !!state.mine || !!state.place || !!state.ride || !!state.when;
   document.body.classList.toggle("open", open); showMap(false); stopFilm(); closeSpot(); ex.sec = 0;
-  document.title = state.ride ? RIDES[state.ride].title : state.place ? spotTitle(state.place) : x ? `${x.title}, ${placeOf(x).name}` : state.answer ? ANSWERS[state.answer].title : state.example ? ex.tab === "form" ? "Add your trip" : `${custom() ? MINE.title || "Your trip" : "Ride to Kok-Jaiyk"}${MINE.who ? ` with ${MINE.who}` : ""}` : f ? `${f.name}, ${TOWNS[f.place]}` : state.unknown ? "A reel we don't know yet" : state.mine ? "My trip" : { places: "Places in Kyrgyzstan", drive: "Plan your drive", news: "News for visitors: closures, snow and roads in Kyrgyzstan", map: "Map of the reels, Kyrgyzstan", list: "Things to do in Kyrgyzstan" }[state.view] || "Kyrgyzstan, reel by reel";
-  panel.innerHTML = state.ride ? rideView(state.ride) : state.place ? spotView(state.place) : x ? expView(x) : state.answer ? answerView(state.answer) : state.example ? (ex.tab === "form" ? exampleForm() : guidePage()) : f ? foodView(f) : state.opening ? `<div class="bar-top"><button class="back" data-back>${backName()}</button></div><p class="empty">Opening the trip.</p>` : state.unknown ? newView(state.unknown) : state.mine ? planView() : homeView();
+  document.title = state.when ? WHEN_TITLE : state.ride ? RIDES[state.ride].title : state.place ? spotTitle(state.place) : x ? `${x.title}, ${placeOf(x).name}` : state.answer ? ANSWERS[state.answer].title : state.example ? ex.tab === "form" ? "Add your trip" : `${custom() ? MINE.title || "Your trip" : "Ride to Kok-Jaiyk"}${MINE.who ? ` with ${MINE.who}` : ""}` : f ? `${f.name}, ${TOWNS[f.place]}` : state.unknown ? "A reel we don't know yet" : state.mine ? "My trip" : { places: "Places in Kyrgyzstan", drive: "Plan your drive", news: "News for visitors: closures, snow and roads in Kyrgyzstan", map: "Map of the reels, Kyrgyzstan", list: "Things to do in Kyrgyzstan" }[state.view] || "Kyrgyzstan, reel by reel";
+  panel.innerHTML = state.when ? whenView() : state.ride ? rideView(state.ride) : state.place ? spotView(state.place) : x ? expView(x) : state.answer ? answerView(state.answer) : state.example ? (ex.tab === "form" ? exampleForm() : guidePage()) : f ? foodView(f) : state.opening ? `<div class="bar-top"><button class="back" data-back>${backName()}</button></div><p class="empty">Opening the trip.</p>` : state.unknown ? newView(state.unknown) : state.mine ? planView() : homeView();
   panel.scrollTop = top;
-  showView(state.place || state.ride ? "place" : open || state.opening ? "page" : state.view); if (state.place) mountSpot(state.place); if (state.ride) { ride.text = $("#ask-text").value; mountRide(state.ride); }
+  showView(state.place || state.ride || state.when ? "place" : open || state.opening ? "page" : state.view); if (state.place) mountSpot(state.place); if (state.ride) { ride.text = $("#ask-text").value; mountRide(state.ride); }
   paintMap(); mountMinis(); loadReel(); if (onRoad() || f) showSecond(); growMix();
 }
 function setHash(name) { if (pageName() !== name) try { history.pushState(null, "", address(name)); } catch { /* the page still works without it */ } }
@@ -442,6 +443,10 @@ function openHash() {
     if (location.href !== address(h)) try { history.replaceState(null, "", address(h)); } catch {}
     return openRide(h.slice(5)), true;
   }
+  if (h === "when-to-go") {
+    if (location.href !== address(h)) try { history.replaceState(null, "", address(h)); } catch {}
+    return openWhen(), true;
+  }
   if (h === "example-ride") openExp("jeti-oguz-ride", VIDEO.id); else if (h === "add-trip") openExample(); else if (h === "my-page") openGuide("own"); else if (h === "example-guide") openGuide("sample", SAMPLE_PAGE); else if (h.startsWith("trip-")) openTrip(h.slice(5)); else if (h.startsWith("guide-")) openGuide("link", fromLink(h.slice(6)), h); else if (FOOD.some(f => f.id === h)) openFood(h); else if (h !== a && ANSWERS[a]) openAnswer(a); else if (EXPERIENCES.some(x => x.id === h.split(".")[0])) { const [id, v] = h.split("."); openExp(id, EXPERIENCES.find(x => x.id === id).versions?.find(o => o.icon === v)?.reels[0]); } else return false;
   return true;
 }
@@ -449,7 +454,7 @@ addEventListener("popstate", () => { front.back = true; if (!openHash()) { state
 
 $("#panel").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
-  if (saveClick(d) || spotClick(d) || rideClick(d) || exampleClick(d)) return;
+  if (saveClick(d) || spotClick(d) || rideClick(d) || whenClick(d) || exampleClick(d)) return;
   if (d.trip) return openTrip(d.trip);
   if (d.food) return openFood(d.food);
   if (d.tryfood) return openFood(d.tryfood, FOOD.find(f => f.id === d.tryfood).video.id);

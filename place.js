@@ -34,7 +34,7 @@ function spotWhen(id) {
   return `${WHERE[id].tip ? `<p class="heads">${esc(WHERE[id].tip)}</p>` : ""}${m ? `<p class="status ${yes ? "now" : "shut"}">${yes ? best.includes(m) ? `${month()} is one of the best months` : `You can go in ${month()}` : `${month()} is outside the usual season`}</p>` : ""}
     ${bars(ms, best)}<p class="legend">${best.length ? `<span class="best">Best</span>` : ""}<span class="ok">Possible</span>${all ? "" : `<span class="shut">Outside the season</span>`}</p>
     <ul class="year">${p.year.map(g => `<li class="${kind(g)}${g.m.includes(m) ? " mine" : ""}"><strong>${monthsName(g.m)}</strong><span>${esc(g.text)}</span></li>`).join("")}</ul>
-    <h3>${p.permit.need ? "Permit" : "Permits"}</h3><p class="${p.permit.need ? "heads" : ""}">${p.permit.need ? `<strong>${esc(p.permit.need)}</strong> ` : ""}${esc(p.permit.text)}</p>${spotDiffer(p, "when")}`;
+    <h3>${p.permit.need ? "Permit" : "Permits"}</h3><p class="${p.permit.need ? "heads" : ""}">${p.permit.need ? `<strong>${esc(p.permit.need)}</strong> ` : ""}${esc(p.permit.text)}</p>${spotDiffer(p, "when")}<p class="when-link"><a ${whenTo()}>Compare all places, month by month</a></p>`;
 }
 // Where two sources say different things, both are shown
 const spotDiffer = (p, part) => (p.differ || []).filter(d => d.part === part).map(d => `<div class="differ"><h4>${esc(d.about)} Sources don't agree</h4><ul>${d.says.map(s => `<li>${esc(s.text)} ${out(s.link, esc(s.by))}</li>`).join("")}</ul>${d.so ? `<p>${esc(d.so)}</p>` : ""}</div>`).join("");
