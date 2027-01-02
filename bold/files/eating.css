@@ -1,0 +1,22 @@
+/* The page "What to eat in Kyrgyzstan" (eating.js). It uses the frame of a place's own page (place.css), the photo cards of a sight (sights.css) and the small parts of the safety page (safe.css) */
+.eat-ru { display:block; margin-top:1px; font-size:1.35rem; font-weight:700; line-height:1.2; letter-spacing:-.01em; color:var(--hi-text, var(--ink)); }
+.eats .eat-grid strong { font-weight:600; } .eats .eat-grid b { margin-top:6px; font-size:1rem; font-weight:600; } .eats .eat-grid p { margin-top:6px; }
+.eat-fit { margin:8px 0 0; padding:9px 12px; border-radius:10px; background:var(--ice); line-height:1.35; } .eats .eat-grid .eat-fit b { display:inline; margin:0; font-size:inherit; font-weight:700; } .eat-fit b::before { content:""; display:inline-block; width:10px; height:10px; margin-right:7px; border-radius:50%; background:#1f8a3b; } .eat-fit.ask b::before { background:#e0a100; }
+.eats p + .know { margin-top:10px; } .eat-off { margin:-14px 0 26px; } .eat-off strong { font-weight:600; }
+.eat-rows { border-top:1px solid var(--line); } .eat-rows li { display:grid; grid-template-columns:200px minmax(0,1fr); gap:2px 24px; padding:16px 0; border-bottom:1px solid var(--line); } .eat-rows strong { font-weight:600; font-size:1.15rem; } .eat-rows .eat-fit { margin:0 0 8px; }
+
+/* The card: as big as the phone allows, because somebody reads it from across a counter */
+.eat-card { display:grid; gap:18px; padding:clamp(20px, 4vw, 36px); border-radius:18px; background:#fff; color:#111; box-shadow:0 0 0 2px var(--line); } .eat-card p { margin:0; } .eat-card strong { display:block; font-size:clamp(1.55rem, 4vw, 2.3rem); font-weight:700; line-height:1.15; letter-spacing:-.015em; } .eat-card span { display:block; margin-top:4px; color:#555; }
+#eat-lines { margin-bottom:18px; }
+
+.eat-bars li { display:grid; gap:6px; padding:16px 0; border-top:1px solid var(--line); } .eat-bars li:first-child { border-top:0; padding-top:0; } .eat-bars li > div { display:flex; flex-wrap:wrap; justify-content:space-between; gap:2px 16px; font-size:1.15rem; } .eat-bars strong { font-weight:600; } .eat-bars b { font-weight:700; } .eat-bars p { margin:2px 0 0; }
+.eat-bar { position:relative; height:12px; border-radius:6px; background:var(--ice); overflow:hidden; } .eat-bar i { position:absolute; top:0; bottom:0; border-radius:6px; background:var(--hi); }
+.ride-table .eat-litre { width:100%; min-width:0; font-variant-numeric:normal; } .eat-litre caption { padding-bottom:8px; text-align:left; font-weight:600; } .ride-table .eat-litre :is(th, td) { padding:11px 16px 11px 0; text-align:left; white-space:normal; }
+.eat-where { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; margin-top:16px; } .eat-where a { display:block; height:100%; padding:16px 20px; border-radius:16px; background:var(--card); color:inherit; text-decoration:none; } .eat-where a:hover { background:var(--ice2); } .eat-where strong { display:block; font-weight:600; font-size:1.1rem; } .eat-where span { display:block; margin-top:2px; } .eat-where li:last-child:nth-child(odd) { grid-column:1/-1; }
+.eat-credit li { padding:4px 0; font-size:.9rem; color:var(--soft); } .eat-credit a { color:inherit; } .to-eats { margin-top:14px; }
+
+.bold .eat-card, .bold .eat-where a { border-radius:8px; } .bold .eat-fit { border-radius:6px; } .bold .eat-bar, .bold .eat-bar i { border-radius:2px; } .bold .eat-card { box-shadow:0 0 0 3px var(--black); }
+
+@media (max-width:799px) {
+  .eat-ru { font-size:1.2rem; } .eat-rows li { grid-template-columns:minmax(0,1fr); gap:6px; } .eat-rows li > div:first-child { display:flex; align-items:baseline; gap:10px; } .eat-where { grid-template-columns:minmax(0,1fr); gap:8px; } .eat-off { margin-top:-8px; }
+}

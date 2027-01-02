@@ -1,0 +1,31 @@
+/* The page "Is Kyrgyzstan safe?" (safe.js). It sits in the same frame as a place's own page (place.css), with the big photo and the cards of a trip (ride.css, sights.css) */
+.safe .glance a { color:inherit; text-decoration:underline; text-underline-offset:4px; }
+.safe .by { gap:0 14px; margin:2px 0 4px; color:var(--soft); font-size:.88rem; } .safe .by a { color:inherit; white-space:nowrap; } .safe .small-note + .know { margin-top:22px; }
+
+/* One block for each kind of trip */
+.safe-chips { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 30px; } .safe-chips button { min-height:46px; padding:0 18px; border-radius:23px; background:var(--ice); color:var(--ink); font-weight:600; } .safe-chips button:hover { background:var(--ice2); } .safe-chips button[aria-pressed=true] { background:var(--hi); color:var(--on-hi); }
+.safe-risk:not([hidden]) ~ .safe-risk { margin-top:30px; padding-top:30px; border-top:1px solid var(--line); } .spot .safe-risk h3 { margin:0 0 10px; font-size:1.5rem; line-height:1.2; } .safe-risk > p + p { margin-top:10px; } .safe-risk h4 { margin:20px 0 4px; font-size:1rem; font-weight:600; color:var(--soft); }
+.safe-dos li { position:relative; padding:10px 0 10px 32px; } .safe-dos li::before { content:""; position:absolute; left:3px; top:16px; width:13px; height:7px; border:solid var(--hi); border-width:0 0 3px 3px; transform:rotate(-45deg); }
+.safe-more { margin-top:12px; font-weight:600; } .safe-more a { display:inline-flex; align-items:center; min-height:44px; color:inherit; text-underline-offset:4px; }
+
+/* The numbers, big enough to hit with a cold thumb */
+.safe-call { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; } .safe-call a { display:flex; align-items:center; justify-content:space-between; gap:14px; height:100%; min-height:76px; padding:14px 20px; border-radius:16px; background:var(--card); color:inherit; text-decoration:none; } .safe-call a:hover { background:var(--ice2); } .safe-call strong { display:block; font-weight:600; font-size:1.1rem; } .safe-call small { display:block; margin-top:2px; color:var(--soft); font-size:.9rem; line-height:1.35; } .safe-call b { flex:none; font-size:1.9rem; font-weight:700; letter-spacing:-.02em; }
+.safe-call li:nth-child(n+5) { grid-column:1/-1; } .safe-call li:nth-child(n+5) b { font-size:1.35rem; } .safe .sight-say .safe-sound { margin-top:6px; font-size:1rem; font-weight:400; letter-spacing:0; color:var(--soft); }
+
+/* How strict each government is */
+.safe-says li { display:grid; grid-template-columns:130px minmax(0,1fr); gap:4px 24px; padding:18px 0; border-top:1px solid var(--line); } .safe-says li:first-child { border-top:0; padding-top:0; } .safe-says strong { display:block; font-weight:600; font-size:1.15rem; } .safe-says p { margin-top:2px; } .safe-says small { color:var(--soft); font-size:.9rem; } .safe-says small a { display:inline-flex; align-items:center; min-height:32px; color:inherit; }
+.safe-level { display:flex; gap:4px; margin:10px 0 4px; } .safe-level i { width:24px; height:10px; border-radius:3px; background:var(--ice2); } .safe-level i.on { background:var(--hi); }
+
+.safe-tag span { position:absolute; transform:translate(-50%,-50%); padding:4px 10px; border-radius:8px; background:#b3160a; color:#fff; font:600 .88rem/1.3 inherit; font-family:inherit; white-space:nowrap; } .safe .small-pin { width:12px !important; height:12px !important; margin:-6px 0 0 -6px !important; border-width:2px; }
+.safe-rules { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px; margin:0; } .safe-rules > div { padding:18px 20px; border-radius:16px; background:var(--card); } .safe-rules dt { font-weight:600; font-size:1.15rem; line-height:1.25; } .safe-rules dd { margin:6px 0 0; }
+
+.bold .safe-chips button { border-radius:8px; } .bold .safe-chips button[aria-pressed=true] { background:var(--black); color:#fff; } .bold :is(.safe-call a, .safe-rules > div) { border-radius:8px; } .bold .safe-call b { font-weight:900; }
+
+@media (max-width:799px) {
+  .safe-chips { gap:7px; margin-bottom:24px; } .safe-chips button { min-height:44px; padding:0 15px; } .spot .safe-risk h3 { font-size:1.3rem; }
+  .safe-call { gap:8px; } .safe-call a { min-height:66px; padding:12px 16px; } .safe-call li:nth-child(1) { grid-column:1/-1; } .safe-call li:nth-child(4) { grid-column:1/-1; } .safe-call b { font-size:1.6rem; } .safe-call li:nth-child(n+5) a { flex-wrap:wrap; gap:4px 14px; } .safe-call li:nth-child(n+5) b { font-size:1.25rem; }
+  .safe-says li { grid-template-columns:minmax(0,1fr); gap:8px; } .safe-who { display:flex; align-items:center; gap:10px; } .safe-level { margin:0 0 0 auto; } .safe-rules { grid-template-columns:minmax(0,1fr); gap:8px; }
+}
+
+/* The front page lists this page too, which makes six: two rows of three */
+@media (min-width:800px) { ul.more-ways { grid-template-columns:repeat(3, minmax(0,1fr)); } }

@@ -75,7 +75,7 @@ function spotView(id) {
     ${rideCard(id)}
     ${part("when", "Can you go?", spotWhen(id))}
     ${p.first ? part("first", "Can a beginner do it?", `<ul class="know">${p.first.map(k => `<li>${esc(k)}</li>`).join("")}</ul>`) : ""}
-    ${SEE[SEE_IN[id] ?? id] ? part("see", SEE_TITLE[id] ?? (w.city ? "What to see in the city" : "What else to see around the lake"), `${sightCards(id)}${p.see ? spotFacts(p.see) : ""}<p class="lead">${SEE[SEE_IN[id] ?? id]} Each one has its own point on the map.</p><a class="go" href="places-${SEE_IN[id] ?? id}.html">See the list and the map</a>`) : ""}
+    ${SEE[SEE_IN[id] ?? id] ? part("see", SEE_TITLE[id] ?? (w.city ? "What to see in the city" : "What else to see around the lake"), `${sightCards(id)}${id === "bishkek" ? `<p class="to-safe"><a ${bazaarsTo()}>All the bazaars of Bishkek, with maps of where to find what</a></p>` : ""}${p.see ? spotFacts(p.see) : ""}<p class="lead">${SEE[SEE_IN[id] ?? id]} Each one has its own point on the map.</p><a class="go" href="places-${SEE_IN[id] ?? id}.html">See the list and the map</a>`) : ""}
     ${part("ways", id === "bishkek" ? "Getting there and around" : "Getting there from Bishkek", `${id === "bishkek" ? "" : `<p class="lead">${esc(w.stay)}</p>`}${spotWays(p)}`)}
     ${p.money ? part("money", "What the whole trip costs", spotMoney(p)) : ""}
     ${p.sleep ? part("sleep", "Where to sleep", spotFacts(p.sleep)) : ""}

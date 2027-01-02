@@ -1,0 +1,88 @@
+/* The bold version (bold/): the two colours of the flag, red and sun yellow, on white, in big wide letters.
+   It's loaded last, on top of the site's own css, and only changes colours, letters and corners. Every function comes from the site itself.
+   .bold stands on <html>, so these rules win from the site's own */
+.bold { --red:#c8102e; --sun:#ffc72c; --black:#1c1014; }
+.bold:root, .bold body { --ink:#1c1014; --soft:#6d5a60; --link:#1c1014; --lake:#1c1014; --deep:#efe3e6; --snow:#fff; --ice:#f5e9ec; --ice2:#ebd6db; --card:#f9f1f3; --edge:#a58e95; --line:#e8dde0; --hi:#c8102e; --on-hi:#1c1014; --apricot:#c8102e; --felt:#c8102e; --spruce:#14663f; --season:#f6c9cf; --warn:#ffe9a8; --ok:#14663f; --ok-bg:#d9f0e2; --bad:#a80d26; --bad-bg:#ffdfe2; }
+.bold body { --accent:#c8102e !important; color-scheme:light; font-family:"Archivo",system-ui,sans-serif; }
+.bold :is(button, input, select, textarea) { font-family:inherit; }
+.bold :is(h1, h2) { font-weight:850; font-stretch:114%; letter-spacing:-.035em; } .bold h3 { font-weight:800; }
+.bold :focus-visible { outline-color:var(--black); } .bold :is(.top, .menu, .first, .places-head, .band.red) :focus-visible { outline-color:#fff; }
+.bold :is(option, optgroup) { background:#fff; color:var(--black); }
+
+/* Buttons. Red is what you can press, black is what you have chosen */
+.bold .go { border-radius:8px; background:var(--red); color:#fff; font-weight:800; } .bold .go:hover { background:#a50c25; color:#fff; } .bold .go.second { background:none; box-shadow:inset 0 0 0 2px currentColor; color:var(--ink); } .bold .go.second:hover { background:var(--black); box-shadow:none; color:#fff; }
+.bold :is(.play, .paste button, #tap-work .go, .nearest button) { background:var(--red); color:#fff; } .bold :is(.play, .paste button, #tap-work .go):hover { background:#a50c25; }
+.bold :is(.tags, .chips, .chips2, .switch, .moments, .month-pick, .going-months, .pick-day, .map-chips, .drive-pick, .steps, .dishes, .ex-tabs) [aria-pressed=true], .bold .chips .cut, .bold .save[aria-pressed=true], .bold .who button.on, .bold .trip-row select.set { background:var(--black) !important; border-color:var(--black); color:#fff !important; }
+.bold :is(.switch, .steps, .dishes, .who, .going-months) :is([aria-pressed=true], .on) :is(small, span) { color:#f0dfe3; } .bold .steps [aria-pressed=true] i, .bold .dishes [aria-pressed=true] small { background:var(--sun); color:var(--black); }
+.bold .map-toggle { background:var(--black) !important; color:#fff !important; } .bold .map-open .map-toggle { background:var(--black); color:#fff; }
+.bold :is(.pin.on, .pin.trip, .mini-dot, .live-pin, .spot-film i, .peek-start i) { background:var(--red); color:#fff; } .bold .pin-label.on { background:var(--black); color:#fff; } .bold .pin-label { color:var(--black); }
+.bold .answer { color:#fff; } .bold .answer.similar { background:var(--sun); color:var(--black); } .bold .eg { background:var(--sun); color:var(--black); } .bold .panel .paste input { background:#fff; }
+.bold :is(.trip-row select:not(.set), .selects select, .when select, .bar-top .when select) { background:#fff; color:var(--black); border-color:var(--edge); } .bold .trip-row.asking { background:var(--sun); --soft:#55400a; }
+.bold .bar .ok { background:var(--season); color:#6d0a1b; } .bold .bar .best, .bold .legend .best::before { background:var(--red); color:#fff; } .bold .bar .mine { box-shadow:0 0 0 2px #fff, 0 0 0 4.5px var(--black); } .bold .year .mine { background:#ffe9a8; } .bold .legend .ok::before { background:var(--season); }
+.bold :is(.switch, .reel, .steps, .dishes) :is(small, span) { color:inherit; } .bold .reel { color:var(--soft); }
+
+.bold #money-box { --card:#fff; --ice:#f5e9ec; --soft:#6d5a60; } .bold #money-box [data-coin] { border-radius:8px; } .bold #money-box [data-coin][aria-pressed=true] { background:var(--black); color:#fff; }
+
+.bold #explore.trip { --when:#14663f; --way:#0b5f73; --cost:#a33a0a; } .bold .trip-facts .sec-when { background:#def1e4; } .bold .trip-facts .sec-way { background:#d9eef2; } .bold .trip-facts .sec-cost { background:#ffe5d6; } .bold .trip-facts .sec-hard { background:#f5e9ec; } .bold .trip-stops b { background:var(--black); color:#fff; } .bold .trip-facts > div, .bold .trip-stops button { border-radius:8px; }
+/* Menu */
+.bold :is(.top, .menu) { background:var(--red); color:#fff; } .bold .logo { border-radius:8px; background:var(--sun); color:var(--black); font-weight:900; font-stretch:115%; }
+.bold :is(#tabs a, #mine) { border-radius:8px; color:#fff; font-weight:600; } .bold :is(#tabs a:hover, #mine:hover) { background:#a50c25; color:#fff; } .bold :is(.top, .menu) [aria-current=page], .bold body:is([data-view=place], [data-view=reels]) .top [aria-current=page] { background:#fff; color:var(--red) !important; } .bold #mine b { background:var(--sun); color:var(--black); }
+
+/* Front page */
+.bold .first { background:var(--red); color:#fff; } .bold .first > img { display:none; } .bold .first::after { display:none; }
+.bold .ask-reel { align-items:flex-start; text-align:left; } .bold .ask-reel h1 { font-size:clamp(3rem, 7.2vw, 7.4rem); line-height:.88; font-stretch:120%; font-weight:900; letter-spacing:-.04em; text-wrap:initial; } .bold .first .link { color:#fff; } .bold .go-word { color:var(--sun); } .bold .ask-reel h1 + p { margin:24px 0 20px; font-size:1.2rem; font-weight:500; }
+.bold #paste-home div { border-radius:10px; box-shadow:0 10px 30px -14px #0009; } .bold #paste-home input { color:var(--black); } .bold #paste-home ::placeholder { color:#6d5a60; } .bold #paste-home button { border-radius:7px; background:var(--sun); color:var(--black); font-weight:800; } .bold .duo figcaption span { color:#fff; } .bold .duo figcaption a { font-weight:700; }
+.bold :is(.clip, .cards :is(.thumb, .pic), .strip .clip) { border-radius:12px; } .bold body[data-view=list] #list .thumb { border-radius:12px; }
+@media (min-width:800px) { .bold .duo { grid-template-columns:minmax(0,1fr) auto auto; gap:18px; } .bold .ask-reel { order:-1; padding-right:clamp(10px, 2.4vw, 50px); } .bold .duo figure { width:clamp(200px, min(18vw, 37dvh), 310px); align-self:start; } .bold .duo figure:last-child { margin-top:clamp(40px, 9dvh, 84px); } }
+@media (min-width:800px) and (max-width:1290px) { .bold .duo figure:last-child { margin-top:0; } }
+.bold .part.going { padding-block:clamp(40px, 4vw, 56px); background:var(--sun); --soft:#55400a; --edge:#1c101480; --ok:#a00a24; } .bold .going h2 { font-size:clamp(2.2rem, 4.3vw, 4.2rem); line-height:.95; }
+.bold .going-months { gap:4px; } .bold .going-months button { border-radius:8px; background:#ffffff8c; } .bold .going-months button:hover { background:#fff; } .bold .going-months strong { font-weight:800; } .bold .going-said { color:var(--ink); font-size:1.08rem; font-weight:500; } .bold .cards.places strong { font-weight:800; font-stretch:106%; letter-spacing:-.015em; } .bold .going .cards a > .fit.best { font-weight:800; }
+.bold .part:not(.going) h2, .bold .ask-more h2 { font-size:clamp(1.9rem, 3.4vw, 3.1rem); line-height:1; } .bold .see-all { font-weight:700; } .bold .part:not(.going) > header .see-all { min-height:0; padding-bottom:2px; border-bottom:3px solid var(--red); border-radius:0; } .bold .see-all:hover { text-decoration:none; } .bold .strip strong { font-weight:700; }
+.bold .more-ways :is(a, button) { border-radius:12px; } .bold .more-ways strong { font-weight:800; } .bold .part.going + .band { margin-top:0; }
+.bold-map { display:block; width:100%; max-width:900px; margin:0 auto; overflow:visible; } .bold-map .land { fill:var(--sun); } .bold-map .lake { fill:#fff; } .bold-map circle { fill:var(--red); transition:r .15s; } .bold-map .hit { fill:transparent; } .bold-map text { fill:var(--black); font-size:2.1px; font-weight:800; letter-spacing:-.02em; opacity:0; paint-order:stroke; stroke:var(--sun); stroke-width:.7px; stroke-linejoin:round; pointer-events:none; } .bold-map .big text, .bold-map a:is(:hover, :focus-visible) text { opacity:1; } .bold-map a:is(:hover, :focus-visible) circle:not(.hit) { fill:var(--black); } .bold-map a:focus-visible { outline:none; }
+
+/* A place, in white, red or yellow */
+.bold .band { --c:#fff !important; --t:var(--black); --b:var(--red); --bt:#fff; background:var(--c); color:var(--t); } .bold .band:nth-child(3n+2 of .band), .bold body[data-view=place] .band { --c:var(--red) !important; --t:#fff; --b:var(--sun); --bt:var(--black); } .bold .band:nth-child(3n of .band) { --c:var(--sun) !important; --b:var(--black); }
+.bold .band-pic, .bold .month-pic { background:#3a2a2f; } .bold .band-text :is(h1, h2) { font-size:clamp(2.3rem, 4.2vw, 5.2rem); line-height:.9; font-stretch:118%; font-weight:900; } .bold .band-text > p { font-size:1.1rem; font-weight:500; } .bold .band .go { background:var(--b); color:var(--bt); } .bold .band .go:hover { filter:brightness(.9); } .bold :is(.band-facts, .now-title) { font-weight:700; }
+/* The line under the months names the colour of the best ones, and here that is red, or yellow on a red part */
+.bold .best-word { font-size:0; } .bold .best-word::before { content:"Red"; font-size:1rem; } .bold :is(.band:nth-child(3n+2 of .band), body[data-view=place] .band) .best-word::before { content:"Yellow"; }
+.bold .pick-month button { border-radius:6px; box-shadow:none; background:color-mix(in srgb, var(--t) 9%, transparent); color:var(--t); font-weight:700; } .bold .pick-month .ok { background:#f6c9cf; color:#6d0a1b; } .bold .pick-month .best { background:var(--red); color:#fff; } .bold .band:is(:nth-child(3n+2 of .band), [data-view=place] *) .pick-month .ok, .bold .band:nth-child(3n of .band) .pick-month .ok { background:#fff; color:var(--black); } .bold .band:nth-child(3n+2 of .band) .pick-month .best, .bold body[data-view=place] .band .pick-month .best { background:var(--sun); color:var(--black); }
+.bold body[data-view=place] .band .pick-month .ok { background:#fff; color:var(--black); } .bold .pick-month button:hover { box-shadow:0 0 0 2px var(--t); } .bold .band .pick-month button[aria-pressed=true] { background:var(--black) !important; color:#fff !important; box-shadow:0 0 0 2px #fff; }
+.bold .band-reels [aria-pressed=true], .bold .in-month .band-reels [aria-pressed=true] img { box-shadow:0 0 0 4px var(--t); } .bold .in-month .band-reels [aria-pressed=true] { box-shadow:none; } .bold .band-reels button { border-radius:8px; }
+.bold .places-head { background:var(--red); color:#fff; } .bold .places-head h1 { font-size:clamp(2.8rem, 6.4vw, 6.4rem); line-height:.9; font-weight:900; } .bold .places-head p { color:#fff; font-weight:500; }
+
+/* A place's own page and the other pages */
+.bold .bar-top { background:#fff; color:var(--black); } .bold .bar-top .back { color:var(--black); } .bold .glance, .bold .spot-film :is(p, a) { color:var(--black); } .bold .glance :is(dt, small), .bold .glance dd small { color:var(--soft); } .bold .glance dd { font-weight:700; } .bold :is(.spot-part, .list-head) :is(h1, h2) { font-weight:850; }
+.bold .list-head h1 { font-size:clamp(2.6rem, 5.4vw, 5.2rem); line-height:.92; font-weight:900; } .bold .hero { background:var(--red); color:#fff; }
+
+/* News and drive */
+.bold .places-head + :is(.drive-picks, .drive-ends, form, div) { padding-top:24px; }
+.bold .pick-day [aria-pressed=true], .bold .map-chips [aria-pressed=true], .bold .drive-pick [aria-pressed=true] { color:#fff; } .bold .is.ask { color:#8a4b00; } .bold table.air .much { color:#a80d26; }
+.bold .mini path { fill:#e3cdd2; stroke:#fff; } .bold .mini .lake { fill:#3b93b8; } .bold .mini .way { stroke:var(--black); } .bold .mini .way.shut { stroke:#e2403a; } .bold .mini circle { fill:var(--black); stroke:#fff; } .bold .mini circle.shut { fill:#e2403a; stroke:#fff; } .bold .mini text { fill:var(--black); stroke:#fff; }
+.bold .stop-end::before { background:var(--black); } .bold .stop.on .stop-n { background:var(--red); border-color:var(--red); color:#fff; } .bold .drive-pin { background:var(--black); } .bold .drive-pin.on { background:var(--red); color:#fff; box-shadow:0 0 0 3px #fff; }
+.bold :is(.map-key i.line:not(.shut), .map-key i:is(.dot, .plain), .map-chips i:is(.dot, .plain)) { box-shadow:0 0 0 1.5px var(--black); }
+
+/* Reels: the whole page in sun yellow */
+.bold body[data-view=reels] { --ice:#ffffff8c; --ice2:#fff; --card:#ffffff80; --deep:#ffffff80; --soft:#55400a; --line:#1c101430; --edge:#1c101466; --snow:transparent; --warn:#fff; --bad:#a00a24; --ok:#0d5a35; --season:#fff; background:var(--sun); color:var(--black); }
+.bold body[data-view=reels] .trip-row select:not(.set) { background:#ffffffb3; } .bold #reels { background:#1c1014; } .bold :is(.rail, #now, .next-up) { color:var(--black); } .bold .next-up span, .bold #now-said span { color:var(--soft); } .bold #now a { color:var(--black); }
+.bold .rail svg { background:#ffffff8c; } .bold .rail button:hover svg { background:#fff; } .bold .rail :is([data-keep], [data-sound])[aria-pressed=true] svg, .bold .steps-ud svg { background:var(--black); color:#fff; } .bold .steps-ud button:hover svg { background:var(--red); color:#fff; }
+.bold .beats button::before { background:linear-gradient(90deg, var(--black) calc(var(--done, 0) * 100%), #1c101433 0); } .bold #country { background:#ffffffe6; } .bold #country path { fill:var(--sun); stroke:#1c101480; } .bold .info-main, .bold .info-more { scrollbar-color:#1c101466 transparent; }
+.bold body[data-view=reels] .reel-news a { background:var(--red); color:#fff; } .bold #reel-info h1 { font-weight:900; font-stretch:105%; overflow-wrap:break-word; } @media (min-width:800px) and (max-width:1150px) { .bold #reel-info h1 { font-size:1.25rem; font-stretch:100%; } } .bold #reel-info .go.second { background:none; } .bold body[data-view=reels] #reel-info .go { background:var(--black); } .bold body[data-view=reels] #reel-info .go.second { background:none; }
+
+/* Phones */
+@media (max-width:799px) {
+  .bold .ask-reel { align-items:center; text-align:center; } .bold .ask-reel h1 { font-size:clamp(2.9rem, 15.4vw, 5.4rem); } .bold .ask-reel h1 + p { margin:14px 0 16px; font-size:1.05rem; }
+  .bold :is(.top, .menu) #mine, .bold .top > .loud { color:#fff; } .bold #tabs { background:#fff; border-color:var(--line); } .bold #tabs a, .bold #tabs a:hover { color:var(--soft); } .bold :is(.top, .menu) #tabs [aria-current=page], .bold body:is([data-view=place], [data-view=reels]) .top #tabs [aria-current=page] { background:none !important; color:var(--red) !important; font-weight:800; }
+  .bold .top #mine[aria-current=page] { background:none !important; color:var(--sun) !important; }
+  .bold .going h2 { font-size:2.6rem; } .bold-map text { font-size:3.6px; } .bold-map .big circle:not(.hit) { r:1.9; } .bold .facts { background:var(--card); }
+
+  /* Reels: white cards on yellow. Each kind of information keeps its own colour, in a darker tone */
+  .bold body[data-view=reels] { --when:#14663f; --way:#0b5f73; --cost:#a33a0a; --who:#c8102e; --soft:#55400a; --card:#fff; --deep:#fff; --ice:#f3ead0; --ice2:#e8d9ab; --warn:#ffe9a8; --line:#1c101426; } .bold body[data-view=reels] .top { background:none; } .bold body[data-view=reels] #tabs { background:#fff; }
+  .bold .side-place :is(a, span), .bold .side-facts dd, .bold #feed #place-side .side-title, .bold .way strong, .bold .way-text, .bold .sec p strong { color:var(--black); } .bold .side-place { font-weight:900; font-stretch:108%; } .bold #feed #place-side .side-title { font-weight:600; }
+  .bold .side-facts > div { background:#fff; } .bold .ticks i { background:#1c10141f; } .bold .ticks .ok { background:#9fd0b4; } .bold .ticks .best { background:var(--when); } .bold .only-now { background:var(--black); color:#fff; }
+  .bold .rail svg, .bold .rail button:hover svg { background:none; } .bold .rail button { background:#fff; } .bold .rail [data-keep][aria-pressed=true], .bold .rail [data-sound][aria-pressed=true] { background:var(--black); color:#fff; } .bold .rail [aria-pressed=true] svg, .bold .rail .steps-ud svg { background:none !important; color:inherit !important; } .bold .rail .steps-ud button:hover svg { background:none !important; }
+  .bold .way { background:#fff; } .bold .way .land { fill:#ffe28f; stroke:#c99400; } .bold .way .lake { fill:#3b93b8; } .bold .way .route { stroke:var(--red); } .bold .way .from { fill:var(--black); } .bold .way :is(.to, .ring) { fill:var(--red); } .bold .way text { fill:var(--black); stroke:#fff; font-weight:800; } .bold .see-who { background:var(--red); color:#fff; font-weight:800; } .bold .see-who b { background:#fff; color:var(--red); }
+  .bold #feed:not(.none) #reel-info .info-about, .bold .sec :is(p, dd) { color:#3a2a2f; } .bold .live::after { background:#fff; } .bold #reel-info .offers li { background:#f9f1f3; --soft:#6d5a60; } .bold .sec { --soft:#6d5a60; } .bold .sec .offers a { background:var(--red); color:#fff; }
+  .bold .sec .bar li { background:#f5e9ec; } .bold .sec .bar .ok { background:#cfe8da; color:#0d3d26; } .bold .sec .bar .best { background:var(--when); color:#fff; } .bold .sec .bar .mine { box-shadow:0 0 0 2px #fff, 0 0 0 4px var(--black); } .bold body[data-view=reels] #reel-info .go:not(.second) { background:var(--black); color:#fff; }
+  .bold body[data-view=reels].reading #to-reel { background:var(--red); color:#fff; } .bold #to-reel small { color:#fff; }
+}
