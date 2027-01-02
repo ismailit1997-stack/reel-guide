@@ -93,7 +93,7 @@ function drawFront(view, before) { // called from showView()
 addEventListener("scroll", () => { if (FRONT.includes(document.body.dataset.view)) front.last = scrollY; }, { passive: true });
 // On a phone a tap on any short opens it in Reels, where it goes on from the same second. From a place page the reels of that place come next.
 // look.css lets the tap through the small player, so YouTube's own buttons don't show up
-function tapReel(id, from) { const at = state.place || RIDES[state.ride]?.place; if (at) { clearPick(); pick.place = spotParts(at).join("+"); } openWatch(id, from); }
+function tapReel(id, from) { const at = state.place || RIDES[state.ride]?.place || SIGHTS[state.sight]?.place; if (at) { clearPick(); pick.place = spotParts(at).join("+"); } openWatch(id, from); }
 const tint = id => document.body.style.setProperty("--accent", hue(id));
 
 document.addEventListener("click", e => {

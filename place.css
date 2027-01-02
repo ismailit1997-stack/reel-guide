@@ -1,6 +1,7 @@
 /* One page per place (place.js). It has its own small map, so the big one beside the other pages is off here */
 body[data-view=place] main { grid-template-columns:minmax(0,1fr); } body[data-view=place] #map, body[data-view=place] .map-toggle { display:none !important; }
 @media (min-width:800px) { body[data-view=place] .panel > * { max-width:1080px; margin-inline:auto; } }
+.panel .bar-top + .band { margin-top:0; }
 .spot h1:focus { outline:none; } .spot h3 { margin:28px 0 10px; } .spot h4 { font-size:1rem; font-weight:600; } .spot :is(p, li, dd) { text-wrap:pretty; }
 .spot-head { display:grid; grid-template-columns:minmax(0,1fr) 340px; grid-template-rows:1fr auto; gap:28px 40px; }
 .spot-head > div { align-self:center; } .spot-head h1 { font-size:clamp(2.3rem, 4.4vw, 3.6rem); line-height:1.04; } .spot-head p { max-width:34em; margin-top:18px; color:var(--ink); font-size:1.2rem; line-height:1.5; }

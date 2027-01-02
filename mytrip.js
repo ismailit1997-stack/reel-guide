@@ -13,6 +13,7 @@ function lookUp({ k, card }) {
   if (fromGuide(k)) return card && Array.isArray(card.months) ? { k, title: String(card.title), name: String(card.name), months: YEAR.filter(m => card.months.includes(m)), ...(typeof card.lat === "number" && typeof card.lon === "number" ? { lat: card.lat, lon: card.lon } : {}) } : null;
   const w = k.startsWith("watch-") && WATCH.find(r => r.id === k.slice(6)); if (w) { const p = whereOf(w); return { k, title: w.title, name: p.none ? "A reel, place unknown" : `A reel from ${p.name}`, pin: p.name, months: monthsOf(w), img: w.id, ...(p.none ? {} : { lat: p.lat, lon: p.lon }) }; }
   const r = k.startsWith("ride-") && rideOn(k.slice(5)) && RIDES[k.slice(5)]; if (r) return { k, title: r.name, name: r.kind, pin: WHERE[r.place].name, months: r.months, img: r.img, lat: r.lat, lon: r.lon };
+  const g = k.startsWith("sight-") && sightOn(k.slice(6)) && SIGHTS[k.slice(6)]; if (g) return { k, title: g.name, name: g.kind, pin: g.name, months: YEAR, img: g.img, lat: g.lat, lon: g.lon };
   if (k.startsWith("place-")) { const id = k.slice(6), w = WHERE[id]; return spotOn(id) ? { k, title: w.name, name: "A place", months: spotMonths(id), img: INFO[id].pic.id, lat: w.lat, lon: w.lon } : null; }
   const f = FOOD.find(f => f.id === k); if (f) return { k, title: f.title, name: `${f.name}, ${TOWNS[f.place]}`, pin: f.name, months: YEAR, lat: f.lat, lon: f.lon, img: f.video.id, note: "Open " + f.hours };
   if (k.startsWith("reel-")) {
@@ -29,6 +30,7 @@ const planItems = () => (state.mine === "sent" ? state.plan : store.get()).map(l
 /* The button on every page */
 function pageKey() { // the page that is open now
   if (state.ride) return "ride-" + state.ride;
+  if (state.sight) return "sight-" + state.sight;
   if (state.place) return "place-" + state.place;
   const x = current(); if (x) return expHash(x);
   if (state.answer) return "reel-" + [state.answer, ...(ANSWERS[state.answer].kind === "mix" ? [...leftOut].sort() : [])].join("~");
