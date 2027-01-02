@@ -17,13 +17,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin>
-<link rel="stylesheet" href="style.css?v=202701011833">
-<link rel="stylesheet" href="feed.css?v=202701011833">
-<link rel="stylesheet" href="place.css?v=202701011833">
-<link rel="stylesheet" href="look.css?v=202701011833">
-<link rel="stylesheet" href="months.css?v=202701011833">
-<link rel="stylesheet" href="drive.css?v=202701011833">
-<link rel="stylesheet" href="news.css?v=202701011833">
+<link rel="stylesheet" href="style.css?v=202701021728">
+<link rel="stylesheet" href="feed.css?v=202701021728">
+<link rel="stylesheet" href="place.css?v=202701021728">
+<link rel="stylesheet" href="ride.css?v=202701021728">
+<link rel="stylesheet" href="look.css?v=202701021728">
+<link rel="stylesheet" href="months.css?v=202701021728">
+<link rel="stylesheet" href="drive.css?v=202701021728">
+<link rel="stylesheet" href="news.css?v=202701021728">
 </head>
 <body data-view="place" class="open">
 <header class="top" id="top">
@@ -67,6 +68,7 @@
     <div class="news-spot" data-news="spot" data-id="song-kul"></div>
     <dl class="glance"><div><dt>Best months</dt><dd>July and August</dd></div><div><dt>Fewest days from Bishkek</dt><dd>2 days<small>there and back</small></dd></div><div><dt>Cost</dt><dd>About <span class="money" data-money="USD 25" role="button" tabindex="0" title="Choose your currency"><span>$25</span><span class="in"> (€24)</span></span> a night in a simple yurt</dd></div><div><dt>How hard</dt><dd>Easy by car, but you sleep at 3,000 m</dd></div></dl>
     <nav class="jump" aria-label="Parts of this page"><button data-spotgo="when">When to go</button><button data-spotgo="first">For beginners</button><button data-spotgo="see">What to see</button><button data-spotgo="ways">Getting there</button><button data-spotgo="money">Whole cost</button><button data-spotgo="sleep">Sleep</button><button data-spotgo="eat">Eat</button><button data-spotgo="who">Who can take you</button><button data-spotgo="reels">Reels</button><button data-spotgo="near">Map</button></nav>
+    <a class="ride-card" href="trips/song-kul-horse-trek/" data-ride="song-kul-horse-trek"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Horse_on_the_Tuz-Ashuu_pass.jpg/330px-Horse_on_the_Tuz-Ashuu_pass.jpg" alt="" loading="lazy"><span><strong>Horse trek to Song-Kul</strong><span>Prices for your group, the way day by day, and what to ask before you pay.</span></span></a>
     <section class="spot-part" id="spot-when"><h2>Can you go?</h2><div>
     <ol class="bar" aria-hidden="true"><li class=""><span>Jan</span></li><li class=""><span>Feb</span></li><li class=""><span>Mar</span></li><li class=""><span>Apr</span></li><li class=""><span>May</span></li><li class="ok"><span>Jun</span></li><li class="best"><span>Jul</span></li><li class="best"><span>Aug</span></li><li class="ok"><span>Sep</span></li><li class=""><span>Oct</span></li><li class=""><span>Nov</span></li><li class=""><span>Dec</span></li></ol><p class="legend"><span class="best">Best</span><span class="ok">Possible</span><span class="shut">Outside the season</span></p>
     <ul class="year"><li class="shut"><strong>October and November</strong><span>The yurts are gone and the main pass closes for the winter.</span></li><li class="shut"><strong>December to March</strong><span>Thick ice and about -20°C on average in January. You can only get in on a horse, skis or snowshoes. One winter camp takes up to 12 people from December to April.</span></li><li class="shut"><strong>April and May</strong><span>The main pass is cleared around the end of April and the ice melts in May. Hardly any yurts yet.</span></li><li class="ok"><strong>June</strong><span>Camps go up, most of them from mid-June. It can still snow.</span></li><li class="best"><strong>July and August</strong><span>All camps are open. Days are around 11°C on average, and nights get close to freezing.</span></li><li class="ok"><strong>September</strong><span>Most camps leave by the middle of the month. Frost at night.</span></li></ul>
@@ -78,7 +80,7 @@
     <section class="spot-part" id="spot-sleep"><h2>Where to sleep</h2><div><ul class="finds"><li><div><strong>A yurt with a local family</strong><b><span class="money" data-money="KGS 1500 to 2250" role="button" tabindex="0" title="Choose your currency"><span>1,500 to 2,250 som</span><span class="in"> (€16 to €24)</span></span></b></div><p>With dinner and breakfast. The toilet is a small hut outside, and most simple camps have no shower. The local tourism office, CBT, can book one.</p><small>July and August, some from June to mid-September. <a href="https://central-asia.guide/kyrgyzstan/destinations-kg/naryn/song-kul/" target="_blank" rel="noopener">Central Asia Guide, December 2026</a></small></li><li><div><strong>A yurt with all meals</strong><b><span class="money" data-money="KGS 2000 to 3000" role="button" tabindex="0" title="Choose your currency"><span>2,000 to 3,000 som</span><span class="in"> (€22 to €32)</span></span></b></div><p>In a simple camp. A yurt for just the two of you starts at about $60.</p><small><a href="https://kyrgyzstanhorseriding.com/yurt-stay/" target="_blank" rel="noopener">Kyrgyzstan Horse Riding, December 2026</a></small></li><li><div><strong>Ak-Sai camp</strong><b><span class="money" data-money="USD 100" role="button" tabindex="0" title="Choose your currency"><span>$100</span><span class="in"> (€94)</span></span> alone with breakfast</b></div><p>A bigger camp with showers and Wi-Fi. When two share it's $65, but the page doesn't say if that's each, so ask.</p><small>June to September. <a href="https://ak-sai.com/camps/yurt-camps/son-kul-yurt-camp/" target="_blank" rel="noopener">Ak-Sai</a>, no date on their page</small></li><li><div><strong>A guesthouse in Kochkor</strong><b><span class="money" data-money="USD 10 to 18" role="button" tabindex="0" title="Choose your currency"><span>$10 to $18</span><span class="in"> (€9.40 to €17)</span></span></b></div><p>For the first night. That's with dinner and breakfast.</p><small><a href="https://www.takeyourbackpack.com/backpacking-in-kyrgyzstan/visit-kochkor/" target="_blank" rel="noopener">Take Your Backpack, December 2026</a></small></li></ul></div></section>
     <section class="spot-part" id="spot-eat"><h2>Where to eat</h2><div><ul class="finds"><li><div><strong>At your camp</strong></div><p>You eat where you sleep. It's eggs or porridge for breakfast, stew for lunch, and soup and plov for dinner. If you don't eat meat, say so before you come.</p><small><a href="https://passportnomads.com/song-kul-kyrgyzstan/" target="_blank" rel="noopener">Passport Nomads, November 2026</a></small></li><li><div><strong>Lunch or dinner at Ak-Sai</strong><b><span class="money" data-money="USD 25" role="button" tabindex="0" title="Choose your currency"><span>$25</span><span class="in"> (€24)</span></span></b></div><p>You can eat here without sleeping here.</p><small>June to September. <a href="https://ak-sai.com/camps/yurt-camps/son-kul-yurt-camp/" target="_blank" rel="noopener">Ak-Sai</a>, no date on their page</small></li><li><div><strong>A café in Kochkor</strong><b><span class="money" data-money="USD 2 to 4" role="button" tabindex="0" title="Choose your currency"><span>$2 to $4</span><span class="in"> (€1.90 to €3.80)</span></span> a meal</b></div><p>Eat here before you go up. There's no shop at the lake.</p><small><a href="https://www.takeyourbackpack.com/backpacking-in-kyrgyzstan/visit-kochkor/" target="_blank" rel="noopener">Take Your Backpack, December 2026</a></small></li></ul></div></section>
     <section class="spot-part" id="spot-who"><h2>Who can take you</h2><div><div class="own yes"><h3>You can go on your own</h3><p>In summer you can take the minibus to Kochkor and share a 4x4 from there, or walk in from Kyzart. No bus goes to the lake. In winter you need a guide.</p></div>
-    <h3>Companies and local offices we know</h3><ul class="takers"><li><div><strong>CBT Kochkor</strong><p>The local tourism office. Cars, horses and yurts, mid-June to mid-September. Call +996 776 467 565. No prices on the page.</p></div><a href="https://cbtkyrgyzstan.kg/cbt-groups/tos-kochkor/" target="_blank" rel="noopener">Open their page</a></li><li><div><strong>CBT Travel</strong><p>Three days on a horse.</p><p class="cost"><span class="money" data-money="USD 245" role="button" tabindex="0" title="Choose your currency"><span>$245</span><span class="in"> (€230)</span></span> each <small>summer 2026. For one or two people it looks higher, so ask</small></p></div><a href="https://www.wetravel.com/trips/jailoo-hopping-to-the-song-kol-lake-for-1-2-people-2026-cbt-travel-5950880173" target="_blank" rel="noopener">Open their page</a></li><li><div><strong>Kyrgyzstan Tourism</strong><p>Three days on a horse from Kyzart, June to September. They also ride in winter.</p><p class="cost"><span class="money" data-money="USD 680" role="button" tabindex="0" title="Choose your currency"><span>$680</span><span class="in"> (€640)</span></span> alone, <span class="money" data-money="USD 440" role="button" tabindex="0" title="Choose your currency"><span>$440</span><span class="in"> (€415)</span></span> each for two, <span class="money" data-money="USD 340" role="button" tabindex="0" title="Choose your currency"><span>$340</span><span class="in"> (€320)</span></span> each for four. In winter <span class="money" data-money="USD 880" role="button" tabindex="0" title="Choose your currency"><span>$880</span><span class="in"> (€830)</span></span> each for two <small>2026/27</small></p></div><a href="https://kyrgyzstan-tourism.com/tours/song-kol-horse-riding-tour-3-days-from-kyzart/" target="_blank" rel="noopener">Open their page</a></li><li><div><strong>Central Asia Guide</strong><p>Three days on a horse.</p><p class="cost">From <span class="money" data-money="USD 480" role="button" tabindex="0" title="Choose your currency"><span>$480</span><span class="in"> (€455)</span></span> each <small>2027</small></p></div><a href="https://central-asia.guide/kyrgyzstan/kyrgyzstan-tours/son-kol-lake-3-days-horseback-tour/" target="_blank" rel="noopener">Open their page</a></li><li><div><strong>Journal of Nomads</strong><p>Three days on a horse from Kochkor, at least four people.</p><p class="cost"><span class="money" data-money="EUR 440 to 500" role="button" tabindex="0" title="Choose your currency"><span>€440 to €500</span><span class="in"></span></span> each <small>2027</small></p></div><a href="https://www.journalofnomads.com/song-kul-lake-horse-riding-tours/" target="_blank" rel="noopener">Open their page</a></li><li><div><strong>Mountland Kyrgyzstan</strong><b class="posted">Posted a reel from here</b><p>Posted one of the reels below. We didn't find a page with this trip and its price.</p></div><a href="https://www.youtube.com/@MountlandKyrgyzstan" target="_blank" rel="noopener">See the channel</a></li><li><div><strong>Kyrgyzstan Tours | Kyrgyz Nature Travel</strong><b class="posted">Posted a reel from here</b><p>Posted one of the reels below. We didn't find a page with this trip and its price.</p></div><a href="https://www.youtube.com/@maksatbekazizov" target="_blank" rel="noopener">See the channel</a></li><li><div><strong>Offroad Tour Kyrgyzstan</strong><b class="posted">Posted a reel from here</b><p>Posted one of the reels below. We didn't find a page with this trip and its price.</p></div><a href="https://www.youtube.com/@offroadtourkyrgyzstan" target="_blank" rel="noopener">See the channel</a></li></ul>
+    <p class="ride-after"><a href="trips/song-kul-horse-trek/" data-ride="song-kul-horse-trek">Compare what they ask for a horse trek with your group</a></p><h3>Companies and local offices we know</h3><ul class="takers"><li><div><strong>CBT Kochkor</strong><p>The local tourism office. Cars, horses and yurts, mid-June to mid-September. Call +996 776 467 565. No prices on the page.</p></div><a href="https://cbtkyrgyzstan.kg/cbt-groups/tos-kochkor/" target="_blank" rel="noopener">Open their page</a></li><li><div><strong>CBT Travel</strong><p>Three days on a horse.</p><p class="cost"><span class="money" data-money="USD 245" role="button" tabindex="0" title="Choose your currency"><span>$245</span><span class="in"> (€230)</span></span> each <small>summer 2026. For one or two people it looks higher, so ask</small></p></div><a href="https://www.wetravel.com/trips/jailoo-hopping-to-the-song-kol-lake-for-1-2-people-2026-cbt-travel-5950880173" target="_blank" rel="noopener">Open their page</a></li><li><div><strong>Kyrgyzstan Tourism</strong><p>Three days on a horse from Kyzart, June to September. They also ride in winter.</p><p class="cost"><span class="money" data-money="USD 680" role="button" tabindex="0" title="Choose your currency"><span>$680</span><span class="in"> (€640)</span></span> alone, <span class="money" data-money="USD 440" role="button" tabindex="0" title="Choose your currency"><span>$440</span><span class="in"> (€415)</span></span> each for two, <span class="money" data-money="USD 340" role="button" tabindex="0" title="Choose your currency"><span>$340</span><span class="in"> (€320)</span></span> each for four. In winter <span class="money" data-money="USD 880" role="button" tabindex="0" title="Choose your currency"><span>$880</span><span class="in"> (€830)</span></span> each for two <small>2026/27</small></p></div><a href="https://kyrgyzstan-tourism.com/tours/song-kol-horse-riding-tour-3-days-from-kyzart/" target="_blank" rel="noopener">Open their page</a></li><li><div><strong>Central Asia Guide</strong><p>Three days on a horse.</p><p class="cost">From <span class="money" data-money="USD 480" role="button" tabindex="0" title="Choose your currency"><span>$480</span><span class="in"> (€455)</span></span> each <small>2027</small></p></div><a href="https://central-asia.guide/kyrgyzstan/kyrgyzstan-tours/son-kol-lake-3-days-horseback-tour/" target="_blank" rel="noopener">Open their page</a></li><li><div><strong>Journal of Nomads</strong><p>Three days on a horse from Kochkor, at least four people.</p><p class="cost"><span class="money" data-money="EUR 440 to 500" role="button" tabindex="0" title="Choose your currency"><span>€440 to €500</span><span class="in"></span></span> each <small>2027</small></p></div><a href="https://www.journalofnomads.com/song-kul-lake-horse-riding-tours/" target="_blank" rel="noopener">Open their page</a></li><li><div><strong>Mountland Kyrgyzstan</strong><b class="posted">Posted a reel from here</b><p>Posted one of the reels below. We didn't find a page with this trip and its price.</p></div><a href="https://www.youtube.com/@MountlandKyrgyzstan" target="_blank" rel="noopener">See the channel</a></li><li><div><strong>Kyrgyzstan Tours | Kyrgyz Nature Travel</strong><b class="posted">Posted a reel from here</b><p>Posted one of the reels below. We didn't find a page with this trip and its price.</p></div><a href="https://www.youtube.com/@maksatbekazizov" target="_blank" rel="noopener">See the channel</a></li><li><div><strong>Offroad Tour Kyrgyzstan</strong><b class="posted">Posted a reel from here</b><p>Posted one of the reels below. We didn't find a page with this trip and its price.</p></div><a href="https://www.youtube.com/@offroadtourkyrgyzstan" target="_blank" rel="noopener">See the channel</a></li></ul>
     <p class="small-note">Nobody pays to be on this list. We haven't travelled with these companies, so check the price and what's included before you pay.</p></div></section>
     <section class="spot-part" id="spot-reels"><h2>8 reels from here</h2><div><p class="lead">Tap one to play it here. The videos stay on YouTube, on the channels of the people who made them.</p><ul class="spot-reels"><li data-spotreel="FK1Y6F0ESmU"><div class="spot-film"><button data-spotplay="FK1Y6F0ESmU" aria-label="Play A night in a yurt at 3,000 m, by Mountland Kyrgyzstan"><img src="https://i.ytimg.com/vi/FK1Y6F0ESmU/oardefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/FK1Y6F0ESmU/hqdefault.jpg'"><i aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></i></button></div>
     <strong>A night in a yurt at 3,000 m</strong><span>Filmed by <a href="https://www.youtube.com/@MountlandKyrgyzstan" target="_blank" rel="noopener">Mountland Kyrgyzstan</a></span><small>1,257 views</small></li><li data-spotreel="yF3OU8UeqRs"><div class="spot-film"><button data-spotplay="yF3OU8UeqRs" aria-label="Play On a horse at Song-Kul, by Salma Masrour"><img src="https://i.ytimg.com/vi/yF3OU8UeqRs/oardefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/yF3OU8UeqRs/hqdefault.jpg'"><i aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></i></button></div>
@@ -104,33 +106,34 @@
 <div id="sheet" class="sheet" aria-live="polite"></div>
 <button id="map-toggle" class="map-toggle">Map</button>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin></script>
-<script src="photos.js?v=202701011833"></script>
-<script src="money.js?v=202701011833"></script>
-<script src="reels.js?v=202701011833"></script>
-<script src="food.js?v=202701011833"></script>
-<script src="watch.js?v=202701011833"></script>
-<script src="placeinfo.js?v=202701011833"></script>
-<script src="seasons.js?v=202701011833"></script>
-<script src="months.js?v=202701011833"></script>
-<script src="example.js?v=202701011833"></script>
-<script src="guide.js?v=202701011833"></script>
-<script src="own.js?v=202701011833"></script>
-<script src="save.js?v=202701011833"></script>
-<script src="trips.js?v=202701011833"></script>
-<script src="pieces.js?v=202701011833"></script>
-<script src="mytrip.js?v=202701011833"></script>
-<script src="unknown.js?v=202701011833"></script>
-<script src="news-shapes.js?v=202701011833"></script>
-<script src="news.js?v=202701011833"></script>
-<script src="place.js?v=202701011833"></script>
-<script src="newsview.js?v=202701011833"></script>
-<script src="newsmap.js?v=202701011833"></script>
-<script src="app.js?v=202701011833"></script>
-<script src="home.js?v=202701011833"></script>
-<script src="drive-routes.js?v=202701011833"></script>
-<script src="drive-pics.js?v=202701011833"></script>
-<script src="drive.js?v=202701011833"></script>
-<script src="trip.js?v=202701011833"></script>
-<script src="feed.js?v=202701011833"></script>
+<script src="photos.js?v=202701021728"></script>
+<script src="money.js?v=202701021728"></script>
+<script src="reels.js?v=202701021728"></script>
+<script src="food.js?v=202701021728"></script>
+<script src="watch.js?v=202701021728"></script>
+<script src="placeinfo.js?v=202701021728"></script>
+<script src="seasons.js?v=202701021728"></script>
+<script src="months.js?v=202701021728"></script>
+<script src="example.js?v=202701021728"></script>
+<script src="guide.js?v=202701021728"></script>
+<script src="own.js?v=202701021728"></script>
+<script src="save.js?v=202701021728"></script>
+<script src="trips.js?v=202701021728"></script>
+<script src="pieces.js?v=202701021728"></script>
+<script src="mytrip.js?v=202701021728"></script>
+<script src="unknown.js?v=202701021728"></script>
+<script src="news-shapes.js?v=202701021728"></script>
+<script src="news.js?v=202701021728"></script>
+<script src="place.js?v=202701021728"></script>
+<script src="ride.js?v=202701021728"></script>
+<script src="newsview.js?v=202701021728"></script>
+<script src="newsmap.js?v=202701021728"></script>
+<script src="app.js?v=202701021728"></script>
+<script src="home.js?v=202701021728"></script>
+<script src="drive-routes.js?v=202701021728"></script>
+<script src="drive-pics.js?v=202701021728"></script>
+<script src="drive.js?v=202701021728"></script>
+<script src="trip.js?v=202701021728"></script>
+<script src="feed.js?v=202701021728"></script>
 </body>
 </html>

@@ -17,13 +17,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin>
-<link rel="stylesheet" href="style.css?v=202701011833">
-<link rel="stylesheet" href="feed.css?v=202701011833">
-<link rel="stylesheet" href="place.css?v=202701011833">
-<link rel="stylesheet" href="look.css?v=202701011833">
-<link rel="stylesheet" href="months.css?v=202701011833">
-<link rel="stylesheet" href="drive.css?v=202701011833">
-<link rel="stylesheet" href="news.css?v=202701011833">
+<link rel="stylesheet" href="style.css?v=202701021728">
+<link rel="stylesheet" href="feed.css?v=202701021728">
+<link rel="stylesheet" href="place.css?v=202701021728">
+<link rel="stylesheet" href="ride.css?v=202701021728">
+<link rel="stylesheet" href="look.css?v=202701021728">
+<link rel="stylesheet" href="months.css?v=202701021728">
+<link rel="stylesheet" href="drive.css?v=202701021728">
+<link rel="stylesheet" href="news.css?v=202701021728">
 </head>
 <body data-view="place" class="open">
 <header class="top" id="top">
@@ -67,6 +68,7 @@
     <div class="news-spot" data-news="spot" data-id="bishkek"></div>
     <dl class="glance"><div><dt>Best months</dt><dd>April to June, September and October</dd></div><div><dt>Fewest days from Bishkek</dt><dd>1 day</dd></div><div><dt>Cost</dt><dd>Free to walk around. A city bus is <span class="money" data-money="KGS 17" role="button" tabindex="0" title="Choose your currency"><span>17 som</span><span class="in"> (€0.20)</span></span>.</dd></div><div><dt>How hard</dt><dd>Easy</dd></div></dl>
     <nav class="jump" aria-label="Parts of this page"><button data-spotgo="when">When to go</button><button data-spotgo="first">For beginners</button><button data-spotgo="see">What to see</button><button data-spotgo="ways">Getting there</button><button data-spotgo="money">Whole cost</button><button data-spotgo="sleep">Sleep</button><button data-spotgo="eat">Eat</button><button data-spotgo="who">Who can take you</button><button data-spotgo="reels">Reels</button><button data-spotgo="near">Map</button></nav>
+    
     <section class="spot-part" id="spot-when"><h2>Can you go?</h2><div>
     <ol class="bar" aria-hidden="true"><li class="ok"><span>Jan</span></li><li class="ok"><span>Feb</span></li><li class="ok"><span>Mar</span></li><li class="best"><span>Apr</span></li><li class="best"><span>May</span></li><li class="best"><span>Jun</span></li><li class="ok"><span>Jul</span></li><li class="ok"><span>Aug</span></li><li class="best"><span>Sep</span></li><li class="best"><span>Oct</span></li><li class="ok"><span>Nov</span></li><li class="ok"><span>Dec</span></li></ol><p class="legend"><span class="best">Best</span><span class="ok">Possible</span></p>
     <ul class="year"><li class="ok"><strong>December to February</strong><span>Around 1 to 3°C by day and -6 to -8°C at night. Smog is a real problem: on 25 December 2026 Bishkek had the third worst air of the big cities on IQAir's list.</span></li><li class="ok"><strong>March</strong><span>About 11°C by day. It can still snow until early April.</span></li><li class="best"><strong>April to June</strong><span>18 to 29°C and green. May has the most rain.</span></li><li class="ok"><strong>July and August</strong><span>About 31°C, and some days pass 35°C. Go out early or in the evening.</span></li><li class="best"><strong>September and October</strong><span>25°C in September, 17°C in October. Good for walking.</span></li><li class="ok"><strong>November</strong><span>About 9°C by day, freezing at night. The smog season starts.</span></li></ul>
@@ -118,33 +120,34 @@
 <div id="sheet" class="sheet" aria-live="polite"></div>
 <button id="map-toggle" class="map-toggle">Map</button>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin></script>
-<script src="photos.js?v=202701011833"></script>
-<script src="money.js?v=202701011833"></script>
-<script src="reels.js?v=202701011833"></script>
-<script src="food.js?v=202701011833"></script>
-<script src="watch.js?v=202701011833"></script>
-<script src="placeinfo.js?v=202701011833"></script>
-<script src="seasons.js?v=202701011833"></script>
-<script src="months.js?v=202701011833"></script>
-<script src="example.js?v=202701011833"></script>
-<script src="guide.js?v=202701011833"></script>
-<script src="own.js?v=202701011833"></script>
-<script src="save.js?v=202701011833"></script>
-<script src="trips.js?v=202701011833"></script>
-<script src="pieces.js?v=202701011833"></script>
-<script src="mytrip.js?v=202701011833"></script>
-<script src="unknown.js?v=202701011833"></script>
-<script src="news-shapes.js?v=202701011833"></script>
-<script src="news.js?v=202701011833"></script>
-<script src="place.js?v=202701011833"></script>
-<script src="newsview.js?v=202701011833"></script>
-<script src="newsmap.js?v=202701011833"></script>
-<script src="app.js?v=202701011833"></script>
-<script src="home.js?v=202701011833"></script>
-<script src="drive-routes.js?v=202701011833"></script>
-<script src="drive-pics.js?v=202701011833"></script>
-<script src="drive.js?v=202701011833"></script>
-<script src="trip.js?v=202701011833"></script>
-<script src="feed.js?v=202701011833"></script>
+<script src="photos.js?v=202701021728"></script>
+<script src="money.js?v=202701021728"></script>
+<script src="reels.js?v=202701021728"></script>
+<script src="food.js?v=202701021728"></script>
+<script src="watch.js?v=202701021728"></script>
+<script src="placeinfo.js?v=202701021728"></script>
+<script src="seasons.js?v=202701021728"></script>
+<script src="months.js?v=202701021728"></script>
+<script src="example.js?v=202701021728"></script>
+<script src="guide.js?v=202701021728"></script>
+<script src="own.js?v=202701021728"></script>
+<script src="save.js?v=202701021728"></script>
+<script src="trips.js?v=202701021728"></script>
+<script src="pieces.js?v=202701021728"></script>
+<script src="mytrip.js?v=202701021728"></script>
+<script src="unknown.js?v=202701021728"></script>
+<script src="news-shapes.js?v=202701021728"></script>
+<script src="news.js?v=202701021728"></script>
+<script src="place.js?v=202701021728"></script>
+<script src="ride.js?v=202701021728"></script>
+<script src="newsview.js?v=202701021728"></script>
+<script src="newsmap.js?v=202701021728"></script>
+<script src="app.js?v=202701021728"></script>
+<script src="home.js?v=202701021728"></script>
+<script src="drive-routes.js?v=202701021728"></script>
+<script src="drive-pics.js?v=202701021728"></script>
+<script src="drive.js?v=202701021728"></script>
+<script src="trip.js?v=202701021728"></script>
+<script src="feed.js?v=202701021728"></script>
 </body>
 </html>

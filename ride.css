@@ -1,0 +1,37 @@
+/* A page about one trip (ride.js). It sits in the same frame as a place's own page (place.css), so here is only what that one doesn't have.
+   Every day of the ride has one colour: --d1 to --d4 on the page, --m1 to --m4 on the satellite map */
+.ride { --d1:#ffcb45; --d2:#ff9d7e; --d3:#6fd0dc; --d4:#b6e08a; --m1:#ffcb45; --m2:#ff8f6b; --m3:#6fdcea; --m4:#b6e08a; --on-day:#10202c; }
+.ride-top .full img { object-position:0 54%; } .ride-top .band-text > p { font-size:1.15rem; } .ride-after { margin-top:16px; }
+.bar-top a.back { display:inline-flex; align-items:center; min-height:44px; }
+.ride-card { display:flex; align-items:center; gap:18px; margin-top:24px; padding:12px; border-radius:16px; background:var(--card); color:inherit; text-decoration:none; } .ride-card:hover { background:var(--ice); } .ride-card img { flex:none; width:92px; height:92px; border-radius:10px; object-fit:cover; object-position:30% 52%; background:var(--deep); } .ride-card strong, .ride-card span > span { display:block; } .ride-card strong { font-size:1.15rem; font-weight:600; } .ride-card span > span { margin-top:3px; color:var(--soft); }
+
+/* How many days, how many people, and who asks what */
+#ride-picks { display:flex; flex-wrap:wrap; gap:16px 40px; } .ride-pick > span { display:block; margin-bottom:8px; font-weight:600; } .ride-pick > div { display:flex; gap:6px; }
+.ride-pick button { min-width:48px; min-height:48px; padding:0 14px; border-radius:12px; background:var(--ice); color:var(--ink); font-size:1.05rem; font-weight:600; } .ride-pick button:hover { background:var(--ice2); } .ride-pick button[aria-pressed=true] { background:var(--hi); color:var(--on-hi); }
+.ride-sum { margin-top:26px; font-size:1.35rem; font-weight:600; line-height:1.35; letter-spacing:-.01em; } .spot .ride-sum + .lead { margin-top:10px; }
+.offers > li { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px 28px; padding:18px 0; border-top:1px solid var(--line); } .offer-who strong { font-size:1.12rem; font-weight:600; } .offer-who p { margin-top:8px; color:var(--soft); font-size:.95rem; }
+.offer-has { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; } .offer-has li { padding:3px 10px; border-radius:7px; background:var(--ice); font-size:.88rem; font-weight:500; } .offer-has .ok { background:var(--ok-bg); color:var(--ok); }
+.offer-price { text-align:right; } .offer-price .money { display:inline-block; } .offer-price b { display:block; font-size:1.3rem; font-weight:700; line-height:1.2; } .offer-price .money .in { display:block; font-size:1rem; font-weight:500; color:var(--soft); } .offer-price small { display:block; margin-top:2px; font-size:.88rem; color:var(--soft); } .offer-price a { display:inline-flex; align-items:center; min-height:44px; font-weight:600; }
+.ride-table { overflow-x:auto; } .ride-table table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; } .ride-table :is(th, td) { padding:10px 12px 10px 0; border-bottom:1px solid var(--line); text-align:right; white-space:nowrap; } .ride-table th:first-child { text-align:left; white-space:normal; min-width:130px; } .ride-table thead th { font-size:.9rem; font-weight:500; color:var(--soft); } .ride-table th[scope=row] { font-weight:600; } .ride-table th small { display:block; font-size:.85rem; font-weight:400; color:var(--soft); }
+.ride-said { display:grid; gap:10px; margin:14px 0; } .ride-said li { padding-left:16px; border-left:3px solid var(--ice2); } .ride-said small { color:var(--soft); font-size:.9rem; }
+
+/* The heights of the ride. The picture stretches, the names on it don't */
+.heights-pic { position:relative; height:210px; margin:44px 0 4px; } .heights svg { display:block; width:100%; height:100%; overflow:visible; }
+.heights polyline { fill:none; stroke-width:3; stroke-linejoin:round; stroke-linecap:round; vector-effect:non-scaling-stroke; } .heights polygon { opacity:.24; } .heights g { transition:opacity .2s; } .heights g.off { opacity:.25; }
+.ride .d1 { --day:var(--d1); } .ride .d2 { --day:var(--d2); } .ride .d3 { --day:var(--d3); } .ride .d4 { --day:var(--d4); } .heights polygon { fill:var(--day); } .heights polyline { stroke:var(--day); }
+.heights ul li { position:absolute; line-height:1.2; font-size:.92rem; white-space:nowrap; } .heights ul strong { display:block; font-weight:600; } .heights ul span { color:var(--soft); } .heights .peak { transform:translate(-50%, calc(-100% - 8px)); text-align:center; } .heights .start { transform:translateY(calc(-100% - 10px)); } .heights .night { width:13px; height:13px; margin:-6.5px; border-radius:50%; background:#fff; border:3px solid #0f1113; }
+.heights-days { display:grid; gap:3px; } .heights-days button { min-width:0; min-height:44px; padding:0 4px; border-radius:8px; background:var(--day); color:var(--on-day); font-weight:700; white-space:nowrap; } .heights-days button[aria-pressed=true] { box-shadow:0 0 0 2px var(--snow), 0 0 0 4.5px var(--ink); } .heights + .small-note { margin:12px 0 18px; }
+.ride-days { display:grid; margin-top:22px; } .ride-days li { padding:16px 0; border-top:1px solid var(--line); } .ride-days li > div { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:2px 20px; } .ride-days strong { font-size:1.12rem; font-weight:600; } .ride-days strong::before { content:""; display:inline-block; width:12px; height:12px; margin-right:10px; border-radius:50%; background:var(--day); } .ride-days small { font-size:.95rem; color:var(--soft); } .ride-days p { margin-top:6px; } .ride-days .on { margin-inline:-14px; padding-inline:14px; border-radius:12px; background:var(--card); }
+.ride #ask-text { display:block; width:100%; margin-bottom:14px; padding:16px 18px; border:1.5px solid var(--edge); border-radius:14px; background:var(--card); color:var(--ink); font-family:inherit; font-size:1rem; line-height:1.5; resize:vertical; }
+
+.ride .spot-map .small-pin { width:14px !important; height:14px !important; margin:-7px 0 0 -7px !important; border-width:2px; }
+
+/* The bold version has a white page: darker colours for the days, the map stays as it is */
+.bold .ride { --d1:#b97400; --d2:#c8102e; --d3:#0f6f86; --d4:#3f7a1d; --on-day:#fff; } .bold .heights .night { border-color:var(--black); } .bold .ride-pick button[aria-pressed=true] { background:var(--black); color:#fff; }
+
+@media (max-width:799px) {
+  .ride-top .band-pic { height:min(88vw, 400px); } .ride-top .full img { object-position:0 50%; } .ride-top .band-text { padding-top:22px; }
+  .ride-pick > div { gap:5px; } .ride-pick button { min-width:46px; padding:0 10px; } #ride-picks { gap:16px; } .ride-sum { font-size:1.2rem; }
+  .offers > li { grid-template-columns:minmax(0,1fr); gap:10px; padding:20px 0; } .offer-price { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; text-align:left; } .offer-price a { grid-column:2; grid-row:1/3; } .offer-price .money .in { display:inline; } .offer-price small { margin:0; }
+  .heights-pic { height:180px; } .heights ul li { font-size:.8rem; } .heights .peak ~ .peak { transform:translate(-30%, calc(-100% - 8px)); } .ride-card { gap:14px; } .ride-card img { width:76px; height:76px; }
+}

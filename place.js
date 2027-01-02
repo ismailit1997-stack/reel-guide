@@ -51,7 +51,7 @@ const linkWord = l => l.startsWith("tel:") ? "Call" : l.includes("youtube.com") 
 function spotWho(id) {
   const p = INFO[id], list = takers(id);
   return `<div class="own ${p.own.ok ? "yes" : ""}"><h3>${p.own.ok ? "You can go on your own" : "Not easy on your own"}</h3><p>${esc(p.own.text)}</p></div>
-    ${list.length ? `<h3>Companies and local offices we know</h3><ul class="takers">${list.map(t => `<li><div><strong>${esc(t.who)}</strong>${t.posted ? `<b class="posted">Posted a reel from here</b>` : ""}<p>${esc(t.what)}</p>${t.price ? `<p class="cost">${money(esc(t.price))}${t.on ? ` <small>${esc(t.on)}</small>` : ""}</p>` : ""}</div>${out(t.link, linkWord(t.link))}</li>`).join("")}</ul>` : `<p>We haven't found a company with this trip on its own page yet.</p>`}
+    ${list.length ? `${rideAt(id) ? `<p class="ride-after"><a ${rideTo(rideAt(id))}>Compare what they ask for a horse trek with your group</a></p>` : ""}<h3>Companies and local offices we know</h3><ul class="takers">${list.map(t => `<li><div><strong>${esc(t.who)}</strong>${t.posted ? `<b class="posted">Posted a reel from here</b>` : ""}<p>${esc(t.what)}</p>${t.price ? `<p class="cost">${money(esc(t.price))}${t.on ? ` <small>${esc(t.on)}</small>` : ""}</p>` : ""}</div>${out(t.link, linkWord(t.link))}</li>`).join("")}</ul>` : `<p>We haven't found a company with this trip on its own page yet.</p>`}
     <p class="small-note">Nobody pays to be on this list. We haven't travelled with these companies, so check the price and what's included before you pay.</p>${spotDiffer(p, "who")}`;
 }
 const spotCard = r => `<li data-spotreel="${r.id}"><div class="spot-film"><button data-spotplay="${r.id}" aria-label="Play ${esc(r.title)}, by ${esc(r.by)}"><img src="${poster(r)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${r.id}/hqdefault.jpg'"><i aria-hidden="true">${icon("play")}</i></button></div>
@@ -72,6 +72,7 @@ function spotView(id) {
     ${newsBox("spot", id)}
     <dl class="glance"><div><dt>Best months</dt><dd>${esc(p.glance.best)}</dd></div><div><dt>Fewest days from Bishkek</dt><dd>${w.days ? count(w.days, "day") : "We don't know"}${id === "bishkek" ? "" : `<small>there and back</small>`}</dd></div><div><dt>Cost</dt><dd>${money(esc(p.glance.cost))}</dd></div><div><dt>How hard</dt><dd>${esc(p.glance.hard)}</dd></div></dl>
     ${p.first ? `<nav class="jump" aria-label="Parts of this page">${SPOT_JUMP.map(([to, text]) => `<button data-spotgo="${to}">${text}</button>`).join("")}</nav>` : ""}
+    ${rideCard(id)}
     ${part("when", "Can you go?", spotWhen(id))}
     ${p.first ? part("first", "Can a beginner do it?", `<ul class="know">${p.first.map(k => `<li>${esc(k)}</li>`).join("")}</ul>`) : ""}
     ${SEE[SEE_IN[id] ?? id] ? part("see", SEE_TITLE[id] ?? (w.city ? "What to see in the city" : "What else to see around the lake"), `${p.see ? spotFacts(p.see) : ""}<p class="lead">${SEE[SEE_IN[id] ?? id]} Each one has its own point on the map.</p><a class="go" href="places-${SEE_IN[id] ?? id}.html">See the list and the map</a>`) : ""}

@@ -526,14 +526,14 @@ function paintTrip() {
   tripStore.set({ days: state.days, month: state.month, gone: ask.gone });
 }
 function paintTop() {
-  const now = state.place ? "places" : state.mine ? "mine" : document.body.dataset.view === "page" ? "list" : document.body.dataset.view;
+  const now = state.place || state.ride ? "places" : state.mine ? "mine" : document.body.dataset.view === "page" ? "list" : document.body.dataset.view;
   document.querySelectorAll("#tabs [data-view], #mine").forEach(b => b.setAttribute("aria-current", now === (b.dataset.view || "mine") ? "page" : "false"));
   paintTrip();
   const n = store.get().length; $("#mine").innerHTML = `${icon("save")}<span>My trip</span>${n ? `<b>${n}</b>` : ""}`;
 }
 let shown = "";
 function showView(view) { // called from paint()
-  const before = shown; shown = view; document.body.dataset.view = view; if (view !== "reels") tint(state.place || current()?.place || theFood()?.place || "");
+  const before = shown; shown = view; document.body.dataset.view = view; if (view !== "reels") tint(state.place || RIDES[state.ride]?.place || current()?.place || theFood()?.place || "");
   if (view !== "reels") closeFeed(); if (before === "reels" && view !== before) feed.muted = !sound.front; // the front page stays silent unless they turned it on there
   if (view !== "map") closePeek();
   paintTop();
