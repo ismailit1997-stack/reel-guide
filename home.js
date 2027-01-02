@@ -73,7 +73,7 @@ function frontView() {
     ${ON_FRONT.map(id => band(id, bandWith(id))).join("")}
     <p class="more-places"><a class="go second" href="#places" data-go="places">See all ${Object.keys(INFO).filter(spotOn).length} places</a></p>
     <section class="part now-part">${newsBox("home")}</section>
-    <section class="part"><header><h2>More to look at</h2></header><ul class="more-ways"><li><a ${whenTo()}><strong>When to go</strong><span>All months and places compared.</span></a></li>${MORE.map(([to, go, name, text]) => `<li><a href="${to}" data-go="${go}"><strong>${name}</strong><span>${text}</span></a></li>`).join("")}<li><button data-alltag="Food"><strong>What people eat</strong><span>Reels with food, and where to find it.</span></button></li></ul></section>
+    <section class="part"><header><h2>More to look at</h2></header><ul class="more-ways"><li><a ${whenTo()}><strong>When to go</strong><span>All months and places compared.</span></a></li><li><a ${safeTo()}><strong>Is it safe?</strong><span>What goes wrong, what governments say and who to call.</span></a></li>${MORE.map(([to, go, name, text]) => `<li><a href="${to}" data-go="${go}"><strong>${name}</strong><span>${text}</span></a></li>`).join("")}<li><button data-alltag="Food"><strong>What people eat</strong><span>Reels with food, and where to find it.</span></button></li></ul></section>
     <footer class="part"><details class="credits"><summary>Who took the photos</summary>${credit(BIG)}</details><p class="credit">Early demo. The companies and creators shown haven't been contacted. Satellite pictures: ${CREDIT}.</p></footer>`;
 }
 function placesView() {

@@ -83,7 +83,7 @@ function spotView(id) {
     ${part("who", "Who can take you", spotWho(id))}
     ${part("reels", reels.length === 1 ? "A reel from here" : `${reels.length} reels from here`, `<p class="lead">Tap one to play it here. The videos stay on YouTube, on the channels of the people who made them.</p><ul class="spot-reels">${reels.map(spotCard).join("")}</ul>${reels.length > 1 ? `<button class="go second" data-spotall="${id}">Scroll through them in the reels</button>` : ""}`)}
     ${things.length ? part("do", "What you can do here", `<ul class="rows">${things.map(row).join("")}</ul>`) : ""}
-    ${part("know", "Good to know", `<ul class="know">${p.know.map(k => `<li>${esc(k)}</li>`).join("")}</ul>${spotDiffer(p, "know")}`)}
+    ${part("know", "Good to know", `<ul class="know">${p.know.map(k => `<li>${esc(k)}</li>`).join("")}</ul>${spotDiffer(p, "know")}<p class="to-safe"><a ${safeTo()}>Is Kyrgyzstan safe? What to watch for, and who to call</a></p>`)}
     ${part("near", "On the map", `<div class="spot-map" id="spot-map" role="region" aria-label="Map with ${esc(w.name)} and places nearby"></div><p class="map-links">${out(directions(w.lat, w.lon), "Open in Google Maps")}<button class="link" data-spotmap="${id}">See it on our big map</button></p>
       <h3>Places nearby</h3><ul class="near">${nearSpots(id).map(n => `<li><a ${spotTo(n.k)}><strong>${esc(n.w.name)}</strong><span>About ${roundKm(n.km)} km in a straight line</span></a></li>`).join("")}</ul>
       <details class="rest all-places"><summary>All ${Object.keys(INFO).length} places</summary><ul>${Object.keys(INFO).filter(spotOn).map(k => k === id ? `<li>${esc(WHERE[k].name)}</li>` : `<li><a ${spotTo(k)}>${esc(WHERE[k].name)}</a></li>`).join("")}</ul></details>
